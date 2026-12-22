@@ -71,6 +71,10 @@ window.CARDS = [
   back: 'NPV, when the projects exclude each other. It measures value added at the real cost of capital; IRR assumes reinvestment at the IRR itself.' },
 { id: 'c1-34', level: 1, subject: 'corporate', topic: 'l1-npv-irr', front: 'Why do NPV and IRR rankings conflict?',
   back: 'Different timing or size of cash flows. Later cash makes NPV fall faster as the rate rises, so the NPV profiles cross at the crossover rate.' },
+{ id: 'c1-35', level: 1, subject: 'corporate', topic: 'l1-working-capital', front: 'Cash conversion cycle',
+  back: 'Days of inventory + days of receivables − days of payables. 45 + 30 − 40 = 35 days the firm funds itself.' },
+{ id: 'c1-36', level: 1, subject: 'corporate', topic: 'l1-working-capital', front: 'Days of inventory, receivables and payables',
+  back: 'Inventory ÷ cost of sales × 365; receivables ÷ sales × 365; payables ÷ purchases (or cost of sales) × 365.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

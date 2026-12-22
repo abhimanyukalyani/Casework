@@ -257,6 +257,12 @@ await p.locator('#nvR').evaluate(e => { e.value = 12; e.dispatchEvent(new Event(
 check('npv: both pick A at 12%', (await p.locator('#nvNote').innerText()).startsWith('Both measures pick Project A'));
 await p.fill('#case #sc0', '62.96'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
 check('npv case: discounting year 2 once is caught', (await p.locator('#case #sc0Fb').innerText()).includes('1.08²'));
+// working capital: story total 35, calculator 35 days and 3.5 lakh, negative cycle note
+await p.goto('http://127.0.0.1:8787/#/topic/l1-working-capital'); await p.waitForTimeout(200);
+check('working capital: story shows a 35-day cycle', (await p.locator('#story').innerText()).includes('35 days'));
+check('working capital: 35 days, 3.5 lakh', (await p.locator('#wcRes').innerText()).includes('35 days') && (await p.locator('#wcRes').innerText()).includes('3.5 lakh'));
+await p.locator('#wcP').evaluate(e => { e.value = 90; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('working capital: negative cycle explained', (await p.locator('#wcNote').innerText()).startsWith('A negative cycle'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

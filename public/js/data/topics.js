@@ -91,7 +91,7 @@ window.TOPICS = [
   struggle: 'Which days add and which subtract.',
   method: 'Shop cash-cycle simulator: change stock days, customer credit and supplier credit.',
   example: '45 inventory days plus 30 receivable days minus 40 payable days: a 35-day cycle.',
-  path: ['story', 'calculator'] },
+  path: ['story', 'calculator'], built: true },
 { id: 'l1-leverage', level: 1, subject: 'corporate', title: 'Operating and financial leverage', added: 'suited',
   struggle: 'Seeing how fixed costs magnify profit swings.',
   method: 'Cost-structure slider that shows profit at different sales levels.',
