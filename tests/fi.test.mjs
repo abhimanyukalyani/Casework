@@ -73,6 +73,7 @@ near('Halden: spread move, +40bp', CR.excess(hal, 40, 1).spreadMove, -1.6, 1e-9)
 near('plan example: SD 5, +40bp', CR.excess({ spread: 0, sd: 5, pd: 0, lgd: 0 }, 40, 1).spreadMove, -2.0, 1e-9);
 
 const DV = require('../public/js/lib/dv.js'); globalThis.window.DV = DV;
+require('../public/js/lib/steps.js');
 require('../public/js/tools/forward-arbitrage.js');
 require('../public/js/tools/put-call-parity.js');
 require('../public/js/tools/option-hedging.js');
@@ -98,5 +99,27 @@ const H = globalThis.window.HEDGE, hc = i => DV.bsm(H.PATH[i], H.K, H.R, H.SIG, 
   near('hedge week ' + (i + 1) + ': delta shares', Math.round(1000 * hc(i).dCall), sh, 0);
   near('hedge week ' + (i + 1) + ': net with delta shares', -1000 * (hc(i + 1).call - hc(i).call) + sh * (H.PATH[i + 1] - H.PATH[i]), net, 0.01);
 });
+
+require('../public/js/tools/fcf-valuation.js');
+require('../public/js/tools/residual-income.js');
+const FCF = globalThis.window.FCF, RIx = globalThis.window.RI;
+near('Deccan FCFF', FCF.fcff, 9.00, 1e-9);
+near('Deccan FCFE', FCF.fcfe, 8.00, 1e-9);
+const dv = FCF.value(8, 0.15, 4, 0.05, 0.11);
+near('Deccan FCFE year 4', dv.flows[3], 13.9920, 0.0001);
+near('Deccan PV of years 1-4', dv.pv1, 34.9887, 0.0001);
+near('Deccan terminal value', dv.tv, 244.8609, 0.0001);
+near('Deccan value per share', dv.v, 196.2861, 0.0001);
+near('Deccan share from terminal value', dv.share, 0.8217, 0.0001);
+near('Deccan at 12%', FCF.value(8, 0.15, 4, 0.05, 0.12).v, 167.58, 0.005);
+near('Deccan at 10%', FCF.value(8, 0.15, 4, 0.05, 0.10).v, 236.50, 0.005);
+const kx = RIx.ri(20, 0.15, 0.10, 0.6);
+near('Kestrel EPS', kx.e1, 3.00, 1e-9);
+near('Kestrel residual income', kx.ri1, 1.00, 1e-9);
+near('Kestrel growth', kx.g, 0.06, 1e-12);
+near('Kestrel RI value', kx.v, 45.00, 1e-9);
+near('Kestrel Gordon value', kx.ddm, 45.00, 1e-9);
+near('Kestrel P/B', kx.pb, 2.25, 1e-9);
+near('Kestrel at ROE 10%: book value', RIx.ri(20, 0.10, 0.10, 0.6).v, 20.00, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

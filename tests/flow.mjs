@@ -89,6 +89,24 @@ for (let w = 0; w < 4; w++) { await p.click('#hgDelta'); await p.click('#hgGo');
 const end = await p.locator('#hgEnd').innerText();
 check('hedged total −3,017.28', end.includes('−3,017.28'));
 check('unhedged total +4,010.72', end.includes('+4,010.72'));
+// FCF case: a tax slip gets its own hint, then the full chain to 196.29
+await p.goto('http://127.0.0.1:8787/#/topic/l2-fcff-fcfe'); await p.waitForTimeout(200);
+await p.fill('#sc0', '9.5'); await p.click('[data-check="0"]');
+check('FCFF tax slip explained', (await p.locator('#sc0Fb').innerText()).includes('after tax'));
+for (const [i, v] of [[0, '9'], [1, '8'], [2, '13.99'], [3, '244.86'], [4, '196.29']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(60); }
+check('FCF case done: 82% from terminal value', (await p.locator('.splitbar').first().innerText()).includes('82%') && (await p.locator('.legend').first().innerText()).includes('161.30'));
+await p.locator('#fvR').fill('12'); await p.waitForTimeout(80);
+check('FCF sensitivity at 12%: 167.58', (await p.locator('#fvRes').innerText()).includes('167.58'));
+// RI case: two misses offer the working; finish; sorter feedback
+await p.goto('http://127.0.0.1:8787/#/topic/l2-residual-income'); await p.waitForTimeout(200);
+await p.fill('#sc0', '5'); await p.click('[data-check="0"]'); await p.fill('#sc0', '6'); await p.click('[data-check="0"]');
+check('two misses offer the working', await p.locator('[data-show="0"]').count() === 1);
+await p.click('[data-show="0"]');
+for (const [i, v] of [[1, '1'], [2, '6%'], [3, '45'], [4, '45']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(60); }
+await p.locator('#riRoe').fill('10'); await p.waitForTimeout(80);
+check('ROE 10%: value equals book', (await p.locator('#riRes').innerText()).includes('20.00'));
+await p.click('[data-f="1"][data-m="ri"]'); await p.waitForTimeout(60);
+check('sorter: Orbit Labs residual income is right', (await p.locator('#riFit').innerText()).includes('Right. With no dividends'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

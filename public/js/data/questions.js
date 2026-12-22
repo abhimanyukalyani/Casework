@@ -266,5 +266,63 @@ window.QUESTIONS = [
     { text: 'Rises sharply, but not if it falls sharply', tag: 'misread', why: 'The hedge removes the direction. What remains is short gamma, which hurts on big moves both ways.' },
     { text: 'Stays close to 100', tag: 'sign', why: 'A quiet share is the desk’s best case: the calls lose time value, which the seller keeps.' }
   ],
-  explain: 'Short calls are short gamma: delta changes as the share moves, so a hedge set before a big move falls behind. A quiet week earns the time decay instead.' }
+  explain: 'Short calls are short gamma: delta changes as the share moves, so a hedge set before a big move falls behind. A quiet week earns the time decay instead.' },
+/* Free cash flow valuation (Level II) */
+{ id: 'q-fc-1', topic: 'l2-fcff-fcfe', set: 'deccan',
+  stem: 'Deccan Foods’ free cash flow to the firm per share for the year just ended is closest to:',
+  options: [
+    { text: '9.00', correct: true },
+    { text: '9.50', tag: 'formula', why: 'Interest is added back after tax: 2.00 × (1 − 0.25) = 1.50.' },
+    { text: '11.00', tag: 'sign', why: 'Working capital investment uses cash, so it is subtracted, not added.' }
+  ],
+  explain: 'FCFF = 10.00 + 3.00 + 2.00 × 0.75 − 4.50 − 1.00 = 9.00.' },
+{ id: 'q-fc-2', topic: 'l2-fcff-fcfe', set: 'deccan',
+  stem: 'Using a two-stage FCFE model, the value of a Deccan Foods share is closest to:',
+  options: [
+    { text: '196.29', correct: true },
+    { text: '188.61', tag: 'input', why: 'This builds the terminal value from year 4’s FCFE. The Gordon model needs year 5’s: 13.99 × 1.05.' },
+    { text: '180.30', tag: 'formula', why: 'The terminal value is a year-4 amount, so discount it 4 years, not 5.' }
+  ],
+  explain: 'FCFE = 9.00 − 1.50 + 0.50 = 8.00. Years 1 to 4: 9.20, 10.58, 12.17, 13.99, worth 34.99 today. Terminal value 13.99 × 1.05 ÷ 0.06 = 244.86, worth 161.30 today. Total 196.29, about 82% of it from the terminal value.' },
+{ id: 'q-fc-3', topic: 'l2-fcff-fcfe', set: 'deccan',
+  stem: 'Deccan then announces it will borrow heavily to buy back shares, so its leverage will change a lot. The analyst’s best response is to:',
+  options: [
+    { text: 'Value the firm with FCFF at the WACC, then subtract the debt', correct: true },
+    { text: 'Keep the FCFE model, since borrowing does not affect FCFE', tag: 'formula', why: 'Net borrowing is part of FCFE. Big swings in it make FCFE hard to forecast.' },
+    { text: 'Switch to the dividend model, since a buyback is like a dividend', tag: 'misread', why: 'Dividends will say little while the balance sheet is being rebuilt.' }
+  ],
+  explain: 'FCFF does not depend on how the firm is financed, so it is the cleaner choice when leverage is changing. Discount it at the WACC, then subtract the market value of debt to reach equity.' },
+/* Residual income (Level II) */
+{ id: 'q-ri-1', topic: 'l2-residual-income', set: 'kestrel',
+  stem: 'Kestrel’s expected residual income per share next year is closest to:',
+  options: [
+    { text: '1.00', correct: true },
+    { text: '3.00', tag: 'formula', why: 'That is earnings. Residual income takes off the charge for shareholders’ money, 10% × 20.00.' },
+    { text: '2.00', tag: 'misread', why: 'That is the equity charge itself. Residual income is what is left after it.' }
+  ],
+  explain: 'Earnings = 15% × 20.00 = 3.00. Equity charge = 10% × 20.00 = 2.00. Residual income = 1.00.' },
+{ id: 'q-ri-2', topic: 'l2-residual-income', set: 'kestrel',
+  stem: 'Using a single-stage residual income model, the value of a Kestrel share is closest to:',
+  options: [
+    { text: '45.00', correct: true },
+    { text: '25.00', tag: 'formula', why: 'That is the value of future residual income alone. Add the book value of 20.00.' },
+    { text: '30.00', tag: 'input', why: 'This uses zero growth. Residual income grows at retention × ROE = 40% × 15% = 6%.' }
+  ],
+  explain: 'g = 0.40 × 15% = 6%. Value = 20.00 + 1.00 ÷ (0.10 − 0.06) = 45.00. The Gordon model gives the same: 1.80 ÷ 0.04 = 45.00.' },
+{ id: 'q-ri-3', topic: 'l2-residual-income', set: 'kestrel',
+  stem: 'The colleague’s plan to use free cash flow to equity is weakest because:',
+  options: [
+    { text: 'For a lender, borrowing and lending are the business, so its investment and net borrowing are hard to pin down', correct: true },
+    { text: 'Kestrel pays dividends, so FCFE cannot be used', tag: 'misread', why: 'Paying dividends does not rule FCFE out. The problem is defining Kestrel’s cash flows.' },
+    { text: 'FCFE ignores the return shareholders require', tag: 'formula', why: 'FCFE is discounted at the required return on equity, so it does not ignore it.' }
+  ],
+  explain: 'For banks and lenders, debt is raw material rather than financing, so capital spending and net borrowing are hard to separate from operations. Residual income, anchored on book value, suits them better.' },
+{ id: 'q-ri-4', topic: 'l2-residual-income', set: 'kestrel',
+  stem: 'If Kestrel’s return on equity fell to 10% and stayed there, its value per share would be closest to:',
+  options: [
+    { text: '20.00, its book value', correct: true },
+    { text: '45.00, unchanged', tag: 'misread', why: 'The value came from earning more than 10%. That excess is now gone.' },
+    { text: 'Zero, since residual income is zero', tag: 'formula', why: 'Zero residual income means no value above book. The book value of 20.00 remains.' }
+  ],
+  explain: 'With ROE equal to the required return, residual income is zero each year, so value = book value + 0 = 20.00. The price-to-book ratio is 1.' }
 ];
