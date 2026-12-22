@@ -4,6 +4,9 @@
 (function (root) {
   'use strict';
   const KEY = 'casework-platform-v1';
+  /* everything a visitor builds up here: answers and cards, plan and use, question bank sessions, notes.
+     Ask AI keys are never included. */
+  const DATA_KEYS = ['casework-progress-v1', KEY, 'casework-qbank-v1', 'casework-notes-v1'];
   const DAY = 864e5;
   let D = null;           /* data: TOPICS, CARDS, QUESTIONS, SUBJECTS, Store */
   let mem = null;
@@ -35,13 +38,13 @@
   function reset() { mem = { used: {}, settings: {}, plan: null, done: {} }; save(); }
   function exportAll() {
     const s = ls(), out = { app: 'casework', version: 1, exported: new Date().toISOString(), data: {} };
-    if (s) ['casework-progress-v1', KEY].forEach(k => { const v = s.getItem(k); if (v) out.data[k] = JSON.parse(v); });
+    if (s) DATA_KEYS.forEach(k => { const v = s.getItem(k); if (v) out.data[k] = JSON.parse(v); });
     return out;
   }
   function importAll(obj) {
     if (!obj || obj.app !== 'casework' || !obj.data) throw new Error('This file is not a Casework progress file.');
     const s = ls(); if (!s) throw new Error('This browser is blocking saved data.');
-    Object.keys(obj.data).forEach(k => { if (k === 'casework-progress-v1' || k === KEY) s.setItem(k, JSON.stringify(obj.data[k])); });
+    Object.keys(obj.data).forEach(k => { if (DATA_KEYS.includes(k)) s.setItem(k, JSON.stringify(obj.data[k])); });
     mem = null;
   }
 
@@ -166,7 +169,7 @@
     return out;
   }
 
-  const api = { KEY, init, data, save, setting, markUsed, setDone, reset, exportAll, importAll, topicStats, allTopicStats, overview, weakAreas, activity, streak, mistakes, statusOf, STATUS, dayKey, dayStart, addDays, DAY };
+  const api = { KEY, DATA_KEYS, init, data, save, setting, markUsed, setDone, reset, exportAll, importAll, topicStats, allTopicStats, overview, weakAreas, activity, streak, mistakes, statusOf, STATUS, dayKey, dayStart, addDays, DAY };
   root.Progress = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

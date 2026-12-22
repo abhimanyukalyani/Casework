@@ -7,9 +7,14 @@ under a wrong answer). It follows the Duration & Derivatives Lab's Ask design, w
 ## How answers are made
 
 - **Free model (the default).** `worker/index.js` runs a Cloudflare Workers AI model on the site's own `/api/ask`.
-  Each visitor gets 5 questions a day and the whole site 15 a day (`PER_VISITOR_DAILY`, `DAILY_CAP` in
-  `wrangler.jsonc`), plus 5 a minute. When a cap is hit, the panel says so and offers the visitor's own key.
-  Caps are counted before the model is called, so failures can't be used to get round them.
+  The model is Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`), chosen because it explains well at about a ninth of
+  the cost per answer of Llama 3.3 70B. Answers are capped at 450 tokens, the request is trimmed (last 4 messages,
+  a shorter page context) and the model's thinking mode is off. The script counts the neurons each answer really
+  uses and stops for the day at `DAILY_NEURON_BUDGET` (6,000), with a ceiling of `DAILY_CAP` (400) answers so KV's
+  free 1,000 writes a day are never used up. Each visitor gets 15 a day (`PER_VISITOR_DAILY`) and 5 a minute.
+  A visitor's question is counted before the model is called, so failures can't be used to get round the cap.
+- **Always in view.** The panel shows two choices at the top, Free (with answers left today) and Your own key
+  (no daily cap). When the free answers run out, the message carries a button to switch to your own key.
 - **The visitor's own key.** OpenRouter, Anthropic or OpenAI. The key stays in the visitor's browser (this tab
   only, unless they tick *Remember on this device*) and goes straight from their browser to that company.
   It never reaches this site's server. Their questions are billed to their account there.
@@ -32,9 +37,14 @@ visitors the free model isn't switched on and offers their own key.
 2. Paste the id it prints into the `kv_namespaces` line in `wrangler.jsonc` and remove the comment marks.
 3. Deploy as usual. Workers AI and the rate-limit binding need no other setup.
 
-**Cost.** Cloudflare's Workers AI includes a free daily allowance per account (10,000 neurons a day). The Lab's
-notes put that at about 30 answers a day on Llama 3.3 70B. This site's cap is 15, so the two sites together stay
-inside it if they share an account and the Lab keeps its cap at 15 too. On the free Workers plan, going over the
+**Cost.** Cloudflare's Workers AI includes a free daily allowance per account (10,000 neurons a day, reset at midnight
+UTC). Neuron rates from Cloudflare's pricing page (checked 22 Dec 2026), per million tokens in / out: Gemma 4 26B
+9,091 / 27,273; Llama 3.3 70B 26,668 / 204,805. A typical answer here (about 1,100 tokens in, 320 out) costs about
+19 neurons, so this site's 6,000-neuron budget covers about **320 answers a day**, and never fewer than about 145
+even if every request is the longest allowed. The Duration & Derivatives Lab shares the account's allowance and
+still runs Llama 3.3 70B with a cap of 30 answers; its own notes treat that as most of the 10,000. Suggested split:
+this site 6,000, the Lab 4,000, which means bringing the Lab's cap down to about 12 on Llama 3.3 70B, or moving the
+Lab to Gemma 4 too, where 4,000 neurons is about 200 answers. The Lab hasn't been changed. On the free Workers plan, going over the
 allowance only makes the model refuse until the next day. On the paid Workers plan, use over the allowance is billed,
 so keep the caps as they are.
 

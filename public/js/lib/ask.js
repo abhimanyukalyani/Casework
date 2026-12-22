@@ -17,8 +17,8 @@
     anthropic: { label: 'Anthropic (Claude)', hint: 'sk-ant-…', where: 'https://console.anthropic.com/', prefix: 'sk-ant-' },
     openai: { label: 'OpenAI (GPT)', hint: 'sk-…', where: 'https://platform.openai.com/api-keys', prefix: 'sk-' }
   };
-  const KEY = v => 'casework-ask-key-' + v, MODEL = v => 'casework-ask-model-' + v, CHAT = 'casework-ask-chat', PROV = 'casework-ask-provider';
-  const S = { open: false, provider: store.get(PROV) || 'free', free: null, remaining: null, freeLabel: '', busy: false, msgs: [], extra: null, models: {} };
+  const KEY = v => 'casework-ask-key-' + v, MODEL = v => 'casework-ask-model-' + v, CHAT = 'casework-ask-chat', PROV = 'casework-ask-provider', OWN = 'casework-ask-own';
+  const S = { open: false, provider: store.get(PROV) || 'free', own: store.get(OWN) || (store.get(PROV) && store.get(PROV) !== 'free' ? store.get(PROV) : 'openrouter'), free: null, remaining: null, freeLabel: '', busy: false, msgs: [], extra: null, models: {} };
   try { S.msgs = JSON.parse(sessionStorage.getItem(CHAT) || '[]'); } catch (e) { S.msgs = []; }
   const saveChat = () => { try { sessionStorage.setItem(CHAT, JSON.stringify(S.msgs.slice(-30))); } catch (e) { /* storage blocked */ } };
 
@@ -104,22 +104,31 @@
     const needKey = S.provider !== 'free' && !hasKey(S.provider);
     const freeOff = S.provider === 'free' && S.free === false;
     const msgs = S.msgs.map(m => '<div class="ask-m ' + m.role + (m.error ? ' err' : '') + '">' + (m.role === 'user' ? '<p>' + esc(m.content) + '</p>' : md(m.content)) +
-      (m.meta ? '<p class="ask-meta">' + esc(m.meta) + '</p>' : '') + '</div>').join('');
+      (m.meta ? '<p class="ask-meta">' + esc(m.meta) + '</p>' : '') +
+      (m.action === 'own' && S.provider === 'free' ? '<button type="button" class="btn small" data-mode="own">Use your own key</button>' : '') + '</div>').join('');
+    const isFree = S.provider === 'free';
+    const freeTag = S.free === false ? 'not on yet' : S.remaining == null ? 'checking…' : S.remaining === 0 ? 'used up today' : S.remaining + ' left today';
+    const mode = '<div class="ask-mode" role="group" aria-label="Who answers">' +
+        '<button type="button" data-mode="free" aria-pressed="' + isFree + '"><b>Free</b><span>' + esc(freeTag) + '</span></button>' +
+        '<button type="button" data-mode="own" aria-pressed="' + !isFree + '"><b>Your own key</b><span>' + (hasKey(S.own) ? esc(VENDORS[S.own].label.split(' ')[0]) + ' · no daily cap' : 'no daily cap') + '</span></button></div>' +
+      (isFree && S.free !== false ? '<p class="ask-mode-note">' + (S.remaining === 0 ? 'You’ve used today’s free answers. They come back at midnight UTC, or switch to your own key to keep going.' : 'Free answers are shared by everyone and capped each day. Your own key answers as often as you like.') + '</p>' : '');
     panel.innerHTML =
       '<header class="ask-h"><h2 id="askH">Ask AI</h2>' +
         (S.msgs.length ? '<button type="button" class="ask-link" data-a="clear">Clear chat</button>' : '') +
         '<button type="button" class="ask-x" data-a="close" aria-label="Close Ask AI">✕</button></header>' +
+      mode +
       (label ? '<p class="ask-ctx"><span>About: ' + esc(label) + '</span><button type="button" class="ask-link" data-a="noctx" aria-label="Ask without this context">Ask without it</button></p>' : '') +
       '<div class="ask-log" aria-live="polite">' + (msgs || '<div class="ask-empty"><p>Ask about any CFA topic, or about what’s on this page. Answers explain step by step, with an everyday example where it helps.</p></div>') +
         (S.busy ? '<div class="ask-m assistant busy"><p>Thinking…</p></div>' : '') + '</div>' +
       (!S.msgs.length && !needKey && !freeOff ? '<div class="ask-starters">' + starters().map(s => '<button type="button" class="chip" data-start="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' : '') +
       (needKey ? keyForm(S.provider) : '') +
-      (freeOff ? '<p class="ask-note">The free model isn’t switched on for this copy of the site yet. You can use your own key: pick a provider below.</p>' : '') +
+      (freeOff ? '<p class="ask-note">The free model isn’t switched on for this copy of the site yet. You can use your own key instead.</p>' : '') +
       '<form class="ask-f" data-a="send"><label class="sr-only" for="askQ">Your question</label><textarea id="askQ" rows="2" maxlength="' + AP.MAX_QUESTION + '" placeholder="Ask a question" ' + (needKey || freeOff ? 'disabled' : '') + '></textarea>' +
         '<button class="btn primary" type="submit" ' + (S.busy || needKey || freeOff ? 'disabled' : '') + '>Send</button></form>' +
-      '<div class="ask-foot"><label for="askProv">Answered by</label><select id="askProv">' +
-        ['free', 'openrouter', 'anthropic', 'openai'].map(p => '<option value="' + p + '"' + (p === S.provider ? ' selected' : '') + '>' + esc(p === 'free' ? (S.freeLabel || 'Free model') + (S.remaining != null ? ' · ' + S.remaining + ' left today' : '') : VENDORS[p].label + (hasKey(p) ? ' · your key' : ' · add your key')) + '</option>').join('') + '</select>' +
-        (S.provider !== 'free' && hasKey(S.provider) ? modelPicker(S.provider) + '<button type="button" class="ask-link" data-a="forget">Forget key</button>' : '') + '</div>' +
+      (isFree ? '<p class="ask-foot">Answered by ' + esc(S.freeLabel || 'the free model') + '</p>' :
+        '<div class="ask-foot"><label for="askProv">Your key with</label><select id="askProv">' +
+        ['openrouter', 'anthropic', 'openai'].map(p => '<option value="' + p + '"' + (p === S.provider ? ' selected' : '') + '>' + esc(VENDORS[p].label + (hasKey(p) ? ' · saved' : '')) + '</option>').join('') + '</select>' +
+        (hasKey(S.provider) ? modelPicker(S.provider) + '<button type="button" class="ask-link" data-a="forget">Forget key</button>' : '') + '</div>') +
       '<p class="ask-dis">AI can be wrong. Check answers against the CFA Institute curriculum. Casework is not endorsed by CFA Institute.</p>';
     wire();
     const q = $('#askQ', panel); if (q && prevQ && !q.value) q.value = prevQ;
@@ -147,7 +156,12 @@
     const f = $('[data-a="send"]', panel);
     f.addEventListener('submit', e => { e.preventDefault(); send($('#askQ', panel).value); });
     $('#askQ', panel).addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(e.target.value); } });
-    $('#askProv', panel).addEventListener('change', e => { S.provider = e.target.value; store.set(PROV, S.provider, true); draw(); });
+    const prov = $('#askProv', panel);
+    if (prov) prov.addEventListener('change', e => { S.provider = S.own = e.target.value; store.set(PROV, S.provider, true); store.set(OWN, S.own, true); draw(); focusInput(); });
+    panel.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+      S.provider = b.dataset.mode === 'free' ? 'free' : S.own; store.set(PROV, S.provider, true);
+      draw(); focusInput();
+    }));
     const m = $('#askModel', panel); if (m) m.addEventListener('change', () => store.set(MODEL(S.provider), m.value, true));
     const k = $('[data-a="key"]', panel);
     if (k) k.addEventListener('submit', e => {
@@ -158,7 +172,7 @@
       S.models[v] = null; draw(); focusInput();
     });
   }
-  function focusInput() { const q = $('#askQ', panel); if (q && !q.disabled) q.focus(); else { const k = $('#askKey', panel) || $('#askProv', panel); if (k) k.focus(); } }
+  function focusInput() { const q = $('#askQ', panel); if (q && !q.disabled) q.focus(); else { const k = $('#askKey', panel) || $('[data-mode][aria-pressed="true"]', panel); if (k) k.focus(); } }
   function open(opts) {
     if (!panel) return;
     if (opts && opts.extra !== undefined) S.extra = opts.extra;
@@ -224,7 +238,7 @@
     let d = {}; try { d = await r.json(); } catch (e) { /* not JSON */ }
     if (d.remainingToday != null) S.remaining = d.remainingToday;
     if (r.status === 503 || r.status === 404) { S.free = false; throw new Error('The free model isn’t switched on here yet. Pick your own key below.'); }
-    if (!r.ok) throw new Error(d.error || 'The free model couldn’t answer just now. Try again in a minute.');
+    if (!r.ok) { const e = new Error(d.error || 'The free model couldn’t answer just now. Try again in a minute.'); if (d.limit === 'site' || d.limit === 'visitor') e.own = true; throw e; }
     return { answer: d.answer, model: d.model };
   }
   async function send(text) {
@@ -240,7 +254,7 @@
       if (!res.answer) throw new Error('The model sent back an empty answer. Try again.');
       S.msgs.push({ role: 'assistant', content: res.answer, meta: 'Answered by ' + (res.model || providerName(S.provider)) });
     } catch (e) {
-      S.msgs.push({ role: 'assistant', content: (e && e.message) || 'Something went wrong. Try again.', error: true });
+      S.msgs.push({ role: 'assistant', content: (e && e.message) || 'Something went wrong. Try again.', error: true, action: e && e.own ? 'own' : undefined });
     }
     S.busy = false; saveChat();
     if (S.open) { draw(); const log = $('.ask-log', panel); if (log) log.scrollTop = log.scrollHeight; focusInput(); }

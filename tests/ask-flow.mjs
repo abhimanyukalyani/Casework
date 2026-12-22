@@ -35,7 +35,8 @@ for (const w of [390, 1280]) {
   ok((await p.locator('.ask-ctx').innerText()).includes('Bond pricing') || (await p.locator('.ask-ctx').innerText()).includes('Level I'), w + ': the panel knows the topic on screen');
   ok(await p.evaluate(() => document.activeElement && document.activeElement.id === 'askQ'), w + ': focus goes to the question box');
   ok((await p.locator('.ask-dis').innerText()).includes('not endorsed by CFA Institute') && (await p.locator('.ask-dis').innerText()).includes('AI can be wrong'), w + ': disclaimer and accuracy note shown');
-  ok((await p.locator('#askProv').innerText()).includes('5 left today'), w + ': free questions left today are shown');
+  ok((await p.locator('.ask-mode [data-mode="free"]').innerText()).includes('5 left today'), w + ': free questions left today are shown');
+  ok(await p.locator('.ask-mode [data-mode="own"]').isVisible(), w + ': the own-key choice is in view before the free answers run out');
   await p.locator('.ask-starters .chip').first().click(); await p.waitForTimeout(400);
   ok(await p.locator('.ask-m.assistant b').first().innerText() === 'Duration' && await p.locator('.ask-m.assistant li').count() === 2, w + ': a starter question gets a formatted answer');
   ok(sent[0] && sent[0].context.page === 'topic' && /duration/i.test(sent[0].context.topic), w + ': the topic goes along as context');
@@ -60,10 +61,12 @@ for (const w of [390, 1280]) {
   /* daily cap reached */
   left = 0;
   await p.fill('#askQ', 'One more'); await p.press('#askQ', 'Enter'); await p.waitForTimeout(400);
-  ok((await p.locator('.ask-m.err').last().innerText()).includes('own key'), w + ': the daily cap shows a clear message and the own-key way on');
+  ok((await p.locator('.ask-m.err').last().innerText()).includes('own key') && await p.locator('.ask-m.err [data-mode="own"]').count() === 1, w + ': the daily cap shows a clear message and a button to use your own key');
+  ok((await p.locator('.ask-mode [data-mode="free"]').innerText()).includes('used up today'), w + ': the free choice says it is used up');
 
   /* own key: OpenRouter */
-  await p.selectOption('#askProv', 'openrouter'); await p.waitForTimeout(150);
+  await p.locator('.ask-m.err [data-mode="own"]').click(); await p.waitForTimeout(150);
+  ok(await p.locator('.ask-mode [data-mode="own"][aria-pressed="true"]').count() === 1, w + ': the button switches to your own key');
   ok(await p.locator('#askKey').count() === 1 && await p.locator('#askQ').isDisabled(), w + ': picking OpenRouter asks for a key first');
   await p.fill('#askKey', 'not-a-key'); await p.click('.ask-key button[type=submit]'); await p.waitForTimeout(100);
   ok((await p.locator('#askKeyErr').innerText()).includes('doesn’t look like'), w + ': an obvious paste mistake is caught');

@@ -28,7 +28,7 @@
   };
   const PATHWAYS = { pm: 'Portfolio management', pmk: 'Private markets', pw: 'Private wealth' };
   /* Rough hours for each teaching format, first pass */
-  const HOURS = { story: 0.25, calculator: 0.75, builder: 1, case: 1, branching: 0.75, casefile: 1, written: 1, spot: 0.5, arbitrage: 0.5, practice: 0.75 };
+  const HOURS = { explain: 0.5, story: 0.25, calculator: 0.75, builder: 1, case: 1, branching: 0.75, casefile: 1, written: 1, spot: 0.5, arbitrage: 0.5, practice: 0.75 };
 
   let D = null;
   function init(deps) { D = deps; return api; }
