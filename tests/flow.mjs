@@ -296,6 +296,13 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-deferred-tax'); await p.waitForTi
 check('deferred tax: 12.5 liability in year 1', (await p.locator('#dtRows').innerText()).includes('12.5 liability'));
 await p.click('[data-t="slow"]'); await p.waitForTimeout(100);
 check('deferred tax: slower tax depreciation gives an asset', (await p.locator('#dtRows').innerText()).includes('12.5 asset'));
+// long-lived assets: expensed year 1 loss; impairment step catches the IFRS slip
+await p.goto('http://127.0.0.1:8787/#/topic/l1-long-lived-assets'); await p.waitForTimeout(200);
+await p.click('[data-c="exp"]'); await p.waitForTimeout(100);
+check('long-lived: expensed shows a year 1 loss of 200', (await p.locator('#llRows').innerText()).includes('−200'));
+for (const [i, v] of [[0, '200'], [1, '300']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
+await p.fill('#case #sc2', '220'); await p.click('#case [data-check="2"]'); await p.waitForTimeout(50);
+check('long-lived: using sale value alone is caught', (await p.locator('#case #sc2Fb').innerText()).includes('higher of'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

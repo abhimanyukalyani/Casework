@@ -41,7 +41,7 @@ window.TOPICS = [
   struggle: 'The effects on profit, assets and cash flow differ by year.',
   method: 'Five-year timeline of one machine purchase, toggled between capitalised and expensed.',
   example: 'Show which choice gives higher profit in year 1 and in year 4, and why CFO differs.',
-  path: ['case', 'practice'] },
+  path: ['case', 'practice'], built: true },
 { id: 'l1-deferred-tax', level: 1, subject: 'fsa', title: 'Income taxes: deferred tax',
   struggle: 'The direction of DTA vs DTL and the role of the tax base.',
   method: 'Side-by-side book vs tax ledger that builds the deferred tax balance each year.',

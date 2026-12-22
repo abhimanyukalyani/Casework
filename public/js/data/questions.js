@@ -1077,5 +1077,29 @@ window.QUESTIONS = [
     { text: 'An increase in inventory', tag: 'sign', why: 'Building up stock uses cash, so it lowers operating cash flow.' },
     { text: 'Repaying a bank loan', tag: 'misread', why: 'Repaying debt is a financing cash flow, not an operating one.' }
   ],
-  explain: 'Collecting more from customers than this year’s sales releases cash, which raises CFO.' }
+  explain: 'Collecting more from customers than this year’s sales releases cash, which raises CFO.' },
+{ id: 'q-ll-1', topic: 'l1-long-lived-assets',
+  stem: 'In the year a company buys a machine, capitalising its cost rather than expensing it most likely results in:',
+  options: [
+    { text: 'Higher net income and higher cash flow from operations', correct: true },
+    { text: 'Higher net income and lower total assets', tag: 'sign', why: 'Capitalising puts the machine on the balance sheet, so total assets are higher, not lower.' },
+    { text: 'Higher net income and the same cash flow from operations', tag: 'misread', why: 'Capitalised, the purchase is an investing cash outflow. Expensed, it would cut operating cash flow.' }
+  ],
+  explain: 'Only one year of depreciation hits profit, and the purchase moves to investing activities, so both net income and CFO are higher in year 1.' },
+{ id: 'q-ll-2', topic: 'l1-long-lived-assets',
+  stem: 'Under IFRS, an asset has a carrying amount of 400, a fair value less costs to sell of 330 and a value in use of 360. The impairment loss is closest to:',
+  options: [
+    { text: '40', correct: true },
+    { text: '70', tag: 'input', why: 'This writes the asset down to its sale value. IFRS uses the higher of the sale value and value in use.' },
+    { text: '360', tag: 'misread', why: 'That is the recoverable amount. The loss is the carrying amount less it: 400 − 360.' }
+  ],
+  explain: 'Recoverable amount = max(330, 360) = 360. Loss = 400 − 360 = 40.' },
+{ id: 'q-ll-3', topic: 'l1-long-lived-assets',
+  stem: 'Two identical firms buy the same machine; one capitalises it and one expenses it. In the years after purchase, the firm that capitalised most likely reports:',
+  options: [
+    { text: 'Lower profit, because it still charges depreciation', correct: true },
+    { text: 'Higher profit, because it avoided the big first-year expense', tag: 'sign', why: 'That advantage was only in year 1. Later, the capitalising firm still charges depreciation and the expensing firm charges nothing.' },
+    { text: 'The same profit, because both bought the same machine', tag: 'misread', why: 'Total profit over the machine’s life is the same, but the timing differs year by year.' }
+  ],
+  explain: 'Expensing front-loads the whole cost; capitalising spreads it, so after year 1 the capitalising firm’s profit is lower.' }
 ];

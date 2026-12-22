@@ -99,6 +99,10 @@ window.CARDS = [
   back: 'Carrying amount above tax base: liability, because deductions came early. Below: asset. Machine 300, book depreciation 100, tax 150, 25%: (200 − 150) × 25% = 12.5 liability.' },
 { id: 'c1-48', level: 1, subject: 'fsa', topic: 'l1-deferred-tax', front: 'Income tax expense',
   back: 'Tax payable + increase in deferred tax liabilities − increase in deferred tax assets. It lines up with accounting profit, not taxable profit.' },
+{ id: 'c1-49', level: 1, subject: 'fsa', topic: 'l1-long-lived-assets', front: 'Capitalise vs expense: year 1 effects',
+  back: 'Capitalising: higher profit, higher assets, higher operating cash flow (the cost goes to investing). Later years: lower profit, from depreciation.' },
+{ id: 'c1-50', level: 1, subject: 'fsa', topic: 'l1-long-lived-assets', front: 'Impairment under IFRS',
+  back: 'Loss = carrying amount − recoverable amount, where recoverable amount is the higher of fair value less costs to sell and value in use.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },
