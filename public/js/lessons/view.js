@@ -161,6 +161,7 @@
       '<p class="eyebrow">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p>' +
       '<h1>' + esc(r.title) + '</h1><p class="lede">' + md(L.why) + '</p>' +
       '<p class="ls-meta small"><span>About ' + L.minutes + ' minutes</span><span>' + plural(L.sections.length, 'section') + '</span><span id="lsDone">' + (done ? done + ' of ' + L.sections.length + ' understood' : 'Not started') + '</span></p>' +
+      '<span data-vjump="' + resKey + '"></span>' +
       (done && resumeSec ? '<p><a class="btn primary" href="#/lesson/' + id + '?s=' + resumeSec.id + '">Continue at ' + r.n + '.' + (L.sections.indexOf(resumeSec) + 1) + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' : '') +
       '<div class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul>' +
       (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => LESSONS[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div></header>';

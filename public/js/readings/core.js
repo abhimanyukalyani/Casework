@@ -40,7 +40,7 @@
   }
   function ideasHtml(d, r, practiceHref) {
     return '<details class="rd-lif" open><summary><span>The explanation</span><span class="small muted rd-lif-n">' + d.ideas.length + ' ideas' + (d.walk ? ' and a walk-through' : '') + '</span></summary>' +
-      '<p class="rd-skip small"><a href="' + practiceHref + '">Skip to practice</a></p>' +
+      '<p class="rd-skip small">' + '<span data-vjump="' + r.id + '"></span>' + '<a href="' + practiceHref + '">Skip to practice</a></p>' +
       (d.flow ? '<p class="rd-flow"><b>The big picture:</b> ' + d.flow + '</p>' : '') +
       '<ol class="rd-ideas">' + d.ideas.map((x, i) =>
         '<li class="rd-idea"><p class="rd-n" aria-hidden="true">' + (i + 1) + '</p><div><h3>' + x.h + '</h3><p><span class="rd-lab">In plain words</span>' + x.p + '</p>' +
@@ -60,6 +60,7 @@
   function resourcesSlot(el, id) {
     const all = window.RESOURCES || {}, R = all[id];
     const safe = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+    if (window.VideoJumpFill) setTimeout(() => window.VideoJumpFill(id), 0);
     if (!R) { el.hidden = true; return; }
     const vids = (R.videos || R.youtube || []).filter(v => v && safe(v.url)).slice(0, 3);
     const b = R.book || R.reading || null;

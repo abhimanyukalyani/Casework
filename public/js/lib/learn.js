@@ -19,7 +19,7 @@
     if (L.traps.length > 1) ideas.push({ h: 'More exam traps', traps: L.traps.slice(1) });
     const links = (L.links || []).filter(([id]) => byId(id));
     return '<details class="rd-lif" open><summary><span>The explanation</span><span class="small muted rd-lif-n">The idea, ' + L.traps.length + ' exam traps and a walk-through</span></summary>' +
-      '<p class="rd-skip small"><a href="' + practiceHref + '">Skip to practice</a></p>' +
+      '<p class="rd-skip small">' + '<span data-vjump="' + t.id + '"></span>' + '<a href="' + practiceHref + '">Skip to practice</a></p>' +
       '<p class="rd-flow"><b>The big picture:</b> ' + md(L.idea[0]) + '</p>' +
       '<ol class="rd-ideas">' + ideas.map((x, i) =>
         '<li class="rd-idea"><p class="rd-n" aria-hidden="true">' + (i + 1) + '</p><div><h3>' + esc(x.h) + '</h3>' +
@@ -39,6 +39,7 @@
     if (window.ReadingResources) return window.ReadingResources(el, id);
     const R = (window.RESOURCES || {})[id];
     const safe = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+    if (window.VideoJumpFill) setTimeout(() => window.VideoJumpFill(id), 0);
     if (!R) { el.hidden = true; return; }
     const vids = (R.videos || R.youtube || []).filter(v => v && safe(v.url)).slice(0, 3);
     const b = R.book || R.reading || null;
@@ -50,6 +51,22 @@
       '</section>';
   }
   window.LearnResources = resourcesSlot;
+
+  /* A button near the top of every lesson, reading and topic page that jumps to its videos and book */
+  window.VideoJump = function (id) {
+    const R = (window.RESOURCES || {})[id]; if (!R) return '';
+    const n = (R.videos || []).filter(v => v && /^https:\/\//.test(v.url || '')).length;
+    if (!n && !R.book) return '';
+    return '<button type="button" class="vid-jump" data-jump="res-' + esc(id) + '"><span class="vid-play" aria-hidden="true">▶</span>' +
+      (n ? n + ' video' + (n > 1 ? 's' : '') : '') + (n && R.book ? ' and a book chapter' : R.book ? 'A book chapter' : '') + '</button>';
+  };
+  window.VideoJumpFill = id => document.querySelectorAll('[data-vjump="' + id + '"]').forEach(el => { el.outerHTML = window.VideoJump(id); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
+    const t = document.getElementById(b.dataset.jump); if (!t) return;
+    const lif = t.closest('details'); if (lif && !lif.open) lif.open = true;
+    (t.closest('.rd-res') || t).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
 
   TOPICS.forEach(t => {
     const L = LEARN[t.id];
