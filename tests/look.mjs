@@ -50,6 +50,43 @@ for (const reduced of ['no-preference', 'reduce']) {
   ok(await p.locator('.rv-subj .chip svg').count() >= 10, reduced + ': review subject filter uses icon chips');
   await p.close();
 }
+/* the first screen: calm, the same on every device, a few words and one button */
+for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto(BASE + '#/', { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
+  const r = await p.evaluate(() => {
+    const el = document.querySelector('.intro'), box = el.getBoundingClientRect();
+    const words = el.querySelector('.intro-in').innerText.trim().split(/\s+/).length;
+    const tab = document.querySelector('.tabbar'), tabTop = tab && getComputedStyle(tab).display !== 'none' ? tab.getBoundingClientRect().top : innerHeight;
+    return { fills: box.bottom >= tabTop - 2, top: box.top, words, buttons: el.querySelectorAll('.intro-btns a, .intro-btns button').length, link: (el.querySelector('.intro-btns a') || {}).getAttribute && el.querySelector('.intro-btns a').getAttribute('href'), h1: document.querySelectorAll('h1').length, over: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  ok(r.fills && r.top < 80, w + 'px: the first screen fills the view below the header');
+  ok(r.words <= 30 && r.buttons === 1 && r.link === '#/levels', w + 'px: it says what the site is in ' + r.words + ' words, with one button to choose a level');
+  ok(r.h1 === 1 && !r.over, w + 'px: one heading and no sideways overflow');
+  await p.close();
+}
+/* topic page: your progress, notes, previous and next, and a running score */
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto(BASE + '#/topic/l2-fcff-fcfe', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+  ok((await p.locator('#tpProg').innerText()).includes('Not started'), 'topic page shows your progress, starting at Not started');
+  ok(await p.locator('.tp-pn.prev').count() === 1 && await p.locator('.tp-pn.next').count() === 1, 'topic page links to the previous and next topic at its level');
+  await p.locator('.tp-notes summary').click();
+  await p.fill('#tpNotes', 'FCFE adds net borrowing.'); await p.waitForTimeout(700);
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('casework-notes-v1'))['l2-fcff-fcfe'] === 'FCFE adds net borrowing.'), 'notes save in this browser as you type');
+  await p.goto(BASE + '#/topic/l2-fcff-fcfe/practice', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+  const q = p.locator('.q').first();
+  await q.locator('.opt').first().click(); await p.waitForTimeout(200);
+  ok(/This visit: 1 of \d+ answered/.test(await p.locator('[data-score]').first().innerText()), 'answering a question updates the running score');
+  ok(!(await p.locator('#tpProg').innerText()).includes('Not started'), 'and the progress panel updates straight away');
+  await p.click('#tpDone'); await p.waitForTimeout(100);
+  ok((await p.locator('#tpDone').innerText()).includes('Marked as done'), 'Mark as done toggles on');
+  await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(300);
+  ok(await p.locator('.tp-notes[open]').count() === 1 && (await p.locator('#tpNotes').inputValue()) === 'FCFE adds net borrowing.', 'a topic with notes opens with them showing');
+  await p.close();
+}
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await b.close();
 console.log(fails ? fails + ' failed' : 'all look checks pass');

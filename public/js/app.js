@@ -90,16 +90,29 @@
       subs.map(s => '<a href="#/level/' + n + '/' + s.id + '" aria-current="' + (sid === s.id) + '">' + icon(s.id) + esc(s.short) + '</a>').join('') + '</nav>';
   }
 
+  /* the header's real height, for layouts that fill the rest of the screen */
+  (function headHeight() {
+    const h = document.querySelector('.site-head'); if (!h) return;
+    const set = () => document.documentElement.style.setProperty('--head-h', h.offsetHeight + 'px');
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(h); else window.addEventListener('resize', set);
+  })();
+
   /* ---------- views ---------- */
   function viewHome() {
     document.title = SITE + ': learn hard CFA® Program topics by applying them';
     const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
     const cardsAt = n => CARDS.filter(c => c.level === n).length;
-    return '<div class="wrap home">' +
-      '<section class="hero"><div class="hero-copy">' +
-        '<p class="eyebrow">For CFA® Program candidates · Levels I, II and III</p>' +
-        '<h1>Learn the hard topics by using them.</h1>' +
-        '<p class="lede">Move the inputs, build the model a step at a time and make the call on a client case. Each topic is taught the way that suits it, and every miss comes back until you get it right twice.</p>' +
+    return '<section class="intro" aria-labelledby="introH"><div class="intro-in">' +
+        '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
+        '<h1 id="introH">Learn the hard CFA topics by doing them.</h1>' +
+        '<p class="intro-sub">Interactive tools, exam-style questions and flashcards. Free, no sign-up.</p>' +
+        '<div class="intro-btns"><a class="btn primary" href="#/levels">Choose your level <span class="arrow-go" aria-hidden="true">→</span></a></div>' +
+      '</div><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
+      '<div class="wrap home">' +
+      '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
+        '<h2 class="hero-h">Move the inputs. Build the model. Make the call.</h2>' +
+        '<p class="lede">Each topic is taught the way that suits it, and every miss comes back until you get it right twice.</p>' +
         '<div class="btn-row"><button class="btn primary" type="button" data-scroll="levels">Pick your level <span class="arrow-go" aria-hidden="true">→</span></button><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
         '<ul class="stat-strip" aria-label="What is here">' +
           '<li class="stat-tile"><b class="tnum" data-count="' + TOPICS.length + '">' + TOPICS.length + '</b><span>hard topics, all interactive</span></li>' +
@@ -274,8 +287,12 @@
     }
     const aside = '<aside class="topic-aside">' +
       (t.built ? '<div class="panel path-panel"><p class="eyebrow" style="margin:0 0 6px">Your path for this topic</p><ol class="path">' + path.map(f => '<li><a href="#/topic/' + id + '/' + f + '">' + esc((C.titles && C.titles[f]) || fmtName(f, t.level)) + '</a></li>').join('') + '</ol></div>' : '') +
+      '<section class="panel tp-progress" id="tpProg" aria-labelledby="tpProgH"></section>' +
       (cards.length ? '<a class="btn blue" href="#/flashcards?topic=' + id + '">Flashcards for this topic (' + cards.length + ')</a>' : '') +
       '<button type="button" class="btn ask-topic" data-ask-topic="' + id + '">Ask AI about this topic</button>' +
+      '<details class="panel tp-notes"' + (topicNote(id) ? ' open' : '') + '><summary>My notes <span class="small muted" id="tpNoteState">' + (topicNote(id) ? 'saved' : '') + '</span></summary>' +
+        '<label class="sr-only" for="tpNotes">My notes on ' + esc(t.title) + '</label><textarea id="tpNotes" rows="5" maxlength="4000" placeholder="Your own summary, a formula you keep forgetting, a question to ask…">' + esc(topicNote(id)) + '</textarea>' +
+        '<p class="small muted" style="margin:6px 0 0">Saved in this browser as you type. Only you can see it.</p></details>' +
       (t.lab ? '<a class="lab-link" href="' + LAB + '" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span><b>Go deeper in the Duration &amp; Derivatives Lab</b><span class="small muted">Free fixed income and derivatives tools, in a new tab</span></span></a>' : '') +
       (siblings.length ? '<div class="panel"><p class="eyebrow" style="margin:0 0 6px">' + esc(S.short) + ' at other levels</p><ul class="topic-list" style="gap:4px">' + siblings.map(x => '<li><a href="#/topic/' + x.id + '" style="font-size:14px">' + lvlName(x.level) + ': ' + esc(x.title) + '</a></li>').join('') + '</ul></div>' : '') +
       '</aside>';
@@ -284,7 +301,62 @@
       (t.pathway ? '<span class="chip">' + esc(t.pathway) + '</span>' : '') + (t.added ? '<span class="chip plain">' + (t.added === 'hard' ? 'Added for 2027: a reported-hard area' : 'Added for 2027: suits hands-on practice') + '</span>' : '') + '</div>' +
       '<h1>' + esc(t.title) + '</h1><p class="why"><b>Why it’s hard:</b> ' + esc(t.struggle) + '</p>' +
       (t.built ? '<nav class="path-inline mobile-path" aria-label="Your path for this topic">' + path.map((f, i) => (i ? '<span class="arrow" aria-hidden="true">→</span>' : '') + '<a class="chip blue" href="#/topic/' + id + '/' + f + '">' + (i + 1) + '. ' + esc(fmtName(f, t.level)) + '</a>').join('') + '</nav>' : '') + '</header>' +
-      '<div class="topic-grid"><div class="topic-main">' + body + '</div>' + aside + '</div></div>';
+      '<div class="topic-grid"><div class="topic-main">' + body + prevNext(t) + '</div>' + aside + '</div></div>';
+  }
+  /* the topics either side of this one at the same level, in the site's order */
+  function prevNext(t) {
+    const list = byLS(t.level), i = list.findIndex(x => x.id === t.id);
+    const p = list[i - 1], n = list[i + 1];
+    if (!p && !n) return '';
+    const a = (x, dir) => x ? '<a class="tp-pn ' + dir + '" href="#/topic/' + x.id + '"><span class="small muted">' + (dir === 'prev' ? '← Previous' : 'Next →') + ' in ' + lvlName(t.level) + '</span><span class="t">' + esc(x.title) + '</span></a>' : '<span></span>';
+    return '<nav class="tp-pns" aria-label="Other ' + lvlName(t.level) + ' topics">' + a(p, 'prev') + a(n, 'next') + '</nav>';
+  }
+  /* personal notes, one per topic, kept in this browser */
+  const NOTES_KEY = 'casework-notes-v1';
+  function notesAll() { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function topicNote(id) { return notesAll()[id] || ''; }
+  function saveNote(id, text) {
+    const all = notesAll();
+    if (text.trim()) all[id] = text; else delete all[id];
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(all)); return true; } catch (e) { return false; }
+  }
+  /* "Your progress on this topic": what the visitor has done here, and where to go next */
+  function topicProgressHtml(id) {
+    const P = window.Progress; if (!P) return '';
+    const st = P.topicStats(id), t = topic(id);
+    const label = P.STATUS[st.status], tone = { 'not-started': 'plain', started: 'blue', 'needs-work': 'bad', solid: 'ready' }[st.status];
+    const bank = window.QB && window.QB.built ? window.QB.build().questions.filter(q => q.topic === id).length : null;
+    const lines = [];
+    if (st.qTotal) lines.push(st.qAnswered + ' of ' + st.qTotal + ' page questions answered' + (st.answers ? ' · ' + Math.round(st.acc * 100) + '% right' : ''));
+    if (st.cTotal) lines.push(st.cKnown + ' of ' + st.cTotal + ' flashcards known');
+    if (st.weak) lines.push('<a href="#/review?level=' + t.level + '&subject=' + t.subject + '">' + plural(st.weak, 'item') + ' on your review list</a>');
+    if (st.last) lines.push('Last practised ' + new Date(st.last).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
+    return '<div class="tp-ph"><h2 id="tpProgH">Your progress</h2><span class="chip ' + tone + '">' + esc(label) + '</span></div>' +
+      (lines.length ? '<ul class="tp-lines">' + lines.map(l => '<li>' + l + '</li>').join('') + '</ul>' : '<p class="small muted" style="margin:6px 0 0">Nothing yet. Work through the path, then the questions; your progress shows here.</p>') +
+      '<div class="tp-acts"><a class="btn small" href="#/qbank?topic=' + id + '" id="tpBank">Practise in the question bank' + (bank ? ' (' + bank.toLocaleString() + ')' : '') + '</a>' +
+      '<button type="button" class="btn small" id="tpDone" aria-pressed="' + !!st.done + '">' + (st.done ? '✓ Marked as done' : 'Mark as done') + '</button></div>';
+  }
+  function wireTopicExtras(root, id) {
+    const box = $('#tpProg', root);
+    const draw = () => {
+      if (!box) return;
+      box.innerHTML = topicProgressHtml(id);
+      const d = $('#tpDone', box);
+      if (d) d.addEventListener('click', () => { const on = d.getAttribute('aria-pressed') !== 'true'; window.Progress.setDone(id, on); if (!on) { const pl = window.Progress.data().plan; if (pl) { pl.untick = pl.untick || {}; pl.untick[id] = Date.now(); window.Progress.save(); } } draw(); });
+    };
+    draw();
+    /* the bank count needs the question bank built; do it when the browser is idle */
+    if (window.QB && !window.QB.built) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { try { window.QB.build(); window.QB.built = true; } catch (e) { /* bank not available */ } if (document.contains(box)) draw(); });
+    const score = () => {
+      $$('[data-score]', root).forEach(el => {
+        const qs = $$('.q', el.parentElement), done = qs.filter(q => $('.opt[disabled]', q)), right = done.filter(q => $('.opt.right:not(.wrong)', q) && !$('.opt.wrong', q));
+        el.textContent = done.length ? 'This visit: ' + done.length + ' of ' + qs.length + ' answered, ' + right.length + ' right.' : '';
+      });
+    };
+    root.addEventListener('casework:answered', () => { draw(); score(); });
+    const ta = $('#tpNotes', root), state = $('#tpNoteState', root);
+    let tm;
+    if (ta) ta.addEventListener('input', () => { clearTimeout(tm); state.textContent = 'saving…'; tm = setTimeout(() => { state.textContent = saveNote(id, ta.value) ? (ta.value.trim() ? 'saved' : '') : 'couldn’t save: storage is blocked'; }, 400); });
   }
 
   /* ---------- Practice (exam-style questions) ---------- */
@@ -292,6 +364,7 @@
     const qs = QUESTIONS.filter(q => q.topic === id);
     if (!qs.length) return '<p class="planned">Questions for this topic are being written.</p>';
     return (vignette ? '<div class="vignette">' + vignette + '</div>' : '<p class="muted small">Commit to an answer before you look. Misses go to your review list.</p>') +
+      '<p class="pr-score small" data-score aria-live="polite"></p>' +
       qs.map((q, i) => renderQ(q, i + 1)).join('');
   }
   /* Fixed, per-question shuffle so the right answer isn't always in the same place */
@@ -322,6 +395,7 @@
             '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.</p>' +
             '<button type="button" class="btn small ask-why" data-ask-why="topic" data-qid="' + q.id + '" data-pick="' + btn.dataset.k + '">Ask AI to explain my mistake</button>';
         refreshReviewBadge();
+        box.dispatchEvent(new CustomEvent('casework:answered', { bubbles: true, detail: { id: q.id, correct: !!o.correct } }));
       }));
     });
   }
@@ -683,6 +757,7 @@
         const C = CONTENT[b] || {};
         $$('[data-mount]', main).forEach(el => { const [f, k] = el.dataset.mount.split(':'); const fn = [].concat(C[f])[+k]; if (typeof fn === 'function') fn(el); });
         wirePractice(main);
+        wireTopicExtras(main, b);
       };
     }
     else if (a === 'flashcards') { html = viewFlashcards(params); nav = 'flashcards'; after = () => wireFlashcards(main); }
