@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 const require = createRequire('/opt/node-tools/node_modules/');
 const { chromium } = require('playwright-core');
 const b = await chromium.launch({ executablePath: '/opt/chs/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--proxy-server=' + (process.env.HTTPS_PROXY || ''), '--proxy-bypass-list=127.0.0.1;localhost'] });
-const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+// Reduced motion: numbers show their final value at once, so the checks read settled results.
+const p = await b.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) errs.push(name); };
 await p.goto('http://127.0.0.1:8787/#/topic/l1-bond-duration', { waitUntil: 'networkidle' });
