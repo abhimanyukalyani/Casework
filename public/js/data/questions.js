@@ -522,5 +522,38 @@ window.QUESTIONS = [
     { text: '7% and 4%', tag: 'misread', why: 'Those are the nominal rates. Take out expected inflation.' },
     { text: '12% and 6%', tag: 'sign', why: 'Inflation is subtracted from the nominal rate, not added.' }
   ],
-  explain: 'India: 7% − 5% ≈ 2%. US: 4% − 2% ≈ 2% (exactly 1.90% and 1.96% with the ratio form). Equal real rates are what the international Fisher effect expects.' }
+  explain: 'India: 7% − 5% ≈ 2%. US: 4% − 2% ≈ 2% (exactly 1.90% and 1.96% with the ratio form). Equal real rates are what the international Fisher effect expects.' },
+/* Ethics in vignettes (Level II) */
+{ id: 'q-ev-1', topic: 'l2-ethics-vignettes', set: 'ananya',
+  stem: 'By changing her rating after the call from the head of banking, Ananya most likely violates the standard on:',
+  options: [
+    { text: 'Independence and objectivity', correct: true },
+    { text: 'Fair dealing', tag: 'misread', why: 'Fair dealing is about treating clients equally. Here the problem is who shaped her opinion.' },
+    { text: 'Material nonpublic information', tag: 'formula', why: 'Nothing in the call was inside information. The issue is pressure on her rating.' }
+  ],
+  explain: 'She changed the rating because the banking team wanted a deal, with no new analysis. That compromises her independence and objectivity.' },
+{ id: 'q-ev-2', topic: 'l2-ethics-vignettes', set: 'ananya',
+  stem: 'Telling the hedge fund about the rating change the day before publication:',
+  options: [
+    { text: 'Breaks the standard on fair dealing', correct: true },
+    { text: 'Is acceptable because the fund is Kaveri’s largest client', tag: 'misread', why: 'A client’s size does not earn it an early look at a changed recommendation.' },
+    { text: 'Is acceptable as long as the fund does not trade on it', tag: 'formula', why: 'The breach is in giving one client the change first, whatever that client then does.' }
+  ],
+  explain: 'Changes in recommendations should reach all clients at about the same time. Giving one client a head start is unfair to the rest.' },
+{ id: 'q-ev-3', topic: 'l2-ethics-vignettes', set: 'ananya',
+  stem: 'How could Ananya correctly describe her CFA Program status?',
+  options: [
+    { text: 'As a Level II candidate in the CFA Program who has passed Level I', correct: true },
+    { text: 'As a Level II charterholder, since she has passed Level I', tag: 'misread', why: 'There is no partial charter. Only those awarded the charter may call themselves charterholders.' },
+    { text: 'She may not mention the CFA Program until she holds the charter', tag: 'formula', why: 'Candidates may say they are in the program and which levels they have passed.' }
+  ],
+  explain: 'She may say she is a candidate in the CFA Program and has passed Level I. She must not imply a partial designation.' },
+{ id: 'q-ev-4', topic: 'l2-ethics-vignettes', set: 'ananya',
+  stem: 'To deal properly with her Sahyadri shareholding, Ananya should:',
+  options: [
+    { text: 'Disclose the holding in the report', correct: true },
+    { text: 'Sell the shares before the report is published', tag: 'formula', why: 'The standards do not require her to sell. They require readers to know about the conflict.' },
+    { text: 'Do nothing, since the shares are in her personal account', tag: 'misread', why: 'Personal holdings are exactly the kind of conflict that could affect her objectivity.' }
+  ],
+  explain: 'Conflicts that could reasonably be expected to affect her objectivity must be disclosed clearly. Her firm may also limit her trading around the report.' }
 ];

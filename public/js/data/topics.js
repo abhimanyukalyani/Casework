@@ -193,7 +193,7 @@ window.TOPICS = [
   struggle: 'Breaches are subtler inside long cases.',
   method: 'Long case with several small breaches to find and name.',
   example: 'A research analyst rewrites a report after a call from the banking team.',
-  path: ['spot', 'practice'] },
+  path: ['spot', 'practice'], built: true },
 { id: 'l2-time-series', level: 2, subject: 'quant', title: 'Time-series analysis', added: 'suited',
   struggle: 'Mean reversion, unit roots and when a model is valid.',
   method: 'Forecast lab that fits simple models to a series and tests the result.',

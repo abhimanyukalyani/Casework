@@ -151,6 +151,14 @@ check('parity: forward 85.39', (await p.locator('#paRes').innerText()).includes(
 check('carry +1.73% at 84', (await p.locator('#paCarry').innerText()).includes('+1.73%'));
 await p.locator('#paE').fill('87'); await p.waitForTimeout(50);
 check('carry loses at 87', (await p.locator('#paCarry').innerText()).includes('−1.92%'));
+// ethics vignette: flag two breaches and one fine line, name one right
+await p.goto('http://127.0.0.1:8787/#/topic/l2-ethics-vignettes'); await p.waitForTimeout(200);
+for (const i of [2, 3, 8]) await p.click('[data-i="' + i + '"]');
+await p.click('#evGo'); await p.waitForTimeout(50);
+await p.selectOption('#evS2', 'ib'); await p.selectOption('#evS8', 'vb'); await p.click('#evShow'); await p.waitForTimeout(50);
+const ev = await p.locator('#evBody').innerText();
+check('ethics: found 2 of 5, named 1, one false flag', ev.includes('found 2 of 5') && ev.includes('named 1 correctly') && ev.includes('flagged 1 sentence'));
+check('ethics: missed fair dealing shown', ev.includes('Missed: III(B) Fair dealing'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
