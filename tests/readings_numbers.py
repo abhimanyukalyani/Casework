@@ -193,6 +193,34 @@ S['r1-fi-16#4'] = round(1500 / 2500 * 100, 1)
 Q['q-r1-fi-16-1'] = 2000 / 400
 Q['q-r1-fi-16-2'] = 300 / 75
 
+# r1-deriv-06 futures margin
+S['r1-deriv-06#1'] = 1000 - (1000 - 990) * 10
+S['r1-deriv-06#2'] = 900 - (990 - 970) * 10
+S['r1-deriv-06#3'] = 1000 - 700
+Q['q-r1-deriv-06-1'] = 2000 - 1400
+# r1-deriv-07 swaps
+d1, d2 = 1 / 1.03, 1 / 1.04 ** 2
+S['r1-deriv-07#1'] = round(d1, 4)
+S['r1-deriv-07#2'] = round(d2, 4)
+S['r1-deriv-07#3'] = round((1 - d2) / (d1 + d2) * 100, 2)
+Q['q-r1-deriv-07-1'] = round((1 - 0.95) / (0.98 + 0.95) * 100, 2)
+# r1-deriv-08 options
+S['r1-deriv-08#1'] = 105 - 100
+S['r1-deriv-08#2'] = 12 - 5
+S['r1-deriv-08#3'] = round(105 - 100 / 1.05, 2)
+Q['q-r1-deriv-08-1'] = 2 - max(0, 48 - 50)
+Q['q-r1-deriv-08-2'] = 3.5 - max(0, 50 - 48)
+# r1-deriv-10 binomial
+q = (1.05 - 0.9) / (1.2 - 0.9)
+S['r1-deriv-10#1'] = max(0, 120 - 100)
+S['r1-deriv-10#2'] = round(q, 2)
+S['r1-deriv-10#3'] = round(q * 20 / 1.05, 2)
+S['r1-deriv-10#4'] = round(20 / 30, 2)
+q3 = (1.04 - 0.8) / (1.25 - 0.8)
+Q['q-r1-deriv-10-1'] = round(q3, 2)
+Q['q-r1-deriv-10-2'] = round(q3 * 10 / 1.04, 2)
+Q['q-r1-deriv-10-3'] = round(10 / 18, 2)
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))
