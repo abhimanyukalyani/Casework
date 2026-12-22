@@ -909,5 +909,29 @@ window.QUESTIONS = [
     { text: 'The SML prices total risk, measured by standard deviation', tag: 'misread', why: 'That describes the CML, which only holds for efficient portfolios of the market and the risk-free asset.' },
     { text: 'The CML is the right line for judging a single stock', tag: 'formula', why: 'A single stock carries risk that diversification removes. The market does not pay for that risk, so the CML misjudges single stocks.' }
   ],
-  explain: 'Only systematic risk earns a premium, because investors can diversify the rest away. The SML uses beta and works for any asset or portfolio; the CML uses standard deviation and works only for efficient portfolios.' }
+  explain: 'Only systematic risk earns a premium, because investors can diversify the rest away. The SML uses beta and works for any asset or portfolio; the CML uses standard deviation and works only for efficient portfolios.' },
+{ id: 'q-ta-1', topic: 'l1-two-asset-risk',
+  stem: 'A portfolio holds 60% in a fund with risk of 25% and 40% in a fund with risk of 15%. The correlation is 0.3. Portfolio risk (standard deviation) is closest to:',
+  options: [
+    { text: '17.75%', correct: true },
+    { text: '21.00%', tag: 'formula', why: 'This is the weighted average of the two risks. That is only right when correlation is +1.' },
+    { text: '3.15%', tag: 'misread', why: 'This is the portfolio variance, 0.0315. Take its square root to get the standard deviation.' }
+  ],
+  explain: 'Variance = 0.6² × 0.25² + 0.4² × 0.15² + 2 × 0.6 × 0.4 × 0.3 × 0.25 × 0.15 = 0.0225 + 0.0036 + 0.0054 = 0.0315. Risk = √0.0315 = 17.75%.' },
+{ id: 'q-ta-2', topic: 'l1-two-asset-risk',
+  stem: 'Two funds have risk of 20% and 10% and a correlation of −1. The weight in the 20% fund that removes all risk is closest to:',
+  options: [
+    { text: 'One third', correct: true },
+    { text: 'One half', tag: 'formula', why: 'Equal weights leave risk of 0.5 × 20% − 0.5 × 10% = 5%. The riskier fund needs the smaller weight.' },
+    { text: 'Two thirds', tag: 'input', why: 'This swaps the weights. Two thirds in the 20% fund gives risk of 13.33% − 3.33% = 10%.' }
+  ],
+  explain: 'At a correlation of −1, risk = |w × 20% − (1 − w) × 10%|. Setting it to zero gives 30% × w = 10%, so w = one third.' },
+{ id: 'q-ta-3', topic: 'l1-two-asset-risk',
+  stem: 'Which statement about combining two risky assets is most accurate?',
+  options: [
+    { text: 'Portfolio risk is below the weighted average of the two risks whenever correlation is below +1', correct: true },
+    { text: 'Portfolio risk only falls below the weighted average when correlation is negative', tag: 'misread', why: 'Any correlation under +1 brings some benefit. Even at a correlation of 0.3, risk falls below the weighted average.' },
+    { text: 'A lower correlation raises the portfolio’s expected return', tag: 'formula', why: 'Expected return is the weighted average of the two returns, whatever the correlation. Correlation changes only risk.' }
+  ],
+  explain: 'The cross term 2w₁w₂ρσ₁σ₂ shrinks as correlation falls, so risk drops below the weighted average for any correlation under +1. Expected return does not depend on correlation.' }
 ];

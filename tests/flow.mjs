@@ -231,6 +231,11 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-capm-sml'); await p.waitForTimeou
 check('capm: Arun alpha +1.00% on SML', (await p.locator('#cmRows').innerText()).includes('+1.00%'));
 await p.click('#cmCml'); await p.waitForTimeout(100);
 check('capm: CML view explains the trap', (await p.locator('#cmNote').innerText()).startsWith('This is the trap') && (await p.locator('#cmNote').innerText()).includes('−0.50%'));
+// two-asset risk: default 11.18%, correlation -1 note
+await p.goto('http://127.0.0.1:8787/#/topic/l1-two-asset-risk'); await p.waitForTimeout(200);
+check('two-asset: default risk 11.18%', (await p.locator('#taRes').innerText()).includes('11.18%'));
+await p.locator('#taR').evaluate(e => { e.value = -1; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('two-asset: correlation -1 removes risk at 33.3%', (await p.locator('#taNote').innerText()).includes('33.3%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

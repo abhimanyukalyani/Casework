@@ -55,6 +55,10 @@ window.CARDS = [
   back: 'The SML. It plots return against beta, the only risk the market pays for. The CML uses total risk and holds only for efficient portfolios.' },
 { id: 'c1-26', level: 1, subject: 'portfolio', topic: 'l1-capm-sml', front: 'A stock plots above the SML. What does that mean?',
   back: 'Its forecast return beats its CAPM required return (a positive alpha), so it looks undervalued. Below the line: overvalued.' },
+{ id: 'c1-27', level: 1, subject: 'portfolio', topic: 'l1-two-asset-risk', front: 'Two-asset portfolio variance',
+  back: 'w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂. Risk is its square root. 50/50 in 20% and 10% risk at zero correlation: 11.18%.' },
+{ id: 'c1-28', level: 1, subject: 'portfolio', topic: 'l1-two-asset-risk', front: 'When does mixing two assets cut risk below the weighted average?',
+  back: 'Whenever correlation is below +1. At −1, the right weights remove risk entirely. Expected return stays the weighted average either way.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

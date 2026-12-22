@@ -121,7 +121,7 @@ window.TOPICS = [
   struggle: 'How correlation cuts risk.',
   method: 'Correlation slider that redraws the risk of a two-asset mix.',
   example: '50/50 in assets with risk of 20% and 10% and zero correlation: portfolio risk about 11.18%.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 
 /* ---------------- Level II ---------------- */
 { id: 'l2-intercorporate', level: 2, subject: 'fsa', title: 'Intercorporate investments and business combinations',
