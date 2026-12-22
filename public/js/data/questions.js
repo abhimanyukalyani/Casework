@@ -555,5 +555,38 @@ window.QUESTIONS = [
     { text: 'Sell the shares before the report is published', tag: 'formula', why: 'The standards do not require her to sell. They require readers to know about the conflict.' },
     { text: 'Do nothing, since the shares are in her personal account', tag: 'misread', why: 'Personal holdings are exactly the kind of conflict that could affect her objectivity.' }
   ],
-  explain: 'Conflicts that could reasonably be expected to affect her objectivity must be disclosed clearly. Her firm may also limit her trading around the report.' }
+  explain: 'Conflicts that could reasonably be expected to affect her objectivity must be disclosed clearly. Her firm may also limit her trading around the report.' },
+/* Cost of capital (Level II) */
+{ id: 'q-cc-1', topic: 'l2-cost-of-capital', set: 'satpura',
+  stem: 'Vindhya Pipes’ asset beta is closest to:',
+  options: [
+    { text: '0.80', correct: true },
+    { text: '0.71', tag: 'formula', why: 'This ignores tax. Interest is tax-deductible, so debt is weighted by (1 − 25%): divide by 1 + 0.75 × 0.8.' },
+    { text: '1.28', tag: 'misread', why: 'That is Vindhya’s equity beta, which includes the risk from its debt.' }
+  ],
+  explain: 'Asset beta = 1.28 ÷ [1 + (1 − 0.25) × 0.8] = 1.28 ÷ 1.6 = 0.80.' },
+{ id: 'q-cc-2', topic: 'l2-cost-of-capital', set: 'satpura',
+  stem: 'Satpura Valves’ equity beta is closest to:',
+  options: [
+    { text: '1.10', correct: true },
+    { text: '1.20', tag: 'formula', why: 'This leaves out tax: use 1 + (1 − 0.25) × 0.5, not 1 + 0.5.' },
+    { text: '0.80', tag: 'misread', why: 'That is the asset beta. Satpura has debt, so its equity beta is higher.' }
+  ],
+  explain: '0.80 × [1 + 0.75 × 0.5] = 0.80 × 1.375 = 1.10.' },
+{ id: 'q-cc-3', topic: 'l2-cost-of-capital', set: 'satpura',
+  stem: 'For the plant abroad, the cost of equity including a country risk premium is closest to:',
+  options: [
+    { text: '16.9%', correct: true },
+    { text: '16.6%', tag: 'formula', why: 'This adds the 3% premium after the beta. The premium joins the equity risk premium, so beta scales it: 1.10 × (6% + 3%).' },
+    { text: '13.6%', tag: 'misread', why: 'That is the cost of equity at home, with no country risk premium.' }
+  ],
+  explain: 'Country risk premium = 2% × 1.5 = 3%. Cost of equity = 7% + 1.10 × (6% + 3%) = 16.9%.' },
+{ id: 'q-cc-4', topic: 'l2-cost-of-capital', set: 'satpura',
+  stem: 'At home, Satpura’s weighted average cost of capital is closest to:',
+  options: [
+    { text: '11.32%', correct: true },
+    { text: '12.07%', tag: 'input', why: 'This uses the pre-tax cost of debt. Use 9% × (1 − 25%) = 6.75%.' },
+    { text: '10.18%', tag: 'formula', why: 'This weights debt and equity equally. With debt-to-equity of 0.5, debt is 1/3 of capital and equity 2/3.' }
+  ],
+  explain: 'Cost of equity 7% + 1.10 × 6% = 13.6%. WACC = 2/3 × 13.6% + 1/3 × 6.75% = 11.32%.' }
 ];

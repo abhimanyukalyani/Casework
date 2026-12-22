@@ -208,7 +208,7 @@ window.TOPICS = [
   struggle: 'Moving beta between capital structures.',
   method: 'Beta converter linked to a cost-of-capital build.',
   example: 'Asset beta 0.8, debt-to-equity 0.5, tax 25%: equity beta 1.10.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-dividends-buybacks', level: 2, subject: 'corporate', title: 'Dividends and share buybacks', added: 'suited',
   struggle: 'When a debt-funded buyback raises or lowers EPS.',
   method: 'Buyback simulator comparing earnings yield with the after-tax cost of debt.',

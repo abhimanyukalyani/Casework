@@ -159,6 +159,12 @@ await p.selectOption('#evS2', 'ib'); await p.selectOption('#evS8', 'vb'); await 
 const ev = await p.locator('#evBody').innerText();
 check('ethics: found 2 of 5, named 1, one false flag', ev.includes('found 2 of 5') && ev.includes('named 1 correctly') && ev.includes('flagged 1 sentence'));
 check('ethics: missed fair dealing shown', ev.includes('Missed: III(B) Fair dealing'));
+// cost of capital: 0.800, 1.100, 13.60%, 11.32%; abroad 16.90%
+await p.goto('http://127.0.0.1:8787/#/topic/l2-cost-of-capital'); await p.waitForTimeout(200);
+const ccr = await p.locator('#ccRes').innerText();
+check('coc: betas 0.800 and 1.100, WACC 11.32%', ccr.includes('0.800') && ccr.includes('1.100') && ccr.includes('11.32%'));
+await p.click('[data-c="1"]'); await p.waitForTimeout(50);
+check('coc abroad: cost of equity 16.90%', (await p.locator('#ccRes').innerText()).includes('16.90%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

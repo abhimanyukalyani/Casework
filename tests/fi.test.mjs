@@ -192,5 +192,15 @@ near('real rate, US', pl.realUsd, 0.019608, 0.000001);
 near('carry trade at 84', pl.carry, 0.017262, 0.000001);
 near('carry trade at 87', PAR.lab(0.07, 0.04, 0.05, 0.02, 87).carry, -0.019195, 0.000001);
 near('carry trade at the forward breaks even', PAR.lab(0.07, 0.04, 0.05, 0.02, pl.fwd).carry, 0, 1e-12);
+
+require('../public/js/tools/cost-of-capital.js');
+const COC = globalThis.window.COC, cc = COC.build(COC.BASE), ccx = COC.build(Object.assign({}, COC.BASE, { useCrp: true }));
+near('Vindhya asset beta', cc.ba, 0.80, 1e-9);
+near('Satpura equity beta (plan example)', cc.be, 1.10, 1e-9);
+near('cost of equity at home', cc.ke, 0.136, 1e-9);
+near('WACC at home', cc.wacc, 0.113167, 0.000001);
+near('country risk premium', ccx.crp, 0.03, 1e-12);
+near('cost of equity abroad', ccx.ke, 0.169, 1e-9);
+near('WACC abroad', ccx.wacc, 0.135167, 0.000001);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
