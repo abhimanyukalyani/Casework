@@ -71,7 +71,7 @@ window.TOPICS = [
   struggle: 'Mixing up the SML with the capital market line.',
   method: 'Plot stocks on the SML and read over- or under-valuation.',
   example: 'Risk-free 6%, market 11%, beta 1.2: required return 12%; a forecast of 13% sits above the line.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-fx-cross-rates', level: 1, subject: 'economics', title: 'Currency cross rates and forward points',
   struggle: 'Quote direction and which currency is the base.',
   method: 'Mini currency desk with quotes to convert.',

@@ -885,5 +885,29 @@ window.QUESTIONS = [
     { text: '−2.91%', tag: 'formula', why: 'This divides by the next contract’s price, 103. Divide by the expiring contract’s price, 100.' },
     { text: '+3.00%', tag: 'sign', why: 'Rolling into a dearer contract in contango is a loss for a long position.' }
   ],
-  explain: '(100 − 103) ÷ 100 = −3.00%.' }
+  explain: '(100 − 103) ÷ 100 = −3.00%.' },
+{ id: 'q-cm-1', topic: 'l1-capm-sml',
+  stem: 'The risk-free rate is 5%, the expected market return is 10%, and a stock’s beta is 1.4. Its required return under CAPM is closest to:',
+  options: [
+    { text: '12%', correct: true },
+    { text: '7%', tag: 'formula', why: 'This is beta times the market risk premium alone, 1.4 × 5%. Add the risk-free rate to it.' },
+    { text: '19%', tag: 'input', why: 'This multiplies beta by the market return, 10%, instead of the market risk premium, 10% − 5% = 5%.' }
+  ],
+  explain: '5% + 1.4 × (10% − 5%) = 12%.' },
+{ id: 'q-cm-2', topic: 'l1-capm-sml',
+  stem: 'With the same rates, an analyst forecasts 10% for a stock with a beta of 0.9. On the SML, the stock is best described as:',
+  options: [
+    { text: 'Undervalued, because its forecast is above its required return of 9.5%', correct: true },
+    { text: 'Overvalued, because its forecast is above its required return of 9.5%', tag: 'sign', why: 'A forecast above the line means the stock offers more than its risk needs. Buyers would bid it up, so today it is cheap.' },
+    { text: 'Fairly valued, because its forecast equals the market return', tag: 'misread', why: 'The market return is the right benchmark only for a beta of 1. With a beta of 0.9, the required return is 9.5%.' }
+  ],
+  explain: 'Required = 5% + 0.9 × 5% = 9.5%. The forecast of 10% sits 0.5% above the SML: a positive alpha, so the stock looks undervalued.' },
+{ id: 'q-cm-3', topic: 'l1-capm-sml',
+  stem: 'Which statement about the SML and the capital market line (CML) is most accurate?',
+  options: [
+    { text: 'The SML prices systematic risk, measured by beta, and applies to any asset', correct: true },
+    { text: 'The SML prices total risk, measured by standard deviation', tag: 'misread', why: 'That describes the CML, which only holds for efficient portfolios of the market and the risk-free asset.' },
+    { text: 'The CML is the right line for judging a single stock', tag: 'formula', why: 'A single stock carries risk that diversification removes. The market does not pay for that risk, so the CML misjudges single stocks.' }
+  ],
+  explain: 'Only systematic risk earns a premium, because investors can diversify the rest away. The SML uses beta and works for any asset or portfolio; the CML uses standard deviation and works only for efficient portfolios.' }
 ];

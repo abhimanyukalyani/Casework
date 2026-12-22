@@ -226,6 +226,11 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-commodities'); await p.waitForTim
 check('commodities: roll −3.00%, total +6.00%', (await p.locator('#coRes').innerText()).includes('−3.00%') && (await p.locator('#coRes').innerText()).includes('+6.00%'));
 await p.locator('#coF').fill('97'); await p.waitForTimeout(40);
 check('commodities: backwardation explained', (await p.locator('#coNote').innerText()).startsWith('Backwardation'));
+// CAPM: SML default shows Arun +1.00%, CML view shows the trap
+await p.goto('http://127.0.0.1:8787/#/topic/l1-capm-sml'); await p.waitForTimeout(200);
+check('capm: Arun alpha +1.00% on SML', (await p.locator('#cmRows').innerText()).includes('+1.00%'));
+await p.click('#cmCml'); await p.waitForTimeout(100);
+check('capm: CML view explains the trap', (await p.locator('#cmNote').innerText()).startsWith('This is the trap') && (await p.locator('#cmNote').innerText()).includes('−0.50%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

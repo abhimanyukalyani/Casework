@@ -51,6 +51,10 @@ window.CARDS = [
   back: 'F = spot × (1 + price-currency rate) ÷ (1 + base-currency rate), per year. The higher-rate currency trades at a forward discount.' },
 { id: 'c1-24', level: 1, subject: 'derivatives', topic: 'l1-put-call-parity', front: 'Fiduciary call vs protective put',
   back: 'Fiduciary call: a call plus a bond paying the strike. Protective put: the share plus a put. Same payoff at expiry, so the same price today: c + PV(X) = p + S.' },
+{ id: 'c1-25', level: 1, subject: 'portfolio', topic: 'l1-capm-sml', front: 'SML or CML: which one judges a single stock?',
+  back: 'The SML. It plots return against beta, the only risk the market pays for. The CML uses total risk and holds only for efficient portfolios.' },
+{ id: 'c1-26', level: 1, subject: 'portfolio', topic: 'l1-capm-sml', front: 'A stock plots above the SML. What does that mean?',
+  back: 'Its forecast return beats its CAPM required return (a positive alpha), so it looks undervalued. Below the line: overvalued.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },
