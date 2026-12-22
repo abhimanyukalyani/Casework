@@ -139,6 +139,24 @@ S['r1-fsa-12#5'] = round(rev * 45 / 365, 1)
 Q['q-r1-fsa-12-1'] = 500 * 1.06
 Q['q-r1-fsa-12-2'] = 730 * 36.5 / 365
 
+# r1-equity-01, 02, 04, 08
+Q['q-r1-equity-01-1'] = 3 * 5 + 5
+Q['q-r1-equity-02-2'] = round(10 * 20 / (10 * 20 + 90) * 100)
+S['r1-equity-04#1'] = 3 / 100 * 100
+S['r1-equity-04#2'] = round((19 / 20 - 1) * 100, 2)
+S['r1-equity-04#3'] = round(100 * 1.06 * 0.95, 2)
+S['r1-equity-04#4'] = round((100 * 1.06 * 0.95 - 100 + 3), 2)
+Q['q-r1-equity-04-1'] = round((18 / 15 - 1) * 100)
+Q['q-r1-equity-04-2'] = 2 / 40 * 100
+Q['q-r1-equity-04-3'] = 2 + 5 + 1
+S['r1-equity-08#1'] = 800 * 1.1
+S['r1-equity-08#2'] = round(0.15 * 880, 2)
+S['r1-equity-08#3'] = round(0.15 * 880 * 0.75, 2)
+S['r1-equity-08#4'] = round(0.15 * 880 * 0.75 + 30 - 50 - 10, 2)
+Q['q-r1-equity-08-1'] = 0.12 * 2000
+Q['q-r1-equity-08-2'] = 120 + 40 - 70 - 15
+QUAL += ['q-r1-equity-10-2']
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))
