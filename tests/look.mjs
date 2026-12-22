@@ -59,10 +59,12 @@ for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1
     const el = document.querySelector('.intro'), box = el.getBoundingClientRect();
     const words = el.querySelector('.intro-in').innerText.trim().split(/\s+/).length;
     const tab = document.querySelector('.tabbar'), tabTop = tab && getComputedStyle(tab).display !== 'none' ? tab.getBoundingClientRect().top : innerHeight;
-    return { fills: box.bottom >= tabTop - 2, top: box.top, words, buttons: el.querySelectorAll('.intro-btns a, .intro-btns button').length, link: (el.querySelector('.intro-btns a') || {}).getAttribute && el.querySelector('.intro-btns a').getAttribute('href'), h1: document.querySelectorAll('h1').length, over: document.documentElement.scrollWidth > innerWidth + 1 };
+    return { fills: box.bottom >= tabTop - 2, top: box.top, words, buttons: el.querySelectorAll('.intro-btns a, .intro-btns button').length, link: (el.querySelector('.intro-btns a') || {}).getAttribute && el.querySelector('.intro-btns a').getAttribute('href'), h1: document.querySelectorAll('h1').length, over: document.documentElement.scrollWidth > innerWidth + 1,
+      note: (() => { const n = el.querySelector('.intro-note'); if (!n) return null; const nb = n.getBoundingClientRect(), more = el.querySelector('.intro-more').getBoundingClientRect(); return { text: n.innerText, inView: nb.top >= 0 && nb.bottom <= tabTop, clear: nb.bottom <= more.top + 1 }; })() };
   });
+  ok(r.note && /laptop or desktop/.test(r.note.text) && r.note.inView && r.note.clear, w + 'px: the first screen says it is best on a laptop or desktop, in view and clear of the scroll hint');
   ok(r.fills && r.top < 80, w + 'px: the first screen fills the view below the header');
-  ok(r.words <= 30 && r.buttons === 1 && r.link === '#/levels', w + 'px: it says what the site is in ' + r.words + ' words, with one button to choose a level');
+  ok(r.words <= 36 && r.buttons === 2 && r.link === '#/learn', w + 'px: it says what the site is in ' + r.words + ' words, with Start learning first and Practise beside it');
   ok(r.h1 === 1 && !r.over, w + 'px: one heading and no sideways overflow');
   await p.close();
 }

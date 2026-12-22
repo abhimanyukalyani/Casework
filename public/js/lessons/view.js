@@ -293,12 +293,14 @@
       const prog = LP.read(id), done = L.sections.filter(s => prog[s.id]).length, k = L.sections.findIndex(s => !prog[s.id]);
       const before = (L.before || []).map(reading).filter(Boolean);
       const go = done && k > 0 ? link(k).concat('Continue') : link(0).concat('Start with the first section');
+      const resKey = (window.RESOURCES || {})[id] ? id : (homes(r)[0] || {}).id;
       const intro = '<div class="ls-text ls-why"><p>' + md(L.why) + '</p><p class="ls-facts"><span><b>' + N + '</b> sections, one to a page</span><span><b>' + L.minutes + '</b> minutes to read carefully</span></p>' +
         '<p><a class="btn primary" href="' + go[0] + '">' + go[2] + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' +
+        (resKey ? '<p><span data-vjump="' + esc(resKey) + '"></span></p>' : '') +
         (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => INDEX[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div>';
-      const goals = '<section class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul></section>';
+      const goals = '<section class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul></section>', res = resKey ? '<div data-res="' + esc(resKey) + '"></div>' : '';
       page = (flow ? wayStrip(r, 'learn', 'Start here') : '') + '<header class="ls-shead ls-open">' + (flow ? '' : sectionSwitch('learn', r.level, r.area, id)) + '<p class="ls-where-am-i">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p><h1>' + esc(r.title) + '</h1></header>' +
-        '<div class="ls-body">' + (flow ? intro + chapterMap(r, L) + goals : '<div class="ls-row">' + intro + '<div class="ls-side-by">' + goals + '</div></div>') + '</div>' +
+        '<div class="ls-body">' + (flow ? intro + chapterMap(r, L) + goals + res : '<div class="ls-row">' + intro + '<div class="ls-side-by">' + goals + res + '</div></div>') + '</div>' +
         stepNav(null, link(0).concat('First section', flow ? L.sections[0].q : ''));
     }
     /* with the contents hidden, this bar is the way back to them */
@@ -407,7 +409,10 @@
       content.explain = '<div class="ls-pointer"><p>This page is for practice. The ideas behind it are taught in full, step by step, in ' +
         (withLesson.length > 1 ? 'these chapters' : 'this chapter') + ':</p><ul>' +
         withLesson.map(r => '<li><a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a> <span class="small muted">' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + ', about ' + INDEX[r.id].minutes + ' minutes</span></li>').join('') +
-        '</ul><p class="small muted">Already read it? Carry on below.</p></div>';
+        '</ul><p class="small muted">Already read it? Carry on below.</p><p class="rd-skip small"><span data-vjump="' + esc(t.id) + '"></span></p></div>';
+      /* keep this page's videos and free articles under the pointer, as on every other topic page */
+      const tid = t.id, pointer = content.explain;
+      content.explain = [pointer, el => { if (window.LearnResources) window.LearnResources(el, tid); }];
     });
   })();
 
