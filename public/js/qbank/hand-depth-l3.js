@@ -290,9 +290,9 @@
     'Urgent orders face more risk from waiting, so the algorithm front-loads trading to reduce that risk.');
 
   /* ---------- private market structures ---------- */
-  Q('l3-private-structures', 1, 2, 'Which carried interest waterfall is generally more favourable to limited partners?',
-    'Whole-of-fund (European), because carry is paid only after LPs get back all contributed capital and any preferred return',
-    ['Deal-by-deal (American)', 'formula', 'Deal-by-deal lets the GP earn carry on early winners before losses are netted.'],
-    ['They are always identical', 'misread', 'Timing of carry differs, which matters for LPs.'],
-    'Whole-of-fund waterfalls pay carry later, so a clawback is less likely to be needed.');
+  Q('l3-private-structures', 1, 2, 'During a private equity fund’s investment period, the management fee is usually charged on:',
+    'Committed capital, whether or not it has been drawn yet',
+    ['Net asset value only', 'formula', 'Fees on NAV are more usual later in the fund’s life, if at all; early on the base is commitments.'],
+    ['Realised profits', 'misread', 'A share of profits is carried interest, a separate fee.'],
+    'Charging on commitments gives the manager steady income while it finds deals. After the investment period, the base often steps down to invested capital.');
 })();
