@@ -224,6 +224,63 @@
         (byLS(l, sid).length ? topicList(byLS(l, sid)) : '<p class="empty-note">No hard topics listed at this level.</p>') + '</section>').join('') + '</div></div>';
   }
 
+  /* ---------- Settings: study preferences, your data, Ask AI ---------- */
+  function viewSettings() {
+    document.title = 'Settings · ' + SITE;
+    const P = window.Progress, srs = window.SRS;
+    const ls = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const store = ls('casework-progress-v1') || {}, qb = ls('casework-qbank-v1') || {}, notes = ls('casework-notes-v1') || {};
+    const n = o => o ? Object.keys(o).length : 0;
+    const plan = P && P.data().plan;
+    const keys = ['openrouter', 'anthropic', 'openai'].filter(v => { try { return sessionStorage.getItem('casework-ask-key-' + v) || localStorage.getItem('casework-ask-key-' + v); } catch (e) { return false; } });
+    const VN = { openrouter: 'OpenRouter', anthropic: 'Anthropic', openai: 'OpenAI' };
+    const perDay = srs && srs.newPerDay ? srs.newPerDay() : 10;
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Settings']]) +
+      '<header class="page-head"><h1>Settings</h1><p class="lede">Everything here is saved in this browser only. There is no account.</p></header>' +
+      '<div class="set-grid">' +
+      '<section class="panel set" aria-labelledby="setStudyH"><h2 id="setStudyH">Study</h2>' +
+        '<div class="set-row"><label for="setNew">New flashcards a day</label><select id="setNew">' + [0, 5, 10, 15, 20, 30].map(x => '<option' + (x === perDay ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div>' +
+        '<div class="set-row"><span>Study plan</span><span>' + (plan ? 'Level ' + ROMAN[plan.level] + ' · exam ' + new Date(PL_parse(plan.exam)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + plan.hours + ' h a week · <a href="#/plan">Change</a>' : 'Not set up · <a href="#/plan">Set it up</a>') + '</span></div>' +
+      '</section>' +
+      '<section class="panel set" aria-labelledby="setDataH"><h2 id="setDataH">Your data</h2>' +
+        '<ul class="set-list"><li><b>' + n(store.qs) + '</b> questions answered on topic pages</li><li><b>' + n(store.cards) + '</b> flashcards seen</li><li><b>' + n(qb.sessions) + '</b> question bank sessions and <b>' + n(qb.flags) + '</b> flags</li><li><b>' + n(notes) + '</b> topics with notes</li></ul>' +
+        '<div class="btn-row"><button type="button" class="btn small" id="setExport">Download everything</button><label class="btn small" for="setImport">Load a file</label><input type="file" id="setImport" accept="application/json,.json" class="sr"></div>' +
+        '<p class="small muted">Use the file to move your progress to another device. It never includes Ask AI keys.</p>' +
+        '<button type="button" class="btn small danger-btn" id="setWipe">Delete everything in this browser</button>' +
+        '<p class="small" id="setMsg" aria-live="polite"></p>' +
+      '</section>' +
+      '<section class="panel set" aria-labelledby="setAskH"><h2 id="setAskH">Ask AI</h2>' +
+        '<p class="small">' + (keys.length ? 'Keys saved in this browser: ' + keys.map(v => VN[v]).join(', ') + '.' : 'No keys saved. The free model needs none.') + '</p>' +
+        '<div class="btn-row">' + (keys.length ? '<button type="button" class="btn small" id="setForget">Forget all keys</button>' : '') + '<button type="button" class="btn small" id="setChat">Clear the chat</button></div>' +
+      '</section>' +
+      '</div><p class="small muted section">How data is stored: <a href="#/privacy">Privacy</a>.</p></div>';
+  }
+  function PL_parse(s) { const t = new Date(String(s) + 'T00:00:00').getTime(); return isNaN(t) ? Date.now() : t; }
+  function wireSettings(root) {
+    const P = window.Progress, msg = $('#setMsg', root);
+    const sel = $('#setNew', root); if (sel) sel.addEventListener('change', () => { P.setting('newPerDay', +sel.value); msg.textContent = ''; });
+    $('#setExport', root).addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(P.exportAll(), null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'casework-progress-' + P.dayKey(Date.now()) + '.json';
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      msg.textContent = 'Downloaded. On your other device, open Settings and use Load a file.';
+    });
+    $('#setImport', root).addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(t => { P.importAll(JSON.parse(t)); msg.textContent = 'Loaded. Reloading…'; setTimeout(() => location.reload(), 400); })
+        .catch(err => { msg.textContent = 'That file didn’t load: ' + (err.message || 'unreadable file') + '. Nothing was changed.'; });
+    });
+    const wipe = $('#setWipe', root);
+    wipe.addEventListener('click', () => {
+      if (wipe.dataset.confirm !== '1') { wipe.dataset.confirm = '1'; wipe.textContent = 'Tap again to delete everything'; msg.textContent = 'This removes your answers, cards, plan, quiz sessions, notes and saved keys from this browser. It can’t be undone, so download a copy first if you may want it.'; return; }
+      try { Object.keys(localStorage).filter(k => /^casework-/.test(k)).forEach(k => localStorage.removeItem(k)); Object.keys(sessionStorage).filter(k => /^casework-/.test(k)).forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+      msg.textContent = 'Deleted. Reloading…'; setTimeout(() => { location.hash = '#/'; location.reload(); }, 400);
+    });
+    const fg = $('#setForget', root);
+    if (fg) fg.addEventListener('click', () => { ['openrouter', 'anthropic', 'openai'].forEach(v => { try { sessionStorage.removeItem('casework-ask-key-' + v); localStorage.removeItem('casework-ask-key-' + v); } catch (e) { /* nothing */ } }); window.dispatchEvent(new HashChangeEvent('hashchange')); });
+    $('#setChat', root).addEventListener('click', () => { try { sessionStorage.removeItem('casework-ask-chat'); } catch (e) { /* nothing */ } if (window.Ask && window.Ask._state) window.Ask._state.msgs = []; msg.textContent = ''; $('#setChat', root).textContent = 'Chat cleared'; });
+  }
+
   /* Levels chooser: nothing is picked for the visitor */
   const EXAM_SHAPE = {
     1: '180 multiple-choice questions in two sessions of 2 h 15 min.',
@@ -687,12 +744,13 @@
   function viewPrivacy() {
     document.title = 'Privacy · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Privacy']]) +
-      '<header class="page-head"><h1>Privacy</h1><p class="lede">Your progress stays in your own browser. There is no account, no sign-in, no tracking and no advertising.</p>' + pageNav('privacy') + '</header>' +
+      '<header class="page-head"><h1>Privacy</h1><p class="lede">Your progress stays in your own browser. There is no account, no sign-in, no tracking and no advertising. Only Ask AI sends anything, and only when you use it.</p>' + pageNav('privacy') + '</header>' +
       '<div class="page-body prose">' +
-        '<section><h2 class="h3">What is saved, and where</h2><p>When you answer a question or mark a flashcard, the site saves the result in your browser’s local storage on this device: which cards and questions you missed, your streaks and when you last tried them. It is never sent to us or to anyone else, so it does not move between devices.</p></section>' +
+        '<section><h2 class="h3">What is saved, and where</h2><p>Everything you do here is saved in your browser’s local storage on this device: the questions and flashcards you answered and when, your study plan and the days you studied, your question bank sessions and flags, and any notes you write on topic pages. It is never sent to us. To move it to another device, download it from <a href="#/settings">Settings</a> and load the file there.</p></section>' +
+        '<section><h2 class="h3">Ask AI</h2><p>Ask AI is the only part of the site that sends anything. When you ask a question, your question, the last few messages of the chat and the topic you are on (and, when you ask about a mistake, that question and your answer) go to the model you picked. With the free model that is Cloudflare Workers AI, through this site; the site counts how many questions each visitor asks today using a scrambled (hashed) form of the IP address, kept for two days, and keeps no questions. With your own key, the question goes straight from your browser to that company under its own privacy terms. Your key stays in this browser: only for this tab unless you tick Remember, and you can forget it in <a href="#/settings">Settings</a>. The chat itself is kept only until you close the tab.</p></section>' +
         '<section><h2 class="h3">What is not collected</h2><p>No name, email address or account. No cookies, analytics, tracking pixels or adverts. Fonts are served from this site, so loading a page does not contact a font service.</p></section>' +
         '<section><h2 class="h3">The web host</h2><p>Like any website, the service that delivers these pages may keep short-lived technical logs, such as your IP address, browser and the page requested, to keep the site secure and running. The site itself adds nothing to them.</p></section>' +
-        '<section class="panel"><h2 class="h3">Clear your progress</h2><p>This removes every saved result from this browser. It cannot be undone.</p><button class="btn small" id="resetBtn" type="button">Clear my progress in this browser</button><p class="small muted" id="resetMsg" role="status" style="margin-top:8px"></p></section>' +
+        '<section class="panel"><h2 class="h3">Clear your progress</h2><p>This removes your answered questions, flashcards, plan and study days from this browser. It cannot be undone. To remove notes, quiz sessions and saved keys too, use <a href="#/settings">Settings</a>.</p><button class="btn small" id="resetBtn" type="button">Clear my progress in this browser</button><p class="small muted" id="resetMsg" role="status" style="margin-top:8px"></p></section>' +
         '<p class="small muted">Last updated 22 December 2026.</p>' +
       '</div></div>';
   }
@@ -749,6 +807,7 @@
     else if (a === 'levels') { html = viewLevels(); nav = 'levels'; }
     else if (a === 'level') { html = viewLevel(+b, c); nav = 'levels'; }
     else if (a === 'subjects') { html = viewSubjects(); nav = 'subjects'; }
+    else if (a === 'settings') { html = viewSettings(); nav = 'settings'; after = () => wireSettings(main); }
     else if (a === 'subject') { html = viewSubject(b); nav = 'subjects'; }
     else if (a === 'topic') {
       html = viewTopic(b); anchor = c; nav = 'topic';
