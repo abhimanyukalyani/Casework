@@ -33,7 +33,7 @@
     const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - Rr), Y = v => H - B - (v - ylo) / (yhi - ylo) * (H - B - Tp);
     const d = dp(yt), dx = xt.every(v => Number.isInteger(v)) ? 0 : 2;
     let s = yt.map(v => '<line class="fg-grid" x1="' + L + '" x2="' + r1(W - Rr) + '" y1="' + r1(Y(v)) + '" y2="' + r1(Y(v)) + '"/><text class="fg-t" x="' + (L - 8) + '" y="' + r1(Y(v) + 4) + '" text-anchor="end">' + v.toFixed(d).replace('-', '−') + '</text>').join('');
-    s += xt.map(v => '<text class="fg-t" x="' + r1(X(v)) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + (dx ? +v.toFixed(2) : v) + '</text>').join('');
+    s += xt.map(v => '<text class="fg-t" x="' + r1(X(v)) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + String(dx ? +v.toFixed(2) : v).replace('-', '−') + '</text>').join('');
     s += '<text class="fg-ax" x="' + r1((L + W - Rr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(f.x) + '</text>';
     f.series.forEach((q, i) => {
       s += '<path class="fg-line" style="stroke:' + COL[i % 3] + '"' + (q.dash ? ' stroke-dasharray="6 5"' : '') + ' d="' + q.pts.map((p, k) => (k ? 'L' : 'M') + r1(X(p[0])) + ' ' + r1(Y(p[1]))).join('') + '"/>';
@@ -66,8 +66,11 @@
     const mid = up ? 92 : 26, H = mid + (dn ? 96 : 34);
     let s = '<line class="fg-base" x1="' + (L - 14) + '" x2="' + (W - R + 14) + '" y1="' + mid + '" y2="' + mid + '"/>';
     for (let t = f.from; t <= f.to; t++) s += '<line class="fg-base" x1="' + r1(X(t)) + '" x2="' + r1(X(t)) + '" y1="' + (mid - 5) + '" y2="' + (mid + 5) + '"/><text class="fg-t" x="' + r1(X(t)) + '" y="' + (mid + (f.flows.some(x => x[0] === t && /^[−-]/.test(x[1])) ? -12 : 22)) + '" text-anchor="middle">' + (t === 0 && f.unit !== '' ? 'Today' : esc((W / (n + 1) > 74 ? (f.unit || 'Year') + ' ' : '') + t)) + '</text>';
+    const size = x => String(x[1]).length * 8.4, gap = (W - L - R) / (n || 1);
     f.flows.forEach(x => {
-      const neg = /^[−-]/.test(x[1]), px = r1(X(x[0])), c = neg ? COL[1] : COL[0], a = neg ? mid + 9 : mid - 9, b = neg ? mid + 46 : mid - 46;
+      /* amounts that would touch their neighbours take turns at two heights */
+      const near = f.flows.some(z => z !== x && Math.abs(z[0] - x[0]) === 1 && (size(z) + size(x)) / 2 + 4 > gap), step = near && !x[2] && x[0] % 2 ? 20 : 0;
+      const neg = /^[−-]/.test(x[1]), px = r1(X(x[0])), c = neg ? COL[1] : COL[0], a = neg ? mid + 9 : mid - 9, b = neg ? mid + 46 + step : mid - 46 - step;
       s += '<line x1="' + px + '" x2="' + px + '" y1="' + a + '" y2="' + b + '" style="stroke:' + c + ';stroke-width:3"/><path d="M' + (px - 6) + ' ' + (neg ? b - 3 : b + 3) + 'L' + px + ' ' + (neg ? b + 7 : b - 7) + 'L' + (px + 6) + ' ' + (neg ? b - 3 : b + 3) + 'Z" style="fill:' + c + '"/>' +
         '<text class="fg-v" x="' + px + '" y="' + (neg ? b + 23 : b - 14) + '" text-anchor="middle">' + esc(x[1]) + '</text>' + (x[2] && W / (n + 1) > 66 ? '<text class="fg-t" x="' + px + '" y="' + (neg ? b + 39 : b - 30) + '" text-anchor="middle">' + esc(x[2]) + '</text>' : '');
     });

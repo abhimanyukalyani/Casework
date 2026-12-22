@@ -383,7 +383,7 @@ LESSON('r2-equity-03', {
         'Firm value: `513.95 + 2,782.3 = 3,296.3`',
         'Per share: `(3,296.3 − 640) ÷ 100 = **$26.56**`'
       ], answer: 'Of the firm value, 84% sits in the terminal value. That is normal, and it is why the stable growth rate deserves so much care.' } },
-      { fig: { type: 'timeline', title: 'Ardent’s cash flows: four forecasts and one terminal value ($ millions)', from: 0, to: 4, unit: 'Year', flows: [[1, '134.4', 'FCFF'], [2, '150.5', 'FCFF'], [3, '168.6', 'FCFF'], [4, '188.8 + 3,927.5', 'FCFF + TV']] } },
+      { fig: { type: 'timeline', title: 'Ardent’s cash flows: four forecasts and one terminal value ($ millions)', from: 0, to: 4, unit: 'Year', flows: [[1, '134.4', 'FCFF'], [2, '150.5', 'FCFF'], [3, '168.6', 'FCFF'], [4, '4,116.3', 'FCFF + TV']], note: 'Year 4 holds that year’s cash flow of 188.8 plus the terminal value (TV) of 3,927.5.' } },
       { trap: 'The terminal value stands at year n, not year `n + 1`. It uses the year `n + 1` cash flow, but it is discounted n years. For Ardent that is four years, not five.' },
       { h3: 'Version 2: constant sales growth, with a net income margin' },
       { p: 'Here the first-stage growth rate belongs to **sales**. Net income is a fixed margin on sales, and FCFE comes from the target debt ratio formula. When growth drops in stage two, investment drops too, so FCFE jumps. You must rebuild FCFE for the first stable year.' },

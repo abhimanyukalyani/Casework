@@ -567,7 +567,7 @@ LESSON('r2-quant-03', {
         ['0.90', '10.00', '3.16'],
         ['0.95', '20.00', '4.47']
       ] } },
-      { fig: { type: 'line', title: 'VIF explodes as a variable becomes predictable from the others', x: 'R-squared of variable j on the other independent variables', y: 'VIF', xTicks: [0, 0.2, 0.4, 0.6, 0.8], series: [{ name: 'VIF', pts: [[0, 1], [0.25, 1.33], [0.5, 2], [0.8, 5], [0.9, 10], [0.95, 20]] }], marks: [{ x: 0.8, y: 5, label: '5: look closer' }, { x: 0.9, y: 10, label: '10: serious' }] } },
+      { fig: { type: 'line', title: 'VIF explodes as a variable becomes predictable from the others', x: 'R-squared of variable j on the others', y: 'VIF', xTicks: [0, 0.2, 0.4, 0.6, 0.8], series: [{ name: 'VIF', pts: [[0, 1], [0.25, 1.33], [0.5, 2], [0.8, 5], [0.9, 10], [0.95, 20]] }], marks: [{ x: 0.8, y: 5, label: '5: look closer' }, { x: 0.9, y: 10, label: '10: serious' }] } },
       { h3: 'Reading the number' },
       { list: [
         '**Above 5:** worth investigating. The other variables explain more than 80% of this one.',
