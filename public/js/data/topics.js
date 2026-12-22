@@ -81,7 +81,7 @@ window.TOPICS = [
   struggle: 'The rules are clear on their own but blur inside a scenario.',
   method: 'Branching scenarios where each choice shows which standard it breaks.',
   example: 'An analyst gets a gift from a client after a good year: what must be disclosed and to whom.',
-  path: ['branching', 'practice'] },
+  path: ['branching', 'practice'], built: true },
 { id: 'l1-npv-irr', level: 1, subject: 'corporate', title: 'Capital investment: NPV and IRR', added: 'suited',
   struggle: 'Conflicting rankings and when IRR misleads.',
   method: 'Project screen where cash flows and the discount rate move and both measures update.',

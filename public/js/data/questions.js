@@ -1149,5 +1149,29 @@ window.QUESTIONS = [
     { text: 'Fail to reject the null hypothesis', tag: 'sign', why: 'Reject when the p-value is below the significance level: 0.03 is below 0.05.' },
     { text: 'Conclude there is a 3% chance the null hypothesis is true', tag: 'misread', why: 'The p-value is the chance of a result this extreme if the null were true, not the chance that the null is true.' }
   ],
-  explain: 'The p-value is the smallest significance level at which the null would be rejected. 3% is below 5%, so reject.' }
+  explain: 'The p-value is the smallest significance level at which the null would be rejected. 3% is below 5%, so reject.' },
+{ id: 'q-e1-1', topic: 'l1-ethics',
+  stem: 'A company invites a research analyst to visit its factory and offers to pay for her flights and hotel. To best protect her independence, she should:',
+  options: [
+    { text: 'Visit, with her employer paying for the flights and hotel', correct: true },
+    { text: 'Accept the company’s offer, since the visit improves her research', tag: 'misread', why: 'The trip may be useful, but having the company pay for it threatens her objectivity. Where commercial travel exists, her firm should pay.' },
+    { text: 'Decline the visit altogether', tag: 'formula', why: 'The standards do not require her to skip useful research; they ask her to avoid gifts that could sway her.' }
+  ],
+  explain: 'Standard I(B): use commercial travel paid by her own firm where possible, so the visit cannot be seen as buying her view.' },
+{ id: 'q-e1-2', topic: 'l1-ethics',
+  stem: 'A client offers a portfolio manager a bonus if next year’s return beats a target. Before accepting, the manager must:',
+  options: [
+    { text: 'Get written consent from her employer', correct: true },
+    { text: 'Disclose the arrangement to the client only', tag: 'misread', why: 'The client already knows. The conflict is with her employer and its other clients, so the employer must agree in writing.' },
+    { text: 'Nothing, since the bonus rewards good performance for the client', tag: 'sign', why: 'A reward tied to one client’s results can pull her away from treating all clients fairly.' }
+  ],
+  explain: 'Standard IV(B), additional compensation arrangements: written consent from all parties involved before accepting.' },
+{ id: 'q-e1-3', topic: 'l1-ethics',
+  stem: 'An analyst overhears a company director say, before the news is public, that a takeover offer is coming. The analyst:',
+  options: [
+    { text: 'Must not trade or cause others to trade on it', correct: true },
+    { text: 'May trade once all the firm’s clients have traded', tag: 'misread', why: 'Fair dealing among clients does not make it acceptable to act on material nonpublic information at all.' },
+    { text: 'May trade small amounts that would not move the price', tag: 'formula', why: 'The standard bars acting on the information at any size.' }
+  ],
+  explain: 'Standard II(A): material nonpublic information may not be used, however it was learned and whatever the size of the trade.' }
 ];

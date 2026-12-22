@@ -111,6 +111,10 @@ window.CARDS = [
   back: 'Type I: reject a true null (luck mistaken for skill); its chance is the significance level. Type II: fail to reject a false null. Power = 1 − P(Type II).' },
 { id: 'c1-54', level: 1, subject: 'quant', topic: 'l1-hypothesis-testing', front: 'What raises the power of a test?',
   back: 'More data (a smaller standard error), a bigger true effect, or a looser significance level, which also raises the Type I error rate.' },
+{ id: 'c1-55', level: 1, subject: 'ethics', topic: 'l1-ethics', front: 'Client gift for past results vs bonus for future results',
+  back: 'Past results: generally fine, but disclose to the employer (I(B)). Future results: get the employer’s written consent before accepting (IV(B)).' },
+{ id: 'c1-56', level: 1, subject: 'ethics', topic: 'l1-ethics', front: 'Using a colleague’s research',
+  back: 'Allowed if you have reason to believe it is sound and you credit them (V(A)). Passing it off as your own is misrepresentation (I(C)).' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

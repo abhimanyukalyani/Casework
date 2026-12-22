@@ -313,6 +313,10 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-hypothesis-testing'); await p.wai
 check('hypothesis: no-skill passes are Type I errors', (await p.locator('#htRes').innerText()).includes('Type I'));
 await p.locator('#htA').evaluate(e => { e.value = 0.5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
 check('hypothesis: skilled managers missed are Type II errors', (await p.locator('#htRes').innerText()).includes('Type II'));
+// L1 ethics: four scenes, score shown at the end
+await p.goto('http://127.0.0.1:8787/#/topic/l1-ethics'); await p.waitForTimeout(200);
+for (const k of [0, 1, 1, 1]) { await p.click('#branching [data-k="' + k + '"]'); await p.waitForTimeout(50); await p.click('#e1Next'); await p.waitForTimeout(50); }
+check('l1 ethics: all right choices score 4 of 4', (await p.locator('#branching').innerText()).includes('4 of 4'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
