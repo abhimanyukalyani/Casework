@@ -456,5 +456,38 @@ window.QUESTIONS = [
     { text: '30', tag: 'formula', why: 'Consolidated profit from Tapti is after the extra depreciation of 20 on the fair value uplift: 130, not 150.' },
     { text: '104', tag: 'misread', why: 'That is the 80% that belongs to Narmada’s shareholders.' }
   ],
-  explain: '(150 − 200 ÷ 10) × 20% = 130 × 20% = 26. Narmada’s shareholders get the other 104.' }
+  explain: '(150 − 200 ÷ 10) × 20% = 130 × 20% = 26. Narmada’s shareholders get the other 104.' },
+/* Credit analysis and CDS (Level II) */
+{ id: 'q-cd-1', topic: 'l2-credit-cds', set: 'hooghly',
+  stem: 'The probability that Hooghly’s bond defaults in year 2 is closest to:',
+  options: [
+    { text: '1.96%', correct: true },
+    { text: '2.00%', tag: 'formula', why: 'The 2% hazard rate applies only if the bond survives year 1, which happens with 98% probability: 2% × 98%.' },
+    { text: '3.96%', tag: 'misread', why: 'That is the chance of default by the end of year 2. The question asks about year 2 alone.' }
+  ],
+  explain: 'Probability of default in year 2 = hazard rate × probability of surviving year 1 = 2% × 98% = 1.96%.' },
+{ id: 'q-cd-2', topic: 'l2-credit-cds', set: 'hooghly',
+  stem: 'The credit valuation adjustment on the bond is closest to:',
+  options: [
+    { text: '3.56', correct: true },
+    { text: '3.77', tag: 'formula', why: 'This adds the expected losses without discounting them to today at the 3% risk-free rate.' },
+    { text: '5.93', tag: 'input', why: 'This uses the full exposure. Holders recover 40%, so the loss is 60% of exposure.' }
+  ],
+  explain: 'Expected losses of 1.306, 1.258 and 1.210 in years 1 to 3, each discounted at 3%, sum to 3.56.' },
+{ id: 'q-cd-3', topic: 'l2-credit-cds', set: 'hooghly',
+  stem: 'The fair value of the bond is closest to:',
+  options: [
+    { text: '102.10', correct: true },
+    { text: '105.66', tag: 'misread', why: 'That is the value with no default risk. Take off the credit valuation adjustment.' },
+    { text: '101.88', tag: 'formula', why: 'This subtracts undiscounted expected losses. The adjustment is their present value, 3.56.' }
+  ],
+  explain: 'Value without default risk 105.66 − CVA 3.56 = 102.10, a yield of about 4.24%: a credit spread of about 124 bp, close to hazard × loss given default = 120 bp.' },
+{ id: 'q-cd-4', topic: 'l2-credit-cds', set: 'hooghly',
+  stem: 'For the client’s 10 million of CDS protection, the upfront payment is closest to:',
+  options: [
+    { text: '108,000, paid by the client as protection buyer', correct: true },
+    { text: '108,000, paid to the client by the protection seller', tag: 'sign', why: 'The spread is above the 1% coupon, so the coupon underpays for the risk. The buyer makes up the gap.' },
+    { text: '558,000, paid by the client as protection buyer', tag: 'formula', why: 'This uses the whole spread. The upfront covers only the gap between the spread and the 1% coupon.' }
+  ],
+  explain: '(1.24% − 1.00%) × 4.5 × 10 million = 108,000, paid by the buyer. The CDS price is 100 − 1.08 = 98.92 per 100.' }
 ];

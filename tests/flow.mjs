@@ -139,6 +139,12 @@ await p.click('[data-g="eq"]'); await p.waitForTimeout(50);
 check('30%: equity income 39, investment 354', (await p.locator('#icBody').innerText()).includes('39') && (await p.locator('#icBody').innerText()).includes('354'));
 await p.click('[data-k="80"]'); await p.click('[data-g="con"]'); await p.click('[data-gw="1"]'); await p.waitForTimeout(50);
 check('80% full goodwill 125', (await p.locator('#icBody').innerText()).includes('Full goodwill\t125'));
+// credit: defaults give CVA 3.56 and fair value 102.10; CDS upfront 108,000
+await p.goto('http://127.0.0.1:8787/#/topic/l2-credit-cds'); await p.waitForTimeout(200);
+check('credit: CVA 3.56, fair value 102.10', (await p.locator('#cdRes').innerText()).includes('3.56') && (await p.locator('#cdRes').innerText()).includes('102.10'));
+check('CDS upfront 108,000 and gain +135,000', (await p.locator('#csRes').innerText()).includes('108,000') && (await p.locator('#csRes').innerText()).includes('+135,000'));
+await p.locator('#cdH').fill('0'); await p.waitForTimeout(50);
+check('no default risk: spread 0', (await p.locator('#cdRes').innerText()).includes('0 bp'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

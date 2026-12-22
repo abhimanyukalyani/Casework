@@ -163,7 +163,7 @@ window.TOPICS = [
   struggle: 'Linking default probability, recovery and spreads.',
   method: 'Default tree that turns probability and recovery into expected loss and a fair spread.',
   example: 'Probability of default 2%, recovery 40%: expected loss of 1.2% of exposure.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-valuing-forwards-swaps', level: 2, subject: 'derivatives', title: 'Valuing forwards, futures and swaps mid-life',
   struggle: 'Pricing vs valuing, and which side gains when rates move.',
   method: 'Mark-to-market dashboard for a contract already on the books.',
