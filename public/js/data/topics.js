@@ -285,7 +285,7 @@ window.TOPICS = [
   struggle: 'Separating allocation from selection.',
   method: 'Attribution builder that splits excess return by sector.',
   example: 'Overweight a sector by 5 points whose benchmark return was 12% while the total benchmark returned 8%: allocation effect of +0.20%.',
-  path: ['builder', 'practice'] },
+  path: ['builder', 'practice'], built: true },
 { id: 'l3-taxes-concentrated', level: 3, subject: 'private-wealth', title: 'Taxes and concentrated positions',
   struggle: 'After-tax returns and tax drag over time.',
   method: 'Tax-drag calculator by account type and holding period.',

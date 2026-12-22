@@ -1197,5 +1197,29 @@ window.QUESTIONS = [
     { text: 'Between 89 and 111', tag: 'sign', why: 'That range is where it loses: the move is too small to recover the 11 paid. That would describe a short straddle’s profit zone.' },
     { text: 'Above 111 only', tag: 'misread', why: 'The put pays off on a fall too: below 89 the put’s value exceeds the 11 paid.' }
   ],
-  explain: 'Breakevens are 100 − 11 = 89 and 100 + 11 = 111. A straddle bets on a large move in either direction.' }
+  explain: 'Breakevens are 100 − 11 = 89 and 100 + 11 = 111. A straddle bets on a large move in either direction.' },
+{ id: 'q-at-1', topic: 'l3-attribution',
+  stem: 'A fund overweights technology by 10 percentage points. Technology in the benchmark returned 3% while the whole benchmark returned 7%. The allocation effect from technology is closest to:',
+  options: [
+    { text: '−0.40%', correct: true },
+    { text: '+0.40%', tag: 'sign', why: 'Technology lagged the benchmark, so holding more of it hurt: (0.10) × (3% − 7%) is negative.' },
+    { text: '+0.30%', tag: 'input', why: 'This uses the sector’s own return, 3%. Allocation compares the sector with the whole benchmark: 3% − 7%.' }
+  ],
+  explain: 'Allocation = (fund weight − benchmark weight) × (sector benchmark return − total benchmark return) = 0.10 × (−4%) = −0.40%.' },
+{ id: 'q-at-2', topic: 'l3-attribution',
+  stem: 'A sector has a benchmark weight of 30%. The fund’s holdings in it returned 10% against the sector benchmark’s 8%. The selection effect is closest to:',
+  options: [
+    { text: '0.60%', correct: true },
+    { text: '3.00%', tag: 'input', why: 'This multiplies the weight by the fund’s sector return. Selection uses the gap between fund and benchmark sector returns: 2%.' },
+    { text: '2.00%', tag: 'formula', why: 'This is the return gap alone. Weight it by the sector’s benchmark weight of 30%.' }
+  ],
+  explain: 'Selection = benchmark weight × (fund sector return − benchmark sector return) = 0.30 × 2% = 0.60%.' },
+{ id: 'q-at-3', topic: 'l3-attribution',
+  stem: 'A manager adds value mainly by deciding which sectors to hold more or less of, while holding close to the benchmark’s stocks within each sector. Attribution will most likely show:',
+  options: [
+    { text: 'A large allocation effect and a small selection effect', correct: true },
+    { text: 'A large selection effect and a small allocation effect', tag: 'misread', why: 'Selection measures stock picks within sectors. A manager who tracks the benchmark’s stocks adds little there.' },
+    { text: 'A large interaction effect only', tag: 'formula', why: 'Interaction needs both a weight bet and a return gap within the sector. With benchmark-like stocks, the return gap is small.' }
+  ],
+  explain: 'Sector weight bets show up as allocation; stock picking within sectors shows up as selection.' }
 ];

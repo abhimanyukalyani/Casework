@@ -241,5 +241,9 @@ window.CARDS = [
 { id: 'c3-21', level: 3, subject: 'derivatives', topic: 'l3-option-strategies', front: 'Covered call vs protective put',
   back: 'Covered call: own the stock, sell a call. Income now, gains capped. Protective put: own the stock, buy a put. Losses floored, at the cost of the premium.' },
 { id: 'c3-22', level: 3, subject: 'derivatives', topic: 'l3-option-strategies', front: 'Collar',
-  back: 'Own the stock, buy a put below and sell a call above. With equal premiums it costs nothing: stock bought at 100 with a 90 put and 110 call is fenced between 90 and 110.' }
+  back: 'Own the stock, buy a put below and sell a call above. With equal premiums it costs nothing: stock bought at 100 with a 90 put and 110 call is fenced between 90 and 110.' },
+{ id: 'c3-23', level: 3, subject: 'portfolio', topic: 'l3-attribution', front: 'Allocation effect (Brinson-Fachler)',
+  back: '(Fund sector weight − benchmark sector weight) × (benchmark sector return − total benchmark return). Overweight by 5 points, sector 12%, benchmark 8%: +0.20%.' },
+{ id: 'c3-24', level: 3, subject: 'portfolio', topic: 'l3-attribution', front: 'Selection and interaction effects',
+  back: 'Selection: benchmark weight × (fund sector return − benchmark sector return). Interaction: weight gap × return gap. Allocation + selection + interaction = excess return.' }
 ];
