@@ -16,7 +16,7 @@
         const done = i < at, id = 'sc' + i;
         return '<li class="panel" style="padding:14px' + (done ? ';background:var(--blue-50)' : '') + '"><p class="eyebrow" style="margin:0 0 4px">Step ' + (i + 1) + ' of ' + steps.length + '</p>' +
           '<p style="margin:0 0 8px;font-weight:500">' + s.ask + '</p>' +
-          (done ? '<p class="small" style="margin:0"><strong>' + fmt(s.ans, s.dp) + (s.unit || '') + '</strong> · ' + s.show + '</p>'
+          (done ? '<p class="small" style="margin:0"><span aria-hidden="true" style="color:#1e5535">✓ </span><strong>' + fmt(s.ans, s.dp) + (s.unit || '') + '</strong> · ' + s.show + '</p>'
             : '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="sr-only" for="' + id + '">Your answer</label><input id="' + id + '" type="text" inputmode="decimal" placeholder="' + (s.ph || 'Your answer') + '" style="flex:1;min-width:120px;max-width:220px">' + (s.unit ? '<span class="muted">' + s.unit.trim() + '</span>' : '') +
               '<button class="btn primary small" type="button" data-check="' + i + '">Check</button>' + (misses[i] >= 2 ? '<button class="btn small" type="button" data-show="' + i + '">Show the working</button>' : '') + '</div>' +
               '<p class="small" role="status" id="' + id + 'Fb" style="margin:8px 0 0"></p>') + '</li>';

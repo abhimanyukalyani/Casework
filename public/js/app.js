@@ -80,7 +80,7 @@
         SUBJECTS.map(s => '<a class="subject-tile" href="#/subject/' + s.id + '"><span class="nm">' + esc(s.name) + '</span>' + (s.note ? '<span class="small muted">' + esc(s.note) + '</span>' : '') + lvlDots(s.id) + '</a>').join('') +
       '</div></section>' +
 
-      '<section class="section"><h2>Ready to use now</h2><p class="sub">The fixed income chain comes first, because the same tools serve all three levels.</p>' + topicList(built, { level: true, subject: true }) + '</section>' +
+      '<section class="section"><h2>Ready to use now</h2><p class="sub">' + built.length + ' topics so far, built in chains where one idea leads to the next: fixed income, derivatives, then the Level II core.</p>' + topicList(built, { level: true, subject: true }) + '</section>' +
 
       '<section class="section split">' +
         '<div class="panel blue"><h3>No fixed lesson plan</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each topic picks its own path from these formats.</p><div class="chips">' +
