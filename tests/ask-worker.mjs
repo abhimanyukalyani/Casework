@@ -1,6 +1,6 @@
 // Checks the Ask panel's free-model service (worker/index.js) with stand-ins for Cloudflare's AI, KV and rate limit.
 // node tests/ask-worker.mjs
-import worker, { handleAsk } from '../worker/index.js';
+import worker, { handleAsk, neuronsFor, readAnswer } from '../worker/index.js';
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 
@@ -71,6 +71,36 @@ const ask = (e, body, headers) => handleAsk(new Request(site + '/api/ask', { met
   ok(st.status === 200 && d.remainingToday === 2 && d.model === 'Test model', 'status reports the model and questions left today');
   const page = await worker.fetch(new Request(site + '/'), e);
   ok(await page.text() === 'static', 'every other address is served from the static files');
+}
+{
+  /* the daily budget is counted in neurons, so a cheaper model fits more answers */
+  const G = '@cf/google/gemma-4-26b-a4b-it';
+  ok(Math.abs(neuronsFor(G, 1e6, 0) - 9091) < 1e-6 && Math.abs(neuronsFor(G, 0, 1e6) - 27273) < 1e-6, 'neuron rates match Cloudflare’s price list for the free model');
+  ok(neuronsFor('@cf/unknown/model', 1000, 100) === neuronsFor('@cf/meta/llama-3.3-70b-instruct-fp8-fast', 1000, 100), 'an unlisted model is costed at the dearest rate');
+  ok(readAnswer({ choices: [{ message: { content: ' Hi ' }, finish_reason: 'length' }] }).text === 'Hi' && readAnswer({ choices: [{ message: { content: 'x' }, finish_reason: 'length' }] }).cut, 'reads OpenAI-style answers and notices a cut-off one');
+  const e = env({ DEFAULT_MODEL: G, DAILY_CAP: '1000', PER_VISITOR_DAILY: '1000', DAILY_NEURON_BUDGET: '200',
+    AI: { run: async (m, input) => { e._calls.push({ m, input }); return { choices: [{ message: { content: 'Answer' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1000, completion_tokens: 300 } }; } } });
+  let n = 0, last;
+  for (let i = 0; i < 30; i++) { last = await ask(e, { question: 'Q' + i }, { 'CF-Connecting-IP': '10.0.0.' + i }); if (last.status === 200) n++; else break; }
+  const per = neuronsFor(G, 1000, 300);
+  const site = JSON.parse(e._kv.get('d:' + new Date().toISOString().slice(0, 10) + ':site'));
+  ok(Math.abs(site.used - n * per) < 0.05 && site.answers === n, 'the site counts neurons actually used and answers given');
+  ok(n >= 3 && site.used <= 200 && last.status === 429 && (await last.json()).limit === 'site', 'answers stop before the day’s budget would be passed (' + n + ' fit in 200 neurons)');
+  const inp = e._calls[0].input;
+  ok(inp.max_tokens === 450 && inp.chat_template_kwargs && inp.chat_template_kwargs.enable_thinking === false, 'answers are capped in length and the model is not asked to think out loud');
+}
+{
+  /* the free model gets a lighter request */
+  const e = env({ PER_VISITOR_DAILY: '9', DAILY_CAP: '9' });
+  const hist = Array.from({ length: 6 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'h'.repeat(1800) }));
+  await ask(e, { question: 'Why?', history: hist, context: { page: 'p'.repeat(3000) } });
+  const msgs = e._calls[0].input.messages;
+  ok(msgs.length === 1 + 4 + 1 && msgs.slice(1, 5).every(m => m.content.length === 1500) && msgs[0].content.length < 1800 + 2200, 'only the last 4 messages, trimmed, and a shorter page context go to the free model');
+}
+{
+  const e = env({ AI: { run: async () => ({ choices: [{ message: { content: 'Part one' }, finish_reason: 'length' }] }) } });
+  const d = await (await ask(e, { question: 'Long one' })).json();
+  ok(/carry on/.test(d.answer), 'a cut-off answer says how to get the rest');
 }
 console.log(fails ? fails + ' failed' : 'All Ask service checks pass.');
 process.exit(fails ? 1 : 0);
