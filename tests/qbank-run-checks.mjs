@@ -48,6 +48,20 @@ for (const s of P.sets) {
   if (s.kind === 'essay' && s.src === 'gen' && !s.answers) fail(s.id + ' essay set needs answers for checking');
   (s.cr || []).forEach((c, i) => { if (!c.prompt || !c.model || !c.guide || !c.guide.length) fail(s.id + ' essay item ' + i + ' needs prompt, model answer and marking guide'); });
 }
+/* hand-written questions: no repeated stems, so no scenario appears twice */
+const stems = new Map();
+P.questions.filter(q => q.src === 'hand').forEach(q => { const k = q.stem.toLowerCase().replace(/\s+/g, ' '); if (stems.has(k)) fail(q.id + ' repeats the stem of ' + stems.get(k)); stems.set(k, q.id); });
+/* ethics carries 10-15% of each exam: enough for three Level I mocks (about 21 per mock), three full Level II mocks
+   (about 3 sets each) and Level III sessions (about 1 item set each) without repeats */
+if (!only) {
+  const e1 = P.questions.filter(q => q.level === 1 && q.subject === 'ethics' && !q.set).length;
+  const e2 = P.sets.filter(s => s.level === 2 && s.subject === 'ethics' && s.kind === 'item').length;
+  const e3 = P.sets.filter(s => s.level === 3 && s.subject === 'ethics' && s.kind === 'item').length;
+  if (e1 < 63) fail('Level I ethics: ' + e1 + ' questions, want at least 63');
+  if (e2 < 9) fail('Level II ethics: ' + e2 + ' item sets, want at least 9');
+  if (e3 < 6) fail('Level III ethics: ' + e3 + ' item sets, want at least 6');
+  console.log(`ethics: Level I ${e1} questions, Level II ${e2} item sets, Level III ${e3} item sets and ${P.sets.filter(s => s.level === 3 && s.subject === 'ethics' && s.kind === 'essay').length} essay sets`);
+}
 const fams = {}; P.questions.forEach(q => { if (q.fam) fams[q.fam] = (fams[q.fam] || 0) + 1; });
 const lv = l => P.questions.filter(q => q.level === l).length;
 console.log(`${P.questions.length} questions (L1 ${lv(1)}, L2 ${lv(2)}, L3 ${lv(3)}), ${P.sets.length} sets, ${Object.keys(fams).length} templates; ${checked} answers checked independently; ${fails} failures`);

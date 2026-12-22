@@ -120,6 +120,10 @@ await go('#/qbank'); await p.click('.qb-lv[data-lv="1"]');
 await p.click('[data-mock="full"]'); await p.waitForTimeout(800);
 check('L1 full mock has 180 questions', (await p.locator('#qbPos').innerText()).includes('of 180'));
 check('L1 full mock timed at 4:30:00', /4:(30|29):\d\d/.test(await p.locator('#qbClock').innerText()));
+const mix = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('casework-qbank-v1')); const s = Object.values(m.sessions).sort((a, b) => b.created - a.created)[0]; return { eth: s.items.filter(i => window.QB.q(i.q).subject === 'ethics').length, short: s.short }; });
+check('L1 full mock carries its full ethics share', mix.eth >= 18 && !mix.short, mix.eth + ' ethics questions, ' + mix.short + ' short');
+const l3eth = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('casework-qbank-v1')); return Object.values(m.sessions).filter(s => s.level === 3).map(s => s.items.filter(i => window.QB.set(i.set || i.cr).subject === 'ethics').length)[0]; });
+check('L3 session includes ethics', l3eth > 0, l3eth + ' ethics items');
 await go('#/qbank');
 check('unfinished mock offered to resume', await p.locator('.qb-resume-row').count() >= 1);
 

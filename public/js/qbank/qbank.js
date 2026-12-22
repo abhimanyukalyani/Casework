@@ -25,7 +25,10 @@
       ] },
     2: { name: 'Level II', sessionSets: 11, sessionMin: 132, secPerQ: 180,
       weights: { quant: 7.5, economics: 7.5, fsa: 12.5, corporate: 7.5, equity: 12.5, 'fixed-income': 12.5, derivatives: 7.5, alternatives: 7.5, portfolio: 12.5, ethics: 12.5 } },
-    3: { name: 'Level III', sessionSets: 11, sessionMin: 132, secPerQ: 180 }
+    /* Level III areas mapped onto the site's subjects: ethics, derivatives and risk, portfolio construction,
+       asset allocation and performance (portfolio, fixed income), and the pathways (private wealth, private markets) */
+    3: { name: 'Level III', sessionSets: 11, sessionMin: 132, secPerQ: 180,
+      weights: { ethics: 12.5, derivatives: 12.5, portfolio: 35, 'fixed-income': 10, 'private-wealth': 15, 'private-markets': 15 } }
   };
 
   /* ---------- saved state ---------- */
@@ -138,6 +141,8 @@
       /* at most 4 variants of any one template, so a mock covers many skills */
       const perFam = {}, got = [];
       for (const q of pool) { if (got.length >= want[sid]) break; const k = q.fam || q.id; if ((perFam[k] || 0) >= 4) continue; perFam[k] = (perFam[k] || 0) + 1; got.push(q); }
+      /* a subject with few templates may need more variants of each before borrowing from other subjects */
+      for (const q of pool) { if (got.length >= want[sid]) break; if (!got.includes(q)) got.push(q); }
       short += want[sid] - got.length;
       got.forEach(q => used.add(q.id)); picked = picked.concat(got);
     });
@@ -166,7 +171,7 @@
       else if (level === 2) { const s = pickSets(2, 11, EXAM[2].weights, used, 'item'); sets += s.length; items = items.concat(itemsForSets(s)); }
       else {
         const nItem = si === 0 ? 6 : 5, nEss = 11 - nItem;
-        const s = pickSets(3, nItem, null, used, 'item').concat(pickSets(3, nEss, null, used, 'essay'));
+        const s = pickSets(3, nItem, EXAM[3].weights, used, 'item').concat(pickSets(3, nEss, EXAM[3].weights, used, 'essay'));
         sets += s.length; items = items.concat(itemsForSets(s));
       }
     });
@@ -482,7 +487,7 @@
         '<p class="small muted">' + (s.timeUp ? 'Time ran out. ' : '') + 'Time used ' + mmss(s.elapsed) + (s.limit ? ' of ' + mmss(s.limit) : '') + '. ' + (s.kind === 'mock' ? 'There is no published pass mark; many candidates aim for 70% or more on mocks.' : '') + '</p>' +
         '<div class="btn-row">' + (missed.length ? '<button class="btn primary" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
       '</header>' +
-      (s.short ? '<p class="callout info small">The pool is still short of ethics questions, so ' + s.short + ' of this mock’s ethics places were filled from the session’s other subjects.</p>' : '') +
+      (s.short ? '<p class="callout info small">The pool ran short in one subject, so ' + s.short + ' of this mock’s places were filled from the session’s other subjects.</p>' : '') +
       '<div class="qb-grid section">' +
         '<section class="panel"><h2>By subject</h2><div class="qb-bars">' + Object.keys(by).sort((a, b) => by[a].r / by[a].n - by[b].r / by[b].n).map(k => { const v = pct(by[k].r, by[k].n); return '<div class="qb-bar"><span class="l">' + esc(subj(k).short) + '</span><span class="track"><i style="width:' + v + '%" class="' + (v >= 70 ? 'ok' : v >= 55 ? 'mid' : 'low') + '"></i></span><span class="v">' + by[k].r + '/' + by[k].n + '</span></div>'; }).join('') + '</div></section>' +
         '<section class="panel"><h2>Go back over</h2>' + (weakT.length ? '<ul class="qb-weak">' + weakT.map(t => '<li><div><b>' + esc(topic(t).title) + '</b><span class="muted small"> ' + byT[t].r + ' of ' + byT[t].n + ' right</span></div><a class="btn small" href="#/topic/' + t + '">Open the topic</a></li>').join('') + '</ul>' : '<p class="empty-note">Nothing missed. Try a harder filter or a full mock.</p>') + '</section>' +
