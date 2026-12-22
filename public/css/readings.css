@@ -1,0 +1,59 @@
+/* Readings index and reading pages. Phone first; columns from 760 px. */
+
+/* Level chooser */
+.rd-levels { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 760px) { .rd-levels { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.rd-level { display: flex; flex-direction: column; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); height: 100%; }
+.rd-level .lv { display: flex; justify-content: space-between; align-items: baseline; font: 600 18px var(--serif); color: var(--navy); }
+.rd-level .lv .arrow-go { font: 500 20px var(--sans); color: var(--blue-600); }
+.rd-level .big { font: 600 34px/1 var(--serif); color: var(--navy); }
+.rd-level .big small { font: 500 14px var(--sans); color: var(--mute); }
+.rd-split { margin-top: 2px; }
+
+/* progress bar */
+.rd-bar { display: block; height: 6px; border-radius: 3px; background: var(--cream-2); overflow: hidden; margin-top: auto; }
+.rd-bar i { display: block; height: 100%; background: var(--blue-600); border-radius: 3px; }
+.rd-bar-l { display: block; margin-top: 2px; }
+.rd-areas .subj-card { min-height: 140px; }
+
+/* Numbered reading list */
+.rd-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.rd-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.rd-row.pending { background: var(--cream); }
+.rd-row:target { border-color: var(--blue-600); box-shadow: 0 0 0 3px var(--blue-100); }
+.rd-lm { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-50); color: var(--blue-700); font-weight: 600; font-size: 14px; }
+.rd-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rd-t { font-weight: 600; color: var(--ink); line-height: 1.35; }
+a.rd-t { color: var(--blue-700); }
+.rd-gist { color: var(--ink-2); }
+.rd-also a { overflow-wrap: anywhere; }
+.rd-body .chips { margin-top: 2px; }
+
+/* Reading page: plain-English explainer */
+.rd-flow { background: var(--blue-50); border-radius: var(--radius); padding: 12px 14px; margin: 0 0 14px; }
+.rd-ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rd-idea { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.rd-n { margin: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; }
+.rd-idea h3 { margin: 3px 0 6px; font: 600 17px/1.3 var(--serif); color: var(--navy); }
+.rd-idea p { margin: 0 0 8px; }
+.rd-idea p:last-child { margin-bottom: 0; }
+.rd-lab { display: block; font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 2px; }
+.rd-eg { background: var(--cream); border-left: 3px solid var(--blue-300); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 8px 10px; }
+.rd-trap { background: var(--warn-bg); border-radius: var(--radius-sm); padding: 8px 10px; }
+
+/* think-then-open case */
+.rd-case-intro { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.rd-case-intro p:first-child { margin-top: 0; }
+.rd-case-intro p:last-child { margin-bottom: 0; }
+.rd-qa { display: grid; gap: 8px; }
+.rd-q { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.rd-q summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 12px 14px; font-weight: 500; }
+.rd-q summary::-webkit-details-marker { display: none; }
+.rd-qn { width: 26px; height: 26px; border-radius: 50%; background: var(--blue-50); color: var(--blue-700); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.rd-q[open] summary { border-bottom: 1px solid var(--line); }
+.rd-a { padding: 12px 14px 14px 50px; }
+.rd-a p { margin: 0 0 8px; }
+.rd-a p:last-child { margin-bottom: 0; }
+
+/* the "readings this page teaches" panel on topic pages */
+.rd-covers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
