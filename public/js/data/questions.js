@@ -957,5 +957,29 @@ window.QUESTIONS = [
     { text: 'Borrowing to buy back shares', tag: 'misread', why: 'Borrowing adds interest, which raises financial leverage, not operating leverage.' },
     { text: 'Moving from a fixed rent to a rent based on a share of sales', tag: 'sign', why: 'This turns a fixed cost into a variable one, which lowers operating leverage.' }
   ],
-  explain: 'Operating leverage comes from fixed operating costs. Salaries are fixed whatever the sales, while hourly contract labour scales with output, so the switch raises DOL.' }
+  explain: 'Operating leverage comes from fixed operating costs. Salaries are fixed whatever the sales, while hourly contract labour scales with output, so the switch raises DOL.' },
+{ id: 'q-mg-1', topic: 'l1-margin',
+  stem: 'An investor buys a share at 40 with an initial margin of 60% and a maintenance margin of 30%. The price below which she gets a margin call is closest to:',
+  options: [
+    { text: '22.86', correct: true },
+    { text: '28.00', tag: 'formula', why: 'This is 40 × (1 − 30%). The call price divides the loan per share by (1 − maintenance margin): 16 ÷ 0.70.' },
+    { text: '16.00', tag: 'misread', why: 'This is the loan per share, where her equity would be zero. The broker calls well before that.' }
+  ],
+  explain: 'Loan per share = 40 × (1 − 0.60) = 16. Call price = 16 ÷ (1 − 0.30) = 22.86.' },
+{ id: 'q-mg-2', topic: 'l1-margin',
+  stem: 'She sells a year later at 46. The broker charged 8% interest on the loan. Ignoring dividends and commissions, her return on the money she put in is closest to:',
+  options: [
+    { text: '19.67%', correct: true },
+    { text: '25.00%', tag: 'formula', why: 'This leaves out the interest on the loan: 8% of 16 = 1.28.' },
+    { text: '15.00%', tag: 'input', why: 'This is the return without borrowing, 6 ÷ 40. Her own money was only 24.' }
+  ],
+  explain: 'Her money = 24, the loan = 16. Gain = 46 − 40 − 1.28 interest = 4.72. Return = 4.72 ÷ 24 = 19.67%.' },
+{ id: 'q-mg-3', topic: 'l1-margin',
+  stem: 'With an initial margin of 40%, the leverage ratio is closest to:',
+  options: [
+    { text: '2.5', correct: true },
+    { text: '1.67', tag: 'input', why: 'This uses the borrowed share, 60%. Leverage is 1 ÷ the initial margin.' },
+    { text: '0.4', tag: 'formula', why: 'This is the margin itself. Leverage is its reciprocal: 1 ÷ 0.40.' }
+  ],
+  explain: 'Leverage = 1 ÷ 0.40 = 2.5: a 10% move in the price moves the investor’s equity by about 25%.' }
 ];

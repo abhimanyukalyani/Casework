@@ -101,7 +101,7 @@ window.TOPICS = [
   struggle: 'Leverage maths and the margin call price.',
   method: 'Margin account simulator with a falling share price.',
   example: 'Buy at 50 with 50% initial and 25% maintenance margin: margin call below about 33.33.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-ddm-multiples', level: 1, subject: 'equity', title: 'Dividend discount and multiples basics', added: 'suited',
   struggle: 'Choosing inputs and seeing how sensitive value is to them; the equities topic is expanded for 2027.',
   method: 'Valuation sliders for the dividend, required return and growth.',

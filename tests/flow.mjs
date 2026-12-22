@@ -263,6 +263,11 @@ check('working capital: story shows a 35-day cycle', (await p.locator('#story').
 check('working capital: 35 days, 3.5 lakh', (await p.locator('#wcRes').innerText()).includes('35 days') && (await p.locator('#wcRes').innerText()).includes('3.5 lakh'));
 await p.locator('#wcP').evaluate(e => { e.value = 90; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
 check('working capital: negative cycle explained', (await p.locator('#wcNote').innerText()).startsWith('A negative cycle'));
+// margin: call at 33.33; price 30 triggers a call
+await p.goto('http://127.0.0.1:8787/#/topic/l1-margin'); await p.waitForTimeout(200);
+check('margin: call price 33.33', (await p.locator('#mgRes').innerText()).includes('33.33'));
+await p.locator('#mgP').evaluate(e => { e.value = 30; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('margin: price 30 triggers a call', (await p.locator('#mgNote').innerText()).startsWith('Margin call'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

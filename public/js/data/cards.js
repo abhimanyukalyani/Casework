@@ -75,6 +75,10 @@ window.CARDS = [
   back: 'Days of inventory + days of receivables − days of payables. 45 + 30 − 40 = 35 days the firm funds itself.' },
 { id: 'c1-36', level: 1, subject: 'corporate', topic: 'l1-working-capital', front: 'Days of inventory, receivables and payables',
   back: 'Inventory ÷ cost of sales × 365; receivables ÷ sales × 365; payables ÷ purchases (or cost of sales) × 365.' },
+{ id: 'c1-37', level: 1, subject: 'equity', topic: 'l1-margin', front: 'Margin call price',
+  back: 'Purchase price × (1 − initial margin) ÷ (1 − maintenance margin). Buy at 50, 50% and 25%: 33.33.' },
+{ id: 'c1-38', level: 1, subject: 'equity', topic: 'l1-margin', front: 'Leverage ratio when buying on margin',
+  back: '1 ÷ initial margin. At 50% margin, leverage is 2: a 10% price move is a 20% move in your equity, before interest.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },
