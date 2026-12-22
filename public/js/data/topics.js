@@ -143,7 +143,7 @@ window.TOPICS = [
   struggle: 'Dense rules, and ratios unlike other industries.',
   method: 'Short worked cases with the key ratio rebuilt from raw figures.',
   example: 'Rate a small bank on capital, asset quality and liquidity from its summary balance sheet.',
-  path: ['case', 'practice'] },
+  path: ['case', 'practice'], built: true },
 { id: 'l2-fcff-fcfe', level: 2, subject: 'equity', title: 'Free cash flow valuation: FCFF and FCFE',
   struggle: 'Building free cash flow from statements, then a multi-stage model, with many places to slip.',
   method: 'Step-by-step valuation case that checks each step and shows the share of value from the terminal stage.',

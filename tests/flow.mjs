@@ -215,6 +215,12 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-growth-accounting'); await p.wait
 check('growth: 3.60%', (await p.locator('#gaRes').innerText()).includes('3.60%'));
 await p.click('[data-pr="1.5,0.35,7,2"]'); await p.waitForTimeout(40);
 check('growth: Mahanadi 5.25% and long run 2.31%', (await p.locator('#gaRes').innerText()).includes('5.25%') && (await p.locator('#gaRes').innerText()).includes('2.31%'));
+// share pay and banks: lump-sum slip explained, then through to the table
+await p.goto('http://127.0.0.1:8787/#/topic/l2-share-pay-banks'); await p.waitForTimeout(200);
+await p.fill('#sc0', '1,200,000'); await p.click('[data-check="0"]');
+check('sharepay: spread over vesting explained', (await p.locator('#sc0Fb').innerText()).includes('spread over the 4 years'));
+for (const [i, v] of [[0, '300,000'], [1, '9'], [2, '5'], [3, '60'], [4, '125']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(40); }
+check('sharepay: Kosi table shows LCR 125%', (await p.locator('.scase-end').innerText()).includes('125%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

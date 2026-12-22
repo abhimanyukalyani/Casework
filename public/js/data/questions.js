@@ -819,5 +819,38 @@ window.QUESTIONS = [
     { text: 'Its labour force is shrinking', tag: 'misread', why: 'The case has labour growing at 2%.' },
     { text: 'Productivity growth falls as capital grows', tag: 'formula', why: 'In the model productivity growth is set outside it. Diminishing returns to capital do the slowing.' }
   ],
-  explain: 'Diminishing marginal returns to capital mean capital deepening adds less and less. In the long run, only productivity growth lifts output per worker.' }
+  explain: 'Diminishing marginal returns to capital mean capital deepening adds less and less. In the long run, only productivity growth lifts output per worker.' },
+/* Share-based pay and banks (Level II) */
+{ id: 'q-sb-1', topic: 'l2-share-pay-banks', set: 'kosi',
+  stem: 'Kosi’s expense for the option grant in each of the four years is closest to:',
+  options: [
+    { text: '300,000', correct: true },
+    { text: '1,200,000', tag: 'formula', why: 'The grant’s value is spread over the four years of service needed to earn it.' },
+    { text: 'Nothing, since no cash is paid', tag: 'misread', why: 'Options are pay for service, so they are expensed even though they are settled in shares.' }
+  ],
+  explain: '100,000 × 12 ÷ 4 = 300,000 a year, with the same amount credited to equity.' },
+{ id: 'q-sb-2', topic: 'l2-share-pay-banks', set: 'kosi',
+  stem: 'If Kosi’s share price doubles in year 2, that year’s option expense will:',
+  options: [
+    { text: 'Stay at 300,000', correct: true },
+    { text: 'Rise, because the options are now worth more', tag: 'formula', why: 'Options settled in shares are measured once, at the grant date. Remeasuring applies to cash-settled awards.' },
+    { text: 'Fall to zero, because the options are now in the money', tag: 'misread', why: 'Being in the money does not change the expense, which was fixed at the grant date.' }
+  ],
+  explain: 'Equity-settled awards are measured at grant-date fair value and not remeasured afterwards.' },
+{ id: 'q-sb-3', topic: 'l2-share-pay-banks', set: 'kosi',
+  stem: 'Kosi’s CET1 ratio is closest to:',
+  options: [
+    { text: '9.0%, above the 7.0% it needs', correct: true },
+    { text: '7.5%, just above the 7.0% it needs', tag: 'input', why: 'This divides by total loans. Capital ratios use risk-weighted assets.' },
+    { text: '9.0%, below the 10% it needs', tag: 'misread', why: 'The requirement in the case is 4.5% plus a 2.5% buffer: 7.0%.' }
+  ],
+  explain: '90 ÷ 1,000 = 9.0%, against 4.5% + 2.5% = 7.0%.' },
+{ id: 'q-sb-4', topic: 'l2-share-pay-banks', set: 'kosi',
+  stem: 'Kosi’s liquidity coverage ratio is closest to:',
+  options: [
+    { text: '125%, which meets the 100% minimum', correct: true },
+    { text: '80%, which falls short of the 100% minimum', tag: 'formula', why: 'That divides outflows by liquid assets. LCR = liquid assets ÷ 30-day net outflows.' },
+    { text: '12.5%, which meets the 10% minimum', tag: 'input', why: 'This divides liquid assets by risk-weighted assets. The LCR compares them with 30 days of net outflows.' }
+  ],
+  explain: '150 ÷ 120 = 125%. Kosi could meet a month of stressed outflows from its liquid assets alone.' }
 ];

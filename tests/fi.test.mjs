@@ -272,5 +272,14 @@ near('per-worker growth (plan example)', g1.perWorker, 2.6, 1e-9);
 near('Mahanadi GDP growth', g2.gdp, 5.25, 1e-9);
 near('Mahanadi per-worker growth', g2.perWorker, 3.25, 1e-9);
 near('Mahanadi steady-state per worker', g2.steadyPerWorker, 2.3077, 0.0001);
+
+require('../public/js/tools/sharepay-banks.js');
+const SPB = globalThis.window.SPB, sf = SPB.figures(SPB.K);
+near('option expense a year', sf.expense, 300000, 1e-6);
+near('Kosi CET1 ratio', sf.cet1, 0.09, 1e-12);
+near('Kosi NPL ratio', sf.nplRatio, 0.05, 1e-12);
+near('Kosi provision coverage', sf.cover, 0.6, 1e-12);
+near('Kosi LCR', sf.lcr, 1.25, 1e-12);
+near('Kosi CET1 after writing off unprovided bad loans', (90 - 24) / 1000, 0.066, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
