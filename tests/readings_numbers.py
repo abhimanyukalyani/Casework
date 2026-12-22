@@ -229,6 +229,9 @@ S['r1-alt-04#3'] = round(50 / 0.08)
 S['r1-alt-04#4'] = round(50 / 0.075, 2)
 Q['q-r1-alt-04-1'] = round(120 / 0.06)
 
+# L1 portfolio
+Q['q-r1-port-03-1'] = 12 / 20
+Q['q-r1-port-04-1'] = round((1.05 * 1.03 - 1) * 100, 2)
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))
