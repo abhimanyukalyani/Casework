@@ -181,5 +181,16 @@ near('Hooghly credit spread', hg.spread, 0.012411, 0.000005);
 near('plan example: 2% × 60% expected loss', 0.02 * 0.6, 0.012, 1e-12);
 near('CDS upfront, 124 bp vs 100 bp coupon', CDS.upfront(124, 100, 4.5, 1e7), 108000, 0.01);
 near('CDS gain on +30 bp', 30 / 1e4 * 4.5 * 1e7, 135000, 0.01);
+
+require('../public/js/tools/parity-lab.js');
+const PAR = globalThis.window.PAR, pl = PAR.lab(0.07, 0.04, 0.05, 0.02, 84);
+near('USD/INR forward (plan example)', pl.fwd, 85.3942, 0.0001);
+near('forward premium', pl.prem, 0.028846, 0.000001);
+near('PPP expected spot', pl.ppp, 85.4412, 0.0001);
+near('real rate, India', pl.realInr, 0.019048, 0.000001);
+near('real rate, US', pl.realUsd, 0.019608, 0.000001);
+near('carry trade at 84', pl.carry, 0.017262, 0.000001);
+near('carry trade at 87', PAR.lab(0.07, 0.04, 0.05, 0.02, 87).carry, -0.019195, 0.000001);
+near('carry trade at the forward breaks even', PAR.lab(0.07, 0.04, 0.05, 0.02, pl.fwd).carry, 0, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

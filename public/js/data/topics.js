@@ -183,7 +183,7 @@ window.TOPICS = [
   struggle: 'Which parity holds, and in which direction.',
   method: 'Currency lab linking interest rates, forwards and expected spot rates.',
   example: 'Spot USD/INR 83, INR rate 7%, USD rate 4%: one-year forward of about 85.39.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-active-management', level: 2, subject: 'portfolio', title: 'Active management and risk',
   struggle: 'The fundamental law, multifactor models and VaR feel abstract.',
   method: 'Manager simulator that changes skill and the number of bets.',

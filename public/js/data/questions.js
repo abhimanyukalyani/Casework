@@ -489,5 +489,38 @@ window.QUESTIONS = [
     { text: '108,000, paid to the client by the protection seller', tag: 'sign', why: 'The spread is above the 1% coupon, so the coupon underpays for the risk. The buyer makes up the gap.' },
     { text: '558,000, paid by the client as protection buyer', tag: 'formula', why: 'This uses the whole spread. The upfront covers only the gap between the spread and the 1% coupon.' }
   ],
-  explain: '(1.24% − 1.00%) × 4.5 × 10 million = 108,000, paid by the buyer. The CDS price is 100 − 1.08 = 98.92 per 100.' }
+  explain: '(1.24% − 1.00%) × 4.5 × 10 million = 108,000, paid by the buyer. The CDS price is 100 − 1.08 = 98.92 per 100.' },
+/* Exchange rate parity conditions (Level II) */
+{ id: 'q-pa-1', topic: 'l2-parity-conditions', set: 'rupee',
+  stem: 'The one-year USD/INR forward rate, in rupees per dollar, is closest to:',
+  options: [
+    { text: '85.39', correct: true },
+    { text: '80.67', tag: 'formula', why: 'This puts the rates upside down. The rupee is the price currency, so its rate goes on top: 83 × 1.07 ÷ 1.04.' },
+    { text: '85.49', tag: 'input', why: 'This adds the 3% rate gap. Covered interest parity uses the ratio of (1 + rate) in each currency.' }
+  ],
+  explain: 'F = 83 × 1.07 ÷ 1.04 = 85.39. The dollar trades at a forward premium of about 2.88%, close to the 3% rate gap.' },
+{ id: 'q-pa-2', topic: 'l2-parity-conditions', set: 'rupee',
+  stem: 'If uncovered interest parity holds, over the next year the rupee is expected to:',
+  options: [
+    { text: 'Weaken by about 2.9% against the dollar', correct: true },
+    { text: 'Strengthen by about 2.9% against the dollar', tag: 'sign', why: 'The higher-rate currency is expected to weaken by about the rate gap, which cancels its extra interest.' },
+    { text: 'Stay at 83.00, since interest rates do not predict currencies', tag: 'misread', why: 'That may be true in practice, but the question asks what uncovered interest parity says.' }
+  ],
+  explain: 'Under uncovered interest parity the expected spot equals the forward, 85.39: the dollar buys about 2.9% more rupees, so the rupee is expected to weaken by about that much.' },
+{ id: 'q-pa-3', topic: 'l2-parity-conditions', set: 'rupee',
+  stem: 'If the dollar ends the year at 84.00 rupees, the colleague’s carry trade earns closest to, per dollar borrowed:',
+  options: [
+    { text: '+1.73%', correct: true },
+    { text: '+3.00%', tag: 'formula', why: 'This ignores the rupee’s fall from 83 to 84, which costs about 1.2% when converting back.' },
+    { text: '−1.19%', tag: 'misread', why: 'That is the currency move alone. The trade also earns 7% and pays 4%.' }
+  ],
+  explain: '1 dollar buys 83 rupees, which grow to 88.81. At 84 they buy back 1.0573 dollars; repaying 1.04 leaves 0.0173, or +1.73%. The trade wins because the rupee fell less than the 85.39 forward implied.' },
+{ id: 'q-pa-4', topic: 'l2-parity-conditions', set: 'rupee',
+  stem: 'Using the Fisher relation, the real interest rates in India and the US are closest to:',
+  options: [
+    { text: 'About 2% in both', correct: true },
+    { text: '7% and 4%', tag: 'misread', why: 'Those are the nominal rates. Take out expected inflation.' },
+    { text: '12% and 6%', tag: 'sign', why: 'Inflation is subtracted from the nominal rate, not added.' }
+  ],
+  explain: 'India: 7% − 5% ≈ 2%. US: 4% − 2% ≈ 2% (exactly 1.90% and 1.96% with the ratio form). Equal real rates are what the international Fisher effect expects.' }
 ];

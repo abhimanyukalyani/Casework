@@ -145,6 +145,12 @@ check('credit: CVA 3.56, fair value 102.10', (await p.locator('#cdRes').innerTex
 check('CDS upfront 108,000 and gain +135,000', (await p.locator('#csRes').innerText()).includes('108,000') && (await p.locator('#csRes').innerText()).includes('+135,000'));
 await p.locator('#cdH').fill('0'); await p.waitForTimeout(50);
 check('no default risk: spread 0', (await p.locator('#cdRes').innerText()).includes('0 bp'));
+// parity lab: forward 85.39, carry +1.73% at 84
+await p.goto('http://127.0.0.1:8787/#/topic/l2-parity-conditions'); await p.waitForTimeout(200);
+check('parity: forward 85.39', (await p.locator('#paRes').innerText()).includes('85.39'));
+check('carry +1.73% at 84', (await p.locator('#paCarry').innerText()).includes('+1.73%'));
+await p.locator('#paE').fill('87'); await p.waitForTimeout(50);
+check('carry loses at 87', (await p.locator('#paCarry').innerText()).includes('−1.92%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
