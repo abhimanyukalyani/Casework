@@ -255,7 +255,7 @@ window.TOPICS = [
   struggle: 'Biases overlap, so finding the main one is hard, and generic advice earns little.',
   method: 'Client case files with the evidence to spot and a choice between adapting and moderating.',
   example: 'A client keeps a losing stock until it gets back to cost: name the bias and the right response.',
-  path: ['casefile', 'written'] },
+  path: ['casefile', 'written'], built: true },
 { id: 'l3-cme', level: 3, subject: 'portfolio', title: 'Capital market expectations',
   struggle: 'Many models and adjustments to combine.',
   method: 'Expectations builder that adds each piece of the equity return.',

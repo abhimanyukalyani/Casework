@@ -249,5 +249,9 @@ window.CARDS = [
 { id: 'c3-25', level: 3, subject: 'portfolio', topic: 'l3-trading-costs', front: 'Parts of implementation shortfall (buy order)',
   back: 'Delay: filled × (arrival − decision). Execution: filled × (fill − arrival). Missed trade: unfilled × (cancel − decision). Plus fees.' },
 { id: 'c3-26', level: 3, subject: 'portfolio', topic: 'l3-trading-costs', front: 'Implementation shortfall',
-  back: 'Paper portfolio gain (every share at the decision price) − actual portfolio gain. It equals delay + execution + missed trade + fees.' }
+  back: 'Paper portfolio gain (every share at the decision price) − actual portfolio gain. It equals delay + execution + missed trade + fees.' },
+{ id: 'c3-27', level: 3, subject: 'portfolio', topic: 'l3-behavioural', front: 'Emotional vs cognitive biases',
+  back: 'Emotional (loss aversion, overconfidence, self-control, status quo, endowment, regret aversion): hard to correct, often adapted to. Cognitive (anchoring, mental accounting, framing, confirmation and others): usually moderated with information.' },
+{ id: 'c3-28', level: 3, subject: 'portfolio', topic: 'l3-behavioural', front: 'Adapt or moderate?',
+  back: 'Lean to adapting when the bias is emotional and the client’s wealth is high relative to needs. Lean to moderating when it is cognitive or wealth is tight.' }
 ];

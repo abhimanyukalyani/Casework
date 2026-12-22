@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 26 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 26'));
+check('level filter gives 28 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 28'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -329,6 +329,13 @@ check('attribution: Banks allocation +0.20%', (await p.locator('#atRows').innerT
 // trading costs: shortfall 1,110
 await p.goto('http://127.0.0.1:8787/#/topic/l3-trading-costs'); await p.waitForTimeout(200);
 check('trading costs: shortfall ₹1,110', (await p.locator('#tcRes').innerText()).includes('₹1,110'));
+// behavioural: case file feedback and written marking guide
+await p.goto('http://127.0.0.1:8787/#/topic/l3-behavioural'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="1"]'); await p.waitForTimeout(50);
+check('behavioural: anchoring is marked not quite', (await p.locator('#cfFb0').innerText()).startsWith('Not quite'));
+await p.fill('#written textarea', 'Loss aversion, an emotional bias. Adapt, since his wealth is high.'); await p.click('#written .btn'); await p.waitForTimeout(50);
+await p.locator('#written [data-pt]').first().check(); await p.locator('#written [data-pt]').nth(1).check(); await p.waitForTimeout(50);
+check('behavioural: written answer shows model and marks', (await p.locator('#written').innerText()).includes('Model answer') && (await p.locator('#written').innerText()).includes('2 of 5 points'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
