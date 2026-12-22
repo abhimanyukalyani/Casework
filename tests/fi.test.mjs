@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const FI = require('../public/js/lib/fi.js');
 let fails = 0;
+const check2 = (name, ok) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name); };
 const near = (name, got, want, tol = 0.00005) => { const ok = Math.abs(got - want) <= tol; if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + ': ' + got.toFixed(6) + ' (want ' + want + ')'); };
 // Bond duration topic
 const r = FI.risk(100, 0.05, 10, 1, 0.06);
@@ -202,5 +203,15 @@ near('WACC at home', cc.wacc, 0.113167, 0.000001);
 near('country risk premium', ccx.crp, 0.03, 1e-12);
 near('cost of equity abroad', ccx.ke, 0.169, 1e-9);
 near('WACC abroad', ccx.wacc, 0.135167, 0.000001);
+
+require('../public/js/tools/time-series.js');
+const TS = globalThis.window.TS, tf = TS.forecast(1.2, 0.4, 5, 4);
+near('AR(1) mean-reverting level (plan example)', TS.mrl(1.2, 0.4), 2.0, 1e-12);
+near('AR(1) one step ahead', tf[0], 3.2, 1e-12);
+near('AR(1) two steps ahead', tf[1], 2.48, 1e-12);
+near('AR(1) four steps ahead', tf[3], 2.0768, 1e-9);
+near('inflation case level', TS.mrl(0.12, 0.4), 0.2, 1e-12);
+near('seasonal lag t-stat', 0.49 * Math.sqrt(40), 3.10, 0.005);
+check2('unit root has no level', TS.mrl(0.4, 1) === null);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

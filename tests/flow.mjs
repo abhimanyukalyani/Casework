@@ -165,6 +165,15 @@ const ccr = await p.locator('#ccRes').innerText();
 check('coc: betas 0.800 and 1.100, WACC 11.32%', ccr.includes('0.800') && ccr.includes('1.100') && ccr.includes('11.32%'));
 await p.click('[data-c="1"]'); await p.waitForTimeout(50);
 check('coc abroad: cost of equity 16.90%', (await p.locator('#ccRes').innerText()).includes('16.90%'));
+// time series: level 2.00, unit root note at slope 1, spot game score
+await p.goto('http://127.0.0.1:8787/#/topic/l2-time-series'); await p.waitForTimeout(200);
+check('ts: level 2.00 and forecast 3.200', (await p.locator('#tsRes').innerText()).includes('2.00') && (await p.locator('#tsRes').innerText()).includes('3.200'));
+await p.locator('#tsB1').fill('1'); await p.waitForTimeout(50);
+check('ts: slope 1 is a unit root', (await p.locator('#tsNote').innerText()).includes('unit root'));
+await p.click('[data-p="none"]'); await p.waitForTimeout(40);
+check('ts spot: wrong pick hints Dickey-Fuller', (await p.locator('#tsBody').innerText()).includes('Dickey-Fuller'));
+for (const k of ['unit', 'seas', 'spur', 'arch', 'none']) { await p.click('[data-p="' + k + '"]'); await p.click('[data-x="' + k + '"]'); await p.click('#tsNext'); await p.waitForTimeout(30); }
+check('ts spot: 4 of 5 first try', (await p.locator('#tsBody').innerText()).includes('4 of 5'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

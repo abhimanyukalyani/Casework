@@ -198,7 +198,7 @@ window.TOPICS = [
   struggle: 'Mean reversion, unit roots and when a model is valid.',
   method: 'Forecast lab that fits simple models to a series and tests the result.',
   example: 'Model x(t) = 1.2 + 0.4 x(t-1): the series reverts to a level of 2.0.',
-  path: ['calculator', 'spot'] },
+  path: ['calculator', 'spot'], built: true },
 { id: 'l2-machine-learning', level: 2, subject: 'quant', title: 'Machine learning and big data projects', added: 'suited',
   struggle: 'Many methods, overfitting, and reading model performance.',
   method: 'Model sandbox with training and test data and a confusion matrix.',
