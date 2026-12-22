@@ -21,6 +21,8 @@ await go('#/qbank');
 const lede = await p.locator('.qb-lede').innerText();
 check('QBank home shows the pool size', /\d[\d,]* original questions/.test(lede), lede.slice(0, 60));
 check('three level tabs', await p.locator('.qb-lv').count() === 3);
+check('opens neutral: no level picked', await p.locator('.qb-lv[aria-selected="true"]').count() === 0);
+check('opens neutral: asks for a level first', (await p.locator('#qbBuilder').innerText()).includes('Choose Level I, II or III'));
 await p.screenshot({ path: out + '/home-390.png', fullPage: true });
 
 // Level I tutor quiz, 10 questions, quant only
@@ -68,7 +70,7 @@ check('review badge includes QBank misses', misses ? /\d/.test(badge) : true, ba
 
 // Retry misses from the review list link
 if (misses) {
-  await go('#/qbank?status=missed');
+  await go('#/qbank?level=1&status=missed');
   const mm = await p.locator('.qb-match b').innerText();
   check('“missed” filter finds them', +mm >= 1, mm);
 }

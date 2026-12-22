@@ -144,13 +144,13 @@
       document.title = L.name + ' ' + S.name + ' · ' + SITE;
       const list = byLS(n, sid);
       const other = [1, 2, 3].filter(x => x !== n && byLS(x, sid).length);
-      return '<div class="wrap">' + crumbs([['Home', '#/'], [L.name, '#/level/' + n], [S.name]]) +
+      return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name, '#/level/' + n], [S.name]]) +
         '<header class="page-head"><h1>' + esc(S.name) + ' at ' + L.name + '</h1><p class="lede">' + plural(list.length, 'topic') + '. ' +
         (other.length ? 'Also at ' + other.map(x => '<a href="#/level/' + x + '/' + sid + '">' + lvlName(x) + '</a>').join(' and ') + '.' : '') + '</p>' + tabs + '</header>' +
         '<section class="section" style="margin-top:20px">' + (list.length ? topicList(list) : '<p class="empty-note">This subject has no hard topics listed at ' + L.name + ' yet. <a href="#/subject/' + sid + '">See it at every level</a>.</p>') + '</section></div>';
     }
     document.title = L.name + ' · ' + SITE;
-    return '<div class="wrap">' + crumbs([['Home', '#/'], [L.name]]) +
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name]]) +
       '<header class="page-head"><p class="eyebrow">' + plural(byLS(n).length, 'topic') + '</p><h1>' + L.name + '</h1><p class="lede">' + esc(L.blurb) + '</p>' + tabs + '</header>' +
       subjects.map(s => '<section class="subject-block"><h3><a href="#/level/' + n + '/' + s.id + '">' + esc(s.name) + '</a><span class="n">' + plural(byLS(n, s.id).length, 'topic') + '</span></h3>' + topicList(byLS(n, s.id)) + '</section>').join('') + '</div>';
   }
@@ -166,6 +166,32 @@
       '<nav class="tabs" aria-label="Other subjects">' + SUBJECTS.map(s => '<a href="#/subject/' + s.id + '" aria-current="' + (s.id === sid) + '">' + esc(s.short) + '</a>').join('') + '</nav></header>' +
       '<div class="cols3 section" style="margin-top:20px">' + [1, 2, 3].map(l => '<section><h3><a href="#/level/' + l + '/' + sid + '" style="text-decoration:none;color:inherit">' + lvlName(l) + '</a></h3>' +
         (byLS(l, sid).length ? topicList(byLS(l, sid)) : '<p class="empty-note">No hard topics listed at this level.</p>') + '</section>').join('') + '</div></div>';
+  }
+
+  /* Levels chooser: nothing is picked for the visitor */
+  const EXAM_SHAPE = {
+    1: '180 multiple-choice questions in two sessions of 2 h 15 min.',
+    2: 'Item sets: a case followed by four questions, 88 questions over two sessions.',
+    3: 'Item sets and constructed-response (written) answers over two sessions.'
+  };
+  function viewLevels() {
+    const cardsAt = n => CARDS.filter(c => c.level === n).length;
+    document.title = 'Levels · ' + SITE;
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels']]) +
+      '<header class="page-head"><h1>Choose a level</h1><p class="lede">Each level tests the same subjects in a different way. Pick the one you are studying for. You can switch at any time, and nothing is saved until you answer something.</p></header>' +
+      '<div class="levels-choose section" style="margin-top:16px">' + LEVELS.map(L => {
+        const subs = SUBJECTS.filter(s => byLS(L.n, s.id).length);
+        const qs = QUESTIONS.filter(q => { const t = topic(q.topic); return t && t.level === L.n; }).length;
+        return '<section class="panel level-choice" aria-labelledby="lvH' + L.n + '">' +
+          '<h2 id="lvH' + L.n + '"><a href="#/level/' + L.n + '">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></a></h2>' +
+          '<p>' + esc(L.blurb) + '</p>' +
+          '<p class="small muted">The exam: ' + esc(EXAM_SHAPE[L.n]) + '</p>' +
+          '<p class="meta small"><span>' + plural(byLS(L.n).length, 'topic') + '</span> · <span>' + plural(qs, 'practice question') + '</span> · <span>' + plural(cardsAt(L.n), 'flashcard') + '</span></p>' +
+          '<div class="chips" aria-label="Subjects at ' + L.name + '">' + subs.map(sx => '<a class="chip" href="#/level/' + L.n + '/' + sx.id + '">' + esc(sx.short) + '</a>').join('') + '</div>' +
+          '<a class="btn small" href="#/level/' + L.n + '">See all ' + L.name + ' topics</a>' +
+        '</section>';
+      }).join('') + '</div>' +
+      '<p class="small muted section">Not sure yet? Browse by <a href="#/subjects">subject</a> to see each one across all three levels, or <a href="#/search">search</a> for a topic.</p></div>';
   }
 
   function viewSubjects() {
@@ -403,27 +429,92 @@
   }
 
   /* ---------- Review ---------- */
-  function viewReview() {
+  /* Review: one place for everything to go back over. It opens on everything, with no level, subject or
+     kind picked; the visitor narrows it with the filters, which live in the address so Back works. */
+  function viewReview(params) {
     document.title = 'Review · ' + SITE;
-    const qdb = window.Store.all('qs'), cdb = window.Store.all('cards');
-    const weakQ = QUESTIONS.filter(q => window.Store.isWeak(qdb[q.id]));
-    const weakC = CARDS.filter(c => window.Store.isWeak(cdb[c.id]));
+    params = params || {};
+    const f = { level: [1, 2, 3].includes(+params.level) ? +params.level : 0, subject: subj(params.subject) ? params.subject : '',
+      what: ['topic', 'bank', 'cards'].includes(params.what) ? params.what : '', why: MISTAKES[params.why] ? params.why : '', n: ['5', '10'].includes(params.n) ? +params.n : 0 };
+    const qdb = window.Store.all('qs'), cdb = window.Store.all('cards'), weak = id => window.Store.isWeak(qdb[id]);
+    const inScope = (lv, sid) => (!f.level || lv === f.level) && (!f.subject || sid === f.subject);
+    const hasTag = id => !f.why || ((qdb[id] && qdb[id].tags) || {})[f.why] > 0;
+    /* topic-page questions */
+    const topicQ = QUESTIONS.filter(q => { const t = topic(q.topic); return t && weak(q.id) && inScope(t.level, t.subject) && hasTag(q.id); });
+    /* question-bank questions (resolved through the pool when it is loaded) */
+    const QBk = window.QB && window.QB.q ? window.QB : null;
+    const bankQ = QBk ? Object.keys(qdb).filter(id => /^(g-|gs-|h-|hs-)/.test(id) && weak(id)).map(id => QBk.q(id)).filter(q => q && inScope(q.level, q.subject) && hasTag(q.id)) : [];
+    /* flashcards */
+    const cardsIn = CARDS.filter(c => inScope(c.level, c.subject));
+    const weakC = cardsIn.filter(c => window.Store.isWeak(cdb[c.id]));
+    const dueC = window.SRS ? window.SRS.queue(cardsIn, Date.now(), { newLimit: 0 }).list : [];
+    let flagged = 0;
+    if (window.QBank && window.QBank._load && QBk) { const fl = window.QBank._load().flags || {}; flagged = Object.keys(fl).filter(id => fl[id]).map(id => QBk.q(id) || (QBk.set && QBk.set(id))).filter(x => x && inScope(x.level, x.subject)).length; }
+    const show = k => !f.what || f.what === k;
+    /* mistake tags across everything in scope (before the mistake filter) */
     const tagCount = {};
-    Object.values(qdb).forEach(e => Object.keys(e.tags || {}).forEach(k => { tagCount[k] = (tagCount[k] || 0) + e.tags[k]; }));
-    const totalTags = Object.values(tagCount).reduce((a, b) => a + b, 0);
+    Object.keys(qdb).forEach(id => {
+      const q = QUESTIONS.find(x => x.id === id), t = q && topic(q.topic), bq = !q && QBk && /^(g-|gs-|h-|hs-)/.test(id) ? QBk.q(id) : null;
+      const lv = t ? t.level : bq ? bq.level : null, sid = t ? t.subject : bq ? bq.subject : null;
+      if (!lv || !inScope(lv, sid)) return;
+      Object.keys(qdb[id].tags || {}).forEach(k => { tagCount[k] = (tagCount[k] || 0) + qdb[id].tags[k]; });
+    });
+    const totalTags = Object.values(tagCount).reduce((x, y) => x + y, 0);
+    /* by topic */
+    const byT = {};
+    const bump = (tid, k) => { if (!tid) return; byT[tid] = byT[tid] || { q: 0, b: 0, c: 0 }; byT[tid][k]++; };
+    if (show('topic')) topicQ.forEach(q => bump(q.topic, 'q'));
+    if (show('bank')) bankQ.forEach(q => bump(q.topic, 'b'));
+    if (show('cards')) weakC.forEach(c => bump(c.topic, 'c'));
+    const topicRows = Object.keys(byT).filter(topic).sort((x, y) => (byT[y].q + byT[y].b + byT[y].c) - (byT[x].q + byT[x].b + byT[x].c));
+    /* links that keep the current filters */
+    const href = ch => { const o = Object.assign({ level: f.level || '', subject: f.subject, what: f.what, why: f.why, n: f.n || '' }, ch); const qs = Object.keys(o).filter(k => o[k]).map(k => k + '=' + encodeURIComponent(o[k])).join('&'); return '#/review' + (qs ? '?' + qs : ''); };
+    const chip = (label, ch, on) => '<a class="chip' + (on ? ' on' : '') + '" href="' + href(ch) + '"' + (on ? ' aria-current="true"' : '') + '>' + label + '</a>';
+    const lvQ = (f.level ? '&level=' + f.level : '') + (f.subject ? '&subject=' + f.subject : '');
+    const anyFilter = f.level || f.subject || f.what || f.why;
+    const tile = (n, label, sub) => '<div class="rv-tile"><b>' + n + '</b><span>' + label + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+    const subjectsHere = SUBJECTS.filter(sx => TOPICS.some(t => t.subject === sx.id && (!f.level || t.level === f.level)));
+    const shownQ = f.n ? topicQ.slice(0, f.n) : topicQ;
+    const bankLevels = [1, 2, 3].filter(l => bankQ.some(q => q.level === l));
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Review']]) +
-      '<header class="page-head"><h1>Your review list</h1><p class="lede">Everything you have missed, in one place. An item leaves the list once you get it right twice in a row. It is saved in this browser only.</p></header>' +
-      '<div class="split section" style="margin-top:16px">' +
-        '<div class="panel"><p class="eyebrow">Flashcards</p><p style="font:600 28px var(--serif);color:var(--navy);margin:0">' + plural(weakC.length, 'weak card') + '</p>' +
-          '<p class="small muted">Cards you marked “Missed it” and have not yet got right twice.</p><a class="btn' + (weakC.length ? ' primary' : '') + '" href="#/flashcards?mode=weak">' + (weakC.length ? 'Drill the weak cards' : 'Open flashcards') + '</a></div>' +
-        '<div class="panel"><p class="eyebrow">What went wrong</p>' + (totalTags ? '<table class="data"><tbody>' + Object.keys(MISTAKES).map(k => '<tr><td>' + esc(MISTAKES[k]) + '</td><td class="r">' + (tagCount[k] || 0) + '</td></tr>').join('') + '</tbody></table><p class="small muted" style="margin-top:8px">Counts every wrong answer to an exam-style question, by the mistake it most likely came from.</p>'
-          : '<p class="small muted">No wrong answers yet. When you miss an exam-style question, it is tagged here as a wrong input, wrong formula, wrong sign or misread case.</p>') + '</div>' +
+      '<header class="page-head"><h1>Review</h1><p class="lede">Everything you have missed, due or flagged, in one place. It shows all levels and subjects until you narrow it. An item leaves once you get it right twice in a row. Saved in this browser only.</p></header>' +
+      '<div class="rv-tiles">' +
+        tile(topicQ.length + bankQ.length, 'questions to retry', topicQ.length + ' on topic pages · ' + bankQ.length + ' from the question bank') +
+        tile(weakC.length, 'weak flashcards', 'marked “Missed it”, not yet right twice') +
+        tile(dueC.length, 'flashcards due today', window.SRS ? 'from spaced repetition' : '') +
+        tile(flagged, 'flagged in the question bank', 'questions you marked to come back to') +
       '</div>' +
-      '<section class="section"><h2>Questions to try again</h2>' + (weakQ.length ? '<p class="sub">Answer each one again. Two right answers in a row clears it.</p>' +
-        weakQ.map(q => { const t = topic(q.topic), V = q.set && CONTENT[t.id] && CONTENT[t.id].vignette; return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + '</p>' +
-          (V ? '<details class="vignette" style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show the case this question uses</summary><div style="margin-top:10px">' + V + '</div></details>' : '') + renderQ(q); }).join('')
-        : '<p class="empty-note">Nothing to try again yet. Try the exam-style questions on <a href="#/topic/l1-bond-duration">bond duration</a>, <a href="#/topic/l1-spot-forward-par">spot and forward rates</a> or <a href="#/topic/l2-rate-tree-callable">callable bonds</a>.</p>') +
-      '</section>' + (window.QBank ? window.QBank.reviewHtml() : '') + '</div>';
+      '<section class="panel rv-filters" aria-label="Narrow the review">' +
+        '<div class="rv-row"><span class="rv-lbl">Level</span><div class="pf-chipset">' + chip('All levels', { level: '', subject: '' }, !f.level) + [1, 2, 3].map(l => chip('Level ' + ROMAN[l], { level: l, subject: f.subject && TOPICS.some(t => t.level === l && t.subject === f.subject) ? f.subject : '' }, f.level === l)).join('') + '</div></div>' +
+        '<div class="rv-row"><label class="rv-lbl" for="rvSubject">Subject</label><select id="rvSubject"><option value="">All subjects</option>' + subjectsHere.map(sx => '<option value="' + sx.id + '"' + (f.subject === sx.id ? ' selected' : '') + '>' + esc(sx.name) + '</option>').join('') + '</select></div>' +
+        '<div class="rv-row"><span class="rv-lbl">Show</span><div class="pf-chipset">' + chip('Everything', { what: '' }, !f.what) + chip('Topic questions', { what: 'topic' }, f.what === 'topic') + chip('Question bank', { what: 'bank' }, f.what === 'bank') + chip('Flashcards', { what: 'cards' }, f.what === 'cards') + '</div></div>' +
+        (f.what !== 'cards' ? '<div class="rv-row"><span class="rv-lbl">Mistake</span><div class="pf-chipset">' + chip('Any', { why: '' }, !f.why) + Object.keys(MISTAKES).map(k => chip(esc(MISTAKES[k]) + (tagCount[k] ? ' <b>' + tagCount[k] + '</b>' : ''), { why: k }, f.why === k)).join('') + '</div></div>' : '') +
+        (anyFilter ? '<p class="small" style="margin:8px 0 0"><a href="#/review">Clear all filters</a></p>' : '') +
+      '</section>' +
+      (topicRows.length ? '<section class="section"><h2>By topic</h2><p class="sub">Where your misses sit, most first. Open a topic to relearn it, or retry its questions here.</p><ul class="rv-topics">' + topicRows.slice(0, 12).map(id => { const t = topic(id), r = byT[id];
+        return '<li><div><a href="#/topic/' + id + '">' + esc(t.title) + '</a><span class="small muted"> ' + lvlName(t.level) + ' · ' + [r.q ? plural(r.q, 'topic question') : '', r.b ? plural(r.b, 'bank question') : '', r.c ? plural(r.c, 'weak card') : ''].filter(Boolean).join(' · ') + '</span></div>' +
+          '<div class="btn-row">' + (r.b && QBk ? '<a class="btn small" href="#/qbank?topic=' + id + '&status=missed">Retry bank misses</a>' : '') + (r.c ? '<a class="btn small" href="#/flashcards?topic=' + id + '&mode=weak">Drill cards</a>' : '') + '<a class="btn small" href="#/topic/' + id + '">Open topic</a></div></li>'; }).join('') +
+        (topicRows.length > 12 ? '<li class="small muted">And ' + plural(topicRows.length - 12, 'more topic') + '. Narrow by level or subject to see them.</li>' : '') + '</ul></section>' : '') +
+      (show('cards') ? '<section class="section"><h2>Flashcards</h2><div class="btn-row">' +
+        '<a class="btn' + (dueC.length ? ' primary' : '') + '" href="#/flashcards?mode=due' + lvQ + '">' + (dueC.length ? 'Review ' + plural(dueC.length, 'due card') : 'No cards due') + '</a>' +
+        '<a class="btn' + (weakC.length ? ' primary' : '') + '" href="#/flashcards?mode=weak' + lvQ + '">' + (weakC.length ? 'Drill ' + plural(weakC.length, 'weak card') : 'No weak cards') + '</a>' +
+        '<a class="btn" href="#/flashcards?mode=missed' + lvQ + '">Every card you ever missed</a></div></section>' : '') +
+      (show('bank') && QBk ? '<section class="section"><h2>From the question bank</h2>' + (bankQ.length
+        ? '<p class="sub">' + plural(bankQ.length, 'question') + ' missed in quizzes and mocks' + (f.why ? ' with this mistake' : '') + '. They open as a quiz, one level at a time.</p><div class="btn-row">' + bankLevels.map(l => '<a class="btn primary" href="#/qbank?level=' + l + '&status=missed">Retry ' + plural(bankQ.filter(q => q.level === l).length, 'Level ' + ROMAN[l] + ' miss', 'Level ' + ROMAN[l] + ' misses') + '</a>').join('') + (flagged ? '' : '') + '</div>'
+        : '<p class="empty-note">No question bank misses ' + (anyFilter ? 'for these filters' : 'waiting') + '. <a href="#/qbank">Build a quiz</a> or sit a mock.</p>') +
+        (flagged ? '<p class="small" style="margin-top:8px">You have ' + plural(flagged, 'flagged item') + '. In the question bank, choose a level, then “Flagged” under Questions.</p>' : '') + '</section>' : '') +
+      (show('topic') ? '<section class="section"><h2>Retry topic questions here</h2>' + (topicQ.length
+        ? '<p class="sub">Answer each one again. Two right answers in a row clears it.</p>' +
+          '<div class="pf-chipset" style="margin-bottom:12px" aria-label="How many at once">' + chip('All ' + topicQ.length, { n: '' }, !f.n) + (topicQ.length > 5 ? chip('5 at a time', { n: '5' }, f.n === 5) : '') + (topicQ.length > 10 ? chip('10 at a time', { n: '10' }, f.n === 10) : '') + '</div>' +
+          shownQ.map(q => { const t = topic(q.topic), V = q.set && CONTENT[t.id] && CONTENT[t.id].vignette; return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + '</p>' +
+            (V ? '<details class="vignette" style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show the case this question uses</summary><div style="margin-top:10px">' + V + '</div></details>' : '') + renderQ(q); }).join('')
+        : '<p class="empty-note">Nothing to retry ' + (anyFilter ? 'for these filters. <a href="#/review">Clear them</a> to see everything.' : 'yet. Every topic page ends in exam-style questions; a miss there lands here.') + '</p>') + '</section>' : '') +
+    '</div>';
+  }
+  function wireReview(root) {
+    const sel = $('#rvSubject', root);
+    if (sel) sel.addEventListener('change', () => { const u = new URL('http://x/' + location.hash.slice(1)); const p = u.searchParams; if (sel.value) p.set('subject', sel.value); else p.delete('subject'); const qs = p.toString(); location.hash = '#/review' + (qs ? '?' + qs : ''); });
+    wirePractice(root);
   }
   function refreshReviewBadge() {
     const n = QUESTIONS.filter(q => window.Store.isWeak(window.Store.get('qs', q.id))).length + CARDS.filter(c => window.Store.isWeak(window.Store.get('cards', c.id))).length + (window.QBank ? window.QBank.weakCount() : 0);
@@ -536,6 +627,7 @@
     const ext = a && window.Routes && window.Routes[a];
     if (ext) { const r = ext(parts, params) || {}; html = r.html; nav = r.nav || ''; if (r.after) after = () => r.after(main); }
     else if (!a) { html = viewHome(); nav = 'home'; after = () => wireHome(main); }
+    else if (a === 'levels') { html = viewLevels(); nav = 'levels'; }
     else if (a === 'level') { html = viewLevel(+b, c); nav = 'levels'; }
     else if (a === 'subjects') { html = viewSubjects(); nav = 'subjects'; }
     else if (a === 'subject') { html = viewSubject(b); nav = 'subjects'; }
@@ -549,7 +641,7 @@
       };
     }
     else if (a === 'flashcards') { html = viewFlashcards(params); nav = 'flashcards'; after = () => wireFlashcards(main); }
-    else if (a === 'review') { html = viewReview(); nav = 'review'; after = () => wirePractice(main); }
+    else if (a === 'review') { html = viewReview(params); nav = 'review'; after = () => wireReview(main); }
     else if (a === 'search') { html = viewSearch(params.q); nav = 'search'; }
     else if (a === 'about') { html = viewAbout(); nav = 'about'; }
     else if (a === 'disclaimer') { html = viewDisclaimer(); nav = 'disclaimer'; }

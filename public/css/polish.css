@@ -257,3 +257,25 @@ a:not([class]) { text-underline-offset: 3px; }
   .fields .seg { display: flex; width: 100%; }
   .fields .seg button { flex: 1 1 auto; }
 }
+
+/* Levels chooser and the review page */
+.levels-choose { display: grid; gap: 14px; }
+@media (min-width: 900px) { .levels-choose { grid-template-columns: repeat(3, 1fr); } }
+.level-choice h2 { margin: 0 0 4px; font-size: 24px; }
+.level-choice h2 a { text-decoration: none; color: var(--navy); }
+.level-choice .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.level-choice .chips .chip { text-decoration: none; }
+.rv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+@media (min-width: 900px) { .rv-tiles { grid-template-columns: repeat(4, 1fr); } }
+.rv-tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.rv-tile b { font: 600 26px var(--serif); color: var(--navy); }
+.rv-tile span { font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.rv-tile small { font-size: 12px; color: var(--muted, #667); }
+.rv-filters { display: grid; gap: 10px; }
+.rv-row { display: grid; gap: 6px; }
+@media (min-width: 700px) { .rv-row { grid-template-columns: 90px 1fr; align-items: center; } }
+.rv-lbl { font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.rv-filters .pf-chipset .chip { text-decoration: none; }
+.rv-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rv-topics li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; }
+.rv-topics li > div:first-child { min-width: 0; flex: 1 1 220px; }

@@ -202,11 +202,14 @@
   };
 
   /* ---------- the QBank home ---------- */
-  const F = { level: 1, subjects: [], topic: '', diff: '', status: 'all', count: 20, mode: 'tutor', timed: false, kind: 'both' };
+  const FRESH = { level: null, subjects: [], topic: '', diff: '', status: 'all', count: 20, mode: 'tutor', timed: false, kind: 'both' };
+  const F = Object.assign({}, FRESH);
   function viewHome(params) {
     const m = load(), P = QB();
-    Object.assign(F, m.prefs.filters || {});
-    if (params.level) F.level = +params.level;
+    /* Every visit starts neutral: no level, subject or filter is picked for the visitor.
+       A link can still choose (for example "Drill it" from a topic page), and choices made on this page hold while it is open. */
+    Object.assign(F, FRESH, { subjects: [] });
+    if (params.level && [1, 2, 3].includes(+params.level)) F.level = +params.level;
     if (params.status) F.status = params.status;
     if (params.topic && topic(params.topic)) { F.topic = params.topic; F.level = topic(params.topic).level; F.subjects = [topic(params.topic).subject]; }
     document.title = 'Question bank · Casework';
@@ -221,7 +224,8 @@
         '<div class="qb-stats">' + [1, 2, 3].map(l => '<div><b>' + lvCount(l).toLocaleString('en-US') + '</b><span>Level ' + ROMAN[l] + (l > 1 ? ' · ' + setCount(l) + ' cases' : ' questions') + '</span></div>').join('') + '</div>' +
       '</header>' +
       (unfinished.length ? '<section class="qb-resume panel blue"><p class="eyebrow">Carry on</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
-      '<div class="qb-levels" role="tablist" aria-label="Level">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '</button>').join('') + '</div>' +
+      '<p class="qb-pick" id="qbPickH">' + (F.level ? 'Level' : 'Start by choosing a level') + '</p>' +
+      '<div class="qb-levels" role="tablist" aria-labelledby="qbPickH">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '</button>').join('') + '</div>' +
       '<div class="qb-grid">' +
         '<section class="panel qb-build" aria-labelledby="qbBuildH"><h2 id="qbBuildH">Build a quiz</h2><div id="qbBuilder"></div></section>' +
         '<section class="panel qb-mocks" aria-labelledby="qbMockH"><h2 id="qbMockH">Mock exams</h2><div id="qbMocks"></div></section>' +
@@ -235,6 +239,7 @@
     const savePrefs = () => { load().prefs.filters = Object.assign({}, F); save(); };
     function builder() {
       const lv = F.level, P = QB();
+      if (!lv) { $('#qbBuilder', root).innerHTML = '<p class="empty-note">Choose Level I, II or III above. You then pick subjects, a topic, difficulty, how many questions and whether it’s timed.</p>'; return; }
       const subs = (window.SUBJECTS || []).filter(s => P.questions.some(q => q.level === lv && q.subject === s.id));
       F.subjects = F.subjects.filter(s => subs.some(x => x.id === s));
       const topics = (window.TOPICS || []).filter(t => t.level === lv && (!F.subjects.length || F.subjects.includes(t.subject)) && P.questions.some(q => q.topic === t.id));
@@ -268,6 +273,7 @@
     function mocks() {
       const lv = F.level, P = QB();
       let h = '';
+      if (!lv) { $('#qbMocks', root).innerHTML = '<p class="empty-note">Each level’s exam has its own shape: 180 short questions at Level I, item sets at Level II, item sets and essays at Level III. Choose a level to see its timed mocks.</p>'; return; }
       if (lv === 1) {
         const ethics = P.questions.filter(q => q.level === 1 && q.subject === 'ethics').length;
         h = '<p class="small muted">Like the exam: 180 multiple-choice questions with three options, in two sessions of 90 questions and 2 h 15 min, weighted by the 2027 topic outline.</p>' +
@@ -290,6 +296,7 @@
     }
     const mockBtn = (lv, which, name, sub) => '<button class="qb-mock" data-lv="' + lv + '" data-mock="' + which + '"><span class="n">' + esc(name) + '</span><span class="s">' + esc(sub) + '</span><span class="go" aria-hidden="true">→</span></button>';
     function perfView() {
+      if (!F.level) { const tot = [1, 2, 3].map(l => ({ l, p: perf(l) })).filter(x => x.p.att); $('#qbPerf', root).innerHTML = tot.length ? '<div class="qb-perf-top">' + tot.map(x => '<div><b>' + pct(x.p.right, x.p.att) + '%</b><span>Level ' + ROMAN[x.l] + ' · ' + x.p.att.toLocaleString('en-US') + ' answers</span></div>').join('') + '</div><p class="small muted">Choose a level for accuracy by subject and your weakest topics.</p>' : '<p class="empty-note">No answers yet. Your accuracy by subject and your weakest topics show up here after your first quiz.</p>'; return; }
       const p = perf(F.level);
       if (!p.att) { $('#qbPerf', root).innerHTML = '<p class="empty-note">No answers at Level ' + ROMAN[F.level] + ' yet. Your accuracy by subject and your weakest topics show up here after your first quiz.</p>'; return; }
       const subs = Object.keys(p.by).sort((a, b) => p.by[a].r / p.by[a].a - p.by[b].r / p.by[b].a);
@@ -300,7 +307,7 @@
     }
     $$('.qb-lv', root).forEach(b => b.addEventListener('click', () => {
       F.level = +b.dataset.lv; F.subjects = []; F.topic = ''; F.kind = 'both'; savePrefs();
-      $$('.qb-lv', root).forEach(x => x.setAttribute('aria-selected', x === b)); builder(); mocks(); perfView();
+      $$('.qb-lv', root).forEach(x => x.setAttribute('aria-selected', x === b)); const h = $('#qbPickH', root); if (h) h.textContent = 'Level'; builder(); mocks(); perfView();
     }));
     builder(); mocks(); perfView();
   }
