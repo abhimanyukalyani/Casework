@@ -183,5 +183,88 @@ window.QUESTIONS = [
     { text: 'About 2.50 percentage points', tag: 'formula', why: 'Each point of widening costs 4 points of price, so divide the spread by the spread duration.' },
     { text: 'About 10.0 percentage points', tag: 'sign', why: 'This multiplies by the spread duration instead of dividing.' }
   ],
-  explain: 'Breakeven widening = spread ÷ spread duration = 2.50% ÷ 4 = 0.625 percentage points.' }
+  explain: 'Breakeven widening = spread ÷ spread duration = 2.50% ÷ 4 = 0.625 percentage points.' },
+/* Forward pricing and no-arbitrage (Level I) */
+{ id: 'q-fw-1', topic: 'l1-forward-pricing',
+  stem: 'A share trades at 80 and pays no dividends. The risk-free rate is 5% a year. The no-arbitrage price of a one-year forward is closest to:',
+  options: [
+    { text: '84.00', correct: true },
+    { text: '76.19', tag: 'sign', why: 'This discounts the spot price. A forward carries the spot price forward to delivery: 80 × 1.05.' },
+    { text: '80.00', tag: 'formula', why: 'The forward price is not today’s price. Buying the share now and holding it costs a year of interest.' }
+  ],
+  explain: 'F = S × (1 + r)^T = 80 × 1.05 = 84.00. Anyone can buy the share with borrowed money and deliver it in a year, so the forward cannot sit above or below that cost.' },
+{ id: 'q-fw-2', topic: 'l1-forward-pricing',
+  stem: 'The no-arbitrage price of a one-year forward is 105, but a dealer quotes 108. To lock in a profit, a trader should:',
+  options: [
+    { text: 'Borrow to buy the share now and sell the forward at 108', correct: true },
+    { text: 'Short the share now and buy the forward at 108', tag: 'sign', why: 'That trade earns money only when the forward is too cheap. Here it is too dear, so you sell it.' },
+    { text: 'Do nothing: 108 is the market’s forecast of the share price', tag: 'misread', why: 'A forward price is set by the cost of carry, not by a forecast. A gap from 105 is free money.' }
+  ],
+  explain: 'Sell what is too dear, buy what is cheap. Buying the share and carrying it to delivery costs 105, and the forward sale delivers it for 108: a riskless 3 per share.' },
+{ id: 'q-fw-3', topic: 'l1-forward-pricing',
+  stem: 'A share trades at 50. The present value of a dividend it pays before delivery is 2. The risk-free rate is 4% a year. The one-year forward price is closest to:',
+  options: [
+    { text: '49.92', correct: true },
+    { text: '54.08', tag: 'sign', why: 'This adds the dividend. A dividend goes to whoever holds the share, so it lowers the forward price.' },
+    { text: '52.00', tag: 'input', why: 'This leaves out the dividend the holder of the share receives.' }
+  ],
+  explain: 'F = (S − PV of income) × (1 + r)^T = (50 − 2) × 1.04 = 49.92.' },
+/* Valuing forwards, futures and swaps mid-life (Level II) */
+{ id: 'q-vs-1', topic: 'l2-valuing-forwards-swaps', set: 'pune',
+  stem: 'The value of Pune Logistics’ forward contract today, per share, is closest to:',
+  options: [
+    { text: '+1.53', correct: true },
+    { text: '−1.00', tag: 'formula', why: 'This compares the share price with 105 directly. The 105 is paid in six months, so discount it first.' },
+    { text: '+4.00', tag: 'input', why: 'This discounts 105 for a full year. Only six months are left.' }
+  ],
+  explain: 'Value to the long = S now − F₀ ÷ (1 + r)^(time left) = 104 − 105 ÷ 1.05^0.5 = 104 − 102.47 = +1.53.' },
+{ id: 'q-vs-2', topic: 'l2-valuing-forwards-swaps', set: 'pune',
+  stem: 'The fixed rate on a new 3-year annual swap today is closest to:',
+  options: [
+    { text: '4.47%', correct: true },
+    { text: '4.50%', tag: 'input', why: 'That is the 3-year spot rate. The swap rate comes from all three discount factors.' },
+    { text: '4.00%', tag: 'formula', why: 'This averages the spot rates. Use (1 − DF₃) ÷ (DF₁ + DF₂ + DF₃).' }
+  ],
+  explain: 'Discount factors 0.966184, 0.924556 and 0.876297 sum to 2.767036. Swap rate = (1 − 0.876297) ÷ 2.767036 = 4.4706%.' },
+{ id: 'q-vs-3', topic: 'l2-valuing-forwards-swaps', set: 'pune',
+  stem: 'The value of the swap to Pune Logistics, which pays fixed, is closest to:',
+  options: [
+    { text: '+406,900', correct: true },
+    { text: '−406,900', tag: 'sign', why: 'Rates have risen above the 3% Pune pays, so the swap is an asset for Pune, not a liability.' },
+    { text: '+441,200', tag: 'formula', why: 'This multiplies the rate gap by 3 years without discounting each payment.' }
+  ],
+  explain: 'Value to the fixed payer = (4.4706% − 3%) × 2.767036 × 10 million = 406,923. Pune pays 3% when a new swap would cost 4.47%.' },
+/* Option valuation and hedging (Level II) */
+{ id: 'q-ov-1', topic: 'l2-option-valuation', set: 'kaveri',
+  stem: 'To make the short call position delta-neutral, the desk should:',
+  options: [
+    { text: 'Buy 600 shares', correct: true },
+    { text: 'Sell 600 shares', tag: 'sign', why: 'Short calls lose when the share rises, so the hedge has to gain when it rises: buy shares.' },
+    { text: 'Buy 400 shares', tag: 'formula', why: 'This uses 1 − delta. The hedge is delta × the number of calls.' }
+  ],
+  explain: '1,000 calls × 0.60 = 600 shares bought. A one-point rise then costs about 600 on the calls and earns 600 on the shares.' },
+{ id: 'q-ov-2', topic: 'l2-option-valuation', set: 'kaveri',
+  stem: 'The next day the share has risen and the call delta is 0.70. To stay delta-neutral, the desk should:',
+  options: [
+    { text: 'Buy 100 more shares', correct: true },
+    { text: 'Sell 100 shares', tag: 'sign', why: 'A higher delta means the short calls lose faster as the share rises, so the hedge needs more shares, not fewer.' },
+    { text: 'Buy 700 more shares', tag: 'formula', why: '700 is the new total. The desk already holds 600, so it buys only the difference.' }
+  ],
+  explain: 'New hedge 1,000 × 0.70 = 700 shares. The desk holds 600, so it buys 100. Short-call hedgers buy after rises and sell after falls.' },
+{ id: 'q-ov-3', topic: 'l2-option-valuation', set: 'kaveri',
+  stem: 'The delta of a put with the same strike and expiry as the desk’s calls is closest to:',
+  options: [
+    { text: '−0.40', correct: true },
+    { text: '+0.40', tag: 'sign', why: 'A put gains when the share falls, so its delta is negative.' },
+    { text: '−0.60', tag: 'formula', why: 'Put delta is call delta − 1, not minus the call delta.' }
+  ],
+  explain: 'Put delta = call delta − 1 = 0.60 − 1 = −0.40. It follows from put-call parity: a put is a call, minus a share, plus a bond.' },
+{ id: 'q-ov-4', topic: 'l2-option-valuation', set: 'kaveri',
+  stem: 'Once the position is delta-neutral, it is most likely to lose money if the share:',
+  options: [
+    { text: 'Makes a large move in either direction', correct: true },
+    { text: 'Rises sharply, but not if it falls sharply', tag: 'misread', why: 'The hedge removes the direction. What remains is short gamma, which hurts on big moves both ways.' },
+    { text: 'Stays close to 100', tag: 'sign', why: 'A quiet share is the desk’s best case: the calls lose time value, which the seller keeps.' }
+  ],
+  explain: 'Short calls are short gamma: delta changes as the share moves, so a hedge set before a big move falls behind. A quiet week earns the time decay instead.' }
 ];

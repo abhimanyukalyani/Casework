@@ -64,6 +64,31 @@ check('flattening: bullet minus barbell +0.39%', (await p.locator('#ycRes').inne
 // credit: same-for-all +40bp gives positive excess return and a breakeven note
 await p.goto('http://127.0.0.1:8787/#/topic/l3-credit-strategies'); await p.waitForTimeout(200);
 check('credit excess return shown', /Excess return\s*[+−]\d/.test(await p.locator('#crRes').innerText()));
+// forward game: round 1 is quoted too high, so carry; round 3 is fair
+await p.goto('http://127.0.0.1:8787/#/topic/l1-forward-pricing'); await p.waitForTimeout(200);
+await p.click('[data-pick="carry"]'); await p.waitForTimeout(100);
+check('forward round 1: carry trade is right, profit 3.00', (await p.locator('#fgBody').innerText()).includes('Right') && (await p.locator('#fgBody').innerText()).includes('3.00'));
+await p.click('#fgNext'); await p.click('[data-pick="carry"]'); await p.waitForTimeout(100);
+check('forward round 2: carry is wrong', (await p.locator('#fgBody').innerText()).includes('Not this time'));
+// put-call parity: builder names the fiduciary call; checker finds 1.76
+await p.goto('http://127.0.0.1:8787/#/topic/l1-put-call-parity'); await p.waitForTimeout(200);
+await p.click('[data-k="call"][data-v="1"]'); await p.click('[data-k="bond"][data-v="1"]'); await p.waitForTimeout(100);
+check('builder names fiduciary call', (await p.locator('#pcName').innerText()).startsWith('Fiduciary call'));
+check('parity checker shows 1.76', (await p.locator('#ppOut').innerText()).includes('1.76'));
+// swaps mid-life: case values
+await p.goto('http://127.0.0.1:8787/#/topic/l2-valuing-forwards-swaps'); await p.waitForTimeout(200);
+check('forward value +1.53', (await p.locator('#vfRes').innerText()).includes('+1.53'));
+check('swap value +406,923', (await p.locator('#vsRes').innerText()).includes('+406,923'));
+await p.click('#vsFlat'); await p.waitForTimeout(100);
+check('flat 3% curve: swap worth nothing', (await p.locator('#vsNote').innerText()).includes('worth nothing'));
+// option hedging: four weeks at delta
+await p.goto('http://127.0.0.1:8787/#/topic/l2-option-valuation'); await p.waitForTimeout(200);
+check('BSM call 6.89', (await p.locator('#oeRes').innerText()).includes('6.89'));
+await p.click('#hgGo'); check('empty share entry refused', (await p.locator('#hgMsg').innerText()).includes('whole number'));
+for (let w = 0; w < 4; w++) { await p.click('#hgDelta'); await p.click('#hgGo'); await p.waitForTimeout(80); }
+const end = await p.locator('#hgEnd').innerText();
+check('hedged total −3,017.28', end.includes('−3,017.28'));
+check('unhedged total +4,010.72', end.includes('+4,010.72'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
