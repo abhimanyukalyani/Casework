@@ -25,6 +25,20 @@ a vignette). Every wrong option in practice names the mistake it most likely com
 questions and cards go to the review list.
 - Progress (missed cards and questions) is saved in the browser with localStorage. No sign-in yet.
 
+## Study platform (`public/js/platform/`)
+- **Today** (`#/today`): cards due, streak, accuracy, this week's plan, topics to fix next, where you left off.
+- **Progress** (`#/progress`): every level and subject (tried, accuracy, weak items, with each topic's status inside),
+  weakest topics, mistake types, a 12-week activity map, flashcard boxes, and download/load of progress to move devices.
+- **Spaced repetition** (`srs.js`): Leitner boxes worked out from each card's Knew it / Missed it history in the Store.
+  Intervals 1, 3, 7, 14, 30, 60 days; a miss comes back in the same session; intervals shrink so every card returns before the exam date.
+  Flashcards get a "Due today" mode with a daily new-card allowance.
+- **Study plan** (`#/plan`, `planner.js`): level, pathway, exam date and weekly hours give a week-by-week schedule. Areas are weighted by the
+  midpoints of CFA Institute's 2027 topic weight ranges and raised for topics you miss; the last weeks are kept for revision; exports an .ics calendar file.
+- **Search** (`#/search`, `search.js`): ranked search across topics, flashcards and practice questions, with exam shorthand (FCFF, WACC, OAS...),
+  "level 2" style filters, and live suggestions under the header search box ("/" focuses it).
+- Its own data lives under the `casework-platform-v1` localStorage key; the Store's key is unchanged.
+- `node tests/platform.test.mjs` checks the logic; `node tests/platform-flow.mjs` clicks through it in a browser.
+
 ## Commands
 - `node tests/fi.test.mjs` checks the maths.
 - `python3 -m http.server 8787 --directory public` serves the site locally.
