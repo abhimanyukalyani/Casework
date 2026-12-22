@@ -65,8 +65,9 @@
     const b = R.book || R.reading || null;
     if (!vids.length && !b) { el.hidden = true; return; }
     el.innerHTML = '<section class="rd-res" aria-labelledby="res-' + id + '"><h3 id="res-' + id + '">Watch and read</h3>' +
-      (vids.length ? '<ul class="rd-vids">' + vids.map(v => '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title || 'Video') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (v.channel ? '<span class="small muted"> · ' + esc(v.channel) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
+      (vids.length ? '<ul class="rd-vids">' + vids.map(v => '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title || 'Video') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (v.channel || v.length ? '<span class="small muted"> · ' + esc([v.channel, v.length].filter(Boolean).join(' · ')) + '</span>' : '') + (v.why ? '<span class="small rd-why">' + esc(v.why) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
       (b ? '<p class="rd-book"><span class="rd-lab">Book reading</span>' + (b.url && safe(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>' : esc(b.title || '')) + (b.author ? ', ' + esc(b.author) : '') + (b.part ? ' · ' + esc(b.part) : '') + (b.note ? '<span class="small muted" style="display:block">' + esc(b.note) + '</span>' : '') + '</p>' : '') +
+      '<p class="small muted rd-ext">Videos open on YouTube and books on the publisher’s site, in a new tab. Neither is made by this site or by CFA Institute.</p>' +
       '</section>';
   }
 
