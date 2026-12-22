@@ -133,7 +133,7 @@ window.TOPICS = [
   struggle: 'Many moving parts, and IFRS and US GAAP split the cost differently.',
   method: 'Pension fund tracker that rolls the obligation and plan assets forward year by year.',
   example: 'Opening obligation 1,000, service cost 40, interest 50, benefits paid 60, actuarial loss 20: closing obligation 1,050.',
-  path: ['builder', 'practice'] },
+  path: ['builder', 'practice'], built: true },
 { id: 'l2-fx-translation', level: 2, subject: 'fsa', title: 'Multinational operations: currency translation',
   struggle: 'Choosing current rate vs temporal method and where gains and losses land.',
   method: 'Subsidiary statements with a method switch and an exchange-rate slider.',

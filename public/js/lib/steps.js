@@ -9,7 +9,7 @@
     const misses = steps.map(() => 0);
     el.innerHTML = (intro || '') + '<div class="tool"><div class="tool-body"><ol class="scase" style="list-style:none;margin:0;padding:0;display:grid;gap:14px"></ol><div class="scase-end"></div></div></div>';
     const list = el.querySelector('.scase'), end = el.querySelector('.scase-end');
-    const fmt = (v, dp) => v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    const fmt = (v, dp) => v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }).replace('-', '−');
     function draw() {
       list.innerHTML = steps.map((s, i) => {
         if (i > at) return '';

@@ -141,5 +141,18 @@ near('temporal: net income, euro weaker', fxw.tmp.ni, 148.80, 1e-9);
 near('current rate: CTA, euro stronger', fxs.cur.cta, 30.90, 1e-9);
 near('temporal: loss, euro stronger', fxs.tmp.gain, -20.40, 1e-9);
 near('no rate change: no CTA', fx0.cur.cta, 0, 1e-9);
+
+require('../public/js/tools/pensions.js');
+const PEN = globalThis.window.PEN, pr = PEN.roll(PEN.P);
+near('Godavari interest cost', pr.int, 50, 1e-9);
+near('Godavari closing obligation (plan example)', pr.dbo1, 1050, 1e-9);
+near('Godavari closing plan assets', pr.pa1, 948, 1e-9);
+near('Godavari funded status', pr.fs1, -102, 1e-9);
+near('IFRS P&L cost', pr.ifrsPL, 45, 1e-9);
+near('IFRS OCI', pr.ifrsOCI, 2, 1e-9);
+near('US GAAP P&L cost', pr.usPL, 18, 1e-9);
+near('US GAAP OCI', pr.usOCI, 29, 1e-9);
+near('total cost = contributions − change in funded status', pr.total, 45 - (pr.fs1 - pr.fs0), 1e-9);
+near('US GAAP P&L at 9% expected', PEN.roll(PEN.P, 0.09).usPL, 9, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

@@ -122,6 +122,15 @@ check('current rate CTA −30.90', (await p.locator('#fxRes').innerText()).inclu
 await p.click('[data-m="tmp"]'); await p.waitForTimeout(60);
 check('temporal gain +20.40, net income 148.80', (await p.locator('#fxRes').innerText()).includes('+20.40') && (await p.locator('#fxRes').innerText()).includes('148.80'));
 check('note gives the other method', (await p.locator('#fxNote').innerText()).includes('−30.90 in other comprehensive income'));
+// pensions: steps through, then the expected-return slider moves only US GAAP
+await p.goto('http://127.0.0.1:8787/#/topic/l2-pensions'); await p.waitForTimeout(200);
+await p.fill('#sc0', '50'); await p.click('[data-check="0"]');
+await p.fill('#sc1', '1010'); await p.click('[data-check="1"]');
+check('pension: actuarial-loss sign slip explained', (await p.locator('#sc1Fb').innerText()).includes('raises the obligation'));
+for (const [i, v] of [[1, '1,050'], [2, '948'], [3, '-102'], [4, '45'], [5, '18']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(50); }
+check('pension totals 47 both ways', (await p.locator('#peTab').innerText()).includes('47\t47'));
+await p.locator('#peEr').fill('9'); await p.waitForTimeout(60);
+check('9% expected return: US GAAP expense 9', (await p.locator('#peNote').innerText()).includes('expense is 9 instead of 18'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

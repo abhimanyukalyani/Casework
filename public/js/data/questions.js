@@ -390,5 +390,38 @@ window.QUESTIONS = [
     { text: '124.20', tag: 'input', why: 'Income and expenses use the average rate, 1.14, not the closing rate.' },
     { text: '148.80', tag: 'misread', why: 'That is net income under the temporal method, which includes the remeasurement gain.' }
   ],
-  explain: '115 × 1.14 = 131.10. Under the current rate method the currency effect stays out of net income.' }
+  explain: '115 × 1.14 = 131.10. Under the current rate method the currency effect stays out of net income.' },
+/* Defined benefit pensions (Level II) */
+{ id: 'q-pe-1', topic: 'l2-pensions', set: 'godavari',
+  stem: 'Godavari’s defined benefit obligation at the end of the year is closest to:',
+  options: [
+    { text: '1,050', correct: true },
+    { text: '1,010', tag: 'sign', why: 'An actuarial loss raises the obligation, so add the 20.' },
+    { text: '1,110', tag: 'formula', why: 'Benefits paid settle part of the obligation, so take off the 60.' }
+  ],
+  explain: '1,000 + service cost 40 + interest cost 5% × 1,000 = 50 − benefits paid 60 + actuarial loss 20 = 1,050.' },
+{ id: 'q-pe-2', topic: 'l2-pensions', set: 'godavari',
+  stem: 'Under IFRS, the pension cost Godavari reports in profit or loss is closest to:',
+  options: [
+    { text: '45', correct: true },
+    { text: '18', tag: 'misread', why: 'That is the US GAAP figure, built on an expected return on assets.' },
+    { text: '40', tag: 'formula', why: 'IFRS adds net interest on the opening deficit: 5% × (1,000 − 900) = 5.' }
+  ],
+  explain: 'Service cost 40 + net interest 5. The remeasurements (actuarial loss 20, less the 18 by which the actual return beat 5% × 900) go to OCI: a net 2.' },
+{ id: 'q-pe-3', topic: 'l2-pensions', set: 'godavari',
+  stem: 'Under US GAAP, the pension cost in net income is closest to:',
+  options: [
+    { text: '18', correct: true },
+    { text: '27', tag: 'input', why: 'US GAAP uses the expected return, 8% × 900 = 72, not the actual 63.' },
+    { text: '45', tag: 'misread', why: 'That is the IFRS figure.' }
+  ],
+  explain: '40 + 50 − 72 = 18. The 9 by which the actual return fell short of the expected, and the actuarial loss of 20, go to OCI: 29. The total, 47, is the same as under IFRS.' },
+{ id: 'q-pe-4', topic: 'l2-pensions', set: 'godavari',
+  stem: 'If Godavari had assumed a US GAAP expected return of 9% instead of 8%, the most likely effect is that:',
+  options: [
+    { text: 'Reported pension expense falls by 9, and total pension cost is unchanged', correct: true },
+    { text: 'Reported pension expense and total pension cost both fall by 9', tag: 'formula', why: 'The assumption only moves cost between net income and OCI. The plan itself has not changed.' },
+    { text: 'Nothing changes, since only the actual return matters', tag: 'misread', why: 'That is true of IFRS, which has no expected return. US GAAP net income uses the expected return.' }
+  ],
+  explain: 'Expected return rises by 1% × 900 = 9, so net income expense drops from 18 to 9 and OCI absorbs the 9. Analysts watch this assumption for flattering earnings.' }
 ];
