@@ -423,5 +423,38 @@ window.QUESTIONS = [
     { text: 'Reported pension expense and total pension cost both fall by 9', tag: 'formula', why: 'The assumption only moves cost between net income and OCI. The plan itself has not changed.' },
     { text: 'Nothing changes, since only the actual return matters', tag: 'misread', why: 'That is true of IFRS, which has no expected return. US GAAP net income uses the expected return.' }
   ],
-  explain: 'Expected return rises by 1% × 900 = 9, so net income expense drops from 18 to 9 and OCI absorbs the 9. Analysts watch this assumption for flattering earnings.' }
+  explain: 'Expected return rises by 1% × 900 = 9, so net income expense drops from 18 to 9 and OCI absorbs the 9. Analysts watch this assumption for flattering earnings.' },
+/* Intercorporate investments (Level II) */
+{ id: 'q-ic-1', topic: 'l2-intercorporate', set: 'tapti',
+  stem: 'Under option A, Narmada’s equity income from Tapti this year is closest to:',
+  options: [
+    { text: '39', correct: true },
+    { text: '45', tag: 'formula', why: 'Narmada paid for its share of the plant’s fair value uplift, so it also takes 30% of the extra depreciation: 30% × 200 ÷ 10 = 6.' },
+    { text: '15', tag: 'misread', why: 'That is the dividend Narmada receives. Under the equity method dividends are not income.' }
+  ],
+  explain: '30% × 150 = 45, less 6 of extra depreciation = 39.' },
+{ id: 'q-ic-2', topic: 'l2-intercorporate', set: 'tapti',
+  stem: 'Under option A, the investment in Tapti at the end of the year is carried at closest to:',
+  options: [
+    { text: '354', correct: true },
+    { text: '369', tag: 'sign', why: 'Dividends received reduce the investment: they hand back part of it.' },
+    { text: '360', tag: 'formula', why: 'This uses 45 of income. Take off the 6 of extra depreciation first.' }
+  ],
+  explain: '330 + equity income 39 − dividends received 30% × 50 = 15 gives 354.' },
+{ id: 'q-ic-3', topic: 'l2-intercorporate', set: 'tapti',
+  stem: 'Under option B with the full goodwill method, goodwill is closest to:',
+  options: [
+    { text: '125', correct: true },
+    { text: '100', tag: 'misread', why: 'That is partial goodwill, which covers only Narmada’s 80%.' },
+    { text: '25', tag: 'formula', why: 'That is only the goodwill in the non-controlling interest. Full goodwill covers the whole company.' }
+  ],
+  explain: 'Full goodwill = 900 + NCI fair value 225 − fair value of net assets 1,000 = 125. Partial goodwill would be 900 − 800 = 100.' },
+{ id: 'q-ic-4', topic: 'l2-intercorporate', set: 'tapti',
+  stem: 'Under option B, the share of this year’s consolidated profit from Tapti that goes to the non-controlling interest is closest to:',
+  options: [
+    { text: '26', correct: true },
+    { text: '30', tag: 'formula', why: 'Consolidated profit from Tapti is after the extra depreciation of 20 on the fair value uplift: 130, not 150.' },
+    { text: '104', tag: 'misread', why: 'That is the 80% that belongs to Narmada’s shareholders.' }
+  ],
+  explain: '(150 − 200 ÷ 10) × 20% = 130 × 20% = 26. Narmada’s shareholders get the other 104.' }
 ];

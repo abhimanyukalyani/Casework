@@ -154,5 +154,18 @@ near('US GAAP P&L cost', pr.usPL, 18, 1e-9);
 near('US GAAP OCI', pr.usOCI, 29, 1e-9);
 near('total cost = contributions − change in funded status', pr.total, 45 - (pr.fs1 - pr.fs0), 1e-9);
 near('US GAAP P&L at 9% expected', PEN.roll(PEN.P, 0.09).usPL, 9, 1e-9);
+
+require('../public/js/tools/intercorporate.js');
+const ICI = globalThis.window.ICI, ic30 = ICI.calc(30), ic80 = ICI.calc(80), ic15 = ICI.calc(15);
+near('15%: dividend income', ic15.divInc, 7.5, 1e-9);
+near('30%: goodwill in the investment', ic30.gw, 30, 1e-9);
+near('30%: extra depreciation', ic30.extraDep, 6, 1e-9);
+near('30%: equity income', ic30.inc, 39, 1e-9);
+near('30%: closing investment', ic30.end, 354, 1e-9);
+near('80%: partial goodwill (plan example)', ic80.gwPartial, 100, 1e-9);
+near('80%: full goodwill', ic80.gwFull, 125, 1e-9);
+near('80%: consolidated profit from Tapti', ic80.niAdj, 130, 1e-9);
+near('80%: NCI share', ic80.nciNI, 26, 1e-9);
+near('80%: parent share', ic80.parentNI, 104, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

@@ -131,6 +131,14 @@ for (const [i, v] of [[1, '1,050'], [2, '948'], [3, '-102'], [4, '45'], [5, '18'
 check('pension totals 47 both ways', (await p.locator('#peTab').innerText()).includes('47\t47'));
 await p.locator('#peEr').fill('9'); await p.waitForTimeout(60);
 check('9% expected return: US GAAP expense 9', (await p.locator('#peNote').innerText()).includes('expense is 9 instead of 18'));
+// intercorporate: a wrong method guess is explained, then numbers appear
+await p.goto('http://127.0.0.1:8787/#/topic/l2-intercorporate'); await p.waitForTimeout(200);
+await p.click('[data-k="30"]'); await p.click('[data-g="con"]'); await p.waitForTimeout(50);
+check('30%: consolidation guess corrected', (await p.locator('#icBody').innerText()).includes('significant influence but not control'));
+await p.click('[data-g="eq"]'); await p.waitForTimeout(50);
+check('30%: equity income 39, investment 354', (await p.locator('#icBody').innerText()).includes('39') && (await p.locator('#icBody').innerText()).includes('354'));
+await p.click('[data-k="80"]'); await p.click('[data-g="con"]'); await p.click('[data-gw="1"]'); await p.waitForTimeout(50);
+check('80% full goodwill 125', (await p.locator('#icBody').innerText()).includes('Full goodwill\t125'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

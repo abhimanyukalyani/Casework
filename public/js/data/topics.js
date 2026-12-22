@@ -128,7 +128,7 @@ window.TOPICS = [
   struggle: 'The equity method, consolidation and goodwill each change the statements differently.',
   method: 'Acquisition builder: raise the stake from 15% to 30% to 80% and watch the method and statements change.',
   example: 'Pay 900 for 80% of a firm with net assets at fair value of 1,000: partial goodwill of 100.',
-  path: ['builder', 'practice'] },
+  path: ['builder', 'practice'], built: true },
 { id: 'l2-pensions', level: 2, subject: 'fsa', title: 'Defined benefit pensions',
   struggle: 'Many moving parts, and IFRS and US GAAP split the cost differently.',
   method: 'Pension fund tracker that rolls the obligation and plan assets forward year by year.',
