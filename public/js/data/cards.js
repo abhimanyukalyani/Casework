@@ -103,6 +103,10 @@ window.CARDS = [
   back: 'Capitalising: higher profit, higher assets, higher operating cash flow (the cost goes to investing). Later years: lower profit, from depreciation.' },
 { id: 'c1-50', level: 1, subject: 'fsa', topic: 'l1-long-lived-assets', front: 'Impairment under IFRS',
   back: 'Loss = carrying amount − recoverable amount, where recoverable amount is the higher of fair value less costs to sell and value in use.' },
+{ id: 'c1-51', level: 1, subject: 'quant', topic: 'l1-time-value', front: 'Annuity due vs ordinary annuity',
+  back: 'An annuity due pays at the start of each period, so its present value is the ordinary annuity’s × (1 + r). 1,000 a year, 5 years, 8%: 3,992.71 vs 4,312.13.' },
+{ id: 'c1-52', level: 1, subject: 'quant', topic: 'l1-time-value', front: 'Effective annual rate',
+  back: '(1 + stated rate ÷ m)^m − 1, where m is compounding periods a year. 10% compounded quarterly: 10.38%.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

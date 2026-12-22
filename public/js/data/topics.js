@@ -21,7 +21,7 @@ window.TOPICS = [
   struggle: 'Mixing up timing, compounding periods and annuity due vs ordinary annuity.',
   method: 'Drag-and-drop cash flow timeline that shows each discount step.',
   example: 'Plan a home loan: move the first payment from month-end to month-start and watch the value change.',
-  path: ['story', 'builder', 'practice'] },
+  path: ['story', 'builder', 'practice'], built: true },
 { id: 'l1-hypothesis-testing', level: 1, subject: 'quant', title: 'Hypothesis testing',
   struggle: 'Type I and II errors and p-values feel abstract.',
   method: 'Simulation that draws thousands of samples so errors happen in front of you.',

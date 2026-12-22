@@ -1101,5 +1101,29 @@ window.QUESTIONS = [
     { text: 'Higher profit, because it avoided the big first-year expense', tag: 'sign', why: 'That advantage was only in year 1. Later, the capitalising firm still charges depreciation and the expensing firm charges nothing.' },
     { text: 'The same profit, because both bought the same machine', tag: 'misread', why: 'Total profit over the machine’s life is the same, but the timing differs year by year.' }
   ],
-  explain: 'Expensing front-loads the whole cost; capitalising spreads it, so after year 1 the capitalising firm’s profit is lower.' }
+  explain: 'Expensing front-loads the whole cost; capitalising spreads it, so after year 1 the capitalising firm’s profit is lower.' },
+{ id: 'q-tv-1', topic: 'l1-time-value',
+  stem: 'What is the value today of 1,000 received at the end of each year for five years, at 8% a year?',
+  options: [
+    { text: '3,992.71', correct: true },
+    { text: '4,312.13', tag: 'misread', why: 'This treats the payments as falling at the start of each year (an annuity due). They come at the end.' },
+    { text: '5,000.00', tag: 'formula', why: 'This adds the payments without discounting them. Each later payment is worth less today.' }
+  ],
+  explain: '1,000 × (1 − 1.08^−5) ÷ 0.08 = 3,992.71.' },
+{ id: 'q-tv-2', topic: 'l1-time-value',
+  stem: 'A deposit pays a stated 10% a year, compounded quarterly. Its effective annual rate is closest to:',
+  options: [
+    { text: '10.38%', correct: true },
+    { text: '10.00%', tag: 'misread', why: 'That is the stated rate. Quarterly compounding earns interest on interest within the year.' },
+    { text: '2.50%', tag: 'input', why: 'That is the rate per quarter, 10% ÷ 4. The effective annual rate compounds it four times.' }
+  ],
+  explain: '(1 + 0.10 ÷ 4)^4 − 1 = 10.38%.' },
+{ id: 'q-tv-3', topic: 'l1-time-value',
+  stem: '5,000 is invested for three years at a stated 6% a year, compounded monthly. Its value at the end is closest to:',
+  options: [
+    { text: '5,983.40', correct: true },
+    { text: '5,955.08', tag: 'formula', why: 'This compounds once a year. Monthly compounding uses 0.5% a month over 36 months.' },
+    { text: '5,900.00', tag: 'input', why: 'This is simple interest, 6% of 5,000 for three years, with no interest on interest.' }
+  ],
+  explain: '5,000 × (1 + 0.06 ÷ 12)^36 = 5,983.40.' }
 ];

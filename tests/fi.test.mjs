@@ -418,5 +418,14 @@ near('total cash equal either way', sumT(capT, 'cfo') + sumT(capT, 'cfi') - sumT
 near('Ganga impairment loss', LLA.ganga.loss, 50, 1e-12);
 near('Ganga year 3 depreciation', LLA.ganga.dep3, 250 / 3, 1e-12);
 near('practice q2 impairment', LLA.impairment(400, 330, 360), 40, 1e-12);
+require('../public/js/tools/time-value.js');
+const TVM = globalThis.window.TVM;
+near('home loan: start-of-month payment = end-of-month ÷ 1.0075', TVM.loan.emiStart, TVM.loan.emiEnd / 1.0075, 1e-9);
+near('home loan: end-of-month payment repays 50 lakh', TVM.pvAnnuity(TVM.loan.emiEnd, 0.0075, 240, false), 5000000, 1e-6);
+near('home loan: start-of-month payment repays 50 lakh', TVM.pvAnnuity(TVM.loan.emiStart, 0.0075, 240, true), 5000000, 1e-6);
+near('practice q1 ordinary annuity', Math.round(TVM.pvAnnuity(1000, 0.08, 5, false) * 100) / 100, 3992.71, 1e-9);
+near('annuity due', Math.round(TVM.pvAnnuity(1000, 0.08, 5, true) * 100) / 100, 4312.13, 1e-9);
+near('practice q2 EAR', Math.round(TVM.ear(0.10, 4) * 10000) / 100, 10.38, 1e-9);
+near('practice q3 future value', Math.round(TVM.fv(5000, 0.06, 12, 3) * 100) / 100, 5983.40, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

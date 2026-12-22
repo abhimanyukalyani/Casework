@@ -303,6 +303,11 @@ check('long-lived: expensed shows a year 1 loss of 200', (await p.locator('#llRo
 for (const [i, v] of [[0, '200'], [1, '300']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
 await p.fill('#case #sc2', '220'); await p.click('#case [data-check="2"]'); await p.waitForTimeout(50);
 check('long-lived: using sale value alone is caught', (await p.locator('#case #sc2Fb').innerText()).includes('higher of'));
+// time value: 3,992.71 ordinary, 4,312.13 due
+await p.goto('http://127.0.0.1:8787/#/topic/l1-time-value'); await p.waitForTimeout(200);
+check('time value: ordinary annuity 3,992.71', (await p.locator('#tvRes').innerText()).includes('3,992.71'));
+await p.click('[data-due="1"]'); await p.waitForTimeout(100);
+check('time value: annuity due 4,312.13', (await p.locator('#tvRes').innerText()).includes('4,312.13'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
