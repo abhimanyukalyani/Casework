@@ -210,6 +210,11 @@ check('backtest: 9.1% after all fixes', (await p.locator('#btRes').innerText()).
 await p.click('[data-s="0"][data-b="surv"]'); await p.click('[data-s="3"][data-b="snoop"]'); await p.waitForTimeout(40);
 const bts = await p.locator('#btSpot').innerText();
 check('backtest spot: right and wrong feedback', bts.includes('Right. Today') && bts.includes('Not this one'));
+// growth accounting: 3.60% default; fast-growing preset 5.25%
+await p.goto('http://127.0.0.1:8787/#/topic/l2-growth-accounting'); await p.waitForTimeout(200);
+check('growth: 3.60%', (await p.locator('#gaRes').innerText()).includes('3.60%'));
+await p.click('[data-pr="1.5,0.35,7,2"]'); await p.waitForTimeout(40);
+check('growth: Mahanadi 5.25% and long run 2.31%', (await p.locator('#gaRes').innerText()).includes('5.25%') && (await p.locator('#gaRes').innerText()).includes('2.31%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

@@ -786,5 +786,38 @@ window.QUESTIONS = [
     { text: 'Grow, because fixing biases adds data', tag: 'sign', why: 'Each of these biases flatters a backtest, so removing them lowers the return.' },
     { text: 'Stay the same, because the biases cancel out', tag: 'formula', why: 'They all push the same way: towards results that look better than an investor could have achieved.' }
   ],
-  explain: 'Survivorship, look-ahead and data snooping all inflate backtested returns. Real-world costs cut them further.' }
+  explain: 'Survivorship, look-ahead and data snooping all inflate backtested returns. Real-world costs cut them further.' },
+/* Growth accounting (Level II) */
+{ id: 'q-ga-1', topic: 'l2-growth-accounting', set: 'mahanadi',
+  stem: 'Mahanadi’s GDP growth rate is closest to:',
+  options: [
+    { text: '5.25%', correct: true },
+    { text: '10.50%', tag: 'formula', why: 'Capital and labour count only in proportion to their shares of income: 0.35 × 7% and 0.65 × 2%.' },
+    { text: '6.75%', tag: 'input', why: 'This swaps the shares. Capital’s share, 0.35, goes with capital growth.' }
+  ],
+  explain: '1.5% + 0.35 × 7% + 0.65 × 2% = 1.5% + 2.45% + 1.30% = 5.25%.' },
+{ id: 'q-ga-2', topic: 'l2-growth-accounting', set: 'mahanadi',
+  stem: 'Growth in output per worker is closest to:',
+  options: [
+    { text: '3.25%', correct: true },
+    { text: '5.25%', tag: 'misread', why: 'That is total GDP growth. Per worker, take out labour growth.' },
+    { text: '1.75%', tag: 'formula', why: 'That is the capital deepening part alone. Add productivity growth of 1.5%.' }
+  ],
+  explain: 'Productivity 1.5% + 0.35 × (7% − 2%) = 1.5% + 1.75% = 3.25%. Equivalently, 5.25% − 2%.' },
+{ id: 'q-ga-3', topic: 'l2-growth-accounting', set: 'mahanadi',
+  stem: 'In the neoclassical model, Mahanadi’s long-run growth in output per worker is closest to:',
+  options: [
+    { text: '2.31%', correct: true },
+    { text: '1.50%', tag: 'formula', why: 'Productivity growth also raises the return to capital, so capital keeps up: divide by (1 − 0.35).' },
+    { text: '4.29%', tag: 'input', why: 'This divides by capital’s share. Divide by labour’s share, 1 − 0.35 = 0.65.' }
+  ],
+  explain: 'Steady-state growth per worker = TFP growth ÷ (1 − capital’s share) = 1.5% ÷ 0.65 = 2.31%.' },
+{ id: 'q-ga-4', topic: 'l2-growth-accounting', set: 'mahanadi',
+  stem: 'Mahanadi’s growth per worker is most likely to slow over time because:',
+  options: [
+    { text: 'Each extra unit of capital per worker adds less output than the last', correct: true },
+    { text: 'Its labour force is shrinking', tag: 'misread', why: 'The case has labour growing at 2%.' },
+    { text: 'Productivity growth falls as capital grows', tag: 'formula', why: 'In the model productivity growth is set outside it. Diminishing returns to capital do the slowing.' }
+  ],
+  explain: 'Diminishing marginal returns to capital mean capital deepening adds less and less. In the long run, only productivity growth lifts output per worker.' }
 ];

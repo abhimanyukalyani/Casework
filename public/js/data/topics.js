@@ -238,7 +238,7 @@ window.TOPICS = [
   struggle: 'Splitting growth into capital, labour and productivity.',
   method: 'Growth calculator with a country case.',
   example: 'Productivity 1%, capital share 0.4, capital growth 5%, labour growth 1%: GDP growth 3.6%.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 
 /* ---------------- Level III ---------------- */
 { id: 'l3-constructed-response', level: 3, subject: 'exam-skills', title: 'Writing constructed-response answers',

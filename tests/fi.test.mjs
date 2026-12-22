@@ -264,5 +264,13 @@ near('threshold 0.5 flags 38', ML.atThreshold(0.5).tp + ML.atThreshold(0.5).fp, 
 require('../public/js/tools/backtesting.js');
 const BT = globalThis.window.BT;
 near('backtest: all four fixes leave 9.1%', BT.NAIVE - BT.FIXES.reduce((a, f) => a + f.d, 0), 9.1, 1e-9);
+
+require('../public/js/tools/growth-accounting.js');
+const GA = globalThis.window.GA, g1 = GA.split(1, 0.4, 5, 1), g2 = GA.split(1.5, 0.35, 7, 2);
+near('GDP growth (plan example)', g1.gdp, 3.6, 1e-9);
+near('per-worker growth (plan example)', g1.perWorker, 2.6, 1e-9);
+near('Mahanadi GDP growth', g2.gdp, 5.25, 1e-9);
+near('Mahanadi per-worker growth', g2.perWorker, 3.25, 1e-9);
+near('Mahanadi steady-state per worker', g2.steadyPerWorker, 2.3077, 0.0001);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
