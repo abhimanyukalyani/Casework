@@ -46,7 +46,7 @@
       q('#atRows').innerHTML = A.rows.map((r, i) => '<tr><td>' + r.n + '<br><span class="small muted">weight ' + p0(S[i].wp) + ' vs ' + p0(S[i].wb) + '; return ' + pc(S[i].rp) + ' vs ' + pc(S[i].rb) + '</span></td><td>' + sp(r.alloc) + '</td><td>' + sp(r.sel) + '</td><td>' + sp(r.inter) + '</td></tr>').join('') +
         '<tr style="font-weight:700"><td>Total</td><td>' + sp(A.alloc) + '</td><td>' + sp(A.sel) + '</td><td>' + sp(A.inter) + '</td></tr>';
       const b = A.rows[0];
-      q('#atNote').textContent = 'Banks beat the benchmark (12% against 8%), so every point overweight in Banks adds 0.04% of allocation: here ' + sp(b.alloc) + '. Selection does not depend on the fund’s weights at all, because it is measured on the benchmark weights: the fund’s stock picks added ' + sp(A.sel) + ' whatever the sector bets. The three effects always add up to the excess return.';
+      q('#atNote').textContent = 'Banks beat the benchmark (12% against 8%), so every point overweight in Banks adds 0.04% of allocation: here ' + sp(b.alloc) + '. Selection does not depend on the fund’s weights at all, because it is measured on the benchmark weights: the fund’s stock picks added ' + sp(A.sel) + ' whatever the sector bets. The three effects always add up to the excess return. This is the Brinson-Fachler form, which measures each sector against the whole benchmark. The older Brinson-Hood-Beebower form uses the sector return alone: it splits allocation differently between sectors, but the total is the same, because the weight bets add up to zero.';
     };
     ['atB', 'atI'].forEach(id => q('#' + id).addEventListener('input', draw)); draw();
   }
