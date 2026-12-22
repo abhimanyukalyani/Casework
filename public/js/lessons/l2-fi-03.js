@@ -69,8 +69,8 @@ LESSON('r2-fi-03', {
       ] },
       { worked: { title: 'Worked example: the issuer’s choice in a sinking fund', setup: 'An issuer must retire 20 million of face value this year at a sinking fund price of 100. Case A: the bonds trade at 96. Case B: they trade at 104 and the indenture allows acceleration up to 40 million.',
         steps: [
-          'Case A: buying 20 million face in the market costs 20 × 0.96 = 19.2 million.',
-          'Calling at par would cost 20 million, so the delivery option saves 20 − 19.2 = **0.8** million.',
+          'Case A: buying 20 million face in the market costs `20 × 0.96 = 19.2` million.',
+          'Calling at par would cost 20 million, so the delivery option saves `20 − 19.2 = **0.8**` million.',
           'Case B: buying in the market would cost 20.8 million, so the issuer calls at 100 instead.',
           'Because the bonds are worth 104, retiring debt at 100 is a bargain for the issuer, so it accelerates and calls the full 40 million at par.'
         ],
@@ -81,25 +81,25 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'building-blocks', h: 'Building blocks: a bond with an option is a straight bond plus or minus an option', los: [1], blocks: [
       { p: 'The cleanest way to value any bond with an embedded option is to split it in two: a straight bond with the same coupon and maturity, and the option. The investor holds the straight bond in either case. What changes is whether the investor is long or short the option.' },
-      { formula: 'V(callable) = V(straight) − V(call option)', where: 'The investor owns the straight bond but has sold the call to the issuer, so the call’s value is subtracted.' },
-      { formula: 'V(putable) = V(straight) + V(put option)', where: 'The investor owns both the straight bond and the put, so the put’s value is added.' },
+      { formula: 'V(callable) = V(straight) − V(call option)', name: 'Callable bond', where: 'The investor owns the straight bond but has sold the call to the issuer, so the call’s value is subtracted.' },
+      { formula: 'V(putable) = V(straight) + V(put option)', name: 'Putable bond', where: 'The investor owns both the straight bond and the put, so the put’s value is added.' },
       { p: 'Turn these around and you get the way options are actually valued in practice: value the straight bond, value the bond with the option, and take the difference.' },
-      { formula: 'V(call) = V(straight) − V(callable)    V(put) = V(putable) − V(straight)' },
+      { formula: 'V(call) = V(straight) − V(callable); V(put) = V(putable) − V(straight)', name: 'Backing out the option values', where: 'Value the bond with and without the option. The difference is the option.' },
       { p: 'Because an option can never be worth less than zero (the owner can always ignore it), these relationships give a fixed ranking for bonds with the same coupon, maturity and issuer: V(callable) ≤ V(straight) ≤ V(putable).' },
       { h3: 'Why an extendible bond is a putable bond' },
       { p: 'Take a 2-year bond that the investor may extend for one more year at the same coupon. At the end of year 2 the investor looks at what a 1-year bond with that coupon is worth. If it is worth more than par (rates have fallen), the investor extends and keeps it. If it is worth less than par (rates have risen), the investor takes the 100 and walks away.' },
       { p: 'Now take a 3-year bond with the same coupon that the investor may put at par at the end of year 2. At the end of year 2 the investor looks at the same 1-year bond. If it is worth more than par, the investor keeps it. If it is worth less, the investor puts it and takes 100. The decisions and the cash flows are identical in every state of the world. Two securities with identical cash flows must have the same value.' },
-      { formula: 'Extendible bond (maturity T, extendible to T + n) = Putable bond (maturity T + n, putable at T)' },
+      { formula: 'Extendible bond = Putable bond', name: 'An extendible bond is a putable bond', vars: [['T', 'the original maturity'], ['n', 'the extra years the holder can choose to add']], where: 'A bond of maturity T that the holder can extend to `T + n` is the same thing as a bond of maturity `T + n` that the holder can put at year T.' },
       { eg: 'A gym membership that ends in 12 months but lets you renew for another year at the old fee is the same thing as a 2-year membership that you may cancel after 12 months. You renew only if the old fee is a good deal; you cancel only if it is a bad one.' },
       { trap: 'When a question gives you an extendible bond, value it as the longer bond with a put at the original maturity date. Do not value it as the shorter straight bond and stop.' },
       { key: 'Callable = straight − call; putable = straight + put; an extendible bond is a putable bond of the longer maturity, put at the original maturity.' }
     ] },
     { id: 'the-tree', h: 'The arbitrage-free tree used throughout this chapter', los: [2], blocks: [
-      { p: 'Chapter 2 built a **binomial interest rate tree**: at each annual step the 1-year rate can move to one of two values, each with probability one half. Rates at the same date are spaced so that each is e^(2σ) times the one below, where σ is the assumed annual volatility of the 1-year rate (a lognormal model). The tree is **calibrated**: its rates are chosen so that the tree prices the benchmark par bonds exactly at 100. That is what makes it arbitrage-free.' },
+      { p: 'Chapter 2 built a **binomial interest rate tree**: at each annual step the 1-year rate can move to one of two values, each with probability one half. Rates at the same date are spaced so that each is `e^(2σ)` times the one below, where σ is the assumed annual volatility of the 1-year rate (a lognormal model). The tree is **calibrated**: its rates are chosen so that the tree prices the benchmark par bonds exactly at 100. That is what makes it arbitrage-free.' },
       { p: 'Valuation runs backward. At each node you take the average of the two values one step ahead, each including the coupon paid at that date, and discount by that node’s rate.' },
-      { formula: 'V(node) = [0.5 × (V_up + C) + 0.5 × (V_down + C)] ÷ (1 + r)', where: 'V_up and V_down are the bond’s values at the two nodes one year later, C is the coupon paid at that date, r is the 1-year rate at the current node.' },
-      { p: 'We use one tree for the whole chapter. The benchmark par curve is upward-sloping: 3.00% for 1 year, 3.60% for 2 years and 4.00% for 3 years. With σ = 15%, calibration gives the rates below. Node names: 1U is the higher-rate node at year 1 and 1L the lower; at year 2, 2UU is the highest rate, 2UL the middle and 2LL the lowest.' },
-      { table: { caption: 'The chapter’s calibrated tree (σ = 15%, par curve 3.00% / 3.60% / 4.00%)', head: ['Year 0', 'Year 1', 'Year 2'], rows: [
+      { formula: 'V(node) = [0.5 × (V_up + C) + 0.5 × (V_down + C)] ÷ (1 + r)', name: 'Value at one node', vars: [['V_up', 'bond value at the higher-rate node one year later'], ['V_down', 'bond value at the lower-rate node one year later'], ['C', 'coupon paid at that date'], ['r', '1-year rate at the current node']] },
+      { p: 'We use one tree for the whole chapter. The benchmark par curve is upward-sloping: 3.00% for 1 year, 3.60% for 2 years and 4.00% for 3 years. With `σ = 15%`, calibration gives the rates below. Node names: 1U is the higher-rate node at year 1 and 1L the lower; at year 2, 2UU is the highest rate, 2UL the middle and 2LL the lowest.' },
+      { table: { caption: 'The chapter’s calibrated tree (`σ = 15%`, par curve 3.00% / 3.60% / 4.00%)', head: ['Year 0', 'Year 1', 'Year 2'], rows: [
         ['', '', '2UU: 6.4295%'],
         ['', '1U: 4.8588%', ''],
         ['0: 3.0000%', '', '2UL: 4.7631%'],
@@ -108,43 +108,43 @@ LESSON('r2-fi-03', {
       ] } },
       { worked: { title: 'Worked example: checking the tree is calibrated', setup: 'Two checks: the spacing of rates, and the price of the 2-year par bond (coupon 3.60).',
         steps: [
-          'Spacing: 4.8588 ÷ 3.5995 = 1.3499, and e^(2 × 0.15) = e^0.3 = 1.3499. The same ratio links 2UL to 2LL and 2UU to 2UL.',
-          'The 2-year par bond pays 103.6 at year 2. At node 1U its value is 103.6 ÷ 1.048588 = 98.7995.',
-          'At node 1L: 103.6 ÷ 1.035995 = 100.0005.',
-          'At the root: [0.5 × (98.7995 + 3.6) + 0.5 × (100.0005 + 3.6)] ÷ 1.03 = 100.0000.'
+          'Spacing: `4.8588 ÷ 3.5995 = 1.3499`, and `e^(2 × 0.15) = e^0.3 = 1.3499`. The same ratio links 2UL to 2LL and 2UU to 2UL.',
+          'The 2-year par bond pays 103.6 at year 2. At node 1U its value is `103.6 ÷ 1.048588 = 98.7995`.',
+          'At node 1L: `103.6 ÷ 1.035995 = 100.0005`.',
+          'At the root: `[0.5 × (98.7995 + 3.6) + 0.5 × (100.0005 + 3.6)] ÷ 1.03 = 100.0000`.'
         ],
         answer: 'The tree prices the 2-year par bond at par, so it is consistent with the benchmark curve (the 3-year par bond checks out the same way).' } },
       { h3: 'The bond we will analyse' },
       { p: 'Our running example is a 3-year bond with a **4.50%** annual coupon, issued by a borrower whose bonds we will first value off the benchmark tree with no extra spread. It comes in three versions: straight, callable at 100 on any coupon date from year 1 (so at years 1 and 2, a Bermudan call), and putable at 100 on the same dates.' },
       { worked: { title: 'Worked example: valuing the straight 4.50% bond on the tree', setup: 'Every path ends at 104.5 (principal plus last coupon) at year 3.',
         steps: [
-          'Year 2, node 2UU: 104.5 ÷ 1.064295 = 98.1871.',
-          'Node 2UL: 104.5 ÷ 1.047631 = 99.7489.',
-          'Node 2LL: 104.5 ÷ 1.035286 = 100.9383.',
-          'Year 1, node 1U: 0.5 × (99.7489 + 4.5) + 0.5 × (98.1871 + 4.5) = 103.4680, then 103.4680 ÷ 1.048588 = 98.6736.',
-          'Node 1L: 0.5 × (100.9383 + 4.5) + 0.5 × (99.7489 + 4.5) = 104.8436, then 104.8436 ÷ 1.035995 = 101.2009.',
-          'Root: 0.5 × (98.6736 + 4.5) + 0.5 × (101.2009 + 4.5) = 104.43725, then 104.43725 ÷ 1.03 = **101.3954**.'
+          'Year 2, node 2UU: `104.5 ÷ 1.064295 = 98.1871`.',
+          'Node 2UL: `104.5 ÷ 1.047631 = 99.7489`.',
+          'Node 2LL: `104.5 ÷ 1.035286 = 100.9383`.',
+          'Year 1, node 1U: `0.5 × (99.7489 + 4.5) + 0.5 × (98.1871 + 4.5) = 103.4680`, then `103.4680 ÷ 1.048588 = 98.6736`.',
+          'Node 1L: `0.5 × (100.9383 + 4.5) + 0.5 × (99.7489 + 4.5) = 104.8436`, then `104.8436 ÷ 1.035995 = 101.2009`.',
+          'Root: `0.5 × (98.6736 + 4.5) + 0.5 × (101.2009 + 4.5) = 104.43725`, then `104.43725 ÷ 1.03 = **101.3954**`.'
         ],
         answer: 'The straight bond is worth 101.3954.' } },
-      { p: 'A second way to get the same number: the tree implies spot rates of 3.0000% for 1 year, 3.6109% for 2 years and 4.0245% for 3 years. Discounting the straight bond’s cash flows at those spot rates gives 4.5 ÷ 1.03 + 4.5 ÷ 1.036109² + 104.5 ÷ 1.040245³ ≈ 101.395, the same value. This is not a coincidence: a calibrated tree must agree with the spot curve for any bond whose cash flows do not depend on the path of rates.' },
+      { p: 'A second way to get the same number: the tree implies spot rates of 3.0000% for 1 year, 3.6109% for 2 years and 4.0245% for 3 years. Discounting the straight bond’s cash flows at those spot rates gives `4.5 ÷ 1.03 + 4.5 ÷ 1.036109² + 104.5 ÷ 1.040245³ ≈ 101.395`, the same value. This is not a coincidence: a calibrated tree must agree with the spot curve for any bond whose cash flows do not depend on the path of rates.' },
       { p: 'That gives an important fact for later: **the value of a straight bond does not depend on the volatility you assume**. Change σ and recalibrate, and the rates move around, but the tree still reprices the same par curve, so the straight bond’s value stays put. Only the option part of a bond is sensitive to volatility.' },
-      { trap: 'Do not add the coupon at the node where you are standing. The coupon added inside the formula is the one received one step ahead, alongside V_up and V_down. At year 2 the "value one step ahead" is 100 and the coupon 4.5, so the cash flow is 104.5.' },
+      { trap: 'Do not add the coupon at the node where you are standing. The coupon added inside the formula is the one received one step ahead, alongside `V_up` and `V_down`. At year 2 the "value one step ahead" is 100 and the coupon 4.5, so the cash flow is 104.5.' },
       { key: 'The calibrated tree prices every option-free bond the same way the spot curve does; it earns its keep when cash flows depend on the path of rates.' }
     ] },
     { id: 'valuing-callable', h: 'Valuing a callable bond node by node', los: [2, 5], blocks: [
       { p: 'Now the issuer may call at 100 at years 1 and 2. At each node where a call is allowed, the issuer compares two numbers: what the bond is worth if left alive (the value from the backward-induction formula) and what it costs to retire it (the call price). A rational issuer calls whenever the bond is worth more than the call price, because then it is buying back a liability for less than it is worth. So the investor never holds a bond worth more than the call price at a call date.' },
-      { formula: 'V(callable node) = min(value if not called, call price)', where: 'Applied at every node where a call is allowed. The value if not called is computed from the callable bond’s own values one step ahead, not the straight bond’s.' },
+      { formula: 'V(callable node) = min(value if not called, call price)', name: 'The call rule', where: 'Applied at every node where a call is allowed. The value if not called is computed from the callable bond’s own values one step ahead, not the straight bond’s.' },
       { p: 'The comparison is made with the value after the coupon at that date has been paid (the ex-coupon value), because the coupon is paid whether the bond is called or not. That is exactly what the formula above gives.' },
       { worked: { title: 'Worked example: the 3-year 4.50% bond, callable at 100 at years 1 and 2', setup: 'Same tree, same cash flows; apply min(value, 100) at year 2 and year 1. The root is not a call date.',
         steps: [
-          'Node 2UU: 104.5 ÷ 1.064295 = 98.1871. Below 100, not called. Value 98.1871.',
-          'Node 2UL: 104.5 ÷ 1.047631 = 99.7489. Not called. Value 99.7489.',
-          'Node 2LL: 104.5 ÷ 1.035286 = 100.9383. Above 100, so the issuer calls. Value **100.0000**.',
-          'Node 1U: [0.5 × (99.7489 + 4.5) + 0.5 × (98.1871 + 4.5)] ÷ 1.048588 = 98.6736. Not called.',
-          'Node 1L: 0.5 × (100 + 4.5) + 0.5 × (99.7489 + 4.5) = 104.37445, then 104.37445 ÷ 1.035995 = 100.7480. Above 100, so called. Value **100.0000**.',
-          'Root: 0.5 × (98.6736 + 4.5) + 0.5 × (100 + 4.5) = 103.8368, then 103.8368 ÷ 1.03 = **100.8124**.'
+          'Node 2UU: `104.5 ÷ 1.064295 = 98.1871`. Below 100, not called. Value 98.1871.',
+          'Node 2UL: `104.5 ÷ 1.047631 = 99.7489`. Not called. Value 99.7489.',
+          'Node 2LL: `104.5 ÷ 1.035286 = 100.9383`. Above 100, so the issuer calls. Value **100.0000**.',
+          'Node 1U: `[0.5 × (99.7489 + 4.5) + 0.5 × (98.1871 + 4.5)] ÷ 1.048588 = 98.6736`. Not called.',
+          'Node 1L: `0.5 × (100 + 4.5) + 0.5 × (99.7489 + 4.5) = 104.37445`, then `104.37445 ÷ 1.035995 = 100.7480`. Above 100, so called. Value **100.0000**.',
+          'Root: `0.5 × (98.6736 + 4.5) + 0.5 × (100 + 4.5) = 103.8368`, then `103.8368 ÷ 1.03 = **100.8124**`.'
         ],
-        answer: 'The callable bond is worth 100.8124. The call option is worth 101.3954 − 100.8124 = 0.5830 to the issuer.' } },
+        answer: 'The callable bond is worth 100.8124. The call option is worth `101.3954 − 100.8124 = 0.5830` to the issuer.' } },
       { table: { caption: 'Straight and callable values at every node', head: ['Node', 'Rate', 'Straight', 'Callable'], rows: [
         ['2UU', '6.4295%', '98.1871', '98.1871'],
         ['2UL', '4.7631%', '99.7489', '99.7489'],
@@ -160,27 +160,27 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'valuing-putable', h: 'Valuing a putable bond and an extendible bond', los: [1, 2, 5], blocks: [
       { p: 'For a putable bond the investor decides. At each put date the investor compares the bond’s value if kept with the put price and takes the larger. A rational investor puts whenever the bond is worth less than the put price.' },
-      { formula: 'V(putable node) = max(value if not put, put price)' },
+      { formula: 'V(putable node) = max(value if not put, put price)', name: 'The put rule', where: 'Applied at every node where a put is allowed, using the putable bond’s own values one step ahead.' },
       { worked: { title: 'Worked example: the 3-year 4.50% bond, putable at 100 at years 1 and 2', setup: 'Same tree; apply max(value, 100) at years 1 and 2.',
         steps: [
           'Node 2UU: 98.1871 is below 100, so the investor puts. Value **100.0000**.',
           'Node 2UL: 99.7489 is below 100, so the investor puts. Value **100.0000**.',
           'Node 2LL: 100.9383 is above 100, kept. Value 100.9383.',
-          'Node 1U: 0.5 × (100 + 4.5) + 0.5 × (100 + 4.5) = 104.5, then 104.5 ÷ 1.048588 = 99.6578. Below 100, so put. Value **100.0000**.',
-          'Node 1L: 0.5 × (100.9383 + 4.5) + 0.5 × (100 + 4.5) = 104.96915, then 104.96915 ÷ 1.035995 = 101.3221. Kept.',
-          'Root: 0.5 × (101.3221 + 4.5) + 0.5 × (100 + 4.5) = 105.16105, then 105.16105 ÷ 1.03 = **102.0981**.'
+          'Node 1U: `0.5 × (100 + 4.5) + 0.5 × (100 + 4.5) = 104.5`, then `104.5 ÷ 1.048588 = 99.6578`. Below 100, so put. Value **100.0000**.',
+          'Node 1L: `0.5 × (100.9383 + 4.5) + 0.5 × (100 + 4.5) = 104.96915`, then `104.96915 ÷ 1.035995 = 101.3221`. Kept.',
+          'Root: `0.5 × (101.3221 + 4.5) + 0.5 × (100 + 4.5) = 105.16105`, then `105.16105 ÷ 1.03 = **102.0981**`.'
         ],
-        answer: 'The putable bond is worth 102.0981. The put option is worth 102.0981 − 101.3954 = 0.7027 to the investor.' } },
+        answer: 'The putable bond is worth 102.0981. The put option is worth `102.0981 − 101.3954 = 0.7027` to the investor.' } },
       { p: 'The mirror image of the callable case: the put pays off in the high-rate states, where the bond would otherwise sit below par. The investor is guaranteed at least 100 at every put date, so the bond’s value has a floor.' },
       { h3: 'An extendible bond on the same tree' },
       { p: 'Take a 2-year 4.50% bond that the investor may extend for one more year at the same coupon. From the building blocks, it equals a 3-year 4.50% bond putable only at year 2.' },
       { worked: { title: 'Worked example: valuing the extendible bond and its extension option', setup: 'Value a 3-year 4.50% bond putable at 100 at year 2 only. Then value the plain 2-year 4.50% bond for comparison.',
         steps: [
           'Year 2 (the extension decision): 2UU and 2UL are worth less than 100, so the investor does not extend (equivalently, puts) and takes 100. At 2LL the 1-year bond is worth 100.9383, so the investor extends. Values 100, 100, 100.9383.',
-          'Year 1 has no decision. Node 1U: [0.5 × (100 + 4.5) + 0.5 × (100 + 4.5)] ÷ 1.048588 = 99.6578. Node 1L: 101.3221, as in the putable bond.',
-          'Root: [0.5 × (99.6578 + 4.5) + 0.5 × (101.3221 + 4.5)] ÷ 1.03 = **101.9320**.',
-          'The plain 2-year bond: node 1U 104.5 ÷ 1.048588 = 99.6578, node 1L 104.5 ÷ 1.035995 = 100.8692, root [0.5 × (99.6578 + 4.5) + 0.5 × (100.8692 + 4.5)] ÷ 1.03 = 101.7121.',
-          'Extension option = 101.9320 − 101.7121 = **0.2199**.'
+          'Year 1 has no decision. Node 1U: `[0.5 × (100 + 4.5) + 0.5 × (100 + 4.5)] ÷ 1.048588 = 99.6578`. Node 1L: 101.3221, as in the putable bond.',
+          'Root: `[0.5 × (99.6578 + 4.5) + 0.5 × (101.3221 + 4.5)] ÷ 1.03 = **101.9320**`.',
+          'The plain 2-year bond: node 1U `104.5 ÷ 1.048588 = 99.6578`, node 1L `104.5 ÷ 1.035995 = 100.8692`, root `[0.5 × (99.6578 + 4.5) + 0.5 × (100.8692 + 4.5)] ÷ 1.03 = 101.7121`.',
+          'Extension option = `101.9320 − 101.7121 = **0.2199**`.'
         ],
         answer: 'The extendible bond is worth 101.9320, of which 0.2199 is the right to extend. It is worth less than the bond putable at both years 1 and 2 (102.0981), because it gives the investor fewer chances to act.' } },
       { trap: 'Puts are exercised when the bond is worth LESS than the put price (max rule); calls when it is worth MORE than the call price (min rule). Mixing up min and max is the most common tree error.' },
@@ -208,8 +208,8 @@ LESSON('r2-fi-03', {
     { id: 'curve-level-shape', h: 'How the level and shape of the yield curve change option values', los: [4], blocks: [
       { h3: 'The level of rates' },
       { p: 'A call on a bond is like a call on a share: it is worth more when the underlying price is high. Bond prices are high when rates are low. So **as rates fall, the call option gains value**, and **as rates rise, the put option gains value**.' },
-      { p: 'Here is the same 4.50% bond priced on three parallel versions of the curve (each recalibrated at σ = 15%).' },
-      { table: { caption: 'The 4.50% bond at three rate levels (σ = 15%)', head: ['Par curve (1y / 2y / 3y)', 'Straight', 'Callable', 'Putable'], rows: [
+      { p: 'Here is the same 4.50% bond priced on three parallel versions of the curve (each recalibrated at `σ = 15%`).' },
+      { table: { caption: 'The 4.50% bond at three rate levels (`σ = 15%`)', head: ['Par curve (1y / 2y / 3y)', 'Straight', 'Callable', 'Putable'], rows: [
         ['1.50% / 2.00% / 2.50% (low)', '105.7489', '102.9557', '105.7931'],
         ['3.00% / 3.60% / 4.00% (base)', '101.3954', '100.8124', '102.0981'],
         ['5.50% / 6.00% / 6.50% (high)', '94.6712', '94.6712', '99.0521']
@@ -237,19 +237,19 @@ LESSON('r2-fi-03', {
       { p: 'The words "option-adjusted" matter. Because the spread is added inside the tree, the exercise decisions are re-made at the higher discount rates, so the option is valued properly at every node. What is left over, the OAS, is the compensation for everything except the option: mainly credit and liquidity.' },
       { h3: 'Finding the OAS by trial and error' },
       { p: 'There is no formula; you guess a spread, revalue the bond, and adjust. The model value falls as the spread rises, so the search always converges.' },
-      { worked: { title: 'Worked example: OAS of the callable 4.50% bond at a market price of 100.30', setup: 'On the benchmark tree (σ = 15%) the callable bond is worth 100.8124, above the market price 100.30, so the OAS is positive.',
+      { worked: { title: 'Worked example: OAS of the callable 4.50% bond at a market price of 100.30', setup: 'On the benchmark tree (`σ = 15%`) the callable bond is worth 100.8124, above the market price 100.30, so the OAS is positive.',
         steps: [
           'Trial 1: add 20 bp to every node rate (for example 3.0000% becomes 3.2000% and 2LL becomes 3.7286%), redo the backward induction with the min rule: value 100.4398. Still too high.',
           'Trial 2: add 30 bp: value 100.2543. Now too low, so the OAS is between 20 and 30 bp.',
-          'Interpolate: 20 + 10 × (100.4398 − 100.30) ÷ (100.4398 − 100.2543) = 27.54 bp.',
+          'Interpolate: `20 + 10 × (100.4398 − 100.30) ÷ (100.4398 − 100.2543) = 27.54` bp.',
           'Check with 27.53 bp: value 100.3001, which matches the market price. The OAS is **27.53** bp.'
         ],
         answer: 'The callable bond’s OAS is about 27.5 basis points over the benchmark tree.' } },
       { h3: 'OAS versus Z-spread' },
-      { p: 'The **Z-spread** is the constant spread over the benchmark spot curve that discounts the promised cash flows to the market price. It ignores the option and treats the bond as if it will certainly run to maturity. For our callable bond at 100.30, solving 4.5 ÷ (1.03 + z) + 4.5 ÷ (1.036109 + z)² + 104.5 ÷ (1.040245 + z)³ = 100.30 gives z = 39.40 bp.' },
-      { p: 'The Z-spread of a callable bond is bigger than its OAS because part of the extra yield the investor receives is really payment for the call they sold. That part is the **option cost**: 39.40 − 27.53 = 11.87 bp. For a callable bond, Z-spread = OAS + option cost. For a putable bond the option cost is negative (the investor pays for the put through a lower yield), so its OAS is above its Z-spread.' },
+      { p: 'The **Z-spread** is the constant spread over the benchmark spot curve that discounts the promised cash flows to the market price. It ignores the option and treats the bond as if it will certainly run to maturity. For our callable bond at 100.30, solving `4.5 ÷ (1.03 + z) + 4.5 ÷ (1.036109 + z)² + 104.5 ÷ (1.040245 + z)³ = 100.30` gives `z = 39.40` bp.' },
+      { p: 'The Z-spread of a callable bond is bigger than its OAS because part of the extra yield the investor receives is really payment for the call they sold. That part is the **option cost**: `39.40 − 27.53 = 11.87` bp. For a callable bond, Z-spread = OAS + option cost. For a putable bond the option cost is negative (the investor pays for the put through a lower yield), so its OAS is above its Z-spread.' },
       { h3: 'Using OAS for relative value' },
-      { p: 'Compare OAS across bonds of similar credit and liquidity. A **higher OAS means the bond is cheaper**: you are paid more spread for the same risk after removing the option. A lower OAS means the bond is rich. Suppose a similar issuer’s callable bond, valued on the same tree with the same volatility, has an OAS of 35 bp. On these numbers it offers 35 − 27.53 = 7.47 bp more option-free compensation, so it is the cheaper of the two.' },
+      { p: 'Compare OAS across bonds of similar credit and liquidity. A **higher OAS means the bond is cheaper**: you are paid more spread for the same risk after removing the option. A lower OAS means the bond is rich. Suppose a similar issuer’s callable bond, valued on the same tree with the same volatility, has an OAS of 35 bp. On these numbers it offers `35 − 27.53 = 7.47` bp more option-free compensation, so it is the cheaper of the two.' },
       { trap: 'Never compare a callable bond’s Z-spread (or yield) with a straight bond’s and conclude the callable is cheap because its spread is wider. Part of that spread pays for the short call. Compare OAS to OAS.' },
       { key: 'OAS is the constant spread added to every tree rate that makes the model match the market price; it strips out the option, so higher OAS means cheaper.' }
     ] },
@@ -267,7 +267,7 @@ LESSON('r2-fi-03', {
         steps: [
           'Analyst A uses 15%: OAS 27.53 bp, below 30 bp, so our bond looks slightly rich.',
           'Analyst B uses 10%: OAS 37.96 bp, above 30 bp, so our bond looks cheap and B buys it.',
-          'B’s "cheapness" of 37.96 − 30 = 7.96 bp comes entirely from understating the call, not from the bond.'
+          'B’s "cheapness" of `37.96 − 30 = 7.96` bp comes entirely from understating the call, not from the bond.'
         ],
         answer: 'OAS comparisons are meaningful only when every OAS is computed with the same benchmark tree and the same volatility assumption.' } },
       { trap: 'The direction of the OAS change depends on who owns the option. Callable: higher σ, lower OAS. Putable: higher σ, higher OAS.' },
@@ -275,30 +275,30 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'effective-duration', h: 'Effective duration of bonds with embedded options', los: [8, 9], blocks: [
       { p: 'Modified duration assumes the cash flows are fixed while the yield changes. For a callable or putable bond that is false: a change in rates changes when the bond is likely to be called or put, so the cash flows themselves move. We need a measure that lets the model work out the new cash flows. That is **effective duration**: shift the benchmark curve up and down, revalue the bond with the full model each time, and see how the price reacts.' },
-      { formula: 'Effective duration = (PV₋ − PV₊) ÷ (2 × ΔCurve × PV₀)', where: 'PV₀ is the value today, PV₋ the value after the benchmark curve shifts down by ΔCurve, PV₊ the value after it shifts up by ΔCurve, and ΔCurve is in decimal (30 bp = 0.003).' },
+      { formula: 'Effective duration = (PV₋ − PV₊) ÷ (2 × ΔCurve × PV₀)', name: 'Effective duration', vars: [['PV₀', 'value today'], ['PV₋', 'value after the benchmark curve shifts down'], ['PV₊', 'value after it shifts up'], ['ΔCurve', 'size of the shift, as a decimal (30 bp = 0.003)']] },
       { h3: 'The procedure, step by step' },
       { list: [
         'Find the bond’s OAS at today’s market price (we have 27.53 bp for the callable).',
-        'Shift the benchmark par curve down by ΔCurve, recalibrate the tree at the same volatility, add the same OAS to every rate, and value the bond: PV₋.',
-        'Shift the par curve up by ΔCurve, recalibrate, add the same OAS, value: PV₊.',
+        'Shift the benchmark par curve down by ΔCurve, recalibrate the tree at the same volatility, add the same OAS to every rate, and value the bond: `PV₋`.',
+        'Shift the par curve up by ΔCurve, recalibrate, add the same OAS, value: `PV₊`.',
         'Plug into the formula.'
       ] },
-      { p: '**Why hold OAS constant?** The OAS is the bond’s pay for credit and liquidity. A move in benchmark rates says nothing about the issuer’s credit, so the spread should stay where it is. If you re-solved the OAS after each shift against the unchanged market price, you would force PV₋ and PV₊ back to the market price and measure a duration of zero. Holding OAS constant is what lets the price respond to the rate move alone.' },
-      { table: { caption: 'Trees after shifting the par curve by 30 bp (σ = 15%)', head: ['Shift', 'Year 0', 'Year 1 (L / U)', 'Year 2 (LL / UL / UU)'], rows: [
+      { p: '**Why hold OAS constant?** The OAS is the bond’s pay for credit and liquidity. A move in benchmark rates says nothing about the issuer’s credit, so the spread should stay where it is. If you re-solved the OAS after each shift against the unchanged market price, you would force `PV₋` and `PV₊` back to the market price and measure a duration of zero. Holding OAS constant is what lets the price respond to the rate move alone.' },
+      { table: { caption: 'Trees after shifting the par curve by 30 bp (`σ = 15%`)', head: ['Shift', 'Year 0', 'Year 1 (L / U)', 'Year 2 (LL / UL / UU)'], rows: [
         ['Down 30 bp (2.70% / 3.30% / 3.70%)', '2.7000%', '3.3422% / 4.5115%', '3.3073% / 4.4644% / 6.0262%'],
         ['Up 30 bp (3.30% / 3.90% / 4.30%)', '3.3000%', '3.8568% / 5.2062%', '3.7500% / 5.0619% / 6.8329%']
       ] } },
-      { worked: { title: 'Worked example: effective duration of the callable bond', setup: 'Callable 4.50% bond, OAS 27.53 bp held constant, ΔCurve = 30 bp. Base value PV₀ = 100.3001 (the market price).',
+      { worked: { title: 'Worked example: effective duration of the callable bond', setup: 'Callable 4.50% bond, OAS 27.53 bp held constant, `ΔCurve = 30` bp. Base value `PV₀ = 100.3001` (the market price).',
         steps: [
-          'Down-shifted tree plus 27.53 bp: PV₋ = 100.9021.',
-          'Up-shifted tree plus 27.53 bp: PV₊ = 99.6908.',
-          'Numerator: 100.9021 − 99.6908 = 1.2113.',
-          'Denominator: 2 × 0.003 × 100.3001 = 0.6018.',
-          'Effective duration = 1.2113 ÷ 0.6018 = **2.0128**.'
+          'Down-shifted tree plus 27.53 bp: `PV₋ = 100.9021`.',
+          'Up-shifted tree plus 27.53 bp: `PV₊ = 99.6908`.',
+          'Numerator: `100.9021 − 99.6908 = 1.2113`.',
+          'Denominator: `2 × 0.003 × 100.3001 = 0.6018`.',
+          'Effective duration = `1.2113 ÷ 0.6018 = **2.0128**`.'
         ],
         answer: 'A 100 bp parallel move in the benchmark curve changes the callable bond’s price by about 2.01%.' } },
       { p: 'Doing the same for the other two versions (both at zero OAS, since we valued them off the benchmark tree):' },
-      { table: { caption: 'Effective durations with a 30 bp shift', head: ['Bond', 'PV₋', 'PV₀', 'PV₊', 'Effective duration'], rows: [
+      { table: { caption: 'Effective durations with a 30 bp shift', head: ['Bond', '`PV₋`', '`PV₀`', '`PV₊`', 'Effective duration'], rows: [
         ['Straight', '102.2454', '101.3954', '100.5550', '2.7786'],
         ['Callable (OAS 27.53 bp)', '100.9021', '100.3001', '99.6908', '2.0128'],
         ['Putable', '102.5807', '102.0981', '101.6299', '1.5521']
@@ -309,7 +309,7 @@ LESSON('r2-fi-03', {
         '**Callable ≤ straight.** When rates fall the straight bond keeps rising, but the callable is held back by the call price, so its price gains less. Its expected life is also shorter, because it may be called. At very low rates, where a call is almost certain, the callable behaves like a bond maturing on the call date.',
         '**Putable ≤ straight.** When rates rise the straight bond keeps falling, but the putable is held up by the put price, so its price falls less. At high rates, where a put is almost certain, the putable behaves like a bond maturing on the put date.'
       ] },
-      { table: { caption: 'Effective duration (30 bp shift, σ = 15%, zero OAS) at three rate levels', head: ['Rate level', 'Straight', 'Callable', 'Putable'], rows: [
+      { table: { caption: 'Effective duration (30 bp shift, `σ = 15%`, zero OAS) at three rate levels', head: ['Rate level', 'Straight', 'Callable', 'Putable'], rows: [
         ['Low (1.50% / 2.00% / 2.50%)', '2.82', '0.99', '2.61'],
         ['Base (3.00% / 3.60% / 4.00%)', '2.78', '1.98', '1.55'],
         ['High (5.50% / 6.00% / 6.50%)', '2.71', '2.71', '0.95']
@@ -321,21 +321,21 @@ LESSON('r2-fi-03', {
     { id: 'one-sided-key-rate', h: 'One-sided durations and key rate durations', los: [10], blocks: [
       { h3: 'One-sided durations' },
       { p: 'Effective duration averages the price response to a fall and a rise in rates. For a straight bond the two responses are close. For a bond with an option they can be quite different, because the option kicks in on one side only. So we also measure each side separately.' },
-      { formula: 'Up-duration = (PV₀ − PV₊) ÷ (ΔCurve × PV₀)    Down-duration = (PV₋ − PV₀) ÷ (ΔCurve × PV₀)' },
-      { worked: { title: 'Worked example: one-sided durations from the values above', setup: 'ΔCurve = 0.003.',
+      { formula: 'Up-duration = (PV₀ − PV₊) ÷ (ΔCurve × PV₀); Down-duration = (PV₋ − PV₀) ÷ (ΔCurve × PV₀)', name: 'One-sided durations', vars: [['PV₀ − PV₊', 'what you lose when the curve rises'], ['PV₋ − PV₀', 'what you gain when it falls']] },
+      { worked: { title: 'Worked example: one-sided durations from the values above', setup: '`ΔCurve = 0.003`.',
         steps: [
-          'Callable up-duration: (100.3001 − 99.6908) ÷ (0.003 × 100.3001) = 2.0249.',
-          'Callable down-duration: (100.9021 − 100.3001) ÷ (0.003 × 100.3001) = 2.0007.',
-          'Putable up-duration: (102.0981 − 101.6299) ÷ (0.003 × 102.0981) = 1.5286.',
-          'Putable down-duration: (102.5807 − 102.0981) ÷ (0.003 × 102.0981) = 1.5756.',
-          'Straight up-duration: (101.3954 − 100.5550) ÷ (0.003 × 101.3954) = 2.7628; down-duration: (102.2454 − 101.3954) ÷ (0.003 × 101.3954) = 2.7943.'
+          'Callable up-duration: `(100.3001 − 99.6908) ÷ (0.003 × 100.3001) = 2.0249`.',
+          'Callable down-duration: `(100.9021 − 100.3001) ÷ (0.003 × 100.3001) = 2.0007`.',
+          'Putable up-duration: `(102.0981 − 101.6299) ÷ (0.003 × 102.0981) = 1.5286`.',
+          'Putable down-duration: `(102.5807 − 102.0981) ÷ (0.003 × 102.0981) = 1.5756`.',
+          'Straight up-duration: `(101.3954 − 100.5550) ÷ (0.003 × 101.3954) = 2.7628`; down-duration: `(102.2454 − 101.3954) ÷ (0.003 × 101.3954) = 2.7943`.'
         ],
         answer: 'The callable reacts less to falling rates than to rising rates; the putable reacts less to rising rates than to falling rates.' } },
       { p: 'Interpretation. For a callable bond, **down-duration is smaller than up-duration** (2.0007 against 2.0249): when rates fall, the call price caps the gain. For a putable bond, **up-duration is smaller than down-duration** (1.5286 against 1.5756): when rates rise, the put price limits the loss. A straight bond has positive convexity, so it gains more on a fall than it loses on a rise, and its down-duration (2.7943) beats its up-duration (2.7628). One-sided durations tell a risk manager more than the average does, especially near an exercise boundary where the two can differ a lot.' },
       { h3: 'Key rate durations' },
       { p: 'Effective duration shifts the whole curve in parallel. Real curves twist. A **key rate duration** (partial duration) shifts one par rate at a time, leaves the other par rates unchanged, recalibrates the tree and revalues the bond. It answers: how sensitive is this bond to the 1-year rate, to the 2-year rate, to the 3-year rate? For an option-free bond the key rate durations add up to the effective duration; for bonds with options they add up approximately.' },
-      { formula: 'Key rate duration(k) = (PV₋ₖ − PV₊ₖ) ÷ (2 × Δrₖ × PV₀)', where: 'PV₋ₖ and PV₊ₖ are the values after the k-year par rate alone falls and rises by Δrₖ.' },
-      { table: { caption: 'Key rate durations (each par rate shifted ±30 bp, σ = 15%)', head: ['Bond', '1-year', '2-year', '3-year'], rows: [
+      { formula: 'Key rate duration(k) = (PV₋ₖ − PV₊ₖ) ÷ (2 × Δrₖ × PV₀)', name: 'Key rate duration', vars: [['PV₋ₖ', 'value after the k-year par rate alone falls by `Δr_k`'], ['PV₊ₖ', 'value after the k-year par rate alone rises by `Δr_k`']] },
+      { table: { caption: 'Key rate durations (each par rate shifted ±30 bp, `σ = 15%`)', head: ['Bond', '1-year', '2-year', '3-year'], rows: [
         ['4.50% straight', '0.0043', '0.0087', '2.7656'],
         ['4.50% callable (OAS 27.53 bp)', '0.4216', '0.0402', '1.4749'],
         ['5.50% callable (zero OAS)', '0.8506', '0.0801', '0.3581'],
@@ -353,13 +353,13 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'effective-convexity', h: 'Effective convexity: callable, putable and straight bonds', los: [11], blocks: [
       { p: 'Duration is a straight-line estimate. **Convexity** measures how the price-yield curve bends. For bonds with options we again let the model do the work.' },
-      { formula: 'Effective convexity = (PV₋ + PV₊ − 2 × PV₀) ÷ (ΔCurve² × PV₀)', where: 'Same inputs as effective duration. A positive result means the bond gains more when rates fall than it loses when they rise by the same amount.' },
-      { worked: { title: 'Worked example: effective convexity of the three bonds (ΔCurve = 0.003)', setup: 'Use the values from the effective duration table.',
+      { formula: 'Effective convexity = (PV₋ + PV₊ − 2 × PV₀) ÷ (ΔCurve² × PV₀)', name: 'Effective convexity', vars: [['PV₋ + PV₊', 'the two shifted values added together'], ['2 × PV₀', 'twice the starting value'], ['ΔCurve', 'size of the shift, as a decimal']], where: 'A positive result means the bond gains more when rates fall than it loses when they rise by the same amount.' },
+      { worked: { title: 'Worked example: effective convexity of the three bonds (`ΔCurve = 0.003`)', setup: 'Use the values from the effective duration table.',
         steps: [
-          'Callable numerator: 100.9021 + 99.6908 − 2 × 100.3001 = −0.0073.',
-          'Callable convexity: −0.0073 ÷ (0.003² × 100.3001) = **−8.09**.',
-          'Straight: (102.2454 + 100.5550 − 2 × 101.3954) ÷ (0.003² × 101.3954) = **10.52**.',
-          'Putable: (102.5807 + 101.6299 − 2 × 102.0981) ÷ (0.003² × 102.0981) = **15.67**.'
+          'Callable numerator: `100.9021 + 99.6908 − 2 × 100.3001 = −0.0073`.',
+          'Callable convexity: `−0.0073 ÷ (0.003² × 100.3001) = **−8.09**`.',
+          'Straight: `(102.2454 + 100.5550 − 2 × 101.3954) ÷ (0.003² × 101.3954) = **10.52**`.',
+          'Putable: `(102.5807 + 101.6299 − 2 × 102.0981) ÷ (0.003² × 102.0981) = **15.67**`.'
         ],
         answer: 'The callable shows negative convexity; the straight bond and the putable show positive convexity, the putable more than the straight bond.' } },
       { p: 'Why the signs come out this way:' },
@@ -374,30 +374,30 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'capped-floored', h: 'Capped and floored floating-rate bonds', los: [12], blocks: [
       { p: 'A **floating-rate note** (floater) pays a coupon that resets with a reference rate. In the simplest version, the coupon for each year is set at the start of the year equal to that year’s 1-year rate and paid at the end (set in advance, paid in arrears). On our tree, that coupon at any node is simply the node’s own rate.' },
-      { p: 'Such a floater, discounted on the same tree with no spread, is worth exactly 100 at every node. At a year-2 node with rate r, the holder receives 100 + 100r one year later, worth (100 + 100r) ÷ (1 + r) = 100. Since both year-2 values are 100, the same holds at year 1 and at the root. This is the tree version of the Level I fact that a floater resets to par on each reset date.' },
+      { p: 'Such a floater, discounted on the same tree with no spread, is worth exactly 100 at every node. At a year-2 node with rate r, the holder receives 100 + 100r one year later, worth `(100 + 100r) ÷ (1 + r) = 100`. Since both year-2 values are 100, the same holds at year 1 and at the root. This is the tree version of the Level I fact that a floater resets to par on each reset date.' },
       { h3: 'Caps and floors' },
       { def: ['Cap', 'A maximum coupon rate on a floater. When the reference rate is above the cap, the investor receives only the cap rate. The cap protects the issuer, so the investor is short it.'] },
       { def: ['Floor', 'A minimum coupon rate on a floater. When the reference rate is below the floor, the investor still receives the floor rate. The floor protects the investor, who owns it.'] },
-      { formula: 'Capped floater = straight floater − cap    Floored floater = straight floater + floor', where: 'The same building-block logic as callable and putable bonds.' },
+      { formula: 'Capped floater = straight floater − cap; Floored floater = straight floater + floor', name: 'Capped and floored floaters', where: 'The same building-block logic as callable and putable bonds.' },
       { p: 'On the tree, the coupon paid one year after a node with rate r becomes min(r, cap) for a capped floater and max(r, floor) for a floored floater. Note the difference from callable and putable bonds: here the option changes the coupon, not the principal, so there is no min or max applied to the node value; we just change the cash flow and discount as usual.' },
       { worked: { title: 'Worked example: a 3-year floater capped at 4.75%', setup: 'Coupon paid at t + 1 = min(rate at t, 4.75%) × 100. The rates at 2UU (6.4295%), 2UL (4.7631%) and 1U (4.8588%) are above the cap.',
         steps: [
-          'Node 2UU: (100 + 4.75) ÷ 1.064295 = 98.4220.',
-          'Node 2UL: (100 + 4.75) ÷ 1.047631 = 99.9875.',
-          'Node 2LL: rate 3.5286% is below the cap, coupon 3.5286, value 103.5286 ÷ 1.035286 = 100.0000.',
-          'Node 1U (coupon capped at 4.75): [0.5 × (98.4220 + 4.75) + 0.5 × (99.9875 + 4.75)] ÷ 1.048588 = 99.1378.',
-          'Node 1L (coupon 3.5995): [0.5 × (99.9875 + 3.5995) + 0.5 × (100 + 3.5995)] ÷ 1.035995 = 99.9940.',
-          'Root (coupon 3.00): [0.5 × (99.1378 + 3) + 0.5 × (99.9940 + 3)] ÷ 1.03 = **99.5785**.',
-          'Value of the cap = 100 − 99.5785 = **0.4215**.'
+          'Node 2UU: `(100 + 4.75) ÷ 1.064295 = 98.4220`.',
+          'Node 2UL: `(100 + 4.75) ÷ 1.047631 = 99.9875`.',
+          'Node 2LL: rate 3.5286% is below the cap, coupon 3.5286, value `103.5286 ÷ 1.035286 = 100.0000`.',
+          'Node 1U (coupon capped at 4.75): `[0.5 × (98.4220 + 4.75) + 0.5 × (99.9875 + 4.75)] ÷ 1.048588 = 99.1378`.',
+          'Node 1L (coupon 3.5995): `[0.5 × (99.9875 + 3.5995) + 0.5 × (100 + 3.5995)] ÷ 1.035995 = 99.9940`.',
+          'Root (coupon 3.00): `[0.5 × (99.1378 + 3) + 0.5 × (99.9940 + 3)] ÷ 1.03 = **99.5785**`.',
+          'Value of the cap = `100 − 99.5785 = **0.4215**`.'
         ],
         answer: 'The capped floater is worth 99.5785; the investor has given the issuer a cap worth 0.4215.' } },
       { worked: { title: 'Worked example: the same floater with a 3.75% floor instead', setup: 'Coupon paid at t + 1 = max(rate at t, 3.75%) × 100. The floor binds at the root (3.00%), at 1L (3.5995%) and at 2LL (3.5286%).',
         steps: [
-          'Node 2LL: (100 + 3.75) ÷ 1.035286 = 100.2139. Nodes 2UL and 2UU pay their own rate, so they are worth 100.',
-          'Node 1L (coupon 3.75): [0.5 × (100.2139 + 3.75) + 0.5 × (100 + 3.75)] ÷ 1.035995 = 100.2485.',
+          'Node 2LL: `(100 + 3.75) ÷ 1.035286 = 100.2139`. Nodes 2UL and 2UU pay their own rate, so they are worth 100.',
+          'Node 1L (coupon 3.75): `[0.5 × (100.2139 + 3.75) + 0.5 × (100 + 3.75)] ÷ 1.035995 = 100.2485`.',
           'Node 1U pays its own rate 4.8588%, and both nodes after it are worth 100, so it is worth 100.',
-          'Root (coupon 3.75): [0.5 × (100.2485 + 3.75) + 0.5 × (100 + 3.75)] ÷ 1.03 = **100.8488**.',
-          'Value of the floor = 100.8488 − 100 = **0.8488**.'
+          'Root (coupon 3.75): `[0.5 × (100.2485 + 3.75) + 0.5 × (100 + 3.75)] ÷ 1.03 = **100.8488**`.',
+          'Value of the floor = `100.8488 − 100 = **0.8488**`.'
         ],
         answer: 'The floored floater is worth 100.8488, including a floor worth 0.8488 to the investor.' } },
       { p: 'What moves these values: a cap is worth more when rates are high relative to the cap or when volatility is high; a floor is worth more when rates are low relative to the floor or when volatility is high. Higher volatility therefore lowers a capped floater’s value and raises a floored floater’s, exactly the pattern of callable and putable bonds. A floater with both a cap and a floor (a collar) is a straight floater minus the cap plus the floor.' },
@@ -427,25 +427,25 @@ LESSON('r2-fi-03', {
       { p: 'One worked example pulls every measure together. Keep these numbers in mind; the next two sections use them.' },
       { worked: { title: 'Worked example: analysing a convertible bond', setup: 'Par 1,000, annual coupon 3% (30 a year), conversion ratio 25 shares. Market price of the convertible 1,080. Share price 36.00, dividend 0.50 per share a year. Straight value (the cash flows discounted at the issuer’s straight-debt yield) 870.',
         steps: [
-          'Conversion price = 1,000 ÷ 25 = 40.00.',
-          'Conversion value = 25 × 36 = 900.',
-          'Minimum value = max(straight value, conversion value) = max(870, 900) = 900. The bond trades at 1,080, comfortably above it.',
-          'Market conversion price = 1,080 ÷ 25 = 43.20.',
-          'Market conversion premium per share = 43.20 − 36 = 7.20.',
-          'Market conversion premium ratio = 7.20 ÷ 36 = 20.00%.',
-          'Total premium over conversion value = 1,080 − 900 = 180 (that is 25 × 7.20).',
-          'Premium over straight value = 1,080 ÷ 870 − 1 = 24.14%.'
+          'Conversion price = `1,000 ÷ 25 = 40.00`.',
+          'Conversion value = `25 × 36 = 900`.',
+          'Minimum value = max(straight value, conversion value) = `max(870, 900) = 900`. The bond trades at 1,080, comfortably above it.',
+          'Market conversion price = `1,080 ÷ 25 = 43.20`.',
+          'Market conversion premium per share = `43.20 − 36 = 7.20`.',
+          'Market conversion premium ratio = `7.20 ÷ 36 = 20.00%`.',
+          'Total premium over conversion value = `1,080 − 900 = 180` (that is `25 × 7.20`).',
+          'Premium over straight value = `1,080 ÷ 870 − 1 = 24.14%`.'
         ],
-        answer: 'Buying the convertible is like buying the shares at 43.20 instead of 36, a 20% premium; in exchange, the bond should not fall much below its straight value of 870 even if the shares collapse (barring a credit problem). Today’s price sits 24.14% above that floor; put the other way, the price would have to fall by 1,080 − 870 = 210, or 19.44% of 1,080, to reach it.' } },
+        answer: 'Buying the convertible is like buying the shares at 43.20 instead of 36, a 20% premium; in exchange, the bond should not fall much below its straight value of 870 even if the shares collapse (barring a credit problem). Today’s price sits 24.14% above that floor; put the other way, the price would have to fall by `1,080 − 870 = 210`, or 19.44% of 1,080, to reach it.' } },
       { h3: 'Interpreting the premium: payback and breakeven' },
       { p: 'Why pay 20% over the share price? Two reasons: the bond pays more income than the shares, and the bond has a floor. The **premium payback period** (breakeven time) measures the first reason: how many years of extra income it takes to earn back the premium.' },
-      { formula: 'Premium payback period = market conversion premium per share ÷ favourable income difference per share', where: 'Favourable income difference per share = (coupon − conversion ratio × dividend per share) ÷ conversion ratio.' },
+      { formula: 'Payback period = Market conversion premium per share ÷ Favourable income difference per share', name: 'Premium payback period', where: 'Favourable income difference per share: `(coupon − conversion ratio × dividend per share) ÷ conversion ratio`.' },
       { worked: { title: 'Worked example: premium payback', setup: 'Same convertible.',
         steps: [
-          'Dividends on 25 shares = 25 × 0.50 = 12.50 a year.',
-          'Extra income from holding the bond = 30 − 12.50 = 17.50 a year.',
-          'Per share: 17.50 ÷ 25 = 0.70.',
-          'Payback = 7.20 ÷ 0.70 = 10.29 years (the same as 180 ÷ 17.50 = 10.29).'
+          'Dividends on 25 shares = `25 × 0.50 = 12.50` a year.',
+          'Extra income from holding the bond = `30 − 12.50 = 17.50` a year.',
+          'Per share: `17.50 ÷ 25 = 0.70`.',
+          'Payback = `7.20 ÷ 0.70 = 10.29` years (the same as `180 ÷ 17.50 = 10.29`).'
         ],
         answer: 'It takes about 10.3 years of extra income to recover the conversion premium, ignoring the time value of money.' } },
       { p: 'The other breakeven is price-based: for the convertible to be worth converting at today’s bond price, the shares must rise from 36 to the market conversion price of 43.20, that is by the 20.00% premium ratio. Until then, the investor is paying for the option and the floor.' },
@@ -454,14 +454,14 @@ LESSON('r2-fi-03', {
     ] },
     { id: 'convertible-valuation', h: 'Valuing a convertible in the arbitrage-free framework', los: [15], blocks: [
       { p: 'The building-block approach works here too. A plain convertible is a straight bond plus a call option on the shares (strike: giving up the bond; quantity: the conversion ratio). If the issuer can call the convertible, the investor is short that call. If the investor can put it, the investor is long the put.' },
-      { formula: 'Convertible = straight value + value of call on shares − value of issuer call + value of investor put', where: 'Leave out the last two terms if the bond has no call or put.' },
+      { formula: 'Convertible = straight value + value of call on shares − value of issuer call + value of investor put', name: 'A convertible in pieces', where: 'Leave out the last two terms if the bond has no call or put.' },
       { p: 'In practice the pieces interact (an issuer call cuts short the life of the share option, a put changes the credit picture), so professionals value convertibles on a model that moves the share price, and often rates and credit, together, applying the conversion, call and put rules at every node, exactly as we did for callable and putable bonds. The building-block sum is the clearest way to see what drives value.' },
       { worked: { title: 'Worked example: building the value from its parts', setup: 'For our convertible, an option model gives: call on 25 shares worth 236, issuer call (the issuer may call at par plus a small premium after year 3) worth 41 to the issuer.',
         steps: [
           'Straight value 870.',
-          'Plus the share option 236, minus the issuer’s call 41: 870 + 236 − 41 = 1,065.',
+          'Plus the share option 236, minus the issuer’s call 41: `870 + 236 − 41 = 1,065`.',
           'The market price is 1,080, so on this model the convertible looks 15 rich.',
-          'If the bond also had an investor put worth 22, its value would be 870 + 236 − 41 + 22 = 1,087.'
+          'If the bond also had an investor put worth 22, its value would be `870 + 236 − 41 + 22 = 1,087`.'
         ],
         answer: 'The investor’s value is the bond floor plus the equity option they own, less the issuer’s call they have sold, plus any put they own.' } },
       { h3: 'What raises or lowers a convertible’s value' },
@@ -484,11 +484,11 @@ LESSON('r2-fi-03', {
       ] },
       { worked: { title: 'Worked example: one year later, three share price outcomes', setup: 'From today’s 1,080 price and 36.00 share price. Bond prices one year out are illustrative, chosen to sit where convertibles typically trade in each zone. Returns include the 30 coupon for the bond and the 0.50 dividend for the shares.',
         steps: [
-          'Shares fall to 18: conversion value 25 × 18 = 450. The convertible is busted and trades near its straight value, say 860. Convertible return: (860 + 30 − 1,080) ÷ 1,080 = −17.59%. Share return: (18 + 0.5 − 36) ÷ 36 = −48.61%.',
-          'Shares unchanged at 36: convertible about 1,070 as time erodes a little of the premium. Return (1,070 + 30 − 1,080) ÷ 1,080 = 1.85%. Shares: 0.5 ÷ 36 = 1.39%.',
-          'Shares rise to 54: conversion value 25 × 54 = 1,350. The convertible is equity-like and trades just above it, say 1,390. Return (1,390 + 30 − 1,080) ÷ 1,080 = 31.48%. Shares: (54 + 0.5 − 36) ÷ 36 = 51.39%.'
+          'Shares fall to 18: conversion value `25 × 18 = 450`. The convertible is busted and trades near its straight value, say 860. Convertible return: `(860 + 30 − 1,080) ÷ 1,080 = −17.59%`. Share return: `(18 + 0.5 − 36) ÷ 36 = −48.61%`.',
+          'Shares unchanged at 36: convertible about 1,070 as time erodes a little of the premium. Return `(1,070 + 30 − 1,080) ÷ 1,080 = 1.85%`. Shares: `0.5 ÷ 36 = 1.39%`.',
+          'Shares rise to 54: conversion value `25 × 54 = 1,350`. The convertible is equity-like and trades just above it, say 1,390. Return `(1,390 + 30 − 1,080) ÷ 1,080 = 31.48%`. Shares: `(54 + 0.5 − 36) ÷ 36 = 51.39%`.'
         ],
-        answer: 'The convertible captured about 61% of the share’s upside (31.48 ÷ 51.39) but only about 36% of its downside (17.59 ÷ 48.61): an asymmetric payoff paid for by the conversion premium and the lower coupon.' } },
+        answer: 'The convertible captured about 61% of the share’s upside (`31.48 ÷ 51.39`) but only about 36% of its downside (`17.59 ÷ 48.61`): an asymmetric payoff paid for by the conversion premium and the lower coupon.' } },
       { h3: 'Compared with a straight bond and with the shares' },
       { list: [
         'Against a **straight bond** of the same issuer: the convertible pays a lower coupon and has a lower yield, but it gains when the shares rise. On the downside both depend on the issuer’s credit; when busted, the convertible behaves like the straight bond.',

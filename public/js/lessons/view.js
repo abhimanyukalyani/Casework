@@ -2,19 +2,31 @@
    Learn     #/learn                       pick a level
              #/learn/<level>               pick a subject (the curriculum's topic areas)
              #/learn/<level>/<area>        the subject's chapters in curriculum order (a table of contents)
-             #/lesson/<reading id>         one chapter, taught in full: no questions on the page
+             #/lesson/<reading id>         a chapter's opening page: why it matters, outcomes, contents
+             #/lesson/<reading id>?s=<id>  one section to a page, with the contents down the left; ?s=recap is the last page
    Practice  #/practice ... /<level>/<area>[/<reading id>]   the same chapters, each linked to its questions,
              tools and cases (the topic pages), a question bank quiz and flashcards.
    A chapter's lesson ends with an invitation to that chapter's practice, and its practice links back to the lesson. */
 (function () {
   'use strict';
   const Routes = window.Routes = window.Routes || {};
-  const LESSONS = window.LESSONS || {};
+  const LESSONS = window.LESSONS || {};      /* lessons loaded so far, with their text */
+  const INDEX = window.LESSON_INDEX || {};   /* every lesson that exists: minutes and section headings */
   const LP = window.LessonProgress;
   const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
   const A = () => window.App;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  /* `maths` between backticks is typeset; **bold** and *italics* as usual */
+  const math = (t, mode) => window.MathText ? window.MathText.html(t, mode) : esc(t);
+  const mdIn = mode => s => {
+    const kept = [];
+    return esc(String(s == null ? '' : s).replace(/`([^`]+)`/g, (_, t) => '\u0001' + (kept.push(t) - 1) + '\u0002'))
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+?)\*(?!\*)/g, '$1<i>$2</i>')
+      .replace(/\u0001(\d+)\u0002/g, (_, i) => math(kept[i], mode));
+  };
+  const md = mdIn('inline'), mdStep = mdIn('step');
+  /* a label that is all maths unless it reads as words: 'DF_T', 'Recovery rate' */
+  const sym = t => /^[A-Za-zÀ-ÿ’' -]{5,}$/.test(t) || t.includes('`') ? md(t) : math(t, 'inline');
   const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
   const R = () => window.READINGS || [];
   const reading = id => R().find(r => r.id === id);
@@ -25,7 +37,6 @@
   const icon = sid => window.SubjIcon ? '<span class="ic">' + window.SubjIcon(sid) + '</span>' : '';
   const crumbs = items => A().crumbs(items);
   const homes = r => (window.ReadingHomes ? window.ReadingHomes(r) : []);
-  const words = L => JSON.stringify(L.sections).split(/\s+/).length;
 
   /* ---------- shared bits ---------- */
   function bar(done, n, label) {
@@ -34,7 +45,7 @@
   }
   function levelCards(base, note) {
     return '<div class="rd-levels">' + [1, 2, 3].map(l => {
-      const list = R().filter(r => r.level === l), ready = list.filter(r => LESSONS[r.id]).length;
+      const list = R().filter(r => r.level === l), ready = list.filter(r => INDEX[r.id]).length;
       return '<div class="stack"><a class="rd-level" href="#/' + base + '/' + l + '"><span class="lv">Level ' + ROMAN[l] + ' <span class="arrow-go" aria-hidden="true">→</span></span>' +
         '<span class="big tnum">' + list.length + '<small> chapters</small></span>' +
         '<span class="small">' + esc(note(l, list, ready)) + '</span></a></div>';
@@ -64,7 +75,7 @@
       '<header class="page-head">' + sectionSwitch('learn', l) + '<p class="eyebrow">Level ' + ROMAN[l] + '</p><h1>Pick a subject</h1>' +
       '<p class="lede">Read a subject from its first chapter to its last, in the curriculum’s order.</p>' + levelTabs('learn', l) + '</header>' +
       '<div class="subj-cards rd-areas">' + areas(l).map(([aid, name]) => {
-        const list = inArea(l, aid), ready = list.filter(r => LESSONS[r.id]);
+        const list = inArea(l, aid), ready = list.filter(r => INDEX[r.id]);
         const read = ready.reduce((a, r) => a + LP.share(r.id), 0);
         return '<div class="stack"><a class="subj-card" href="#/learn/' + l + '/' + aid + '">' + icon(list[0].subject) + '<span class="nm">' + esc(name) + '</span>' +
           '<span class="meta"><span>' + plural(list.length, 'chapter') + '</span><span>' + (ready.length ? ready.length + ' taught in full' : 'Lessons coming') + '</span></span>' +
@@ -75,8 +86,8 @@
     const name = areaName(l, aid); if (!name) return null;
     const list = inArea(l, aid);
     document.title = name + ' · Level ' + ROMAN[l] + ' · Learn · Casework';
-    const totalMin = list.reduce((a, r) => a + (LESSONS[r.id] ? LESSONS[r.id].minutes : 0), 0);
-    const first = list.find(r => LESSONS[r.id] && LP.share(r.id) < 1) || list.find(r => LESSONS[r.id]);
+    const totalMin = list.reduce((a, r) => a + (INDEX[r.id] ? INDEX[r.id].minutes : 0), 0);
+    const first = list.find(r => INDEX[r.id] && LP.share(r.id) < 1) || list.find(r => INDEX[r.id]);
     const strip = '<nav class="subj-strip" aria-label="Subjects at Level ' + ROMAN[l] + '">' + areas(l).map(([id, nm]) =>
       '<a href="#/learn/' + l + '/' + id + '" aria-current="' + (id === aid) + '">' + (window.SubjIcon ? window.SubjIcon(inArea(l, id)[0].subject) : '') + esc(shortName(nm)) + '</a>').join('') + '</nav>';
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Learn', '#/learn'], ['Level ' + ROMAN[l], '#/learn/' + l], [name]]) +
@@ -88,7 +99,7 @@
   }
   function hours(m) { return m < 90 ? m + ' minutes' : (Math.round(m / 30) / 2) + ' hours'; }
   function tocRow(r) {
-    const L = LESSONS[r.id];
+    const L = INDEX[r.id];
     if (!L) {
       const h = homes(r)[0];
       return '<li class="ls-ch pending"><span class="rd-lm tnum" aria-label="Chapter ' + r.n + '">' + r.n + '</span><div class="rd-body"><span class="rd-t">' + esc(r.title) + '</span>' +
@@ -99,7 +110,7 @@
     return '<li class="ls-ch"><span class="rd-lm tnum" aria-label="Chapter ' + r.n + '">' + r.n + '</span><div class="rd-body"><a class="rd-t" href="#/lesson/' + r.id + '">' + esc(r.title) + '</a>' +
       '<span class="rd-gist small">' + esc(r.gist) + '</span>' +
       '<details class="ls-ch-secs"><summary class="small">' + plural(L.sections.length, 'section') + ' · about ' + L.minutes + ' minutes</summary><ol>' +
-        L.sections.map((s, i) => '<li><a href="#/lesson/' + r.id + '?s=' + s.id + '">' + r.n + '.' + (i + 1) + ' ' + esc(s.h) + '</a></li>').join('') + '</ol></details>' +
+        L.sections.map((s, i) => '<li><a href="#/lesson/' + r.id + '?s=' + s[0] + '">' + r.n + '.' + (i + 1) + ' ' + esc(s[1]) + '</a></li>').join('') + '</ol></details>' +
       bar(sh, 1, Math.round(sh * 100) + '% read') + '<span class="small muted">' + (sh >= 1 ? 'Read' : sh > 0 ? Math.round(sh * 100) + '% read' : 'Not started') + '</span></div></li>';
   }
   function shortName(nm) {
@@ -108,130 +119,158 @@
       .replace('Performance Measurement', 'Performance').replace(' pathway', '').replace('Portfolio Management', 'PM pathway').replace('Private Markets', 'Private markets').replace('Private Wealth', 'Private wealth');
   }
 
-  /* ---------- the lesson page ---------- */
+  /* ---------- the lesson pages ---------- */
+  const LAB = { eg: 'Everyday example', trap: 'Exam trap', tip: 'Tip' };
+  const figList = [];
+  function formulaCard(b) {
+    const f = b.tex && window.MathText ? window.MathText.render(b.tex, 'display') || esc(b.formula) : null;
+    /* "A = B; C = D" is two equations on one card */
+    const eqs = f ? [f] : b.formula.split(/;\s+/).map(x => math(x, 'display'));
+    return '<figure class="ls-formula' + (b.vars && b.vars.length ? ' has-vars' : '') + '">' + (b.name ? '<figcaption>' + md(b.name) + '</figcaption>' : '') +
+      '<div class="ls-eq" role="math" tabindex="0" aria-label="' + esc(b.formula) + '">' + eqs.map(x => '<div>' + x + '</div>').join('') + '</div>' +
+      (b.vars && b.vars.length ? '<dl class="ls-vars">' + b.vars.map(([k, d]) => '<div><dt>' + sym(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl>' : '') +
+      (b.where ? '<p class="ls-where">' + md(b.where) + '</p>' : '') + '</figure>';
+  }
   function block(b) {
     if (b.p) return '<p>' + md(b.p) + '</p>';
     if (b.h3) return '<h3 class="ls-h3">' + md(b.h3) + '</h3>';
-    if (b.eg) return '<div class="ls-eg"><span class="ls-lab">Everyday example</span><p>' + md(b.eg) + '</p></div>';
-    if (b.def) return '<div class="ls-def"><dfn>' + md(b.def[0]) + '</dfn><p>' + md(b.def[1]) + '</p></div>';
-    if (b.formula) return '<div class="ls-formula"><p class="ls-f" role="math">' + md(b.formula) + '</p>' + (b.where ? '<p class="ls-where">' + md(b.where) + '</p>' : '') + '</div>';
+    for (const k of ['eg', 'trap', 'tip']) if (b[k]) return '<aside class="ls-note ls-' + k + '"><span class="ls-lab">' + LAB[k] + '</span><p>' + md(b[k]) + '</p></aside>';
+    if (b.def) return '<aside class="ls-note ls-def"><span class="ls-lab">Definition</span><dfn>' + (/^`?[^ ]{1,14}`?$/.test(b.def[0]) || /^f\(|^F\(/.test(b.def[0]) ? sym(b.def[0].replace(/`/g, '')) : md(b.def[0])) + '</dfn><p>' + md(b.def[1]) + '</p></aside>';
+    if (b.formula) return formulaCard(b);
+    if (b.fig) return window.Figs ? window.Figs.html(b.fig, figList.push(b.fig) - 1) : '';
     if (b.list) return '<ul class="ls-list">' + b.list.map(x => '<li>' + md(x) + '</li>').join('') + '</ul>';
     if (b.table) {
       const t = b.table;
-      return '<div class="ls-table" role="region" tabindex="0" aria-label="' + esc(t.caption || 'Table') + '"><table>' + (t.caption ? '<caption>' + md(t.caption) + '</caption>' : '') +
+      return '<div class="ls-table" role="region" tabindex="0" aria-label="' + esc(String(t.caption || 'Table').replace(/`/g, '')) + '"><table>' + (t.caption ? '<caption>' + md(t.caption) + '</caption>' : '') +
         '<thead><tr>' + t.head.map(h => '<th scope="col">' + md(h) + '</th>').join('') + '</tr></thead><tbody>' +
-        t.rows.map(r => '<tr>' + r.map((c, i) => i ? '<td>' + md(c) + '</td>' : '<th scope="row">' + md(c) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        t.rows.map(r => '<tr>' + r.map((c, i) => i ? '<td' + (String(c).length > 26 ? ' class="tx"' : '') + '>' + md(c) + '</td>' : '<th scope="row">' + md(c) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
     }
     if (b.worked) {
       const w = b.worked;
-      return '<div class="ls-worked"><p class="ls-lab">Worked example</p><h3>' + md(w.title.replace(/^Worked example:\s*/i, '')) + '</h3>' + (w.setup ? '<p class="ls-setup">' + md(w.setup) + '</p>' : '') +
-        '<ol class="ls-steps">' + w.steps.map(s => '<li>' + md(s) + '</li>').join('') + '</ol>' + (w.answer ? '<p class="ls-answer"><span class="ls-lab">So</span>' + md(w.answer) + '</p>' : '') + '</div>';
+      return '<section class="ls-worked"><div class="ls-w-ask"><span class="ls-lab">Worked example</span><h3>' + md(w.title.replace(/^Worked example:\s*/i, '').replace(/^./, c => c.toUpperCase())) + '</h3>' + (w.setup ? '<p>' + md(w.setup) + '</p>' : '') + '</div>' +
+        '<ol class="ls-steps">' + w.steps.map(s => '<li><div>' + mdStep(s) + '</div></li>').join('') + '</ol>' + (w.answer ? '<div class="ls-answer"><span class="ls-lab">Answer</span><p>' + md(w.answer) + '</p></div>' : '') + '</section>';
     }
-    if (b.trap) return '<div class="ls-trap"><span class="ls-lab">Exam trap</span><p>' + md(b.trap) + '</p></div>';
-    if (b.tip) return '<div class="ls-tip"><span class="ls-lab">Tip</span><p>' + md(b.tip) + '</p></div>';
-    if (b.key) return '<p class="ls-key"><span class="ls-lab">Key point</span>' + md(b.key) + '</p>';
+    if (b.key) return '<aside class="ls-key"><span class="ls-lab">Key point</span><p>' + md(b.key) + '</p></aside>';
     return '';
+  }
+  /* Lays a section out across the whole page: the explanation on the left with what belongs to it (an example, a
+     definition, a small table, a diagram, a short formula) beside it, and big things (worked examples, long formulas,
+     wide tables) full width. Heights are estimated in lines so the two columns fill evenly.
+     --o keeps the order of the text when a phone stacks the columns into one. */
+  const len = s => String(s).length;
+  function lines(b) {
+    if (b.p) return len(b.p) / 58 + 0.9;
+    if (b.h3) return 2;
+    if (b.list) return b.list.reduce((a, x) => a + Math.ceil(len(x) / 54) + 0.3, 0.5);
+    if (b.formula) return 6 + (b.vars || []).reduce((a, v) => a + Math.ceil(len(v[1]) / 36), 0) + (b.where ? len(b.where) / 50 + 1.5 : 0);
+    if (b.table) return 3.5 + b.table.rows.length * 1.6;
+    if (b.fig) return b.fig.type === 'bars' ? 3 + b.fig.items.length * 1.5 : 12;
+    return len(b.eg || b.trap || b.tip || (b.def || []).join('')) / 50 + 3;
+  }
+  const beside = b => b.eg || b.trap || b.tip || b.def || (b.fig && b.fig.type !== 'flow' && !(b.fig.type === 'tree' && b.fig.levels.length > 3)) ||
+    (b.table && b.table.head.length <= 3 && b.table.rows.flat().every(c => len(c) <= 60)) || (b.formula && !b.formula.includes(';') && len(b.formula) <= 40);
+  function layout(blocks) {
+    const rows = []; let text = [], side = [], tH = 0, sH = 0;
+    const put = xs => xs.map(x => '<div class="b" style="--o:' + x.o + '">' + block(x.b) + '</div>').join('');
+    const flush = () => {
+      if (text.length && side.length) rows.push('<div class="ls-row"><div class="ls-text">' + put(text) + '</div><div class="ls-side-by">' + put(side) + '</div></div>');
+      else if (text.length) {
+        const lead = text[0].b.h3 ? block(text.shift().b) : '';
+        if (text.length) rows.push(lead + '<div class="ls-text ' + (tH > 10 && (text.length > 1 || (text[0].b.list || []).length > 3) ? 'ls-cols' : 'ls-solo') + '">' + text.map(x => block(x.b)).join('') + '</div>');
+        else rows.push(lead);
+      } else if (side.length) rows.push('<div class="ls-pair n' + Math.min(side.length, 3) + '">' + side.map(x => block(x.b)).join('') + '</div>');
+      text = []; side = []; tH = sH = 0;
+    };
+    blocks.forEach((b, o) => {
+      const h = lines(b);
+      if (b.p || b.h3 || b.list) {
+        if (b.h3 ? (text.length || side.length) && sH - tH < 8 : side.length && sH - tH < 2) flush();
+        text.push({ b, o }); tH += h;
+      } else if (beside(b)) {
+        if (side.length && sH + h > tH + 6) flush();
+        side.push({ b, o }); sH += h;
+      } else { flush(); rows.push(block(b)); }
+    });
+    flush();
+    return rows.join('');
   }
   function siblings(r) {
     const all = R().filter(x => x.level === r.level);
     const i = all.findIndex(x => x.id === r.id);
     return { prev: all[i - 1], next: all[i + 1] };
   }
+  const chLink = x => x ? (INDEX[x.id] ? '#/lesson/' + x.id : '#/learn/' + x.level + '/' + x.area) : '';
+  const pracLink = r => '#/practice/' + r.level + '/' + r.area + '/' + r.id;
+  /* the contents panel down the left */
+  function contents(r, at) {
+    const I = INDEX[r.id], prog = LP.read(r.id), done = I.sections.filter(s => prog[s[0]]).length;
+    const item = (sid, n, label, cls) => '<li class="' + (cls || '') + (sid === at ? ' here' : '') + '"><a href="#/lesson/' + r.id + (sid ? '?s=' + sid : '') + '"' + (sid === at ? ' aria-current="page"' : '') + '><span class="ls-tn tnum">' + n + '</span><span>' + label + '</span></a></li>';
+    const pos = I.sections.findIndex(s => s[0] === at);
+    return '<nav class="ls-panel" aria-label="Contents of this chapter"><details class="ls-panel-in" open><summary><span>Contents</span><span class="ls-pos">' + (pos >= 0 ? 'Section ' + (pos + 1) + ' of ' + I.sections.length : at === 'recap' ? 'Recap' : 'Chapter opening') + '</span></summary>' +
+      '<div class="ls-panel-top"><a class="ls-up" href="#/learn/' + r.level + '/' + r.area + '">← ' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + '</a>' +
+      '<p class="ls-ptitle">' + r.n + '. ' + esc(r.title) + '</p>' + bar(done, I.sections.length, done + ' of ' + I.sections.length + ' sections read') + '<p class="ls-pdone" id="lsDone">' + (done ? done + ' of ' + I.sections.length + ' sections read' : plural(I.sections.length, 'section') + ', about ' + I.minutes + ' minutes') + '</p></div>' +
+      '<ol class="ls-toc">' + item('', '', 'Chapter opening') + I.sections.map((s, i) => item(s[0], prog[s[0]] ? '✓' : r.n + '.' + (i + 1), esc(s[1]), prog[s[0]] ? 'done' : '')).join('') +
+      item('recap', '', 'Recap, formulas and terms') + '</ol><a class="ls-toprac" href="' + pracLink(r) + '">Practise this chapter</a></details></nav>';
+  }
+  /* the row at the end of every page: back on the left, on to the next section on the right */
+  const stepNav = (prev, next, mark) => '<nav class="ls-step" aria-label="Move through the chapter">' +
+    (prev ? '<a class="ls-prev" href="' + prev[0] + '"><span class="ls-k">← Previous</span><span class="ls-to">' + esc(prev[1]) + '</span></a>' : '<span></span>') +
+    (next ? '<a class="ls-next" href="' + next[0] + '"' + (mark ? ' data-read="' + mark + '"' : '') + '><span class="ls-k">' + esc(next[2] || 'Next section') + ' <span class="arrow-go" aria-hidden="true">→</span></span><span class="ls-to">' + esc(next[1]) + '</span></a>' : '') + '</nav>';
+
   function lessonPage(id, params) {
     const r = reading(id), L = LESSONS[id];
     if (!r || !L) return null;
-    const name = r.areaName, list = inArea(r.level, r.area), lv = 'Level ' + ROMAN[r.level];
-    document.title = r.title + ' · ' + lv + ' · Casework';
-    const prog = LP.read(id);
-    const done = L.sections.filter(s => prog[s.id]).length;
-    const resumeSec = L.sections.find(s => !prog[s.id]);
-    const toc = '<ol class="ls-toc">' + L.sections.map((s, i) => '<li data-sec="' + s.id + '"' + (prog[s.id] ? ' class="done"' : '') + '><a href="#/lesson/' + id + '?s=' + s.id + '"><span class="ls-tn tnum">' + r.n + '.' + (i + 1) + '</span><span>' + esc(s.h) + '</span><span class="ls-tick" aria-hidden="true"></span></a></li>').join('') +
-      '<li><a href="#/lesson/' + id + '?s=recap"><span class="ls-tn"></span><span>Recap, formulas and terms</span></a></li></ol>';
-    const before = (L.before || []).map(reading).filter(Boolean);
-    const sib = siblings(r);
-    const chLink = x => x ? (LESSONS[x.id] ? '#/lesson/' + x.id : '#/learn/' + x.level + '/' + x.area) : '';
-    const resKey = (window.RESOURCES || {})[id] ? id : (homes(r)[0] || {}).id;
-    const pracHref = '#/practice/' + r.level + '/' + r.area + '/' + id;
-    const head = '<header class="ls-head">' + sectionSwitch('learn', r.level, r.area, id) +
-      '<p class="eyebrow">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p>' +
-      '<h1>' + esc(r.title) + '</h1><p class="lede">' + md(L.why) + '</p>' +
-      '<p class="ls-meta small"><span>About ' + L.minutes + ' minutes</span><span>' + plural(L.sections.length, 'section') + '</span><span id="lsDone">' + (done ? done + ' of ' + L.sections.length + ' understood' : 'Not started') + '</span></p>' +
-      (done && resumeSec ? '<p><a class="btn primary" href="#/lesson/' + id + '?s=' + resumeSec.id + '">Continue at ' + r.n + '.' + (L.sections.indexOf(resumeSec) + 1) + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' : '') +
-      '<div class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul>' +
-      (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => LESSONS[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div></header>';
-    const body = L.sections.map((s, i) =>
-      '<section class="ls-sec" id="sec-' + s.id + '" data-sec="' + s.id + '" aria-labelledby="h-' + s.id + '"><h2 id="h-' + s.id + '"><span class="ls-sn tnum">' + r.n + '.' + (i + 1) + '</span>' + md(s.h) + '</h2>' +
-      s.blocks.map(block).join('') +
-      '<div class="ls-sec-end"><button type="button" class="btn small ls-mark" data-mark="' + s.id + '" aria-pressed="' + !!prog[s.id] + '">' + (prog[s.id] ? '✓ Understood' : 'I understand this') + '</button>' +
-      (L.sections[i + 1] ? '<a class="small" href="#/lesson/' + id + '?s=' + L.sections[i + 1].id + '" data-next="' + s.id + '">Next: ' + esc(L.sections[i + 1].h) + ' →</a>' : '<a class="small" href="#/lesson/' + id + '?s=recap" data-next="' + s.id + '">Next: the recap →</a>') + '</div></section>').join('');
-    const end = '<section class="ls-sec ls-recap" id="sec-recap" aria-labelledby="h-recap"><h2 id="h-recap">Recap</h2><ul class="ls-list">' + L.recap.map(x => '<li>' + md(x) + '</li>').join('') + '</ul>' +
-      (L.formulas && L.formulas.length ? '<details class="ls-more" open><summary>Formula sheet for this chapter</summary><dl class="ls-fsheet">' + L.formulas.map(([k, f]) => '<div><dt>' + md(k) + '</dt><dd>' + md(f) + '</dd></div>').join('') + '</dl></details>' : '') +
-      (L.glossary && L.glossary.length ? '<details class="ls-more"><summary>Key terms (' + L.glossary.length + ')</summary><dl class="ls-gloss">' + L.glossary.map(([k, d]) => '<div><dt>' + md(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl></details>' : '') +
-      '<div data-res="' + esc(resKey || '') + '"></div></section>' +
-      '<aside class="ls-practise" aria-labelledby="h-prac"><h2 id="h-prac">Finished the chapter?</h2><p>When you feel ready, test yourself on chapter ' + r.n + ' in the Practice section: questions, worked cases and flashcards, with the mistakes you make saved for review.</p>' +
-      '<p><a class="btn primary" href="' + pracHref + '">Practise chapter ' + r.n + ' <span class="arrow-go" aria-hidden="true">→</span></a></p></aside>' +
-      '<nav class="ls-pn" aria-label="Chapters">' +
-      (sib.prev ? '<a href="' + chLink(sib.prev) + '"><span class="small muted">Previous chapter</span><span>' + esc(sib.prev.title) + '</span></a>' : '<span></span>') +
-      (sib.next ? '<a class="nx" href="' + chLink(sib.next) + '"><span class="small muted">Next chapter' + (sib.next.area !== r.area ? ' · ' + esc(sib.next.areaName) : '') + '</span><span>' + esc(sib.next.title) + '</span></a>' : '<span></span>') + '</nav>';
-    return '<div class="ls-progress" aria-hidden="true"><i id="lsBar"></i></div><div class="wrap">' +
-      crumbs([['Home', '#/'], ['Learn', '#/learn'], [lv, '#/learn/' + r.level], [shortName(name), '#/learn/' + r.level + '/' + r.area], ['Chapter ' + r.n]]) +
-      '<div class="ls-grid"><nav class="ls-side" aria-label="Sections in this chapter"><details class="ls-side-in" open><summary>Contents <span class="small muted">' + plural(L.sections.length, 'section') + '</span></summary>' + toc + '</details></nav>' +
-      '<article class="ls-main" data-lesson="' + id + '">' + head + body + end + '</article></div></div>';
+    figList.length = 0;
+    const name = r.areaName, list = inArea(r.level, r.area), lv = 'Level ' + ROMAN[r.level], base = '#/lesson/' + id;
+    const at = params && params.s === 'recap' ? 'recap' : params && L.sections.some(s => s.id === params.s) ? params.s : '';
+    const i = L.sections.findIndex(s => s.id === at), S = L.sections[i], N = L.sections.length;
+    const link = k => k < 0 ? [base, 'Chapter opening'] : k >= N ? [base + '?s=recap', 'Recap, formulas and terms'] : [base + '?s=' + L.sections[k].id, L.sections[k].h];
+    document.title = (S ? S.h : at === 'recap' ? 'Recap: ' + r.title : r.title) + ' · ' + lv + ' · Casework';
+    let page;
+    if (S) {
+      page = '<header class="ls-shead"><p class="ls-where-am-i">Chapter ' + r.n + ' · Section ' + (i + 1) + ' of ' + N + '</p><h1><span class="ls-sn tnum">' + r.n + '.' + (i + 1) + '</span> ' + md(S.h) + '</h1></header>' +
+        '<div class="ls-body">' + layout(S.blocks) + '</div>' + stepNav(link(i - 1), link(i + 1), S.id);
+    } else if (at === 'recap') {
+      const sib = siblings(r), resKey = (window.RESOURCES || {})[id] ? id : (homes(r)[0] || {}).id;
+      page = '<header class="ls-shead"><p class="ls-where-am-i">Chapter ' + r.n + ' · Recap</p><h1>What to take away from this chapter</h1></header><div class="ls-body">' +
+        '<ul class="ls-takeaways">' + L.recap.map(x => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+        (L.formulas && L.formulas.length ? '<h2 class="ls-h2">Formula sheet</h2><div class="ls-fsheet">' + L.formulas.map(([k, f]) => '<figure class="ls-formula small-card' + (f.length > 58 ? ' wide' : '') + '"><figcaption>' + md(k) + '</figcaption><div class="ls-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('') + '</div></figure>').join('') + '</div>' : '') +
+        (L.glossary && L.glossary.length ? '<h2 class="ls-h2">Key terms</h2><dl class="ls-gloss">' + L.glossary.map(([k, d]) => '<div><dt>' + md(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl>' : '') +
+        '<div data-res="' + esc(resKey || '') + '"></div>' +
+        '<aside class="ls-practise" aria-labelledby="h-prac"><div><h2 id="h-prac">Finished the chapter?</h2><p>When you feel ready, test yourself on chapter ' + r.n + ' in the Practice section: questions, worked cases and flashcards, with the mistakes you make saved for review.</p></div>' +
+        '<a class="btn primary" href="' + pracLink(r) + '">Practise chapter ' + r.n + ' <span class="arrow-go" aria-hidden="true">→</span></a></aside></div>' +
+        stepNav(link(N - 1), sib.next ? [chLink(sib.next), sib.next.title + (sib.next.area !== r.area ? ' (' + sib.next.areaName + ')' : ''), 'Next chapter'] : null);
+    } else {
+      const prog = LP.read(id), done = L.sections.filter(s => prog[s.id]).length, k = L.sections.findIndex(s => !prog[s.id]);
+      const before = (L.before || []).map(reading).filter(Boolean);
+      const go = done && k > 0 ? link(k).concat('Continue') : link(0).concat('Start with the first section');
+      page = '<header class="ls-shead ls-open">' + sectionSwitch('learn', r.level, r.area, id) + '<p class="ls-where-am-i">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p><h1>' + esc(r.title) + '</h1></header>' +
+        '<div class="ls-body"><div class="ls-row"><div class="ls-text ls-why"><p>' + md(L.why) + '</p><p class="ls-facts"><span><b>' + N + '</b> sections, one to a page</span><span><b>' + L.minutes + '</b> minutes to read carefully</span></p>' +
+        '<p><a class="btn primary" href="' + go[0] + '">' + go[2] + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' +
+        (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => INDEX[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div>' +
+        '<div class="ls-side-by"><section class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul></section></div></div></div>' +
+        stepNav(null, link(0).concat('First section'));
+    }
+    return '<div class="ls-shell">' + contents(r, at) + '<article class="ls-page" data-lesson="' + id + '" data-at="' + at + '">' + page + '</article></div>';
   }
-  function wireLesson(main, id, params) {
-    const L = LESSONS[id];
-    const updateHead = () => {
-      const p = LP.read(id), n = L.sections.filter(s => p[s.id]).length;
-      const d = main.querySelector('#lsDone'); if (d) d.textContent = n ? n + ' of ' + L.sections.length + ' understood' : 'Not started';
-      main.querySelectorAll('.ls-toc li[data-sec]').forEach(li => li.classList.toggle('done', !!p[li.dataset.sec]));
-    };
-    main.querySelectorAll('[data-mark]').forEach(b => b.addEventListener('click', () => {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      LP.set(id, b.dataset.mark, on);
-      b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Understood' : 'I understand this';
-      updateHead();
-    }));
-    /* moving to the next section marks this one as understood */
-    main.querySelectorAll('[data-next]').forEach(a => a.addEventListener('click', () => {
-      const sid = a.dataset.next;
-      if (!LP.read(id)[sid]) { LP.set(id, sid, true); const b = main.querySelector('[data-mark="' + sid + '"]'); if (b) { b.setAttribute('aria-pressed', 'true'); b.textContent = '✓ Understood'; } updateHead(); }
-    }));
-    /* section links inside the lesson only scroll; the address keeps the section so it can be shared or reopened */
-    main.addEventListener('click', e => {
-      const a = e.target.closest && e.target.closest('a[href^="#/lesson/' + id + '?s="]');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const sid = a.getAttribute('href').split('?s=')[1], el = document.getElementById('sec-' + sid);
-      if (!el) return;
-      e.preventDefault();
-      history.replaceState(null, '', a.getAttribute('href'));
-      if (window.Motion && window.Motion.scrollTo) window.Motion.scrollTo(el); else el.scrollIntoView({ behavior: 'smooth' });
-      el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
-      if (side && !window.matchMedia('(min-width: 1000px)').matches && a.closest('.ls-side')) side.open = false;
-    });
+  function wireLesson(main) {
+    /* moving on marks the page just read */
+    const art = main.querySelector('.ls-page');
+    main.querySelectorAll('[data-read]').forEach(a => a.addEventListener('click', () => LP.set(art.dataset.lesson, a.dataset.read, true)));
+    if (window.Figs) window.Figs.mount(main, figList.slice());
     main.querySelectorAll('[data-res]').forEach(el => { if (el.dataset.res && window.LearnResources) window.LearnResources(el, el.dataset.res); else el.hidden = true; });
-    /* contents fold shut on phones */
-    const side = main.querySelector('.ls-side-in');
-    if (side && window.matchMedia && !window.matchMedia('(min-width: 1000px)').matches) side.open = false;
-    /* reading bar and current-section highlight */
-    const barEl = document.getElementById('lsBar'), art = main.querySelector('.ls-main');
-    const secs = Array.from(main.querySelectorAll('.ls-sec[data-sec]'));
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!document.body.contains(art)) { window.removeEventListener('scroll', onScroll); return; }
-        const r = art.getBoundingClientRect(), h = r.height - window.innerHeight;
-        if (barEl) barEl.style.width = Math.max(0, Math.min(100, (-r.top / Math.max(1, h)) * 100)) + '%';
-        let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.dataset.sec; });
-        main.querySelectorAll('.ls-toc li[data-sec]').forEach(li => li.classList.toggle('here', li.dataset.sec === cur));
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    const target = params && params.s && document.getElementById('sec-' + params.s);
-    if (target) setTimeout(() => { target.scrollIntoView(); target.focus && target.setAttribute('tabindex', '-1'); }, 30);
+    /* on a phone the contents fold into a bar; on a wide screen keep the current section in view inside the panel */
+    const box = main.querySelector('.ls-panel-in'), here = main.querySelector('.ls-toc .here'), panel = main.querySelector('.ls-panel');
+    if (window.matchMedia && !window.matchMedia('(min-width: 1000px)').matches) box.open = false;
+    else if (here && panel.scrollHeight > panel.clientHeight) panel.scrollTop = Math.max(0, here.offsetTop - panel.clientHeight / 2);
   }
+  /* left and right arrow keys turn the page */
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || (t.scrollWidth > t.clientWidth + 2 && t !== document.body && t.id !== 'main'))) return;
+    const a = document.querySelector(e.key === 'ArrowRight' ? '.ls-step .ls-next' : '.ls-step .ls-prev');
+    if (a) a.click();
+  });
 
   /* ---------- Practice: the same chapters, each with its questions ---------- */
   function practiceIndex() {
@@ -269,7 +308,7 @@
         const tried = st.some(s => s.tried || s.done);
         return '<li class="ls-prac' + (r.id === focus ? ' focus' : '') + '" id="pr-' + r.id + '"><span class="rd-lm tnum" aria-label="Chapter ' + r.n + '">' + r.n + '</span><div class="rd-body">' +
           '<span class="rd-t">' + esc(r.title) + '</span>' +
-          (LESSONS[r.id] ? '<a class="small" href="#/lesson/' + r.id + '">Read the lesson first (' + LESSONS[r.id].minutes + ' min)</a>' : '') +
+          (INDEX[r.id] ? '<a class="small" href="#/lesson/' + r.id + '">Read the lesson first (' + INDEX[r.id].minutes + ' min)</a>' : '') +
           (h.length ? '<div class="ls-prac-go">' + h.map(t => '<a class="btn small primary" href="#/topic/' + t.id + '/' + practiceStep(t) + '">' + (h.length > 1 || t.id !== r.id ? esc(shortTitle(t)) : 'Questions and cases') + '</a>' +
               '<a class="btn small" href="#/qbank?topic=' + t.id + '">Quiz in the question bank</a>').join('') +
               (cards ? '<a class="btn small blue" href="#/flashcards?topic=' + h[0].id + '">Flashcards (' + cards + ')</a>' : '') + '</div>' +
@@ -288,14 +327,14 @@
     const C = window.TOPIC_CONTENT = window.TOPIC_CONTENT || {};
     (window.TOPICS || []).forEach(t => {
       const rs = R().filter(r => (r.page === 'own' && r.id === t.id) || r.covers.includes(t.id));
-      const withLesson = rs.filter(r => LESSONS[r.id]);
+      const withLesson = rs.filter(r => INDEX[r.id]);
       if (!withLesson.length || withLesson.length < rs.filter(r => r.level === t.level).length) return;
       if (t.path[0] !== 'explain') t.path.unshift('explain');
       const content = C[t.id] = C[t.id] || {};
       content.titles = Object.assign({}, content.titles, { explain: 'Read the full lesson first' });
       content.explain = '<div class="ls-pointer"><p>This page is for practice. The ideas behind it are taught in full, step by step, in ' +
         (withLesson.length > 1 ? 'these chapters' : 'this chapter') + ':</p><ul>' +
-        withLesson.map(r => '<li><a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a> <span class="small muted">' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + ', about ' + LESSONS[r.id].minutes + ' minutes</span></li>').join('') +
+        withLesson.map(r => '<li><a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a> <span class="small muted">' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + ', about ' + INDEX[r.id].minutes + ' minutes</span></li>').join('') +
         '</ul><p class="small muted">Already read it? Carry on below.</p></div>';
     });
   })();
@@ -307,9 +346,17 @@
     return { html, nav: 'learn' };
   };
   Routes.lesson = (parts, params) => {
-    const html = lessonPage(parts[1], params);
-    if (!html) return { html: '<div class="wrap"><h1>Lesson not found</h1><p><a href="#/learn">See every chapter</a></p></div>', nav: 'learn' };
-    return { html, nav: 'learn', after: main => wireLesson(main, parts[1], params) };
+    const id = parts[1], none = msg => '<div class="wrap"><h1>' + msg + '</h1><p><a href="#/learn">See every chapter</a></p></div>';
+    if (!INDEX[id] || !reading(id)) return { html: none('Lesson not found'), nav: 'learn' };
+    if (!LESSONS[id]) {
+      /* fetch the chapter, then draw the page again */
+      const wait = location.hash;
+      return { html: '<div class="wrap ls-loading"><p role="status">Opening the chapter…</p></div>', nav: 'learn', after: main => {
+        window.loadLesson(id).then(() => { if (location.hash === wait) window.dispatchEvent(new HashChangeEvent('hashchange')); },
+          () => { if (location.hash === wait) main.innerHTML = none('This chapter did not load') + '<div class="wrap"><p>Check your connection, then <a href="' + wait + '" onclick="location.reload()">try again</a>.</p></div>'; });
+      } };
+    }
+    return { html: lessonPage(id, params), nav: 'learn', after: wireLesson };
   };
   Routes.practice = parts => {
     const l = +parts[1], aid = parts[2], focus = parts[3];
@@ -317,5 +364,4 @@
     if (!html) html = '<div class="wrap"><h1>Not found</h1><p><a href="#/practice">See every level</a></p></div>';
     return { html, nav: 'practice', after: focus ? main => { const el = main.querySelector('#pr-' + focus); if (el) setTimeout(() => el.scrollIntoView({ block: 'center' }), 30); } : null };
   };
-  window.LessonWords = words;
 })();

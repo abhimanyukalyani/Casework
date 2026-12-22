@@ -1,11 +1,16 @@
 // Lessons: shape, house style (no dashes, no markup) and every worked number recomputed. node tests/lessons-check.mjs [files]
-// With no files it checks every file in public/js/lessons/ except core.js and view.js.
+// With no files it checks every lesson file in public/js/lessons/.
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
+const need = createRequire(import.meta.url);
+const MathText = need('../public/js/lib/mathtext.js'), katex = need('../public/vendor/katex/katex.min.js'), Figs = need('../public/js/lib/figs.js');
+/* every formula and every bit of `maths` must typeset cleanly */
+const typeset = (src, where) => { try { const t = MathText.tex(src); if (/\\text\{[^}]*[×÷=]/.test(t)) throw new Error('an operator ended up inside words'); katex.renderToString(t, { throwOnError: true, strict: 'ignore' }); } catch (e) { ok(false, where + ' does not typeset: ' + src + ' (' + e.message + ')'); } };
 let fails = 0;
 const ok = (c, m) => { if (!c) { console.log('FAIL ' + m); fails++; } };
-const TYPES = ['p', 'eg', 'def', 'formula', 'h3', 'list', 'table', 'worked', 'trap', 'tip', 'key'];
-const files = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync('public/js/lessons').filter(f => !['core.js', 'view.js'].includes(f)).sort().map(f => 'public/js/lessons/' + f);
+const TYPES = ['p', 'eg', 'def', 'formula', 'h3', 'list', 'table', 'worked', 'trap', 'tip', 'key', 'fig'];
+const files = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync('public/js/lessons').filter(f => /^l[123]-/.test(f)).sort().map(f => 'public/js/lessons/' + f);
 for (const f of files) {
   const store = {};
   const ctx = { LESSON: (id, L) => { store[id] = L; }, window: {} };
@@ -33,10 +38,12 @@ for (const f of files) {
       const last = s.blocks[s.blocks.length - 1];
       ok(last && last.key, P + s.id + ' ends with a key block');
       for (const b of s.blocks || []) {
-        const k = Object.keys(b).filter(x => x !== 'where');
+        const k = Object.keys(b).filter(x => !['where', 'name', 'vars', 'tex'].includes(x));
         ok(k.length === 1 && TYPES.includes(k[0]), P + s.id + ' block type ' + JSON.stringify(Object.keys(b)));
         const v = b[k[0]];
         if (k[0] === 'def') { ok(Array.isArray(v) && v.length === 2, P + s.id + ' def is [term, meaning]'); texts.push(...v); }
+        else if (k[0] === 'formula') { ok(b.name, P + s.id + ' formula has a name: ' + v); v.split(/;\s+/).forEach(x => typeset(x, P + s.id)); (b.vars || []).forEach(x => { ok(x.length === 2, P + s.id + ' vars are [symbol, meaning]'); if (!/^[A-Za-zÀ-ÿ’' -]{5,}$/.test(x[0])) typeset(x[0], P + s.id + ' vars'); texts.push(x[1]); }); texts.push(v, b.name || ''); }
+        else if (k[0] === 'fig') { ok(Figs.KINDS.includes(v.type) && v.title, P + s.id + ' fig has a known type and a title'); try { const h = Figs.html(v, 0); ok(!/NaN|undefined|Infinity/.test(h), P + s.id + ' fig draws: ' + v.title); } catch (e) { ok(false, P + s.id + ' fig fails: ' + e.message); } texts.push(v.title, v.note || '', JSON.stringify(v)); }
         else if (k[0] === 'list') { ok(Array.isArray(v), P + s.id + ' list is array'); texts.push(...v); }
         else if (k[0] === 'table') { ok(v.head && v.rows, P + s.id + ' table has head and rows'); texts.push(v.caption || '', ...v.head, ...v.rows.flat()); v.rows.forEach(r => ok(r.length === v.head.length, P + s.id + ' table row length')); }
         else if (k[0] === 'worked') { ok(v.title && v.steps && v.steps.length, P + s.id + ' worked has title and steps'); texts.push(v.title, v.setup || '', ...v.steps, v.answer || ''); }
@@ -45,10 +52,12 @@ for (const f of files) {
       }
     }
     L.outcomes.forEach((o, i) => ok(covered.has(i), P + 'outcome ' + i + ' is taught by a section (' + o + ')'));
+    (L.formulas || []).forEach(x => x[1].split(/;\s+/).forEach(y => typeset(y, P + 'formula sheet')));
     const all = texts.join('\n');
+    texts.forEach(x => { ok((x.match(/`/g) || []).length % 2 === 0, P + 'backticks come in pairs: ' + x.slice(0, 90)); (x.match(/`[^`]+`/g) || []).forEach(m => typeset(m.slice(1, -1), P + 'maths')); });
     ok(!/[—–]/.test(all), P + 'no em or en dashes: ' + ((all.match(/.{0,30}[—–].{0,30}/) || [''])[0]));
     ok(!/<[a-z\/]/i.test(all), P + 'no HTML');
-    const flat = all.replace(/\*\*/g, '');
+    const flat = all.replace(/\*\*|`/g, '');
     let n = 0;
     for (const [expr, shown] of L.checks || []) {
       n++;

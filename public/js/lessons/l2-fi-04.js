@@ -23,7 +23,7 @@ LESSON('r2-fi-04', {
         'How likely is a default at that date? This is the **probability of default**.'
       ] },
       { p: 'Multiply the loss by its probability and you have the **expected loss** at that date. Discount every date’s expected loss back to today with risk-free discount factors and add them up, and you have the **credit valuation adjustment (CVA)**: the present value of everything the investor expects to lose to default. The value of the risky bond is then the value it would have if it could not default, minus the CVA. From that value you can work out the yield, and the yield minus the risk-free yield is the **credit spread**.' },
-      { eg: 'You lend a friend 1,000 for a year. If something goes wrong (they lose their job), you think you would get back about 300 by being patient. So 700 is at risk. You think there is a 5% chance of that happening. On average you expect to lose 5% × 700 = 35. If you are sensible, you would ask for at least 35 more in interest than you would ask of a bank, plus something extra for the trouble of carrying the risk. A credit model does exactly this, date by date, for a bond.' },
+      { eg: 'You lend a friend 1,000 for a year. If something goes wrong (they lose their job), you think you would get back about 300 by being patient. So 700 is at risk. You think there is a 5% chance of that happening. On average you expect to lose `5% × 700 = 35`. If you are sensible, you would ask for at least 35 more in interest than you would ask of a bank, plus something extra for the trouble of carrying the risk. A credit model does exactly this, date by date, for a bond.' },
       { p: 'One point matters for the whole chapter. The default probabilities used to **price** bonds are not the same as the historical default rates published by rating agencies. Probabilities backed out of market prices are **risk-neutral** probabilities: they include whatever extra compensation investors demand for bearing credit risk and for holding a less liquid bond. They are usually larger than historical (actual) default frequencies. When this chapter prices bonds, the hazard rates should be read as risk-neutral.' },
       { trap: 'Do not assume the whole credit spread is expected loss in the everyday, historical sense. Observed spreads also reward investors for uncertainty about losses and for poor liquidity. The models here fold all of that into one number, the (risk-neutral) default probability.' },
       { key: 'Credit analysis boils down to exposure, recovery, probability of default and discounting: risky value = value with no default − present value of expected losses.' }
@@ -33,7 +33,7 @@ LESSON('r2-fi-04', {
       { def: ['Expected exposure', 'The amount the investor would have at risk if the borrower defaulted at a particular date: for a bond, the payment due on that date plus the value, at that date, of all the payments still to come.'] },
       { def: ['Recovery rate', 'The share of the exposure the investor expects to get back after a default, for example through a bankruptcy settlement or the sale of collateral.'] },
       { def: ['Loss given default (LGD)', 'The amount lost if default happens: exposure minus what is recovered.'] },
-      { formula: 'LGD = Exposure × (1 − RR)', where: 'RR is the recovery rate as a decimal. (1 − RR) is called the loss severity. Recovery = Exposure × RR.' },
+      { formula: 'LGD = Exposure × (1 − RR)', name: 'Loss given default', vars: [['RR', 'recovery rate, as a decimal'], ['1 − RR', 'the loss severity']], where: 'What you do get back is the recovery: `Exposure × RR`.' },
       { p: 'Why is the exposure more than just the next coupon? If a company defaults, the bondholder loses not only the payment due today but the right to every later payment too. In bankruptcy the bondholder has a claim on the whole remaining debt. So the amount at stake on a date is the payment due on that date plus the value, on that date, of the rest of the bond.' },
       { p: 'The simple framework in this chapter makes three working assumptions. First, default can happen only on payment dates. Second, the recovery rate is a fixed share of the exposure. Third, the value of the remaining payments at a future date is found by discounting them at the risk-free rate (we are asking what the claim would be worth if it were safe, because that is the claim that is being lost).' },
       { h3: 'The running example' },
@@ -41,18 +41,18 @@ LESSON('r2-fi-04', {
       { worked: { title: 'Worked example: exposure, recovery and LGD at the end of year 1', setup: 'Fenwick bond, risk-free rate 3.00% flat, recovery rate 40%. At the end of year 1 the 4.50 coupon is due and four more payments remain.',
           steps: [
             'Coupon due at year 1: 4.50',
-            'Value at year 1 of the year 2 coupon: 4.50 ÷ 1.03 = 4.3689',
-            'Value at year 1 of the year 3 coupon: 4.50 ÷ 1.03² = 4.2417',
-            'Value at year 1 of the year 4 coupon: 4.50 ÷ 1.03³ = 4.1181',
-            'Value at year 1 of the final 104.50: 104.50 ÷ 1.03⁴ = 92.8469',
-            'Exposure = 4.50 + 4.3689 + 4.2417 + 4.1181 + 92.8469 = **110.0756**',
-            'Recovery = 110.0756 × 0.40 = 44.0303',
-            'LGD = 110.0756 × 0.60 = **66.0454**'
+            'Value at year 1 of the year 2 coupon: `4.50 ÷ 1.03 = 4.3689`',
+            'Value at year 1 of the year 3 coupon: `4.50 ÷ 1.03² = 4.2417`',
+            'Value at year 1 of the year 4 coupon: `4.50 ÷ 1.03³ = 4.1181`',
+            'Value at year 1 of the final 104.50: `104.50 ÷ 1.03⁴ = 92.8469`',
+            'Exposure = `4.50 + 4.3689 + 4.2417 + 4.1181 + 92.8469 = **110.0756**`',
+            'Recovery = `110.0756 × 0.40 = 44.0303`',
+            '`LGD = 110.0756 × 0.60 = **66.0454**`'
           ],
           answer: 'If Fenwick defaulted at the end of year 1, an investor would have about 110.08 at stake and expect to lose about 66.05 of it.' } },
-      { p: 'The same logic gives the exposure at every other date. At year 4 it is 4.50 + 104.50 ÷ 1.03 = 105.9563. At year 5 it is simply the final payment, 104.50. Exposure falls over time here because, as the bond nears maturity, fewer above-market coupons remain (the bond pays 4.50% while the risk-free rate is 3.00%, so its risk-free value is above par and drifts down to par).' },
+      { p: 'The same logic gives the exposure at every other date. At year 4 it is `4.50 + 104.50 ÷ 1.03 = 105.9563`. At year 5 it is simply the final payment, 104.50. Exposure falls over time here because, as the bond nears maturity, fewer above-market coupons remain (the bond pays 4.50% while the risk-free rate is 3.00%, so its risk-free value is above par and drifts down to par).' },
       { trap: 'Do not forget the payment due on the default date itself. The exposure at year 1 includes the year 1 coupon because it has not been paid: default means it is missed.' },
-      { tip: 'Recovery and loss always add back to the exposure: 44.0303 + 66.0454 = 110.0757 with rounding. A quick way to check your table.' },
+      { tip: 'Recovery and loss always add back to the exposure: `44.0303 + 66.0454 = 110.0757` with rounding. A quick way to check your table.' },
       { key: 'Exposure is the payment due plus the value of all later payments; LGD = exposure × (1 − recovery rate).' }
     ] },
 
@@ -61,47 +61,47 @@ LESSON('r2-fi-04', {
       { def: ['Hazard rate', 'The probability that default happens during a period, given that it has not happened before the period starts. It is a conditional probability.'] },
       { def: ['Probability of survival (POS)', 'The probability, seen from today, that no default has happened by a given date.'] },
       { def: ['Probability of default for a year (PD)', 'The probability, seen from today, that default happens in that particular year. It is unconditional: it already allows for the chance of an earlier default.'] },
-      { eg: 'Imagine a game in which each year you roll a 100-sided die and lose if it shows 1 or 2. The chance of losing in any year you are still playing is 2%: that is the hazard rate. The chance of losing specifically in year 3 is smaller than 2%, because you must first survive years 1 and 2 (probability 98% × 98%) and then lose in year 3.' },
-      { formula: 'POSₜ = (1 − h)ᵗ', where: 'h is the constant annual hazard rate and t the number of years.' },
-      { formula: 'PDₜ = h × POSₜ₋₁ = h × (1 − h)ᵗ⁻¹', where: 'PDₜ is the probability, from today, of default in year t. POSₜ₋₁ is the probability of surviving to the start of year t.' },
-      { formula: 'Cumulative PD to year T = 1 − POS_T = PD₁ + PD₂ + … + PD_T' },
-      { worked: { title: 'Worked example: Fenwick’s default and survival probabilities', setup: 'Hazard rate h = 1.50% each year, so 1 − h = 0.985.',
+      { eg: 'Imagine a game in which each year you roll a 100-sided die and lose if it shows 1 or 2. The chance of losing in any year you are still playing is 2%: that is the hazard rate. The chance of losing specifically in year 3 is smaller than 2%, because you must first survive years 1 and 2 (probability `98% × 98%`) and then lose in year 3.' },
+      { formula: 'POSₜ = (1 − h)ᵗ', name: 'Probability of survival', vars: [['POSₜ', 'probability of still being alive after t years'], ['h', 'constant annual hazard rate'], ['t', 'number of years']] },
+      { formula: 'PDₜ = h × POSₜ₋₁ = h × (1 − h)ᵗ⁻¹', name: 'Probability of default in year t', vars: [['PDₜ', 'probability, seen from today, of default in year t'], ['POSₜ₋₁', 'probability of surviving to the start of year t'], ['h', 'annual hazard rate']] },
+      { formula: 'PD₁ + PD₂ + ... + PD_T = 1 − POS_T', name: 'Cumulative probability of default', vars: [['POS_T', 'probability of surviving all T years'], ['PDₜ', 'probability of default in year t']] },
+      { worked: { title: 'Worked example: Fenwick’s default and survival probabilities', setup: 'Hazard rate `h = 1.50%` each year, so `1 − h = 0.985`.',
           steps: [
-            'Year 1: PD₁ = 1.50%; POS₁ = 0.985 = 98.5000%',
-            'Year 2: PD₂ = 1.50% × 0.985 = 1.4775%; POS₂ = 0.985² = 97.0225%',
-            'Year 3: PD₃ = 1.50% × 0.985² = 1.4553%; POS₃ = 0.985³ = 95.5672%',
-            'Year 4: PD₄ = 1.50% × 0.985³ = 1.4335%; POS₄ = 0.985⁴ = 94.1337%',
-            'Year 5: PD₅ = 1.50% × 0.985⁴ = 1.4120%; POS₅ = 0.985⁵ = 92.7217%',
-            'Cumulative 5-year PD = 1 − 0.927217 = **7.2783%**',
-            'Check: 1.5000 + 1.4775 + 1.4553 + 1.4335 + 1.4120 = 7.2783%'
+            'Year 1: `PD₁ = 1.50%`; `POS₁ = 0.985 = 98.5000%`',
+            'Year 2: `PD₂ = 1.50% × 0.985 = 1.4775%`; `POS₂ = 0.985² = 97.0225%`',
+            'Year 3: `PD₃ = 1.50% × 0.985² = 1.4553%`; `POS₃ = 0.985³ = 95.5672%`',
+            'Year 4: `PD₄ = 1.50% × 0.985³ = 1.4335%`; `POS₄ = 0.985⁴ = 94.1337%`',
+            'Year 5: `PD₅ = 1.50% × 0.985⁴ = 1.4120%`; `POS₅ = 0.985⁵ = 92.7217%`',
+            'Cumulative 5-year `PD = 1 − 0.927217 = **7.2783%**`',
+            'Check: `1.5000 + 1.4775 + 1.4553 + 1.4335 + 1.4120 = 7.2783%`'
           ],
           answer: 'Each year’s unconditional PD shrinks a little because fewer bonds are left alive to default. Over five years there is about a 7.28% chance of default and a 92.72% chance of survival.' } },
-      { trap: 'Two classic slips: using h itself as the PD for every year (that ignores the chance of an earlier default and overstates later PDs), and multiplying h by POSₜ instead of POSₜ₋₁. To default in year 3 you need to have survived to the end of year 2, so use POS₂.' },
+      { trap: 'Two classic slips: using h itself as the PD for every year (that ignores the chance of an earlier default and overstates later PDs), and multiplying h by `POSₜ` instead of `POSₜ₋₁`. To default in year 3 you need to have survived to the end of year 2, so use `POS₂`.' },
       { tip: 'Some texts write survival in continuous time as e^(−λt), where λ is the hazard intensity. The exam’s calculations use the discrete annual version above.' },
       { key: 'The hazard rate is the conditional yearly default probability; the year-t PD is h times the chance of surviving to the start of year t.' }
     ] },
 
     { id: 'expected-loss', h: 'Expected loss: combining loss and probability', los: [0], blocks: [
       { def: ['Expected loss', 'The loss given default at a date multiplied by the probability of default at that date: the average loss the investor should expect from that date’s default risk.'] },
-      { formula: 'ELₜ = LGDₜ × PDₜ', where: 'Both are measured for the same date t. PDₜ is the unconditional probability from the previous section.' },
-      { worked: { title: 'Worked example: Fenwick’s expected loss in years 1 and 2', setup: 'LGD₁ = 66.0454 and PD₁ = 1.50%. The year 2 exposure is 4.50 + 4.50 ÷ 1.03 + 4.50 ÷ 1.03² + 104.50 ÷ 1.03³ = 108.7429.',
+      { formula: 'ELₜ = LGDₜ × PDₜ', name: 'Expected loss', vars: [['LGDₜ', 'loss given default at date t'], ['PDₜ', 'unconditional probability of default in year t, from the previous section']] },
+      { worked: { title: 'Worked example: Fenwick’s expected loss in years 1 and 2', setup: '`LGD₁ = 66.0454` and `PD₁ = 1.50%`. The year 2 exposure is `4.50 + 4.50 ÷ 1.03 + 4.50 ÷ 1.03² + 104.50 ÷ 1.03³ = 108.7429`.',
           steps: [
-            'Year 1: EL₁ = 66.0454 × 0.015 = **0.9907**',
-            'Year 2: LGD₂ = 108.7429 × 0.60 = 65.2458',
-            'Year 2: EL₂ = 65.2458 × 0.014775 = **0.9640**'
+            'Year 1: `EL₁ = 66.0454 × 0.015 = **0.9907**`',
+            'Year 2: `LGD₂ = 108.7429 × 0.60 = 65.2458`',
+            'Year 2: `EL₂ = 65.2458 × 0.014775 = **0.9640**`'
           ],
           answer: 'Per 100 of face value, Fenwick’s default risk costs an expected 0.99 at year 1 and 0.96 at year 2, measured in money of those dates.' } },
       { p: 'Expected losses at different dates are amounts at different times, so they cannot be compared or added directly in a valuation. That is the job of discounting in the next section. Adding the five undiscounted expected losses for Fenwick gives 4.6889, which overstates the value lost, because a loss in year 5 hurts less in today’s money than a loss in year 1.' },
       { trap: 'Expected loss uses the probability of default, not the probability of survival. Survival is only a helper column to get the next year’s PD.' },
-      { key: 'Expected loss at a date = LGD × PD at that date; it is still a future amount until you discount it.' }
+      { key: 'Expected loss at a date = `LGD × PD` at that date; it is still a future amount until you discount it.' }
     ] },
 
     { id: 'cva-worked', h: 'Credit valuation adjustment: a complete five-year example', los: [0], blocks: [
       { def: ['Credit valuation adjustment (CVA)', 'The sum, over all dates, of each date’s expected loss discounted to today at the risk-free rate. It is the present value of the expected credit losses and therefore the discount a risky bond trades at relative to an otherwise identical bond with no default risk.'] },
-      { formula: 'CVA = Σ (ELₜ × DFₜ) = Σ [Exposureₜ × (1 − RR) × PDₜ × DFₜ]', where: 'DFₜ = 1 ÷ (1 + r)ᵗ is the risk-free discount factor for date t (with a flat curve; with a sloping curve use 1 ÷ (1 + Sₜ)ᵗ from the spot rates).' },
-      { formula: 'Value of risky bond = VND − CVA', where: 'VND is the value assuming no default: the bond’s cash flows discounted at risk-free rates.' },
+      { formula: 'CVA = Σ_t ELₜ × DFₜ = Σ_t Exposureₜ × (1 − RR) × PDₜ × DFₜ', name: 'Credit valuation adjustment (CVA)', vars: [['ELₜ', 'expected loss at date t'], ['DFₜ', 'risk-free discount factor for date t'], ['RR', 'recovery rate'], ['PDₜ', 'probability of default in year t']], where: 'With a flat curve, `DFₜ = 1 ÷ (1 + r)^t`. With a sloping curve, use `1 ÷ (1 + S_t)^t` from the spot rates.' },
+      { formula: 'Value of risky bond = VND − CVA', name: 'Value of a risky bond', vars: [['VND', 'value assuming no default: the bond’s cash flows discounted at risk-free rates'], ['CVA', 'present value of the expected losses']] },
       { h3: 'Step 1: the value assuming no default' },
-      { p: 'With a flat 3.00% curve, Fenwick’s VND is the 4.50 coupon times the 5-year annuity factor plus the discounted face value. The annuity factor is (1 − 1.03⁻⁵) ÷ 0.03 = 4.579707, so the coupons are worth 4.50 × 4.579707 = 20.6087 and the face value is worth 100 ÷ 1.03⁵ = 86.2609. VND = 20.6087 + 86.2609 = **106.8696**.' },
+      { p: 'With a flat 3.00% curve, Fenwick’s VND is the 4.50 coupon times the 5-year annuity factor plus the discounted face value. The annuity factor is `(1 − 1.03⁻⁵) ÷ 0.03 = 4.579707`, so the coupons are worth `4.50 × 4.579707 = 20.6087` and the face value is worth `100 ÷ 1.03⁵ = 86.2609`. `VND = 20.6087 + 86.2609 = **106.8696**`.' },
       { h3: 'Step 2: the CVA table' },
       { table: { caption: 'Fenwick 4.50% 5-year bond: hazard rate 1.50%, recovery 40%, risk-free rate 3.00% flat', head: ['Year', 'Exposure', 'Recovery', 'LGD', 'PD', 'POS', 'Expected loss', 'DF', 'PV of EL'], rows: [
         ['1', '110.0756', '44.0303', '66.0454', '1.5000%', '98.5000%', '0.9907', '0.970874', '0.9618'],
@@ -109,32 +109,32 @@ LESSON('r2-fi-04', {
         ['3', '107.3702', '42.9481', '64.4221', '1.4553%', '95.5672%', '0.9376', '0.915142', '0.8580'],
         ['4', '105.9563', '42.3825', '63.5738', '1.4335%', '94.1337%', '0.9113', '0.888487', '0.8097'],
         ['5', '104.5000', '41.8000', '62.7000', '1.4120%', '92.7217%', '0.8853', '0.862609', '0.7637'],
-        ['Total', '', '', '', '7.2783%', '', '4.6889', '', 'CVA = 4.3019']
+        ['Total', '', '', '', '7.2783%', '', '4.6889', '', '`CVA = 4.3019`']
       ] } },
       { worked: { title: 'Worked example: filling in the year 3 row', setup: 'Year 3: two coupons and the final payment remain after the year 3 payment.',
           steps: [
-            'Exposure = 4.50 + 4.50 ÷ 1.03 + 104.50 ÷ 1.03² = 4.50 + 4.3689 + 98.5013 = 107.3702',
-            'Recovery = 107.3702 × 0.40 = 42.9481; LGD = 107.3702 × 0.60 = 64.4221',
-            'PD₃ = 1.50% × 0.985² = 1.4553%',
-            'Expected loss = 64.4221 × 0.014553 = 0.9376',
-            'DF₃ = 1 ÷ 1.03³ = 0.915142',
-            'PV of expected loss = 0.9376 × 0.915142 = **0.8580**'
+            'Exposure = `4.50 + 4.50 ÷ 1.03 + 104.50 ÷ 1.03² = 4.50 + 4.3689 + 98.5013 = 107.3702`',
+            'Recovery = `107.3702 × 0.40 = 42.9481`; `LGD = 107.3702 × 0.60 = 64.4221`',
+            '`PD₃ = 1.50% × 0.985² = 1.4553%`',
+            'Expected loss = `64.4221 × 0.014553 = 0.9376`',
+            '`DF₃ = 1 ÷ 1.03³ = 0.915142`',
+            'PV of expected loss = `0.9376 × 0.915142 = **0.8580**`'
           ],
-          answer: 'Doing this for every year and adding the last column gives CVA = 0.9618 + 0.9087 + 0.8580 + 0.8097 + 0.7637 = 4.3019.' } },
+          answer: 'Doing this for every year and adding the last column gives `CVA = 0.9618 + 0.9087 + 0.8580 + 0.8097 + 0.7637 = 4.3019`.' } },
       { h3: 'Step 3: value, yield and credit spread' },
-      { worked: { title: 'Worked example: Fenwick’s fair value and credit spread', setup: 'VND = 106.8696, CVA = 4.3019.',
+      { worked: { title: 'Worked example: Fenwick’s fair value and credit spread', setup: '`VND = 106.8696`, `CVA = 4.3019`.',
           steps: [
-            'Fair value of the risky bond = 106.8696 − 4.3019 = **102.5677**',
-            'Yield to maturity: solve 102.5677 = 4.50 ÷ (1 + y) + 4.50 ÷ (1 + y)² + 4.50 ÷ (1 + y)³ + 4.50 ÷ (1 + y)⁴ + 104.50 ÷ (1 + y)⁵',
-            'With a calculator (N = 5, PMT = 4.50, FV = 100, PV = −102.5677): y = **3.9245%**',
+            'Fair value of the risky bond = `106.8696 − 4.3019 = **102.5677**`',
+            'Yield to maturity: solve 102.5677 = `4.50 ÷ (1 + y) + 4.50 ÷ (1 + y)² + 4.50 ÷ (1 + y)³ + 4.50 ÷ (1 + y)⁴ + 104.50 ÷ (1 + y)⁵`',
+            'With a calculator (`N = 5`, PMT = 4.50, `FV = 100`, `PV = −102.5677`): `y = **3.9245%**`',
             'The risk-free bond with the same cash flows yields 3.00% (the curve is flat)',
-            'Credit spread = 3.9245% − 3.00% = **0.9245%**, about 92 basis points'
+            'Credit spread = `3.9245% − 3.00% = **0.9245%**`, about 92 basis points'
           ],
           answer: 'Fenwick’s bond should trade at about 102.57 and yield about 92 bp over the risk-free curve.' } },
-      { p: 'Notice how close this is to a famous shortcut: credit spread ≈ hazard rate × loss severity = 1.50% × 0.60 = **0.90%**. The intuition: each year the investor faces roughly a 1.50% chance of losing 60% of the claim, so they need roughly 0.90% a year of extra yield to break even. The exact figure differs a little because the exposure here is above par and because of compounding, but the shortcut is excellent for quick reasoning about how spreads move.' },
+      { p: 'Notice how close this is to a famous shortcut: credit spread ≈ hazard rate × loss severity = `1.50% × 0.60 = **0.90%**`. The intuition: each year the investor faces roughly a 1.50% chance of losing 60% of the claim, so they need roughly 0.90% a year of extra yield to break even. The exact figure differs a little because the exposure here is above par and because of compounding, but the shortcut is excellent for quick reasoning about how spreads move.' },
       { trap: 'Discount expected losses with the risk-free discount factors, not with the bond’s own risky yield. Using the risky yield would double count the credit risk.' },
       { trap: 'CVA is not the undiscounted total of expected losses (4.6889 here). It is the discounted total (4.3019).' },
-      { key: 'CVA = Σ exposure × LGD share × PD × DF; risky value = VND − CVA; spread = risky YTM − risk-free YTM ≈ hazard rate × (1 − recovery).' }
+      { key: '`CVA` = Σ exposure × LGD share × PD × DF; risky value = VND − CVA; spread = risky YTM − risk-free YTM ≈ hazard rate × (1 − recovery).' }
     ] },
 
     { id: 'scores-ratings', h: 'Credit scores and credit ratings', los: [1], blocks: [
@@ -180,8 +180,8 @@ LESSON('r2-fi-04', {
       { p: 'Rating transition probabilities come from long historical data on how ratings actually moved. The most likely outcome by far is no change (the large number on the diagonal), but the small chances of moving down, especially by several notches, carry a lot of weight because downgrades widen spreads sharply.' },
       { h3: 'From spread changes to price changes' },
       { p: 'If the spread changes and the risk-free rate does not, the bond’s yield changes by the spread change. From Level I, the percentage price change for a small yield change is approximately minus modified duration times the change in yield:' },
-      { formula: '%ΔP ≈ −ModDur × ΔSpread (+ ½ × Convexity × ΔSpread² for a better estimate)', where: 'ModDur is the bond’s modified duration at the end of the horizon (when the rating change is assumed to happen); ΔSpread is the new rating’s spread minus the current spread, as a decimal.' },
-      { formula: 'Expected %ΔP = Σ (probability of each rating × %ΔP for that rating)' },
+      { formula: '%ΔP ≈ −ModDur × ΔSpread', name: 'Price change when the rating changes', vars: [['ModDur', 'modified duration at the end of the horizon, when the change is assumed to happen'], ['ΔSpread', 'new rating’s spread minus the current spread, as a decimal']], where: 'Add the convexity term for a better estimate: `½ × Convexity × ΔSpread²`.' },
+      { formula: 'Expected %ΔP = Σ_k p_k × %ΔP_k', name: 'Expected price change from migration', vars: [['p_k', 'probability of ending the year in rating k'], ['%ΔP_k', 'price change if the bond ends in rating k']] },
       { h3: 'Worked example' },
       { p: 'Harrow Utilities has an A-rated 8-year bond. Over the next year the bond will become a 7-year bond with a modified duration of about 6.40. Its current spread is 1.05%. The table gives the one-year transition row for an A-rated bond and the typical spread for each rating today (spreads are assumed not to change other than through rating migration).' },
       { table: { caption: 'One-year transition probabilities for an A-rated bond, and spreads by rating', head: ['Rating after 1 year', 'Probability', 'Spread', 'Spread change', '%ΔP (−6.40 × change)', 'Probability × %ΔP'], rows: [
@@ -197,26 +197,26 @@ LESSON('r2-fi-04', {
       ] } },
       { worked: { title: 'Worked example: Harrow’s expected price change and expected return', setup: 'Modified duration at year end 6.40; current spread 1.05%; the bond’s yield to maturity today is 4.60%. If it defaults we assume it falls from about par to a recovery of about 40, a loss of about 60%.',
           steps: [
-            'Downgrade to BBB: spread change = 1.60% − 1.05% = 0.55%; %ΔP = −6.40 × 0.55% = −3.52%; weighted: 0.0560 × (−3.52%) = −0.1971%',
-            'Downgrade to BB: change = 3.20% − 1.05% = 2.15%; %ΔP = −6.40 × 2.15% = −13.76%; weighted: 0.0070 × (−13.76%) = −0.0963%',
-            'Upgrade to AA: change = 0.70% − 1.05% = −0.35%; %ΔP = +2.24%; weighted: 0.0210 × 2.24% = +0.0470%',
-            'Repeat for every row; default adds 0.0005 × (−60%) = −0.0300%',
-            'Expected %ΔP = 0.0018 + 0.0470 + 0 − 0.1971 − 0.0963 − 0.0493 − 0.0541 − 0.0300 = **−0.3780%**',
-            'Expected one-year return ≈ yield + expected %ΔP from migration = 4.60% − 0.3780% = **4.22%**'
+            'Downgrade to BBB: spread change = `1.60% − 1.05% = 0.55%`; `%ΔP = −6.40 × 0.55% = −3.52%`; weighted: `0.0560 × (−3.52%) = −0.1971%`',
+            'Downgrade to BB: change = `3.20% − 1.05% = 2.15%`; `%ΔP = −6.40 × 2.15% = −13.76%`; weighted: `0.0070 × (−13.76%) = −0.0963%`',
+            'Upgrade to AA: change = `0.70% − 1.05% = −0.35%`; `%ΔP = +2.24%`; weighted: `0.0210 × 2.24% = +0.0470%`',
+            'Repeat for every row; default adds `0.0005 × (−60%) = −0.0300%`',
+            'Expected `%ΔP = 0.0018 + 0.0470 + 0 − 0.1971 − 0.0963 − 0.0493 − 0.0541 − 0.0300 = **−0.3780%**`',
+            'Expected one-year return ≈ yield + expected %ΔP from migration = `4.60% − 0.3780% = **4.22%**`'
           ],
           answer: 'Although there is a 91.20% chance nothing happens, the expected return on Harrow’s bond is about 0.38% below its yield because of possible downgrades and default.' } },
       { p: 'The asymmetry is the lesson. Upgrades are possible but bring small gains (the spread can only fall so far), while downgrades, though not very likely, bring large losses. So the yield on a corporate bond overstates what an investor should expect to earn. Expected return is lower still for longer bonds, because higher modified duration magnifies every spread change.' },
       { tip: 'If you are also given convexity, add ½ × Convexity × (ΔSpread)² to each row’s %ΔP. It makes every price change slightly more positive and matters most for the large downgrades.' },
       { trap: 'Use the spread change (new rating’s spread minus the current spread), not the new spread itself, and use the duration the bond will have when the migration happens (end of the year), not today’s duration if they differ.' },
-      { key: 'Expected %ΔP = Σ probability × (−ModDur × ΔSpread); because downgrades hurt more than upgrades help, expected return is below the bond’s yield.' }
+      { key: 'Expected `%ΔP` = Σ probability × (−ModDur × ΔSpread); because downgrades hurt more than upgrades help, expected return is below the bond’s yield.' }
     ] },
 
     { id: 'structural-models', h: 'Structural models: debt and equity as options on the firm', los: [3], blocks: [
       { p: 'So far we simply assumed a hazard rate. Where could a default probability come from? The two families of credit models give different answers. **Structural models** say: look at the company’s balance sheet. A company defaults when the value of its assets falls below what it owes. Default is caused by something we can describe, the firm’s asset value hitting a threshold.' },
       { h3: 'The option analogy' },
-      { p: 'Take the simplest firm: its assets are worth A, and its only debt is a zero-coupon bond with face value K due at time T. At T, the shareholders look at the assets. If A_T is more than K, they pay the bondholders K and keep the rest. If A_T is less than K, limited liability means they walk away: the bondholders take the assets and the shareholders get nothing.' },
-      { formula: 'Equity at T = max(A_T − K, 0)', where: 'This is exactly the payoff of a European call option on the firm’s assets with strike K.' },
-      { formula: 'Debt at T = min(A_T, K) = K − max(K − A_T, 0)', where: 'The bondholders receive K minus the payoff of a European put on the assets with strike K. They are, in effect, holding risk-free debt and having sold a put to the shareholders.' },
+      { p: 'Take the simplest firm: its assets are worth A, and its only debt is a zero-coupon bond with face value K due at time T. At T, the shareholders look at the assets. If `A_T` is more than K, they pay the bondholders K and keep the rest. If `A_T` is less than K, limited liability means they walk away: the bondholders take the assets and the shareholders get nothing.' },
+      { formula: 'Equity_T = max(A_T − K, 0)', name: 'Equity as a call option', vars: [['A_T', 'value of the firm’s assets at time T'], ['K', 'face value of the debt due at T']], where: 'This is exactly the payoff of a European call option on the firm’s assets with strike K.' },
+      { formula: 'Debt_T = min(A_T, K) = K − max(K − A_T, 0)', name: 'Debt as a safe bond minus a put', vars: [['A_T', 'value of the firm’s assets at time T'], ['K', 'face value of the debt due at T']], where: 'The bondholders receive K minus the payoff of a European put on the assets with strike K. They are, in effect, holding risk-free debt and have sold a put to the shareholders.' },
       { table: { caption: 'Kestrel Foods: zero-coupon debt with face value 100, payoffs at maturity', head: ['Asset value at T', 'Equity (call)', 'Put payoff', 'Debt = 100 − put'], rows: [
         ['140', '40', '0', '100'],
         ['100', '0', '0', '100'],
@@ -224,11 +224,11 @@ LESSON('r2-fi-04', {
         ['40', '0', '60', '40']
       ] } },
       { p: 'Today, before T, the same logic holds in value terms:' },
-      { formula: 'Equity today = value of a call on A with strike K', where: 'This is why equity holders like volatility: like any option holder, they gain from the upside and are protected on the downside.' },
-      { formula: 'Debt today = K × e^(−rT) − value of a put on A with strike K', where: 'K × e^(−rT) is the value of the same promise if it were risk-free (continuous compounding at risk-free rate r). The put is the value of the default risk.' },
+      { formula: 'Equity today = value of a call on A with strike K', name: 'Equity value today', where: 'This is why equity holders like volatility: like any option holder, they gain from the upside and are protected on the downside.' },
+      { formula: 'Debt today = K × e^(−rT) − value of a put on A with strike K', name: 'Debt value today', vars: [['K × e^(−rT)', 'value of the same promise if it were risk-free'], ['r', 'risk-free rate, continuously compounded']], where: 'The put is the value of the default risk.' },
       { p: 'Adding the two gives A = equity + debt, which is put-call parity in disguise. The put is the key insight: the credit risk of a bond is the value of the option the shareholders hold to hand over the assets instead of paying. Anything that makes that put more valuable (higher leverage K ÷ A, higher asset volatility, longer time to maturity in most cases) makes the debt riskier and widens its spread.' },
       { h3: 'Turning it into a probability (illustration)' },
-      { p: 'The best-known structural model is the **Merton model**, which assumes asset value follows a lognormal process (the Black-Scholes-Merton setting). In it, the risk-neutral probability that the assets end below K is N(−d₂), where d₂ = [ln(A ÷ K) + (r − ½σ²)T] ÷ (σ√T) and σ is the volatility of asset value. For Kestrel with A = 150, K = 100, σ = 25%, r = 3% and T = 1: ln(1.5) = 0.405465, ½σ² = 0.03125, so d₂ = (0.405465 + 0.03 − 0.03125) ÷ 0.25 = 1.6169 and N(−1.6169) ≈ 5.30%. The number d₂ is a version of **distance to default**: how many standard deviations the assets are above the default point.' },
+      { p: 'The best-known structural model is the **Merton model**, which assumes asset value follows a lognormal process (the Black-Scholes-Merton setting). In it, the risk-neutral probability that the assets end below K is `N(−d₂)`, where `d₂ = [ln(A ÷ K) + (r − ½σ²)T] ÷ (σ√T)` and σ is the volatility of asset value. For Kestrel with `A = 150`, `K = 100`, `σ = 25%`, `r = 3%` and `T = 1`: `ln(1.5) = 0.405465`, `½σ² = 0.03125`, so `d₂ = (0.405465 + 0.03 − 0.03125) ÷ 0.25 = 1.6169` and `N(−1.6169) ≈ 5.30%`. The number `d₂` is a version of **distance to default**: how many standard deviations the assets are above the default point.' },
       { h3: 'Assumptions' },
       { list: [
         'The firm’s assets are traded (or at least can be valued as if traded) and their value follows a known random process with known volatility.',
@@ -279,32 +279,32 @@ LESSON('r2-fi-04', {
     { id: 'tree-no-default', h: 'Valuing the bond on a binomial tree, assuming no default', los: [4], blocks: [
       { p: 'The Fenwick example used a flat risk-free curve. Real curves slope, and rates move. The arbitrage-free binomial tree from the earlier chapter on valuation handles both. We will value a risky bond in two steps: first its value assuming no default (VND) on the tree, then the CVA.' },
       { h3: 'Recap: an arbitrage-free tree' },
-      { p: 'An arbitrage-free tree gives one-year forward rates at each node so that the tree prices the benchmark (risk-free) par bonds exactly. Each period the rate goes up or down with probability 0.5. With a lognormal model and annual volatility σ, the rate at an upper node is the rate at the node below it times e^(2σ). Here the par curve is upward-sloping and σ = 10%, so adjacent rates in a column differ by a factor of e^0.2 = 1.221403.' },
+      { p: 'An arbitrage-free tree gives one-year forward rates at each node so that the tree prices the benchmark (risk-free) par bonds exactly. Each period the rate goes up or down with probability 0.5. With a lognormal model and annual volatility σ, the rate at an upper node is the rate at the node below it times `e^(2σ)`. Here the par curve is upward-sloping and `σ = 10%`, so adjacent rates in a column differ by a factor of `e^0.2 = 1.221403`.' },
       { table: { caption: 'Risk-free par curve, discount factors and spot rates used in this section', head: ['Maturity', 'Par rate', 'Discount factor', 'Spot rate'], rows: [
         ['1', '2.50%', '0.975610', '2.5000%'],
         ['2', '3.00%', '0.942458', '3.0075%'],
         ['3', '3.40%', '0.904048', '3.4196%']
       ] } },
-      { p: 'The discount factors are bootstrapped from the par bonds: DF₁ = 1 ÷ 1.025 = 0.975610; DF₂ = (100 − 3 × 0.975610) ÷ 103 = 0.942458; DF₃ = (100 − 3.40 × (0.975610 + 0.942458)) ÷ 103.40 = 0.904048.' },
-      { table: { caption: 'Calibrated one-year rates (σ = 10%)', head: ['Date 0', 'Date 1', 'Date 2'], rows: [
+      { p: 'The discount factors are bootstrapped from the par bonds: `DF₁ = 1 ÷ 1.025 = 0.975610`; `DF₂ = (100 − 3 × 0.975610) ÷ 103 = 0.942458`; `DF₃ = (100 − 3.40 × (0.975610 + 0.942458)) ÷ 103.40 = 0.904048`.' },
+      { table: { caption: 'Calibrated one-year rates (`σ = 10%`)', head: ['Date 0', 'Date 1', 'Date 2'], rows: [
         ['', '', '5.1437%'],
         ['', '3.8695%', ''],
         ['2.5000%', '', '4.2113%'],
         ['', '3.1681%', ''],
         ['', '', '3.4479%']
       ] } },
-      { p: 'You can see the volatility link: 3.1681% × 1.221403 = 3.8695%, and in the date 2 column 3.4479% × e^0.2 = 4.2113% and 3.4479% × e^0.4 = 5.1437%. To confirm the date 1 rates are calibrated, value the 2-year 3.00% par bond: at the date 1 nodes it is worth 103 ÷ 1.031681 = 99.8371 and 103 ÷ 1.038695 = 99.1629. Adding the 3.00 coupon and averaging: (102.8371 + 102.1629) ÷ 2 = 102.5000, and 102.5000 ÷ 1.025 = 100.0000. The tree prices the par bond at par, as it must.' },
+      { p: 'You can see the volatility link: `3.1681% × 1.221403 = 3.8695%`, and in the date 2 column `3.4479% × e^0.2 = 4.2113%` and `3.4479% × e^0.4 = 5.1437%`. To confirm the date 1 rates are calibrated, value the 2-year 3.00% par bond: at the date 1 nodes it is worth `103 ÷ 1.031681 = 99.8371` and `103 ÷ 1.038695 = 99.1629`. Adding the 3.00 coupon and averaging: `(102.8371 + 102.1629) ÷ 2 = 102.5000`, and `102.5000 ÷ 1.025 = 100.0000`. The tree prices the par bond at par, as it must.' },
       { h3: 'The risky bond' },
       { p: 'Alder Rail has a 3-year bond, annual coupon 4.25%, face value 100. Its annual hazard rate is 2.00% and the recovery rate is 40%. We start by ignoring default.' },
       { worked: { title: 'Worked example: Alder Rail’s value assuming no default', setup: 'Work backwards from the final payment of 104.25 at date 3. At each node, value = average of the two values one step ahead (each including its coupon) ÷ (1 + that node’s rate).',
           steps: [
-            'Date 2 nodes (value before the date 2 coupon): 104.25 ÷ 1.051437 = 99.1500; 104.25 ÷ 1.042113 = 100.0371; 104.25 ÷ 1.034479 = 100.7754',
+            'Date 2 nodes (value before the date 2 coupon): `104.25 ÷ 1.051437 = 99.1500`; `104.25 ÷ 1.042113 = 100.0371`; `104.25 ÷ 1.034479 = 100.7754`',
             'Add the 4.25 coupon: 103.4000 (high-rate node), 104.2871 (middle), 105.0254 (low-rate node)',
-            'Date 1 high-rate node (3.8695%): (104.2871 + 103.4000) ÷ 2 = 103.8436, ÷ 1.038695 = 99.9750; plus coupon = 104.2250',
-            'Date 1 low-rate node (3.1681%): (105.0254 + 104.2871) ÷ 2 = 104.6563, ÷ 1.031681 = 101.4425; plus coupon = 105.6925',
-            'Date 0: average of 104.2250 and 105.6925 = 104.9587, ÷ 1.025 = **102.3988**'
+            'Date 1 high-rate node (3.8695%): `(104.2871 + 103.4000) ÷ 2 = 103.8436`; then `103.8436 ÷ 1.038695 = 99.9750`; plus coupon = 104.2250',
+            'Date 1 low-rate node (3.1681%): `(105.0254 + 104.2871) ÷ 2 = 104.6563`; then `104.6563 ÷ 1.031681 = 101.4425`; plus coupon = 105.6925',
+            'Date 0: `(104.2250 + 105.6925) ÷ 2 = 104.9587`; then `104.9587 ÷ 1.025 = **102.3988**`'
           ],
-          answer: 'VND = 102.3988. Check with the spot curve: 4.25 × 0.975610 + 4.25 × 0.942458 + 104.25 × 0.904048 = 102.3988. For an option-free bond, a properly calibrated tree and the spot curve must agree.' } },
+          answer: '`VND = 102.3988`. Check with the spot curve: `4.25 × 0.975610 + 4.25 × 0.942458 + 104.25 × 0.904048 = 102.3988`. For an option-free bond, a properly calibrated tree and the spot curve must agree.' } },
       { tip: 'Why bother with a tree for an option-free bond if the spot curve gives the same VND? Because the tree also shows the bond’s value at every future date and rate scenario, which is exactly what we need for exposure, and because the same machinery prices bonds with call or put options, where the spot curve alone is not enough.' },
       { key: 'On an arbitrage-free tree, VND is found by backward induction; for an option-free bond it equals the value from spot rates.' }
     ] },
@@ -313,8 +313,8 @@ LESSON('r2-fi-04', {
       { p: 'The exposure at a future date now depends on which interest rate path occurs: at date 1 the bond (with its coupon) is worth 105.6925 if rates fell and 104.2250 if they rose. The **expected exposure** at a date is the probability-weighted average of the node values at that date, each including the coupon paid there. After one period the nodes have probability 0.5 each; after two periods, the three nodes have probabilities 0.25, 0.50 and 0.25 (there are two paths to the middle node).' },
       { worked: { title: 'Worked example: expected exposure at each date', setup: 'Node values including coupons from the previous section.',
           steps: [
-            'Date 1: 0.5 × 105.6925 + 0.5 × 104.2250 = **104.9587**',
-            'Date 2: 0.25 × 105.0254 + 0.50 × 104.2871 + 0.25 × 103.4000 = **104.2499**',
+            'Date 1: `0.5 × 105.6925 + 0.5 × 104.2250 = **104.9587**`',
+            'Date 2: `0.25 × 105.0254 + 0.50 × 104.2871 + 0.25 × 103.4000 = **104.2499**`',
             'Date 3: the final payment, 104.25, at every node: **104.2500**'
           ],
           answer: 'These expected exposures replace the flat-curve exposures of the Fenwick example; everything else in the CVA table works the same way.' } },
@@ -322,20 +322,20 @@ LESSON('r2-fi-04', {
         ['1', '104.9587', '41.9835', '62.9752', '2.0000%', '98.0000%', '1.2595', '0.975610', '1.2288'],
         ['2', '104.2499', '41.7000', '62.5499', '1.9600%', '96.0400%', '1.2260', '0.942458', '1.1554'],
         ['3', '104.2500', '41.7000', '62.5500', '1.9208%', '94.1192%', '1.2015', '0.904048', '1.0862'],
-        ['Total', '', '', '', '', '', '', '', 'CVA = 3.4704']
+        ['Total', '', '', '', '', '', '', '', '`CVA = 3.4704`']
       ] } },
-      { worked: { title: 'Worked example: Alder Rail’s fair value and credit spread', setup: 'VND = 102.3988; CVA from the table.',
+      { worked: { title: 'Worked example: Alder Rail’s fair value and credit spread', setup: '`VND = 102.3988`; CVA from the table.',
           steps: [
-            'Date 2 row in detail: LGD = 104.2499 × 0.60 = 62.5499; PD₂ = 2.00% × 0.98 = 1.9600%; EL = 62.5499 × 0.0196 = 1.2260; PV = 1.2260 × 0.942458 = 1.1554',
-            'CVA = 1.2288 + 1.1554 + 1.0862 = **3.4704**',
-            'Fair value = VND − CVA = 102.3988 − 3.4704 = **98.9284**',
-            'Yield to maturity: solve 98.9284 = 4.25 ÷ (1 + y) + 4.25 ÷ (1 + y)² + 104.25 ÷ (1 + y)³, giving y = **4.6409%**',
+            'Date 2 row in detail: `LGD = 104.2499 × 0.60 = 62.5499`; `PD₂ = 2.00% × 0.98 = 1.9600%`; `EL = 62.5499 × 0.0196 = 1.2260`; `PV = 1.2260 × 0.942458 = 1.1554`',
+            '`CVA = 1.2288 + 1.1554 + 1.0862 = **3.4704**`',
+            'Fair value = `VND − CVA = 102.3988 − 3.4704 = **98.9284**`',
+            'Yield to maturity: solve 98.9284 = `4.25 ÷ (1 + y) + 4.25 ÷ (1 + y)² + 104.25 ÷ (1 + y)³`, giving `y = **4.6409%**`',
             'The 3-year risk-free benchmark (the par bond) yields 3.40%',
-            'Credit spread = 4.6409% − 3.40% = **1.2409%**, about 124 bp'
+            'Credit spread = `4.6409% − 3.40% = **1.2409%**`, about 124 bp'
           ],
-          answer: 'Alder Rail’s bond is worth about 98.93 and should trade about 124 bp over the government curve. The shortcut gives 2.00% × 0.60 = 1.20%, close again.' } },
+          answer: 'Alder Rail’s bond is worth about 98.93 and should trade about 124 bp over the government curve. The shortcut gives `2.00% × 0.60 = 1.20%`, close again.' } },
       { p: 'Notice what the tree added. With a sloping curve, exposures depend on future rates, and discounting uses each date’s own discount factor. With a constant hazard rate and an option-free bond, using the average exposure at each date is a sound and simple method. For a bond with an embedded call or put, the node values already reflect the option (for example, a callable bond’s value is capped at the call price at each node), so the expected exposures, and therefore the CVA, automatically reflect it too. A more detailed variant applies the default probability at every node and works backwards node by node; with a constant hazard rate and these simple assumptions it gives very similar answers.' },
-      { tip: 'The benchmark matters slightly. If instead you compare with the yield of the risk-free version of the same cash flows (price 102.3988, yield 3.3955%), the spread is 4.6409% − 3.3955% = 1.2454%. Exam questions usually compare with the benchmark government (par) yield of the same maturity.' },
+      { tip: 'The benchmark matters slightly. If instead you compare with the yield of the risk-free version of the same cash flows (price 102.3988, yield 3.3955%), the spread is `4.6409% − 3.3955% = 1.2454%`. Exam questions usually compare with the benchmark government (par) yield of the same maturity.' },
       { trap: 'At date 2 the middle node has probability 0.50, not one third. Two of the four equally likely paths (up-down and down-up) end there.' },
       { trap: 'The expected exposure at a node includes the coupon paid at that node, just as in the flat-curve case.' },
       { key: 'On a tree: VND by backward induction, expected exposure = probability-weighted node values (with coupon), CVA as before, fair value = VND − CVA, spread = risky YTM − benchmark YTM.' }
@@ -343,7 +343,7 @@ LESSON('r2-fi-04', {
 
     { id: 'interpreting-spread-changes', h: 'Interpreting changes in a credit spread', los: [5], blocks: [
       { p: 'Both worked examples confirmed the shortcut. It is the most useful single relation for reasoning about spreads:' },
-      { formula: 'Credit spread ≈ PD × LGD per year ≈ h × (1 − RR)', where: 'h is the annual hazard rate (risk-neutral) and (1 − RR) the loss severity. The spread is roughly the annual expected loss rate the investor must be paid for.' },
+      { formula: 'Credit spread ≈ PD × LGD per year ≈ h × (1 − RR)', name: 'Credit spread shortcut', vars: [['h', 'annual hazard rate (risk-neutral)'], ['1 − RR', 'loss severity']], where: 'The spread is roughly the annual expected loss rate the investor must be paid for.' },
       { list: [
         'Probability of default up (hazard rate up): spread widens, price falls.',
         'Recovery rate up (loss severity down): spread narrows, price rises.',
@@ -351,25 +351,25 @@ LESSON('r2-fi-04', {
         'A jump across the investment grade line can widen spreads more than the change in default risk suggests, because of forced selling and reduced liquidity.',
         'Spreads can also move with no change in default risk at all: if the market demands more compensation for risk or for illiquidity (for example in a financial crisis), all spreads widen.'
       ] },
-      { table: { caption: 'Fenwick 5-year bond: how the spread responds (risk-free rate 3.00% flat)', head: ['Case', 'Hazard rate', 'Recovery', 'Shortcut h × (1 − RR)', 'Exact spread from CVA'], rows: [
+      { table: { caption: 'Fenwick 5-year bond: how the spread responds (risk-free rate 3.00% flat)', head: ['Case', 'Hazard rate', 'Recovery', 'Shortcut `h × (1 − RR)`', 'Exact spread from CVA'], rows: [
         ['Base', '1.50%', '40%', '0.90%', '0.9245%'],
         ['Downgrade: higher hazard', '2.50%', '40%', '1.50%', '1.5375%'],
         ['Lower recovery', '1.50%', '30%', '1.05%', '1.0833%']
       ] } },
-      { p: 'The exact figures come from redoing the full CVA table. With h = 2.50%, the CVA rises from 4.3019 to 7.0340, the value falls to 106.8696 − 7.0340 = 99.8356, and the yield rises to 4.5375%. With recovery of 30% the CVA becomes 5.0189. In both cases the shortcut gets the direction and most of the size right.' },
+      { p: 'The exact figures come from redoing the full CVA table. With `h = 2.50%`, the CVA rises from 4.3019 to 7.0340, the value falls to `106.8696 − 7.0340 = 99.8356`, and the yield rises to 4.5375%. With recovery of 30% the CVA becomes 5.0189. In both cases the shortcut gets the direction and most of the size right.' },
       { h3: 'From a spread change to a price change' },
-      { p: 'Suppose Fenwick is downgraded and the market’s hazard rate moves from 1.50% to 2.50%. The spread widens by about 0.60% on the shortcut, or 1.5375% − 0.9245% = 0.6130% exactly. At its current yield of 3.9245%, Fenwick’s bond has a modified duration of 4.42 and a convexity of 24.78.' },
-      { worked: { title: 'Worked example: price effect of the downgrade', setup: 'ModDur = 4.42, Convexity = 24.78, ΔSpread = +0.6130% = 0.006130.',
+      { p: 'Suppose Fenwick is downgraded and the market’s hazard rate moves from 1.50% to 2.50%. The spread widens by about 0.60% on the shortcut, or `1.5375% − 0.9245% = 0.6130%` exactly. At its current yield of 3.9245%, Fenwick’s bond has a modified duration of 4.42 and a convexity of 24.78.' },
+      { worked: { title: 'Worked example: price effect of the downgrade', setup: 'ModDur = 4.42, Convexity = 24.78, `ΔSpread = +0.6130% = 0.006130`.',
           steps: [
-            'Duration effect: −4.42 × 0.006130 = −0.027095, that is −2.7095%',
-            'Convexity effect: ½ × 24.78 × 0.006130² = +0.000466, that is +0.0466%',
-            'Estimated %ΔP = −2.7095% + 0.0466% = **−2.6629%**',
-            'Exact repricing: 99.8356 ÷ 102.5677 − 1 = −2.6637%',
-            'Quick exam route with the shortcut spread change of 0.60%: −4.42 × 0.60% + ½ × 24.78 × 0.0060² = −2.6520% + 0.0446% = −2.6074%'
+            'Duration effect: `−4.42 × 0.006130 = −0.027095`, that is −2.7095%',
+            'Convexity effect: `½ × 24.78 × 0.006130² = +0.000466`, that is +0.0466%',
+            'Estimated `%ΔP = −2.7095% + 0.0466% = **−2.6629%**`',
+            'Exact repricing: `99.8356 ÷ 102.5677 − 1 = −2.6637%`',
+            'Quick exam route with the shortcut spread change of 0.60%: `−4.42 × 0.60% + ½ × 24.78 × 0.0060² = −2.6520% + 0.0446% = −2.6074%`'
           ],
           answer: 'A downgrade that raises the hazard rate by one percentage point costs Fenwick bondholders about 2.66% of the bond’s value.' } },
       { trap: 'Spread up means price down. And recovery works in the opposite direction to default probability: a higher recovery rate lowers the spread.' },
-      { tip: 'If asked which matters more, notice that the spread is roughly proportional to both h and (1 − RR). Raising h by 1 percentage point from 1.50% scales the spread by 2.50 ÷ 1.50; cutting recovery from 40% to 30% scales it by 0.70 ÷ 0.60.' },
+      { tip: 'If asked which matters more, notice that the spread is roughly proportional to both h and (1 − RR). Raising h by 1 percentage point from 1.50% scales the spread by `2.50 ÷ 1.50`; cutting recovery from 40% to 30% scales it by `0.70 ÷ 0.60`.' },
       { key: 'Spread ≈ hazard rate × (1 − recovery): more default risk or less recovery widens it; turn the change into a price move with −ModDur × ΔS + ½ × Convexity × ΔS².' }
     ] },
 
@@ -406,34 +406,34 @@ LESSON('r2-fi-04', {
 
     { id: 'implied-hazard', h: 'Backing out the hazard rate the market is implying', los: [6], blocks: [
       { p: 'The CVA framework runs in both directions. Given a hazard rate we found a spread. Given a market spread and an assumed recovery rate, we can find the hazard rate that makes the present value of expected loss equal to the gap between the risk-free value and the market price. Doing this maturity by maturity turns a credit curve into a curve of implied hazard rates.' },
-      { formula: 'Market price = VND − CVA(h), so solve CVA(h) = VND − market price for h', where: 'CVA(h) is the CVA calculated with hazard rate h. Quick estimate: h ≈ spread ÷ (1 − RR).' },
+      { formula: 'CVA(h) = VND − Market price', name: 'Solving for the implied hazard rate', vars: [['CVA(h)', 'the CVA calculated with hazard rate h'], ['VND', 'value assuming no default']], where: 'Quick estimate: `h ≈ spread ÷ (1 − RR)`.' },
       { h3: 'A one-year zero-coupon bond' },
       { worked: { title: 'Worked example: implied hazard rate from a 1-year spread', setup: 'Corvid Chemicals has a 1-year zero-coupon bond, face value 100, trading at a yield 1.20% above the risk-free rate of 3.20% (the risk-free curve is flat at 3.20% for this section). Recovery is assumed to be 40%.',
           steps: [
-            'Market price = 100 ÷ 1.044 = 95.7854',
-            'VND = 100 ÷ 1.032 = 96.8992',
-            'CVA = 96.8992 − 95.7854 = 1.1138',
-            'CVA(h) = exposure × (1 − RR) × h × DF = 100 × 0.60 × h ÷ 1.032 = 58.1395 × h',
-            'h = 1.1138 ÷ 58.1395 = **1.9157%**',
-            'Shortcut: 1.20% ÷ 0.60 = 2.00%'
+            'Market price = `100 ÷ 1.044 = 95.7854`',
+            '`VND = 100 ÷ 1.032 = 96.8992`',
+            '`CVA = 96.8992 − 95.7854 = 1.1138`',
+            '`CVA(h)` = exposure × (1 − RR) × h × DF = `100 × 0.60 × h ÷ 1.032 = 58.1395 × h`',
+            '`h = 1.1138 ÷ 58.1395 = **1.9157%**`',
+            'Shortcut: `1.20% ÷ 0.60 = 2.00%`'
           ],
           answer: 'Corvid’s 1-year spread implies roughly a 1.92% chance of default over the next year (risk-neutral).' } },
       { h3: 'A two-year zero-coupon bond' },
       { worked: { title: 'Worked example: implied constant hazard rate from a 2-year spread', setup: 'Corvid’s 2-year zero-coupon bond yields 4.60%, a spread of 1.40%. Recovery 40%; risk-free rate 3.20% flat.',
           steps: [
-            'Market price = 100 ÷ 1.046² = 91.3980; VND = 100 ÷ 1.032² = 93.8946; so CVA = 2.4966',
-            'Date 1: exposure = value of the 100 due a year later = 100 ÷ 1.032 = 96.8992; its term in the CVA = 96.8992 × 0.60 × h ÷ 1.032 = 56.3368 × h',
-            'Date 2: exposure 100; its term = 100 × 0.60 × h(1 − h) ÷ 1.032² = 56.3368 × h(1 − h)',
-            'So CVA = 56.3368 × [h + h(1 − h)] = 56.3368 × (2h − h²)',
-            'Set equal to 2.4966: 2h − h² = 2.4966 ÷ 56.3368 = 0.044316',
-            'Solve h² − 2h + 0.044316 = 0: h = 1 − √(1 − 0.044316) = 1 − √0.955684 = 1 − 0.977591 = **2.2409%**',
-            'Shortcut: 1.40% ÷ 0.60 = 2.3333%'
+            'Market price = `100 ÷ 1.046² = 91.3980`; `VND = 100 ÷ 1.032² = 93.8946`; so `CVA = 2.4966`',
+            'Date 1: exposure = value of the 100 due a year later = `100 ÷ 1.032 = 96.8992`; its term in the `CVA = 96.8992 × 0.60 × h ÷ 1.032 = 56.3368 × h`',
+            'Date 2: exposure 100; its term = `100 × 0.60 × h(1 − h) ÷ 1.032² = 56.3368 × h(1 − h)`',
+            'So `CVA = 56.3368 × [h + h(1 − h)] = 56.3368 × (2h − h²)`',
+            'Set equal to 2.4966: `2h − h² = 2.4966 ÷ 56.3368 = 0.044316`',
+            'Solve `h² − 2h + 0.044316 = 0`: `h = 1 − √(1 − 0.044316) = 1 − √0.955684 = 1 − 0.977591 = **2.2409%**`',
+            'Shortcut: `1.40% ÷ 0.60 = 2.3333%`'
           ],
           answer: 'A single constant hazard rate of about 2.24% a year explains the 2-year spread. (In general there is no neat formula; you solve for h by trial and error or a spreadsheet solver. This example happens to reduce to a quadratic.)' } },
-      { p: 'Now combine the two. The 1-year bond says the year 1 hazard rate is 1.9157%. If year 1 uses that, what hazard rate in year 2 makes the 2-year bond’s CVA come out right? We need 56.3368 × [h₁ + (1 − h₁) × h₂] = 2.4966, that is h₁ + (1 − h₁)h₂ = 0.044316. So h₂ = (0.044316 − 0.019157) ÷ (1 − 0.019157) = 0.025159 ÷ 0.980843 = **2.5650%**.' },
+      { p: 'Now combine the two. The 1-year bond says the year 1 hazard rate is 1.9157%. If year 1 uses that, what hazard rate in year 2 makes the 2-year bond’s CVA come out right? We need `56.3368 × [h₁ + (1 − h₁) × h₂] = 2.4966`, that is `h₁ + (1 − h₁) × h₂ = 0.044316`. So `h₂ = (0.044316 − 0.019157) ÷ (1 − 0.019157) = 0.025159 ÷ 0.980843 = **2.5650%**`.' },
       { p: 'This is the credit version of forward rates. Corvid’s upward-sloping credit curve (1.20% then 1.40%) tells us the market sees its hazard rate rising from about 1.92% in year 1 to about 2.57% in year 2. A distressed issuer’s inverted curve would produce falling implied hazard rates.' },
       { trap: 'An implied hazard rate depends on the recovery rate you assume. A higher assumed recovery gives a higher implied hazard rate for the same spread (because each default costs less, more defaults are needed to explain the spread).' },
-      { key: 'Set CVA(h) equal to VND minus the market price and solve for h; h ≈ spread ÷ (1 − RR), and a rising credit curve implies rising hazard rates.' }
+      { key: 'Set `CVA(h)` equal to VND minus the market price and solve for h; h ≈ spread ÷ (1 − RR), and a rising credit curve implies rising hazard rates.' }
     ] },
 
     { id: 'securitized-vs-corporate', h: 'Credit analysis of securitized debt versus corporate debt', los: [7], blocks: [
@@ -458,9 +458,9 @@ LESSON('r2-fi-04', {
       { worked: { title: 'Worked example: subordination at work', setup: 'A 500 pool of loans backs a senior tranche of 400, a mezzanine tranche of 60 and an equity tranche of 40. Over its life, the pool suffers losses of 70.',
           steps: [
             'Equity absorbs the first 40 of losses and is wiped out',
-            'Mezzanine absorbs the remaining 70 − 40 = 30, losing half of its 60',
+            'Mezzanine absorbs the remaining `70 − 40 = 30`, losing half of its 60',
             'Senior tranche: no loss',
-            'Subordination protecting the senior tranche = (40 + 60) ÷ 500 = 20% of the pool'
+            'Subordination protecting the senior tranche = `(40 + 60) ÷ 500 = 20%` of the pool'
           ],
           answer: 'The senior tranche loses nothing until pool losses exceed 100, which is 20% of the pool. That cushion is why a senior tranche can be rated far above the average quality of the loans.' } },
       { h3: 'The legal side' },
@@ -483,11 +483,11 @@ LESSON('r2-fi-04', {
   ],
   recap: [
     'Exposure at a date is the payment due plus the value of later payments; LGD = exposure × (1 − recovery rate).',
-    'The hazard rate is the conditional annual default probability; PDₜ = h × (1 − h)ᵗ⁻¹ and POSₜ = (1 − h)ᵗ.',
-    'Expected loss = LGD × PD at each date; CVA is the sum of expected losses discounted at risk-free rates.',
-    'Value of a risky bond = value assuming no default − CVA; credit spread = risky YTM − risk-free YTM ≈ h × (1 − RR).',
+    'The hazard rate is the conditional annual default probability; `PDₜ = h × (1 − h)ᵗ⁻¹` and `POSₜ = (1 − h)ᵗ`.',
+    'Expected loss = `LGD × PD` at each date; CVA is the sum of expected losses discounted at risk-free rates.',
+    'Value of a risky bond = value assuming no default − CVA; credit spread = risky YTM − risk-free YTM ≈ `h × (1 − RR)`.',
     'Credit scores rank consumers and small firms; ratings rank issuers and issues, are notched for seniority, and are ordinal, stable and slow to react.',
-    'With a transition matrix, expected %ΔP = Σ probability × (−ModDur × ΔSpread); downgrades outweigh upgrades, so expected return is below yield.',
+    'With a transition matrix, expected `%ΔP` = Σ probability × (−ModDur × ΔSpread); downgrades outweigh upgrades, so expected return is below yield.',
     'Structural models treat equity as a call and risky debt as risk-free debt minus a put on the firm’s assets; they explain default but use unobservable inputs.',
     'Reduced-form models treat default as a random event with a hazard rate linked to observable variables; they fit market prices but do not explain default.',
     'On a binomial tree, VND comes from backward induction; expected exposure is the probability-weighted node value at each date; then CVA, fair value and spread follow.',

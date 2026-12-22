@@ -862,6 +862,7 @@
     else if (a === 'privacy') { html = viewPrivacy(); nav = 'privacy'; after = wireReset; }
     else { html = notFound(); nav = 'notfound'; }
     const apply = () => {
+      document.body.classList.toggle('ls-wide', ['learn', 'lesson', 'practice'].includes(a)); /* these use the whole screen */
       main.innerHTML = html;
       $$('[data-nav]').forEach(l => { if (l.dataset.nav === nav) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
       setMeta(desc || DESC[nav] || DESC.home);
