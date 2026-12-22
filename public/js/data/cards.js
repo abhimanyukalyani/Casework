@@ -91,6 +91,10 @@ window.CARDS = [
   back: 'FIFO: lower COGS, higher profit and higher ending inventory. LIFO: higher COGS, lower profit and tax, older inventory values. IFRS bans LIFO.' },
 { id: 'c1-44', level: 1, subject: 'fsa', topic: 'l1-inventory', front: 'What stays the same across inventory methods?',
   back: 'COGS + ending inventory = total cost of goods available. The method only splits that total. 100 at 10, 100 at 12, sell 150: FIFO 1,600 + 600; LIFO 1,700 + 500.' },
+{ id: 'c1-45', level: 1, subject: 'fsa', topic: 'l1-cash-flow-indirect', front: 'Working-capital signs in the indirect method',
+  back: 'Current asset up: subtract. Current asset down: add. Current liability up: add. Current liability down: subtract.' },
+{ id: 'c1-46', level: 1, subject: 'fsa', topic: 'l1-cash-flow-indirect', front: 'Non-cash items in the indirect method',
+  back: 'Add back depreciation, amortisation and losses on sale; subtract gains on sale. NI 50, depreciation 10, receivables up 8, payables up 5: CFO 57.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

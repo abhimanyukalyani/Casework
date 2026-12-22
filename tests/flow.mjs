@@ -284,6 +284,13 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-inventory'); await p.waitForTimeo
 check('inventory: story shows all three COGS', (await p.locator('#story').innerText()).includes('₹1,650'));
 await p.click('[data-m="lifo"]'); await p.waitForTimeout(100);
 check('inventory: LIFO COGS 1,700', (await p.locator('#ivRes').innerText()).includes('₹1,700'));
+// cash flow indirect: right signs give 57; flipped receivables caught in the case
+await p.goto('http://127.0.0.1:8787/#/topic/l1-cash-flow-indirect'); await p.waitForTimeout(200);
+await p.click('[data-l="dep"][data-s="1"]'); await p.click('[data-l="rec"][data-s="-1"]'); await p.click('[data-l="pay"][data-s="1"]'); await p.click('#cfCheck'); await p.waitForTimeout(100);
+check('cash flow builder: all signs right gives 57', (await p.locator('#cfOut').innerText()).includes('3 of 3') && (await p.locator('#cfOut').innerText()).includes('57'));
+await p.fill('#case #sc0', '24'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+await p.fill('#case #sc1', '15'); await p.click('#case [data-check="1"]'); await p.waitForTimeout(50);
+check('cash flow case: receivables sign flip caught', (await p.locator('#case #sc1Fb').innerText()).includes('subtraction'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

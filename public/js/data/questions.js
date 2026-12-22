@@ -1053,5 +1053,29 @@ window.QUESTIONS = [
     { text: 'Lower gross profit and lower ending inventory', tag: 'sign', why: 'That is LIFO. FIFO charges the older, cheaper costs to COGS, so profit is higher.' },
     { text: 'The same gross profit, because total costs are the same', tag: 'misread', why: 'Total costs are the same, but they split differently between COGS and ending inventory.' }
   ],
-  explain: 'With rising prices, FIFO puts older, cheaper costs into COGS and leaves newer, dearer costs in inventory.' }
+  explain: 'With rising prices, FIFO puts older, cheaper costs into COGS and leaves newer, dearer costs in inventory.' },
+{ id: 'q-cf-1', topic: 'l1-cash-flow-indirect',
+  stem: 'Net income is 80 and depreciation 20. Inventory fell by 10, receivables rose by 15 and payables fell by 5. Cash flow from operations is closest to:',
+  options: [
+    { text: '90', correct: true },
+    { text: '110', tag: 'sign', why: 'This flips every working-capital sign. A fall in inventory adds cash; a rise in receivables and a fall in payables use it.' },
+    { text: '70', tag: 'formula', why: 'This leaves out depreciation, which is added back because it used no cash.' }
+  ],
+  explain: '80 + 20 + 10 − 15 − 5 = 90.' },
+{ id: 'q-cf-2', topic: 'l1-cash-flow-indirect',
+  stem: 'Net income includes a gain of 4 on selling equipment. Under the indirect method, the gain is:',
+  options: [
+    { text: 'Subtracted from net income, because the sale proceeds belong in investing activities', correct: true },
+    { text: 'Added to net income, like depreciation', tag: 'sign', why: 'Depreciation is added back because it is a non-cash expense. A gain is non-operating income, so it comes out.' },
+    { text: 'Left in, because the firm did receive cash from the sale', tag: 'misread', why: 'The firm did receive cash, but the whole sale price is shown in investing activities. Leaving the gain in counts part of it twice.' }
+  ],
+  explain: 'Take gains out of net income and add losses back; the full proceeds appear under investing activities.' },
+{ id: 'q-cf-3', topic: 'l1-cash-flow-indirect',
+  stem: 'Which of these most likely increases cash flow from operations?',
+  options: [
+    { text: 'A decrease in accounts receivable', correct: true },
+    { text: 'An increase in inventory', tag: 'sign', why: 'Building up stock uses cash, so it lowers operating cash flow.' },
+    { text: 'Repaying a bank loan', tag: 'misread', why: 'Repaying debt is a financing cash flow, not an operating one.' }
+  ],
+  explain: 'Collecting more from customers than this year’s sales releases cash, which raises CFO.' }
 ];

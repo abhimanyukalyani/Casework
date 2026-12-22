@@ -31,7 +31,7 @@ window.TOPICS = [
   struggle: 'The sign of working-capital changes is easy to flip, and the data is often incomplete.',
   method: 'Build cash flow from operations line by line from two balance sheets and an income statement.',
   example: 'Net income 50, depreciation 10, receivables up 8, payables up 5: build CFO of 57.',
-  path: ['builder', 'case', 'practice'] },
+  path: ['builder', 'case', 'practice'], built: true },
 { id: 'l1-inventory', level: 1, subject: 'fsa', title: 'Inventory: FIFO, LIFO and weighted average',
   struggle: 'Hard to see how one choice moves COGS, profit and ending stock at once.',
   method: 'Shop stock simulator with a method switch.',
