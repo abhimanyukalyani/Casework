@@ -1,9 +1,9 @@
-/* Watch and read: three teaching videos and one book reading for every topic and reading page.
-   Shape (read by js/lib/learn.js and the reading pages): RESOURCES[id] = { videos: [{ title, url, channel, length, why }], book: { title, author, part, note, url } }.
-   Every video was opened and its title and channel confirmed on YouTube (public watch page or YouTube's own lookup) on 22 Dec 2026;
-   every chapter was read off a table of contents on the publisher's or author's own page, which is what the book link opens.
-   Videos come only from university lecturers, well-known independent teachers and the official channels of CFA Institute and prep providers.
-   Re-check every link with: node tests/resources.test.mjs --online */
+/* Watch and read: three teaching videos and two free articles for every topic and reading page.
+   Shape (read by js/lib/learn.js and js/readings/core.js): RESOURCES[id] = { videos: [{ title, url, channel, length, why }], articles: [{ title, url, site, why }] }.
+   Videos: every one was opened on YouTube in a real browser on 22 Dec 2026 and is public; only university lecturers, well-known
+   independent teachers and official channels of CFA Institute and prep providers. Articles: free to read in full, no paywall
+   or sign-up, from reputable sites (CFA Institute, central banks and regulators, universities, established finance educators).
+   No books: AK asked to drop them. Re-check every link with: node tests/resources.test.mjs --online */
 (function () {
   'use strict';
   window.RESOURCES = Object.assign(window.RESOURCES || {}, {
@@ -28,13 +28,20 @@
     "why": "Builds the intuition for why money today is worth more than money later, before any formulas."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 1, The Time Value of Money",
-   "note": "Builds timelines step by step, so compounding frequency and annuity timing stop being guesswork.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Annuity Due - Overview, Values, Example, Comparisons",
+    "url": "https://corporatefinanceinstitute.com/resources/wealth-management/annuity-due/",
+    "site": "Corporate Finance Institute",
+    "why": "Annuity due vs ordinary annuity, with PV and FV formulas and a worked example."
+   },
+   {
+    "title": "8.2 Annuities - Principles of Finance 2e",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/8-2-annuities",
+    "site": "OpenStax (Rice University)",
+    "why": "Free textbook section building annuity present and future values step by step."
+   }
+  ]
  },
  "l1-hypothesis-testing": {
   "videos": [
@@ -58,13 +65,20 @@
     "why": "Plain explanation of what a small p-value does and does not tell you about a hypothesis."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 6, Hypothesis Testing",
-   "note": "Walks through each test step, tying Type I and II errors and p-values to concrete decisions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "6 Hypothesis Testing, Part 2 – STAT 200 Elementary Statistics",
+    "url": "https://online.stat.psu.edu/stat200/Lesson06",
+    "site": "Penn State Eberly College of Science (STAT 200)",
+    "why": "University lesson on Type I and II errors, alpha, power and practical significance."
+   },
+   {
+    "title": "9.2 Outcomes and the Type I and Type II Errors",
+    "url": "https://openstax.org/books/introductory-business-statistics/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors",
+    "site": "OpenStax (Rice University)",
+    "why": "The four test outcomes laid out plainly, with what each error costs."
+   }
+  ]
  },
  "l1-cash-flow-indirect": {
   "videos": [
@@ -88,13 +102,20 @@
     "why": "Part of IFT's Level I cash flow lectures, building operating cash flow from incomplete statement data."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 5, Understanding Cash Flow Statements",
-   "note": "Explains why each working-capital change is added or subtracted, with full worked reconstructions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Indirect Method: Net Income to Operating Cash Flow",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/indirect-method/",
+    "site": "Corporate Finance Institute",
+    "why": "How each adjustment takes net income to operating cash flow, with examples."
+   },
+   {
+    "title": "Preparation of Direct and Indirect Cash Flows",
+    "url": "https://analystprep.com/cfa-level-1-exam/financial-reporting-and-analysis/preparation-of-direct-and-indirect-cash-flows/",
+    "site": "AnalystPrep",
+    "why": "CFA-style worked examples building operating cash flow both ways."
+   }
+  ]
  },
  "l1-inventory": {
   "videos": [
@@ -117,13 +138,20 @@
     "why": "An accounting instructor fills in the cost layers by hand so each method's COGS is easy to trace."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 7, Inventories",
-   "note": "Shows side by side how each cost method changes COGS, profit, ending inventory and ratios.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Inventory Accounting - Overview, Inventory Valuation Methods",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/inventory-accounting/",
+    "site": "Corporate Finance Institute",
+    "why": "FIFO, LIFO and weighted average compared on COGS and profit."
+   },
+   {
+    "title": "10.2 Calculate the Cost of Goods Sold and Ending Inventory Using the Periodic Method",
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/10-2-calculate-the-cost-of-goods-sold-and-ending-inventory-using-the-periodic-method",
+    "site": "OpenStax (Rice University)",
+    "why": "Works one inventory record through each method to get COGS and ending stock."
+   }
+  ]
  },
  "l1-long-lived-assets": {
   "videos": [
@@ -146,13 +174,20 @@
     "why": "Continues IFT's Level I lectures on long-lived assets, following the capitalised cost through later years."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 8, Long-Lived Assets",
-   "note": "Traces capitalising versus expensing, depreciation and impairment through all three statements over time.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "11.2 Analyze and Classify Capitalized Costs versus Expenses",
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/11-2-analyze-and-classify-capitalized-costs-versus-expenses",
+    "site": "OpenStax (Rice University)",
+    "why": "When a cost becomes an asset versus an expense, with examples."
+   },
+   {
+    "title": "Impaired Asset - Overview, Causes, Rules",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/impaired-asset/",
+    "site": "Corporate Finance Institute",
+    "why": "What triggers impairment and how IFRS and US GAAP measure it differently."
+   }
+  ]
  },
  "l1-deferred-tax": {
   "videos": [
@@ -175,13 +210,20 @@
     "why": "IFT Level I lecture on tax base versus carrying amount and when a DTA or DTL arises."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 9, Income Taxes",
-   "note": "Starts from tax base versus carrying amount, which makes the DTA or DTL direction logical.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Deferred Tax Liability (or Asset): How It's Created in Accounting",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/deferred-tax-liability-asset/",
+    "site": "Corporate Finance Institute",
+    "why": "How book-tax timing differences create a DTL or a DTA, with examples."
+   },
+   {
+    "title": "15.3 Deferred Tax: Effect of Temporary Differences",
+    "url": "https://ecampusontario.pressbooks.pub/intermediatefinancialaccounting2/chapter/15-3-deferred-tax-effect-of-temporary-differences/",
+    "site": "eCampusOntario open textbook (Intermediate Financial Accounting 2)",
+    "why": "IAS 12 view: carrying amount versus tax base drives the deferred tax direction."
+   }
+  ]
  },
  "l1-bond-duration": {
   "videos": [
@@ -205,13 +247,20 @@
     "why": "CFA lesson on convexity, the duration-plus-convexity price estimate and portfolio duration."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Understanding Fixed-Income Risk and Return",
-   "note": "Derives duration and convexity from price behaviour, so the formulas feel earned, not memorised.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Duration - Definition, Finance, Types, Formulas",
+    "url": "https://corporatefinanceinstitute.com/resources/fixed-income/duration/",
+    "site": "Corporate Finance Institute",
+    "why": "Macaulay and modified duration formulas and what they say about price risk."
+   },
+   {
+    "title": "Brush Up on Bonds: Interest Rate Changes and Duration",
+    "url": "https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration",
+    "site": "FINRA",
+    "why": "Regulator's plain guide to why bond prices fall when rates rise, and by how much."
+   }
+  ]
  },
  "l1-spot-forward-par": {
   "videos": [
@@ -235,13 +284,20 @@
     "why": "CFA lesson linking spot, par and forward curves and converting between them with exam-style numbers."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Introduction to Fixed-Income Valuation",
-   "note": "Builds spot, par and forward curves from one set of prices, showing bootstrapping clearly.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Par Yield Curve - Overview, Impact of Interest Rates, Applications",
+    "url": "https://corporatefinanceinstitute.com/resources/fixed-income/par-yield-curve/",
+    "site": "Corporate Finance Institute",
+    "why": "What a par yield curve is and how it sits against spot and forward curves."
+   },
+   {
+    "title": "Interest rates and credit spreads (lecture notes)",
+    "url": "https://www.columbia.edu/~amm26/lecture%20files/interestRates.pdf",
+    "site": "Columbia University (Allan M. Malz lecture notes)",
+    "why": "Lecture notes deriving spot, forward and par curves and bootstrapping with examples."
+   }
+  ]
  },
  "l1-forward-pricing": {
   "videos": [
@@ -265,13 +321,20 @@
     "why": "Explains how futures pricing follows the same carry logic as forwards and where daily settlement differs."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Basics of Derivative Pricing and Valuation",
-   "note": "Explains no-arbitrage pricing and carry from first principles, and why a forward price is not a forecast.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Forward Price - Overview, Formulas, and Worked Example",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/forward-price/",
+    "site": "Corporate Finance Institute",
+    "why": "Cost-of-carry forward formula, with dividends and a worked example."
+   },
+   {
+    "title": "Derivative Securities, Section 1 (course notes)",
+    "url": "https://math.nyu.edu/~kohn/derivative.securities/2007/section1.pdf",
+    "site": "NYU Courant Institute (Robert V. Kohn course notes)",
+    "why": "Derives the forward price by no-arbitrage and shows why it is not a forecast."
+   }
+  ]
  },
  "l1-put-call-parity": {
   "videos": [
@@ -294,13 +357,20 @@
     "why": "Uses put-call parity to build synthetic calls, puts and stock, the multi-step form the exam tests."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Basics of Derivative Pricing and Valuation",
-   "note": "Builds option payoffs and put-call parity as replicating portfolios you can check with numbers.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "What is the Put-Call Parity?",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/put-call-parity/",
+    "site": "Corporate Finance Institute",
+    "why": "Parity equation, synthetic positions and the arbitrage when it breaks."
+   },
+   {
+    "title": "Put-Call Parity",
+    "url": "https://cmegroup.com/education/courses/introduction-to-options/put-call-parity.html",
+    "site": "CME Group Education",
+    "why": "Exchange's lesson tying calls, puts and the underlying together, with arbitrage cases."
+   }
+  ]
  },
  "l1-capm-sml": {
   "videos": [
@@ -323,13 +393,20 @@
     "why": "IFT Level I lecture from Portfolio Risk and Return Part II on beta, CAPM and the SML."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 6, Portfolio Risk and Return: Part II",
-   "note": "Develops the capital market line first, then CAPM and the SML, so their difference is clear.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Security Market Line - Overview, Formula, How to Use It",
+    "url": "https://corporatefinanceinstitute.com/resources/capital-markets/security-market-line-sml/",
+    "site": "Corporate Finance Institute",
+    "why": "Builds the SML from CAPM and shows how to spot over- and undervalued assets."
+   },
+   {
+    "title": "15.3 The Capital Asset Pricing Model (CAPM)",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/15-3-the-capital-asset-pricing-model-capm",
+    "site": "OpenStax (Rice University)",
+    "why": "Textbook walk-through of CAPM and beta, the inputs behind every point on the SML."
+   }
+  ]
  },
  "l1-fx-cross-rates": {
   "videos": [
@@ -352,13 +429,20 @@
     "why": "A market trainer explains what forward points are and when to add or subtract them from spot."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 9, Currency Exchange Rates",
-   "note": "Covers quote conventions, cross rates and forward points with careful attention to base currency.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Cross Rates - Overview, Pairings, Calculation",
+    "url": "https://corporatefinanceinstitute.com/resources/foreign-exchange/cross-rates/",
+    "site": "Corporate Finance Institute",
+    "why": "How to build a cross rate from two quotes, minding which currency is base."
+   },
+   {
+    "title": "Understanding FX Quote Conventions",
+    "url": "https://cmegroup.com/education/courses/introduction-to-fx/understanding-fx-quote-conventions.html",
+    "site": "CME Group Education",
+    "why": "Base versus terms currency and quote conventions, so cross rates stay the right way up."
+   }
+  ]
  },
  "l1-ethics": {
   "videos": [
@@ -382,13 +466,20 @@
     "why": "Official Schweser webinar working through how the Standards apply to exam-style scenarios."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standards I to VII: guidance and Application of the Standard examples",
-   "note": "Each standard’s guidance plus worked cases shows exactly where a scenario crosses the line.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Code of Ethics and Standards of Professional Conduct",
+    "url": "https://www.cfainstitute.org/ethics-standards/codes/standards-of-practice-guidance",
+    "site": "CFA Institute",
+    "why": "The Code and Standards from the source, with links to guidance for each Standard."
+   },
+   {
+    "title": "Ethics in Practice: Developing Your Ethical Decision-Making Skills",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2017/ethics-in-practice-developing-your-ethical-decision-making-skills",
+    "site": "CFA Institute (Market Integrity Insights)",
+    "why": "A short case on gifts and independence, with CFA Institute's own analysis."
+   }
+  ]
  },
  "l1-npv-irr": {
   "videos": [
@@ -413,13 +504,20 @@
     "why": "Explains NPV and IRR and computes both on the BA II Plus, the calculator used in the exam."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Capital Investments",
-   "note": "Compares NPV and IRR on real projects and explains when and why their rankings conflict.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "13 Homogeneous Sizes (Financial Management open textbook)",
+    "url": "https://openbooks.lib.msu.edu/financialmanagement/chapter/homogeneous-sizes/",
+    "site": "Michigan State University Libraries open textbook",
+    "why": "Why NPV and IRR can rank mutually exclusive projects differently, and which to trust."
+   },
+   {
+    "title": "NPV vs IRR - Overview, Similarities and Differences, Conflicts",
+    "url": "https://corporatefinanceinstitute.com/resources/capital-budgeting/npv-vs-irr/",
+    "site": "Corporate Finance Institute",
+    "why": "Side-by-side comparison of NPV and IRR and when their rankings conflict."
+   }
+  ]
  },
  "l1-working-capital": {
   "videos": [
@@ -443,13 +541,20 @@
     "why": "Level I lesson on working capital approaches, liquidity sources and the cash conversion cycle."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Working Capital & Liquidity",
-   "note": "Explains the operating and cash conversion cycles and how each day measure feeds them.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Cash Conversion Cycle - Overview, Example, Formula",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/cash-conversion-cycle/",
+    "site": "Corporate Finance Institute",
+    "why": "CCC formula with DIO, DSO and DPO, and how to read the result."
+   },
+   {
+    "title": "19.1 What Is Working Capital?",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/19-1-what-is-working-capital",
+    "site": "OpenStax (Rice University)",
+    "why": "Shows why inventory and receivable days add and payable days subtract."
+   }
+  ]
  },
  "l1-leverage": {
   "videos": [
@@ -472,13 +577,20 @@
     "why": "Explains how fixed interest costs magnify the effect of operating income changes on earnings per share."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Measures of Leverage",
-   "note": "Shows with examples how fixed costs and interest magnify swings in operating income and EPS.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Degree of Total Leverage - Definition, Components",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/degree-of-total-leverage/",
+    "site": "Corporate Finance Institute",
+    "why": "DOL, DFL and how they multiply into total leverage, with formulas."
+   },
+   {
+    "title": "3.5 Calculate and Interpret a Company's Margin of Safety and Operating Leverage",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage",
+    "site": "OpenStax (Rice University)",
+    "why": "Shows with numbers how a high fixed-cost structure magnifies profit swings."
+   }
+  ]
  },
  "l1-margin": {
   "videos": [
@@ -501,13 +613,20 @@
     "why": "Full Level I module that includes leveraged positions, leverage ratios and the margin call price formula."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 1, Market Organization and Structure",
-   "note": "Covers leveraged positions, margin requirements and margin call prices within how markets work.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Understanding Margin Accounts - Investor Bulletin",
+    "url": "https://investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-understanding-margin-accounts",
+    "site": "SEC Investor.gov",
+    "why": "SEC's plain guide to initial and maintenance margin and margin calls, with a worked example."
+   },
+   {
+    "title": "Margin Call - Definition, Formula, How To Cover",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/trading-investing/margin-call/",
+    "site": "Corporate Finance Institute",
+    "why": "The price at which a margin call hits and the ways to meet one."
+   }
+  ]
  },
  "l1-ddm-multiples": {
   "videos": [
@@ -530,13 +649,20 @@
     "why": "Second half of IFT's Level I equity valuation lecture, moving from dividend models toward multiples."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 3, Equity Valuation: Concepts and Basic Tools",
-   "note": "Introduces dividend discount models and multiples, stressing how input choices drive value.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Dividend Discount Model - Definition, Formulas, Uses in Valuation",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/dividend-discount-model/",
+    "site": "Corporate Finance Institute",
+    "why": "One-period, multi-period and Gordon growth versions, and where the model fails."
+   },
+   {
+    "title": "Valuation Approaches and Metrics: A Survey of the Theory and Evidence",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/valuesurvey.pdf",
+    "site": "Aswath Damodaran, NYU Stern",
+    "why": "Damodaran's free survey paper on DCF, dividend models and multiples, and when each fits."
+   }
+  ]
  },
  "l1-securitization": {
   "videos": [
@@ -559,13 +685,20 @@
     "why": "Level I lesson on pass-throughs, CMO tranches and how prepayment shifts risk between tranches."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Introduction to Asset-Backed Securities",
-   "note": "Explains tranching, credit enhancement and prepayment risk with simple pools and waterfalls.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Structural Mechanics of Securitised Credit",
+    "url": "https://www.pimco.com/gb/en/resources/education-center/fixed-income/structural-mechanics-of-securitised-credit",
+    "site": "PIMCO",
+    "why": "How cash flows run down the tranches, credit enhancement and who takes losses first."
+   },
+   {
+    "title": "What Is Securitization?",
+    "url": "https://www.imf.org/external/pubs/ft/fandd/2008/09/basics.htm",
+    "site": "IMF Finance & Development (Back to Basics)",
+    "why": "IMF primer on how pooling and tranching work, plus the risks shown in 2008."
+   }
+  ]
  },
  "l1-hedge-fund-fees": {
   "videos": [
@@ -588,13 +721,20 @@
     "why": "Level I lesson computing investor net returns after management and incentive fees, hurdles and high-water marks."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Introduction to Alternative Investments",
-   "note": "Lays out management and incentive fees, hurdles and high-water marks with worked fee calculations.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "High-Water Mark - Example, Definition, vs Hurdle Rate",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/sell-side/capital-markets/high-water-mark/",
+    "site": "Corporate Finance Institute",
+    "why": "Fund example showing how a high-water mark and a hurdle change the incentive fee."
+   },
+   {
+    "title": "Hedge Funds",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/hedge-funds",
+    "site": "SEC Investor.gov",
+    "why": "SEC's overview of hedge funds, who can invest and how their fees work."
+   }
+  ]
  },
  "l1-two-asset-risk": {
   "videos": [
@@ -617,13 +757,20 @@
     "why": "CFA lesson on portfolio variance, covariance and how correlation below one creates diversification."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 5, Portfolio Risk and Return: Part I",
-   "note": "Builds two-asset portfolio variance step by step and shows how correlation reduces risk.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "15.2 Risk and Return to Multiple Assets",
+    "url": "https://openstax.org/books/principles-finance-2e/pages/15-2-risk-and-return-to-multiple-assets",
+    "site": "OpenStax (Rice University)",
+    "why": "Two-stock examples showing how lower correlation cuts portfolio standard deviation."
+   },
+   {
+    "title": "Portfolio Variance - Definition, Calculate, Formula",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/portfolio-variance/",
+    "site": "Corporate Finance Institute",
+    "why": "The portfolio variance formula with covariance and correlation, and a worked example."
+   }
+  ]
  },
  "l2-intercorporate": {
   "videos": [
@@ -646,13 +793,20 @@
     "why": "CFA Level II walk through of equity-method accounting for associates, including excess purchase price."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 13, Intercorporate Investments",
-   "note": "Compares equity method, consolidation and goodwill effects on each statement with numerical examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Equity Method Accounting - Definition, Explanation, Examples",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/equity-method/",
+    "site": "Corporate Finance Institute",
+    "why": "Equity-method mechanics with a worked example, and how it differs from other methods."
+   },
+   {
+    "title": "8.3 Strategic Investments",
+    "url": "https://ecampusontario.pressbooks.pub/intermediatefinancialaccounting/chapter/8-3-strategic-investments/",
+    "site": "eCampusOntario open textbook (Intermediate Financial Accounting 1)",
+    "why": "Textbook chapter tying significant influence, control, consolidation and goodwill together."
+   }
+  ]
  },
  "l2-pensions": {
   "videos": [
@@ -675,13 +829,20 @@
     "why": "Shows the IFRS split of pension cost between profit or loss and other comprehensive income."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 14, Employee Compensation: Post-Employment and Share-Based",
-   "note": "Breaks pension cost into parts and shows how IFRS and US GAAP split it differently.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Defined benefit plans: IFRS Standards vs. US GAAP",
+    "url": "https://kpmg.com/us/en/articles/2023/defined-benefit-plans.html",
+    "site": "KPMG",
+    "why": "The main IAS 19 versus ASC 715 differences in how pension cost is split."
+   },
+   {
+    "title": "16.4 Defined Benefit Plans",
+    "url": "https://ecampusontario.pressbooks.pub/intermediatefinancialaccounting2/chapter/16-4-defined-benefit-plans/",
+    "site": "eCampusOntario open textbook (Intermediate Financial Accounting 2)",
+    "why": "Step-by-step defined benefit mechanics: obligation, plan assets and the cost under IFRS."
+   }
+  ]
  },
  "l2-fx-translation": {
   "videos": [
@@ -704,13 +865,20 @@
     "why": "Level II prep lesson comparing the current rate and temporal methods and their effect on ratios."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 15, Multinational Operations",
-   "note": "Explains when to use current rate versus temporal method and where translation gains land.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Translation Exposure - Overview, Measurement, and Examples",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/translation-exposure/",
+    "site": "Corporate Finance Institute",
+    "why": "Compares the translation methods, including current rate and temporal, and where gains land."
+   },
+   {
+    "title": "Temporal Method - Definition, Example, Pros and Cons",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/temporal-method/",
+    "site": "Corporate Finance Institute",
+    "why": "Which rates the temporal method uses for each line, with an example."
+   }
+  ]
  },
  "l2-share-pay-banks": {
   "videos": [
@@ -733,13 +901,20 @@
     "why": "Short IFT explainer on how stock options and restricted stock are measured and expensed at Level II."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 16, Analysis of Financial Institutions",
-   "note": "Explains why bank ratios differ from other industries; Chapter 14 covers share-based pay.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Stock Based Compensation - Definition, Types, Accounting",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/share-stock-based-compensation/",
+    "site": "Corporate Finance Institute",
+    "why": "Options, restricted stock and vesting, and how the expense flows through the statements."
+   },
+   {
+    "title": "The ABCs of CAMELS",
+    "url": "https://www.stlouisfed.org/on-the-economy/2018/july/abcs-camels",
+    "site": "Federal Reserve Bank of St. Louis",
+    "why": "The CAMELS framework bank supervisors use, component by component."
+   }
+  ]
  },
  "l2-fcff-fcfe": {
   "videos": [
@@ -762,13 +937,20 @@
     "why": "Full Level II lesson on computing, forecasting and discounting FCFF and FCFE in single and multistage models."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 8, Free Cash Flow Valuation",
-   "note": "Builds FCFF and FCFE from each statement, then values them in multistage models.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "FCFF vs FCFE - Differences, Valuation Multiples, Discount Rates",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/finance/fcff-vs-fcfe-vs-dividends/",
+    "site": "Corporate Finance Institute",
+    "why": "How FCFF and FCFE differ, which discount rate goes with each, and when to use them."
+   },
+   {
+    "title": "Discounted Cash Flow Valuation (lecture notes)",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/dcfall.pdf",
+    "site": "Aswath Damodaran, NYU Stern",
+    "why": "Damodaran's class notes building FCFE and FCFF and running multi-stage models."
+   }
+  ]
  },
  "l2-residual-income": {
   "videos": [
@@ -792,13 +974,20 @@
     "why": "An accounting academic builds value from book value plus discounted earnings above the equity charge."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 10, Residual Income Valuation",
-   "note": "Explains residual income and when it beats dividend or cash flow models.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Choosing the right model (lecture notes)",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/model.pdf",
+    "site": "Aswath Damodaran, NYU Stern",
+    "why": "Damodaran's decision guide for picking dividend, FCFE, FCFF or excess-return models."
+   },
+   {
+    "title": "Residual Income Valuation - Definition, Benefits",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/residual-income-valuation/",
+    "site": "Corporate Finance Institute",
+    "why": "Value as book value plus discounted residual income, with the formula laid out."
+   }
+  ]
  },
  "l2-rate-tree-callable": {
   "videos": [
@@ -821,13 +1010,20 @@
     "why": "Values callable and putable bonds on a rate tree and backs out the embedded option's value."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 9, Valuation and Analysis of Bonds with Embedded Options",
-   "note": "Values callable and putable bonds on a rate tree by backward induction and explains OAS.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Binomial Interest Rate Tree - Overview, Uses, Examples",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/finance/binomial-interest-rate-tree/",
+    "site": "Corporate Finance Institute",
+    "why": "How a binomial rate tree is built and used to price a bond backward."
+   },
+   {
+    "title": "Callable Bond - Definition, How It Works, and How to Value",
+    "url": "https://corporatefinanceinstitute.com/resources/fixed-income/callable-bond/",
+    "site": "Corporate Finance Institute",
+    "why": "Why a callable bond equals a straight bond minus the issuer's call option."
+   }
+  ]
  },
  "l2-credit-cds": {
   "videos": [
@@ -850,13 +1046,20 @@
     "why": "Shows the structural model view of equity as a call on assets and how default probability follows."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 10, Credit Analysis Models",
-   "note": "Links default probability, recovery and spreads through structural and reduced-form credit models.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Credit Default Swap - Definition, How it Works, Risk",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/credit-default-swap-cds/",
+    "site": "Corporate Finance Institute",
+    "why": "How a CDS transfers default risk, who pays what, and the 2008 lesson."
+   },
+   {
+    "title": "A Look at Credit Default Swaps and Their Impact on the European Debt Crisis",
+    "url": "https://www.stlouisfed.org/publications/regional-economist/april-2012/a-look-at-credit-default-swaps-and-their-impact-on-the-european-debt-crisis",
+    "site": "Federal Reserve Bank of St. Louis",
+    "why": "Real case showing how CDS spreads signal default risk and how recovery sets the payout."
+   }
+  ]
  },
  "l2-valuing-forwards-swaps": {
   "videos": [
@@ -879,13 +1082,20 @@
     "why": "Level II walk through of marking an existing currency swap to market using both currencies' discount factors."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Pricing and Valuation of Forward Commitments",
-   "note": "Separates pricing at inception from valuing mid-life for forwards, futures and swaps.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Understanding Interest Rate Swap Valuation",
+    "url": "https://insight.factset.com/understanding-interest-rate-swap-valuation",
+    "site": "FactSet Insight",
+    "why": "How a swap is marked to market after inception by discounting the fixed and floating legs."
+   },
+   {
+    "title": "Interest Rate Swap - Learn How Interest Rate Swaps Work",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/interest-rate-swap/",
+    "site": "Corporate Finance Institute",
+    "why": "How swap legs work and which side gains when rates rise or fall."
+   }
+  ]
  },
  "l2-option-valuation": {
   "videos": [
@@ -908,13 +1118,20 @@
     "why": "Shows how to make a position delta- and gamma-neutral using the underlying and a second option."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Valuation of Contingent Claims",
-   "note": "Develops binomial and Black-Scholes-Merton models and delta hedging as the price moves.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Black-Scholes-Merton Model - Overview, Equation, Assumptions",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/black-scholes-merton-model/",
+    "site": "Corporate Finance Institute",
+    "why": "The BSM inputs, formula and assumptions, and where the model breaks down."
+   },
+   {
+    "title": "What is Delta in Finance? - Overview, Uses, How To Calculate",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/trading-investing/delta",
+    "site": "Corporate Finance Institute",
+    "why": "What delta measures, delta-neutral hedging and why delta shifts as price and time move."
+   }
+  ]
  },
  "l2-regression": {
   "videos": [
@@ -937,13 +1154,20 @@
     "why": "Explains the Breusch-Godfrey test for serial correlation in regression residuals, the test Level II now uses."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 8, Multiple Regression",
-   "note": "Shows how to read regression output and diagnose heteroskedasticity, serial correlation and multicollinearity.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "12 Multicollinearity & Other Regression Pitfalls – STAT 501",
+    "url": "https://online.stat.psu.edu/stat501/Lesson12",
+    "site": "Penn State Eberly College of Science (STAT 501)",
+    "why": "University lesson on spotting multicollinearity with VIFs and other regression pitfalls."
+   },
+   {
+    "title": "Heteroskedasticity - Overview, Causes and Real-World Example",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/heteroskedasticity/",
+    "site": "Corporate Finance Institute",
+    "why": "What non-constant error variance looks like, why it matters and how to detect it."
+   }
+  ]
  },
  "l2-parity-conditions": {
   "videos": [
@@ -966,13 +1190,20 @@
     "why": "University lecture tying PPP, interest rate parity and the Fisher effect together with worked numbers."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 10, Currency Exchange Rates: Determination and Forecasting",
-   "note": "Explains each parity condition, the evidence on it, and which direction it predicts.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "International Fisher Effect (IFE) - Definition, How to Calculate, Relevance",
+    "url": "https://corporatefinanceinstitute.com/resources/economics/international-fisher-effect-ife/",
+    "site": "Corporate Finance Institute",
+    "why": "How rate gaps are meant to predict currency moves, with the formula and its limits."
+   },
+   {
+    "title": "Purchasing Power Parity: Weights Matter",
+    "url": "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/purchasing-power-parity-ppp",
+    "site": "IMF Finance & Development (Back to Basics)",
+    "why": "IMF explainer on what PPP says, how it is measured and why it holds only loosely."
+   }
+  ]
  },
  "l2-active-management": {
   "videos": [
@@ -995,13 +1226,20 @@
     "why": "Level II walk through of expected active return from IC, breadth, TC and active risk with numbers."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 3: Equity Portfolio Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Analysis of Active Portfolio Management",
-   "note": "Builds the fundamental law of active management from information ratio and breadth.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-3-978-1-119-78925-3"
-  }
+  "articles": [
+   {
+    "title": "Fundamental Law of Active Management - Overview, Weaknesses",
+    "url": "https://corporatefinanceinstitute.com/resources/capital-markets/fundamental-law-of-active-management/",
+    "site": "Corporate Finance Institute",
+    "why": "IR equals IC times the square root of breadth, and why the law overstates real results."
+   },
+   {
+    "title": "Value at Risk - Learn About Assessing and Calculating VaR",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/sell-side/risk-management/value-at-risk-var/",
+    "site": "Corporate Finance Institute",
+    "why": "The three VaR methods side by side, with their strengths and blind spots."
+   }
+  ]
  },
  "l2-ethics-vignettes": {
   "videos": [
@@ -1024,13 +1262,20 @@
     "why": "Level II lesson applying Standard I to case facts, the kind of reasoning ethics vignettes demand."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Application of the Standard examples under each of Standards I to VII",
-   "note": "Long worked cases train you to spot subtle breaches inside realistic stories.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Ethics in Practice: Buying and Selling at Same Time OK? Case for Week of 23 October",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2017/ethics-in-practice-buying-and-selling-at-same-time-ok-case-for-week-of-23-october",
+    "site": "CFA Institute (Market Integrity Insights)",
+    "why": "A full case with CFA Institute's analysis of a subtle market-manipulation breach under II(B)."
+   },
+   {
+    "title": "Ethics in Practice: Just Being a Shrewd Investor. Case for Week of 13 November",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2017/ethics-in-practice-just-being-a-shrewd-investor-case-for-week-of-13-november",
+    "site": "CFA Institute (Market Integrity Insights)",
+    "why": "A case where the breach hides in the details: trading on private-placement information, II(A)."
+   }
+  ]
  },
  "l2-time-series": {
   "videos": [
@@ -1053,13 +1298,20 @@
     "why": "Explains the three conditions for covariance stationarity that an AR model needs before it can be trusted."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 9, Time-Series Analysis",
-   "note": "Explains trend and autoregressive models, mean reversion and unit roots, and when each is valid.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "1 Time Series Basics – STAT 510 Applied Time Series Analysis",
+    "url": "https://online.stat.psu.edu/stat510/Lesson01",
+    "site": "Penn State Eberly College of Science (STAT 510)",
+    "why": "University lesson on stationarity and AR(1), including when the model is valid."
+   },
+   {
+    "title": "Autoregressive Integrated Moving Average (ARIMA)",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/other/autoregressive-integrated-moving-average-arima",
+    "site": "Corporate Finance Institute",
+    "why": "AR, differencing and MA terms explained, and the limits of forecasting with them."
+   }
+  ]
  },
  "l2-machine-learning": {
   "videos": [
@@ -1082,13 +1334,20 @@
     "why": "Level II lesson covering supervised and unsupervised methods, overfitting and how CFA frames each algorithm."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 10, Machine Learning",
-   "note": "Introduces supervised and unsupervised methods, overfitting and how to judge model performance.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Overfitting - Overview, Detection, and Prevention Methods",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/other/overfitting",
+    "site": "Corporate Finance Institute",
+    "why": "Spotting overfitting with train and test splits, and the usual ways to prevent it."
+   },
+   {
+    "title": "Chapter 1: Unsupervised Learning I: Overview of Techniques",
+    "url": "https://rpc.cfainstitute.org/research/foundation/2025/chapter-1-unsupervised-learning-techniques",
+    "site": "CFA Institute Research Foundation",
+    "why": "Clustering, dimension reduction and anomaly detection explained for investment use."
+   }
+  ]
  },
  "l2-cost-of-capital": {
   "videos": [
@@ -1111,13 +1370,20 @@
     "why": "A finance professor unlevers beta, relevers it at a new debt level and recomputes WACC step by step."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 8, Cost of Capital: Advanced Topics",
-   "note": "Covers unlevering and relevering beta and adding country risk premiums with examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Hamada's Equation - Overview, How It Works, Importance",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/hamadas-equation/",
+    "site": "Corporate Finance Institute",
+    "why": "Unlevering and relevering beta so it fits the target's capital structure."
+   },
+   {
+    "title": "Country Risk: Drivers, Measures and Investment Implications - The 2026 Edition!",
+    "url": "https://aswathdamodaran.blogspot.com/2026/07/country-risk-drivers-measures-and.html",
+    "site": "Aswath Damodaran (Musings on Markets)",
+    "why": "How Damodaran builds a country risk premium from default spreads for cost of equity."
+   }
+  ]
  },
  "l2-dividends-buybacks": {
   "videos": [
@@ -1140,13 +1406,20 @@
     "why": "Damodaran compares what a firm could return (FCFE) with what it pays out in dividends and buybacks."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 9, Analysis of Dividends and Share Repurchases",
-   "note": "Shows with numbers when a debt-funded buyback raises or lowers EPS.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Dividend vs Share Buyback (Repurchase) - Key Differences & Examples",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/finance/dividend-vs-share-buyback-repurchase/",
+    "site": "Corporate Finance Institute",
+    "why": "Compares the two payouts and works a buyback's effect on EPS."
+   },
+   {
+    "title": "Stock Buybacks: They are big, they are back and they scare some people!",
+    "url": "https://aswathdamodaran.blogspot.com/2014/09/stock-buybacks-they-are-big-they-are.html",
+    "site": "Aswath Damodaran (Musings on Markets)",
+    "why": "Why a buyback lifting EPS need not add value, including debt-funded ones."
+   }
+  ]
  },
  "l2-private-company": {
   "videos": [
@@ -1169,13 +1442,20 @@
     "why": "Damodaran finishes private valuation: how the buyer's identity, control and illiquidity change the number."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 11, Private Company Valuation",
-   "note": "Explains control and marketability discounts and how to combine them correctly.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Discount for Lack of Marketability (DLOM) - Overview, How It Works",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/discount-for-lack-of-marketability-dlom/",
+    "site": "Corporate Finance Institute",
+    "why": "What a marketability discount is and three ways to measure it."
+   },
+   {
+    "title": "Private Company Valuations (slides)",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/country/PvtCoValuations.pdf",
+    "site": "Aswath Damodaran, NYU Stern",
+    "why": "Damodaran's free slides on valuing private firms and sizing the illiquidity discount."
+   }
+  ]
  },
  "l2-commodities": {
   "videos": [
@@ -1199,13 +1479,20 @@
     "why": "A research firm's short explainer of where roll return comes from in contango and backwardation."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Introduction to Commodities and Commodity Derivatives",
-   "note": "Explains contango, backwardation and splits futures returns into spot, roll and collateral parts.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Roll Yield - Definition, How To Calculate, Interpretation",
+    "url": "https://corporatefinanceinstitute.com/resources/wealth-management/roll-yield/",
+    "site": "Corporate Finance Institute",
+    "why": "How contango and backwardation turn into negative or positive roll yield, with a calculation."
+   },
+   {
+    "title": "How Backwardation Generates Positive Roll Returns in Energy",
+    "url": "https://www.cmegroup.com/insights/economic-research/2026/how-backwardation-generates-positive-roll-returns-in-energy.html",
+    "site": "CME Group (economic research)",
+    "why": "Real energy-market case of backwardation paying futures holders a positive roll return."
+   }
+  ]
  },
  "l2-real-estate": {
   "videos": [
@@ -1229,13 +1516,20 @@
     "why": "Shows how FFO and AFFO adjust REIT earnings and how they feed price multiples."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Real Estate Investments",
-   "note": "Covers cap rates, NAV and funds from operations for private property and REITs.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Funds From Operations (FFO) - Formula to Measure REITs",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/funds-from-operations-ffo/",
+    "site": "Corporate Finance Institute",
+    "why": "Building FFO from net income and why REIT analysts prefer it to earnings."
+   },
+   {
+    "title": "Net Asset Value",
+    "url": "https://www.reit.com/glossary/net-asset-value",
+    "site": "Nareit",
+    "why": "The REIT industry body's short explainer of NAV, built from property values and cap rates."
+   }
+  ]
  },
  "l2-backtesting": {
   "videos": [
@@ -1258,13 +1552,20 @@
     "why": "MIT lecture (general, not finance) on why repeated random sampling estimates outcomes and how many runs you need."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 14, Backtesting and Simulation",
-   "note": "Shows how survivorship and look-ahead bias creep into backtests and how to avoid them.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Backtesting - Definition, Example, How it Works",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/backtesting/",
+    "site": "Corporate Finance Institute",
+    "why": "How a backtest is run and how look-ahead bias can flatter the results."
+   },
+   {
+    "title": "Backtesting Gone Wrong",
+    "url": "https://am.vontobel.com/insights/backtesting-gone-wrong",
+    "site": "Vontobel Asset Management",
+    "why": "A practitioner's tour of look-ahead, survivorship and data-snooping traps in backtests."
+   }
+  ]
  },
  "l2-growth-accounting": {
   "videos": [
@@ -1287,13 +1588,20 @@
     "why": "Introduces the production function and diminishing returns to capital behind growth accounting."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 11, Economic Growth and the Investment Decision",
-   "note": "Splits growth into capital, labour and productivity, and links it to long-run returns.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Growth Accounting, Potential Output, and the Current Recession",
+    "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2009/08/growth-accounting-output-recession/",
+    "site": "Federal Reserve Bank of San Francisco",
+    "why": "A Fed letter that splits US growth into capital, labour and productivity, with real numbers."
+   },
+   {
+    "title": "What's the difference between Labor Productivity and Total Factor Productivity?",
+    "url": "https://www.bls.gov/productivity/educational-material/labor-productivity-total-factor-productivity-comparison.htm",
+    "site": "U.S. Bureau of Labor Statistics",
+    "why": "The official statistics agency on labour productivity versus TFP, with simple examples."
+   }
+  ]
  },
  "l3-constructed-response": {
   "videos": [
@@ -1316,13 +1624,20 @@
     "why": "Practical structure for essay answers: state the conclusion, then justify it briefly."
    }
   ],
-  "book": {
-   "title": "CFA Program Level III exam (candidate resources)",
-   "author": "CFA Institute",
-   "part": "Sections: Constructed response (essay) format; Important information about essay question structure; Level III exam tips",
-   "note": "Explains command words and how answers are scored, so you write conclusions, not descriptions.",
-   "url": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-iii-exam"
-  }
+  "articles": [
+   {
+    "title": "CFA and CIPM LOS Command Words",
+    "url": "https://www.CFAinstitute.org/-/media/documents/support/programs/cfa-and-cipm-los-command-words.pdf",
+    "site": "CFA Institute",
+    "why": "The official meaning of 'justify', 'recommend', 'calculate' and other command words graders use."
+   },
+   {
+    "title": "CFA Program Level III exam",
+    "url": "https://www.cfainstitute.org/programs/cfa/exam/level-iii",
+    "site": "CFA Institute",
+    "why": "The official description of the essay format and how constructed-response credit is given."
+   }
+  ]
  },
  "l3-ips": {
   "videos": [
@@ -1345,13 +1660,20 @@
     "why": "Level III wealth-planning module: client goals, risk profile and how they shape the IPS."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 15, Overview of Private Wealth Management",
-   "note": "Builds an IPS from client goals, separating willingness from ability to take risk.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Four Considerations for Strong Investment Policy Statements",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2021/four-considerations-for-strong-investment-policy-statements",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "What separates a useful IPS from a boilerplate one, from a practitioner."
+   },
+   {
+    "title": "Investment Planning (open textbook)",
+    "url": "https://saylordotorg.github.io/text_personal-finance/s16-02-investment-planning.html",
+    "site": "Saylor Academy open textbook",
+    "why": "Willingness versus ability to take risk, return objectives and constraints in plain steps."
+   }
+  ]
  },
  "l3-behavioural": {
   "videos": [
@@ -1374,13 +1696,20 @@
     "why": "Contrasts traditional and behavioural finance and what that means for advising clients."
    }
   ],
-  "book": {
-   "title": "Behavioral Finance and Wealth Management (2nd ed., 2012)",
-   "author": "Michael M. Pompian",
-   "part": "Chapter 24, Application of Behavioral Finance to Asset Allocation",
-   "note": "Shows how to rank biases and decide whether to moderate or adapt to them.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/behavioral-finance-and-wealth-management-978-1-118-01432-5"
-  }
+  "articles": [
+   {
+    "title": "Behavioral Finance - Overview, Theories, Top 10 Biases",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/sell-side/capital-markets/behavioral-finance/",
+    "site": "Corporate Finance Institute",
+    "why": "The main investor biases, grouped, with ways to counter each."
+   },
+   {
+    "title": "Risk Profiling through a Behavioral Finance Lens",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/rfbr-v2-n1-1-pdf.pdf",
+    "site": "CFA Institute Research Foundation (brief)",
+    "why": "Separates cognitive from emotional biases and shows how advisers should respond to each."
+   }
+  ]
  },
  "l3-cme": {
   "videos": [
@@ -1404,13 +1733,20 @@
     "why": "Full NYU class session; Damodaran backs out a forward-looking equity risk premium from prices."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
-   "note": "Walks through return forecasting models per asset class and the adjustments each needs.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "The \"Relatively\" Easy Way to Forecast Long-Term Returns",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2015/the-relatively-easy-way-to-forecast-long-term-returns",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Grinold-Kroner building blocks applied: yield, inflation, real growth and valuation change."
+   },
+   {
+    "title": "Long-Term Capital Market Assumptions: Public Equities",
+    "url": "https://www.monash.edu/__data/assets/pdf_file/0009/3526713/Capital-Market-Asssumptions-for-Equity-Markets.pdf",
+    "site": "Monash Business School (Monash University)",
+    "why": "A university paper comparing the ways practitioners build long-run equity return forecasts."
+   }
+  ]
  },
  "l3-asset-allocation": {
   "videos": [
@@ -1433,13 +1769,20 @@
     "why": "Shows how a liability-hedging portfolio and a return-seeking portfolio split the assets."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Principles of Asset Allocation",
-   "note": "Compares mean-variance, liability-relative and goals-based methods and when each fits.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Strategic Asset Allocation - Overview, Example, Weighting Factors",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/trading-investing/strategic-asset-allocation-saa",
+    "site": "Corporate Finance Institute",
+    "why": "How long-run policy weights are set from risk, horizon and return goals, then rebalanced."
+   },
+   {
+    "title": "Goals-Based Investing: Should It Be the Norm?",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2019/goals-based-investing-should-it-be-the-norm",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "The case for allocating to client goals rather than chasing a market benchmark."
+   }
+  ]
  },
  "l3-immunisation": {
   "videos": [
@@ -1462,13 +1805,20 @@
     "why": "Shows duration matching a single liability, with the reinvestment and price effects offsetting."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 13, Liability-Driven and Index-Based Strategies",
-   "note": "Explains immunisation conditions, including duration matching and the convexity condition.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "The Evolution of Asset/Liability Management (a summary)",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/book/rf-lit-review/2013/rflr-v8-n2-1-sum.pdf",
+    "site": "CFA Institute Research Foundation",
+    "why": "Summary tracing immunization, cash-flow matching and LDI and how they fit together."
+   },
+   {
+    "title": "Beyond Modern Portfolio Theory: Liability-Driven Investment Strategies",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2017/beyond-modern-portfolio-theory-liability-driven-investment-strategies",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why investing against liabilities changes the question from return to surplus risk."
+   }
+  ]
  },
  "l3-overlay-derivatives": {
   "videos": [
@@ -1491,13 +1841,20 @@
     "why": "A professor's example of which side to trade and how many contracts to change beta."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 9, Swaps, Forwards, and Futures Strategies",
-   "note": "Derives contract-count formulas for changing duration and beta, and which side to trade.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "A Simple Treasury Futures Duration Adjustment",
+    "url": "https://www.cmegroup.com/trading/interest-rates/files/treasury-duration-strategy-paper.pdf",
+    "site": "CME Group",
+    "why": "Worked contract-count maths: portfolio DV01 over futures DV01 to move duration."
+   },
+   {
+    "title": "Understanding Stock Index Futures",
+    "url": "https://www.cmegroup.com/education/files/understanding-stock-index-futures.pdf",
+    "site": "CME Group Education",
+    "why": "Exchange guide with the hedge-ratio formula and a worked count of contracts to change beta."
+   }
+  ]
  },
  "l3-currency-management": {
   "videos": [
@@ -1520,13 +1877,20 @@
     "why": "Explains roll yield and how forward premiums change the cost of keeping a hedge on."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 8, Currency Management: An Introduction",
-   "note": "Explains hedge ratios, instruments and strategic choices for different mandates.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Some Like It Hedged",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/some-like-it-hedged.pdf",
+    "site": "CFA Institute Research Foundation (brief)",
+    "why": "How investors pick a currency hedge ratio and the instruments to carry it out."
+   },
+   {
+    "title": "Currency Overlay - Overview, How It Works, Types",
+    "url": "https://corporatefinanceinstitute.com/resources/foreign-exchange/currency-overlay/",
+    "site": "Corporate Finance Institute",
+    "why": "Passive versus active currency overlays and how a mandate shapes the hedge."
+   }
+  ]
  },
  "l3-attribution": {
   "videos": [
@@ -1549,13 +1913,20 @@
     "why": "Level III treatment of attribution and appraisal measures as they appear on the exam."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 19, Portfolio Performance Evaluation",
-   "note": "Separates allocation from selection effects and covers appraisal measures with examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Attribution Analysis - Overview, Components, Importance",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/buy-side/asset-mgmt/attribution-analysis/",
+    "site": "Corporate Finance Institute",
+    "why": "Plain split of active return into allocation and selection effects."
+   },
+   {
+    "title": "Performance Attribution: History and Progress",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/book/rf-lit-review/2019/rflr-performance-attribution.pdf",
+    "site": "CFA Institute Research Foundation (Carl Bacon)",
+    "why": "Deeper review of Brinson attribution, interaction effects and later refinements."
+   }
+  ]
  },
  "l3-taxes-concentrated": {
   "videos": [
@@ -1578,13 +1949,20 @@
     "why": "Shows how holding each asset in the right account type cuts tax drag and lifts after-tax returns."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 16, Topics in Private Wealth Management",
-   "note": "Covers after-tax accumulation, tax drag and strategies for concentrated positions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Reduce concentrated stock risk tax efficiently",
+    "url": "https://www.blackrock.com/us/financial-professionals/insights/reduce-concentrated-stock-risk-tax-efficiently",
+    "site": "BlackRock",
+    "why": "Ways to diversify a single-stock position while managing the capital gains bill."
+   },
+   {
+    "title": "From Concentration to Diversification: Balancing Taxes, Risk and Performance",
+    "url": "https://www.msci.com/research-and-insights/blog-post/from-concentration-to-diversification-balancing-taxes-risk-and-performance",
+    "site": "MSCI",
+    "why": "Weighs the tax cost of selling against the risk of holding a concentrated stake."
+   }
+  ]
  },
  "l3-trading-costs": {
   "videos": [
@@ -1599,15 +1977,29 @@
     "url": "https://www.youtube.com/watch?v=clELLX0XZCs",
     "channel": "AnalystPrep",
     "why": "Covers trade motivations, execution algorithms and how trading cost is measured."
+   },
+   {
+    "title": "Trade Strategy and Execution – Part II (2025 Level III CFA® Program – LM7)",
+    "url": "https://www.youtube.com/watch?v=1mPbVSlqI9c",
+    "channel": "AnalystPrep",
+    "length": "46:06",
+    "why": "Level III lesson on choosing a trade strategy and measuring cost with implementation shortfall."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 18, Trade Strategy and Execution",
-   "note": "Breaks implementation shortfall into its parts and links them to trading choices.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Implementation Shortfalls Hamstring Factor Strategies",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/implementation-shortfalls-hamstring-factor-strategies",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Real-world look at how trading costs eat paper returns, and rules that reduce them."
+   },
+   {
+    "title": "Transaction costs (class notes)",
+    "url": "https://pages.stern.nyu.edu/~jhasbrou/Teaching/POST%202015%20Fall/classNotes/STPPTradingCosts.pdf",
+    "site": "NYU Stern (Joel Hasbrouck class notes)",
+    "why": "A market-structure professor's notes breaking implementation shortfall into its parts."
+   }
+  ]
  },
  "l3-ethics-gips": {
   "videos": [
@@ -1630,13 +2022,20 @@
     "why": "Level III GIPS detail: composite construction, return calculation and required disclosures."
    }
   ],
-  "book": {
-   "title": "Global Investment Performance Standards (GIPS) for Firms (2020 edition)",
-   "author": "CFA Institute",
-   "part": "2020 GIPS Standards for Firms and the GIPS Standards Handbook for Firms",
-   "note": "The official text and handbook show how firm-level requirements apply in practice.",
-   "url": "https://www.gipsstandards.org/standards/gips-standards-for-firms/"
-  }
+  "articles": [
+   {
+    "title": "GIPS Standards Handbook for Firms",
+    "url": "https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/",
+    "site": "GIPS Standards (CFA Institute)",
+    "why": "The official handbook explaining each firm-level GIPS provision, with examples."
+   },
+   {
+    "title": "Global Investment Performance Standards (GIPS) - Overview, Components",
+    "url": "https://corporatefinanceinstitute.com/resources/career/global-investment-performance-standards-gips/",
+    "site": "Corporate Finance Institute",
+    "why": "Short overview of what GIPS requires of firms and why they claim compliance."
+   }
+  ]
  },
  "l3-option-strategies": {
   "videos": [
@@ -1659,13 +2058,20 @@
     "why": "Shows why a straddle profits from big moves either way and where it breaks even."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 8, Options Strategies",
-   "note": "Lays out each strategy’s payoff at expiry and when a manager would use it.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Collar Option Strategy - Definition, Example, Explained",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/collar-option-strategy/",
+    "site": "Corporate Finance Institute",
+    "why": "Builds a zero-cost collar step by step and shows its payoff at expiry."
+   },
+   {
+    "title": "Options Strategies QuickGuide",
+    "url": "https://www.optionseducation.org/getmedia/68305977-b772-41c8-bf1d-3d405725b3cf/options-strategies-quick-guide-2025.pdf",
+    "site": "Options Industry Council (OCC)",
+    "why": "One-page payoff diagrams at expiry for covered calls, spreads, straddles and more."
+   }
+  ]
  },
  "l3-equity-strategies": {
   "videos": [
@@ -1688,13 +2094,20 @@
     "why": "Evidence on how few active funds keep outperforming, the case for index-based cores."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 3: Equity Portfolio Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 7, Active Equity Investing: Portfolio Construction",
-   "note": "Explains active share, active risk budgeting and factor exposures in building portfolios.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-3-978-1-119-78925-3"
-  }
+  "articles": [
+   {
+    "title": "Active Share Is a Fuzzy Number",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2016/active-share-is-a-fuzzy-number",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "What active share measures, how it is computed and why it can mislead."
+   },
+   {
+    "title": "Factor Portfolios and Cap-Weighted Benchmarks: Bridging the Tracking Error Gap",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2023/factor-portfolios-and-cap-weighted-benchmarks-bridging-the-tracking-error-gap",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "How tracking-error budgets limit factor tilts against a cap-weighted index."
+   }
+  ]
  },
  "l3-yield-curve-strategies": {
   "videos": [
@@ -1717,13 +2130,20 @@
     "why": "Explains how roll-down earns extra return when the curve is upward sloping and stable."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 14, Yield Curve Strategies",
-   "note": "Maps each curve move to the positions that gain from it, with worked examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Yield Curve Spread Trades: Opportunities & Applications",
+    "url": "https://www.cmegroup.com/education/files/yield-curve-spread-trades.pdf",
+    "site": "CME Group Education",
+    "why": "Shows which curve move each steepener and flattener trade profits from, with examples."
+   },
+   {
+    "title": "Interest Rates and Yield Curves Explained",
+    "url": "https://www.pimco.com/eu/en/resources/education-center/fixed-income/interest-rates-and-yield-curves-explained",
+    "site": "PIMCO",
+    "why": "Plain guide to curve shapes and what steepening and inversion signal."
+   }
+  ]
  },
  "l3-credit-strategies": {
   "videos": [
@@ -1746,13 +2166,20 @@
     "why": "Plain explanation of what a credit spread compensates for and why it widens."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 15, Fixed-Income Active Management: Credit Strategies",
-   "note": "Explains spread duration and managing credit risk across a bond portfolio.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Rates, Spreads and Duration: Key Fixed Income Principles",
+    "url": "https://www.pimco.com/se/en/resources/education-center/fixed-income/rates-spreads-and-duration-key-fixed-income-principles",
+    "site": "PIMCO",
+    "why": "Separates rate risk from spread risk and explains spread duration plainly."
+   },
+   {
+    "title": "DTS (Duration Times Spread) (Digest Summary)",
+    "url": "https://rpc.cfainstitute.org/research/cfa-digest/2007/08/dtssm-duration-times-spread-digest-summary",
+    "site": "CFA Institute (CFA Digest)",
+    "why": "Why duration times spread measures credit risk better than spread duration alone."
+   }
+  ]
  },
  "l3-private-structures": {
   "videos": [
@@ -1775,13 +2202,20 @@
     "why": "Walks through a fund waterfall: return of capital, preferred return, GP catch-up and carried interest."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Private Equity Investments",
-   "note": "Covers fund structures, fees, IRR versus multiples and the J-curve.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "The Tyranny of IRR: A Reality Check on Private Market Returns",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/the-tyranny-of-irr-a-reality-check-on-private-market-returns",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why IRR can flatter private funds and how multiples like TVPI tell a different story."
+   },
+   {
+    "title": "The Economics of Private Equity: A Critical Review",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/economics-of-private-equity.pdf",
+    "site": "CFA Institute Research Foundation (brief)",
+    "why": "How PE funds are structured, what LPs pay in fees, and what returns really look like."
+   }
+  ]
  },
  "l3-buyouts": {
   "videos": [
@@ -1805,13 +2239,20 @@
     "why": "A former hedge fund manager's class lecture on how buyouts use debt, operations and exits to make returns."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Private Equity Investments",
-   "note": "Explains how buyouts earn returns from growth, debt paydown and exit multiples.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "The Economics of Private Equity: A Critical Review",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/economics-of-private-equity.pdf",
+    "site": "CFA Institute Research Foundation (brief)",
+    "why": "Evidence on where buyout returns come from: leverage, operations and exit pricing."
+   },
+   {
+    "title": "LBO Returns Attribution: Breaking Down What Drives Equity Value",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/lbo-returns-attribution/",
+    "site": "Corporate Finance Institute",
+    "why": "Splits buyout equity gains into EBITDA growth, debt paydown and multiple expansion."
+   }
+  ]
  },
  "l3-private-debt": {
   "videos": [
@@ -1826,15 +2267,29 @@
     "url": "https://www.youtube.com/watch?v=aWBdOKY5-jo",
     "channel": "CertFuel",
     "why": "Shows who gets paid first in a restructuring, so recovery by seniority makes sense."
+   },
+   {
+    "title": "Private Debt",
+    "url": "https://www.youtube.com/watch?v=kNl-0JEXh0c",
+    "channel": "Mink Learning with Steve Balaban, CFA",
+    "length": "2:14",
+    "why": "A short CFA charterholder primer on what private debt is and why investors use it."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Fundamentals of Credit Analysis",
-   "note": "Explains seniority ranking and recovery, the core of restructuring outcomes.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Recovery Rate - Definition, Formula, Factors",
+    "url": "https://corporatefinanceinstitute.com/resources/commercial-lending/recovery-rate/",
+    "site": "Corporate Finance Institute",
+    "why": "What drives recovery after default, and why senior claims recover more."
+   },
+   {
+    "title": "An Introduction to Alternative Credit",
+    "url": "https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/introduction-to-alt-credit.pdf",
+    "site": "CFA Institute Research Foundation (brief)",
+    "why": "Tour of direct lending, mezzanine, distressed and special-situation credit and their risks."
+   }
+  ]
  },
  "l3-real-assets": {
   "videos": [
@@ -1857,13 +2312,20 @@
     "why": "An EDHEC-linked research team explains what infrastructure assets are, their long cash flows and how they are valued."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Real Estate Investments",
-   "note": "Covers income-producing property valuation, leverage and debt coverage.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "The Nuts and Bolts of Private Commercial Real Estate (CRE) Investing",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2023/the-nuts-and-bolts-of-the-private-commercial-real-estate-asset-class",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "How private real estate cash flows, leverage and fund styles shape returns."
+   },
+   {
+    "title": "Debt Service Coverage Ratio (DSCR): Formula & Guide",
+    "url": "https://corporatefinanceinstitute.com/resources/commercial-lending/debt-service-coverage-ratio/",
+    "site": "Corporate Finance Institute",
+    "why": "How lenders test whether property or project cash flow covers its debt payments."
+   }
+  ]
  },
  "r1-quant-01": {
   "videos": [
@@ -1886,13 +2348,20 @@
     "why": "Explains volatility drag: how swings in returns pull compound growth below the simple average."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 5, Portfolio Risk and Return: Part I",
-   "note": "Defines holding-period, arithmetic, geometric and annualised returns, showing why the geometric mean is lower.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Measures of Return in Portfolio Management",
+    "url": "https://analystprep.com/cfa-level-1-exam/portfolio-management/measures-of-return/",
+    "site": "AnalystPrep",
+    "why": "Holding-period, arithmetic, geometric and annualised returns with worked examples."
+   },
+   {
+    "title": "The Myth of Volatility Drag (Part 1)",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2015/the-myth-of-volatility-drag-part-1/",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why the geometric mean sits below the arithmetic mean, explained intuitively."
+   }
+  ]
  },
  "r1-quant-02": {
   "videos": [
@@ -1915,13 +2384,20 @@
     "why": "Worked examples of buying on margin showing how borrowing magnifies gains and losses."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 5, Portfolio Risk and Return: Part I",
-   "note": "Compares money-weighted and time-weighted returns, gross versus net, real and leveraged returns.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Money-Weighted Rate of Return (MWRR) vs Time-Weighted Return",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/money-vs-time-weighted-return/",
+    "site": "Corporate Finance Institute",
+    "why": "Plain definitions of MWRR and TWR and when each fits."
+   },
+   {
+    "title": "How Do Investor Returns Stack Up Against Total Returns?",
+    "url": "https://www.morningstar.com/funds/how-do-investor-returns-stack-up-against-total-returns",
+    "site": "Morningstar",
+    "why": "Real fund data showing how cash-flow timing makes dollar-weighted returns differ."
+   }
+  ]
  },
  "r1-quant-03": {
   "videos": [
@@ -1944,13 +2420,20 @@
     "why": "Explains the information ratio: active return earned per unit of tracking error."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 19, Portfolio Performance Evaluation",
-   "note": "Explains what makes a valid benchmark and how to measure returns against it.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Explainer: What is Tracking Error",
+    "url": "https://www.morningstar.in/posts/65060/explainer-tracking-error.aspx",
+    "site": "Morningstar India",
+    "why": "Tracking error vs tracking difference against an index, with a simple formula."
+   },
+   {
+    "title": "Evaluating Benchmark Misfit Risk",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2022/evaluating-benchmark-misfit-risk",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "What happens when the benchmark doesn't fit the manager: excess return and active risk."
+   }
+  ]
  },
  "r1-quant-05": {
   "videos": [
@@ -1973,13 +2456,20 @@
     "why": "Ties the four moments of a distribution to how risk managers read return data."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 2, Organizing, Visualizing, and Describing Data",
-   "note": "Covers centre, dispersion, skewness and kurtosis with charts that make each idea visible.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Kurtosis - Definition, Excess Kurtosis, and Types of Kurtosis",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/kurtosis/",
+    "site": "Corporate Finance Institute",
+    "why": "Excess kurtosis and heavy tails, and why they signal more investment risk."
+   },
+   {
+    "title": "Unlocking Stock Market Success: Why You Should Embrace the Skew",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/unlocking-stock-market-success-why-you-should-embrace-the-skew",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why stock returns are positively skewed and what that means for long-run returns."
+   }
+  ]
  },
  "r1-quant-06": {
   "videos": [
@@ -2002,13 +2492,20 @@
     "why": "Solved example finding the probability a stock ends in a price range under lognormality."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 4, Common Probability Distributions",
-   "note": "Explains normal and lognormal distributions and why asset prices are modelled as lognormal.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Lognormal Distribution - Definition, Formula, and Uses",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/lognormal-distribution",
+    "site": "Corporate Finance Institute",
+    "why": "How lognormal differs from normal: only positive values, right skew."
+   },
+   {
+    "title": "The Standard Normal Distribution: Calculation and Interpretation of Probability",
+    "url": "https://analystprep.com/cfa-level-1-exam/quantitative-methods/standard-normal-distribution-calculations/",
+    "site": "AnalystPrep",
+    "why": "Turning returns into z-scores and reading probabilities from the normal table."
+   }
+  ]
  },
  "r1-quant-09": {
   "videos": [
@@ -2031,13 +2528,20 @@
     "why": "MIT lecture on why random simulation works and how many trials you need (full lecture)."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 14, Backtesting and Simulation",
-   "note": "Shows how Monte Carlo and historical simulation build many possible futures for a position.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "How a Monte Carlo analysis could help improve your retirement plan",
+    "url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan.html",
+    "site": "T. Rowe Price",
+    "why": "How simulating thousands of market paths gives a probability of success."
+   },
+   {
+    "title": "Monte Carlo's Role in Retirement Planning",
+    "url": "https://morningstar.co.uk/uk/news/107766/monte-carlos-role-in-retirement-planning.aspx",
+    "site": "Morningstar UK",
+    "why": "Where Monte Carlo helps and how it can understate rare market shocks."
+   }
+  ]
  },
  "r1-quant-10": {
   "videos": [
@@ -2062,13 +2566,20 @@
     "why": "Damodaran regresses a stock's returns on the market to read beta, fit and standard error."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 7, Introduction to Linear Regression",
-   "note": "Fits a line between two variables and explains slope, fit, standard error and prediction.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Lesson 1: Simple Linear Regression",
+    "url": "https://online.stat.psu.edu/stat501/Lesson01",
+    "site": "Penn State STAT 501",
+    "why": "Least squares line, slope meaning, R-squared and prediction, step by step."
+   },
+   {
+    "title": "Regression Analysis - Definition, Formulas, Explanation, Examples",
+    "url": "https://corporatefinanceinstitute.com/resources/data-science/regression-analysis/",
+    "site": "Corporate Finance Institute",
+    "why": "The regression model and finance uses such as beta and CAPM."
+   }
+  ]
  },
  "r1-quant-11": {
   "videos": [
@@ -2092,13 +2603,20 @@
     "why": "MIT FinTech class on how AI and machine learning use financial data, and where they fail (full class)."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 11, Big Data Projects",
-   "note": "Walks through data types, cleaning and preparation before machine learning finds patterns.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "How machine learning is transforming the investment process",
+    "url": "https://cfainstitute.org/insights/articles/how-machine-learning-is-transforming-the-investment-process",
+    "site": "CFA Institute",
+    "why": "Structured vs alternative data and where machine learning helps investors."
+   },
+   {
+    "title": "Machine Learning Algorithms and Training Methods: A Decision-Making Flowchart",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2022/machine-learning-algorithms-and-training-methods-a-decision-making-flowchart",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Which ML method fits which problem: regression, classification, clustering, text."
+   }
+  ]
  },
  "r1-econ-01": {
   "videos": [
@@ -2121,13 +2639,20 @@
     "why": "Summary of monopoly, monopolistic competition and oligopoly with the key graphs and profit rules."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 11, The Firm and Market Structures",
-   "note": "Shows how the number of sellers shapes price, output and profit across market structures.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "What Makes a Market an Oligopoly?",
+    "url": "https://www.stlouisfed.org/open-vault/2023/may/what-makes-a-market-an-oligopoly",
+    "site": "Federal Reserve Bank of St. Louis",
+    "why": "A side-by-side table of the four market structures, with oligopoly examples."
+   },
+   {
+    "title": "Competition and Market Structures (Industrial Organization)",
+    "url": "https://www.econlib.org/library/Topics/Details/competitionmarketstructures.html",
+    "site": "Econlib",
+    "why": "How each structure sets price, output and profit, from monopoly to perfect competition."
+   }
+  ]
  },
  "r1-econ-02": {
   "videos": [
@@ -2151,13 +2676,20 @@
     "why": "Explains what recessions, stagflation and hyperinflation are and the forces that cause them."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 6, Understanding Business Cycles",
-   "note": "Explains cycle phases, their drivers, and leading, lagging and coincident indicators.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Recession: When Bad Times Prevail",
+    "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/recession",
+    "site": "IMF Finance & Development",
+    "why": "Peaks, troughs and the indicators used to date and spot recessions."
+   },
+   {
+    "title": "All About the Business Cycle: Where Do Recessions Come From?",
+    "url": "https://www.stlouisfed.org/publications/page-one-economics/2023/03/01/all-about-the-business-cycle-where-do-recessions-come-from",
+    "site": "Federal Reserve Bank of St. Louis",
+    "why": "The four phases and the shocks that tip an expansion into recession."
+   }
+  ]
  },
  "r1-econ-03": {
   "videos": [
@@ -2181,13 +2713,20 @@
     "why": "Separates deficits from debt and explains when government borrowing becomes a problem."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 7, Monetary and Fiscal Policy",
-   "note": "Explains fiscal tools, their limits and why deficits and debt matter.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Fiscal Policy: Taking and Giving Away",
+    "url": "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/fiscal-policy",
+    "site": "IMF Finance & Development",
+    "why": "Spending and tax tools, automatic stabilisers, fiscal space and debt limits."
+   },
+   {
+    "title": "The Hutchins Center Explains: Fiscal stimulus and the Fed",
+    "url": "https://www.brookings.edu/articles/the-hutchins-center-explains-fiscal-stimulus-and-the-fed",
+    "site": "Brookings Institution",
+    "why": "How stimulus works in practice and how the central bank's response can offset it."
+   }
+  ]
  },
  "r1-econ-04": {
   "videos": [
@@ -2211,13 +2750,20 @@
     "why": "How today's Fed sets rates with interest on reserves in an era of ample reserves."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 7, Monetary and Fiscal Policy",
-   "note": "Traces how central bank rate decisions pass through to the wider economy.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Monetary Policy: Stabilizing Prices and Output",
+    "url": "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/monetary-policy",
+    "site": "IMF Finance & Development",
+    "why": "Policy rates, open-market operations and the five transmission channels."
+   },
+   {
+    "title": "What are interest rates?",
+    "url": "https://www.bankofengland.co.uk/explainers/what-are-interest-rates",
+    "site": "Bank of England",
+    "why": "Plain account of how Bank Rate changes spending, saving and inflation."
+   }
+  ]
  },
  "r1-econ-05": {
   "videos": [
@@ -2240,13 +2786,20 @@
     "why": "IMF economist on how geopolitical rifts fragment capital flows and raise risks for markets (conference talk)."
    }
   ],
-  "book": {
-   "title": "Geopolitics: A Very Short Introduction (3rd ed., 2019)",
-   "author": "Klaus Dodds",
-   "part": "Chapter 1, What is geopolitics?",
-   "note": "A short, clear grounding in how power, territory and rivalry shape world affairs.",
-   "url": "https://india.oup.com/product/geopolitics-9780198830764/"
-  }
+  "articles": [
+   {
+    "title": "Geopolitical Change: Investors Should Focus on the Long Term",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2025/geopolitical-change-investors-should-focus-on-the-long-term",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Separating short-lived geopolitical shocks from lasting shifts, and diversifying against them."
+   },
+   {
+    "title": "Geopolitical Risk Dashboard",
+    "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/interactive-charts/geopolitical-risk-dashboard",
+    "site": "BlackRock Investment Institute",
+    "why": "How a big asset manager tracks top geopolitical risks and their market impact."
+   }
+  ]
  },
  "r1-econ-06": {
   "videos": [
@@ -2270,13 +2823,20 @@
     "why": "Explains free trade areas, customs unions and other trading blocs and their trade-offs."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 8, International Trade and Capital Flows",
-   "note": "Explains gains from trade and the effects of tariffs, quotas and trade blocs.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "International Trade: Commerce among Nations",
+    "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Trade",
+    "site": "IMF Finance & Development",
+    "why": "Comparative advantage with a worked example, who gains, and protectionism."
+   },
+   {
+    "title": "What is a tariff? An economist explains",
+    "url": "https://theconversation.com/what-is-a-tariff-an-economist-explains-93392",
+    "site": "The Conversation",
+    "why": "Types of tariff, who gains and loses, and how trade wars escalate."
+   }
+  ]
  },
  "r1-econ-07": {
   "videos": [
@@ -2300,13 +2860,20 @@
     "why": "Walks through the current account so cross-border money flows add up in the balance of payments."
    }
   ],
-  "book": {
-   "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
-   "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
-   "part": "Chapter 9, Currency Exchange Rates",
-   "note": "Covers FX market participants, exchange-rate regimes and how capital moves across borders.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/economics-for-investment-decision-makers-978-1-118-10536-8"
-  }
+  "articles": [
+   {
+    "title": "Choosing an Exchange Rate Regime",
+    "url": "https://www.imf.org/external/pubs/ft/fandd/2009/12/ghosh.htm",
+    "site": "IMF Finance & Development",
+    "why": "Fixed, floating and in-between regimes and the trade-offs of each."
+   },
+   {
+    "title": "The FX trade execution landscape through the prism of the 2025 BIS Triennial Survey",
+    "url": "https://www.bis.org/publ/qtrpdf/r_qt2512v.htm",
+    "site": "BIS Quarterly Review",
+    "why": "Who trades currencies today, through dealers and electronic venues, with survey data."
+   }
+  ]
  },
  "r1-corp-01": {
   "videos": [
@@ -2329,13 +2896,20 @@
     "why": "Shows how founders trade ownership for outside equity as a firm grows and needs capital."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Corporate Structures and Ownership",
-   "note": "Compares business forms on liability, tax, ownership and access to capital.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Business Structure",
+    "url": "https://corporatefinanceinstitute.com/resources/management/business-structure/",
+    "site": "Corporate Finance Institute",
+    "why": "Sole traders, partnerships, LLCs and corporations compared on liability, tax and ownership."
+   },
+   {
+    "title": "Choose a business structure",
+    "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure",
+    "site": "US Small Business Administration",
+    "why": "Official comparison table of ownership, liability and taxes, plus raising capital."
+   }
+  ]
  },
  "r1-corp-02": {
   "videos": [
@@ -2358,13 +2932,20 @@
     "why": "A Yale professor weighs shareholder value against wider stakeholder capitalism."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Introduction to Corporate Governance and Other ESG Considerations",
-   "note": "Sets out what each stakeholder group wants and where their interests clash.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "What is a Stakeholder in Business?",
+    "url": "https://corporatefinanceinstitute.com/resources/esg/stakeholder/",
+    "site": "Corporate Finance Institute",
+    "why": "What customers, staff, investors, suppliers, communities and governments each want."
+   },
+   {
+    "title": "Stakeholder versus shareholder capitalism: The great debate",
+    "url": "https://sbs.ox.ac.uk/oxford-answers/stakeholder-versus-shareholder-capitalism-great-debate",
+    "site": "Oxford Saïd Business School",
+    "why": "Bebchuk and Mayer argue whether firms should serve shareholders or all stakeholders."
+   }
+  ]
  },
  "r1-corp-03": {
   "videos": [
@@ -2387,13 +2968,20 @@
     "why": "Stanford governance researchers on why boards, pay and oversight change company outcomes."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Introduction to Corporate Governance and Other ESG Considerations",
-   "note": "Explains agency conflicts and the boards, rules and votes that control them.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Principal-Agent Problem - Overview, Examples and Solutions",
+    "url": "https://corporatefinanceinstitute.com/resources/management/principal-agent-problem/",
+    "site": "Corporate Finance Institute",
+    "why": "Why owners and managers clash and how pay and monitoring align them."
+   },
+   {
+    "title": "Commonsense Principles of Corporate Governance",
+    "url": "https://corpgov.law.harvard.edu/2016/07/22/commonsense-principles-of-corporate-governance/",
+    "site": "Harvard Law School Forum on Corporate Governance",
+    "why": "Real-world rules big US firms and investors agreed on: boards, votes, pay."
+   }
+  ]
  },
  "r1-corp-06": {
   "videos": [
@@ -2416,13 +3004,20 @@
     "why": "CFA-aligned lesson on cost of capital, Modigliani-Miller, taxes, distress costs and target structures."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Capital Structure",
-   "note": "Builds from Modigliani-Miller to taxes and distress costs, explaining target capital structures.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Corporate Financial Structure",
+    "url": "https://www.econlib.org/library/Enc/CorporateFinancialStructure.html",
+    "site": "Econlib",
+    "why": "Modigliani-Miller, the tax shield, trade-off and pecking-order theories in one essay."
+   },
+   {
+    "title": "Capital Structure: Optimal or Opportunisitic?",
+    "url": "https://aswathdamodaran.blogspot.com/2010/09/capital-structure-optimal-or.html",
+    "site": "Aswath Damodaran (Musings on Markets)",
+    "why": "Tax benefits vs distress costs, and why firms time debt and equity issues."
+   }
+  ]
  },
  "r1-corp-07": {
   "videos": [
@@ -2445,13 +3040,20 @@
     "why": "Two-minute official overview of the business model canvas and its nine building blocks."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 10, Business Models & Risks",
-   "note": "Breaks a business model into value proposition, pricing, channels and profit drivers.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "8 Types of Business Models & the Value They Deliver",
+    "url": "https://online.hbs.edu/blog/post/types-of-business-models",
+    "site": "Harvard Business School Online",
+    "why": "Eight ways firms earn money, from subscriptions to reselling, with pros and cons."
+   },
+   {
+    "title": "What is a business model?",
+    "url": "https://www.strategyzer.com/library/what-is-a-business-model",
+    "site": "Strategyzer",
+    "why": "The canvas's creator on value proposition, customers, channels and revenue streams."
+   }
+  ]
  },
  "r1-fsa-01": {
   "videos": [
@@ -2474,13 +3076,20 @@
     "why": "Explains what a clean audit opinion says and what the auditor does and does not promise."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 1, Introduction to Financial Statement Analysis",
-   "note": "Tours the statements, notes and audit report, and lays out the analysis process.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Beginners' Guide to Financial Statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "site": "US SEC",
+    "why": "The three statements, footnotes and MD&A, and how they fit together."
+   },
+   {
+    "title": "Investor Bulletin: Why Audits Matter",
+    "url": "https://pcaobus.org/resources/information-for-investors/investor-advisories/investor-bulletin-why-audits-matter",
+    "site": "PCAOB",
+    "why": "What an independent audit checks and what the auditor's opinion tells investors."
+   }
+  ]
  },
  "r1-fsa-02": {
   "videos": [
@@ -2503,13 +3112,20 @@
     "why": "Worked example moving from basic to diluted EPS with options and convertibles."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 3, Understanding Income Statements",
-   "note": "Explains revenue and expense recognition, non-recurring items and basic versus diluted EPS.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Revenue revisited",
+    "url": "https://www.accaglobal.com/uk/en/student/exam-support-resources/fundamentals-exams-study-resources/f7/technical-articles/revenue-revisited.html",
+    "site": "ACCA",
+    "why": "The IFRS 15 five-step model for when and how much revenue to recognise."
+   },
+   {
+    "title": "Treasury Stock Method - Definition, Formula, and Example",
+    "url": "https://corporatefinanceinstitute.com/resources/equities/treasury-stock-method/",
+    "site": "Corporate Finance Institute",
+    "why": "How options add shares and shrink diluted EPS, with a worked example."
+   }
+  ]
  },
  "r1-fsa-03": {
   "videos": [
@@ -2532,13 +3148,20 @@
     "why": "CFA-aligned lesson on balance sheet classification, measurement bases and common-size analysis."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 4, Understanding Balance Sheets",
-   "note": "Covers current versus non-current items, measurement bases and common-size balance sheets.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Common Size Analysis - Overview, Examples, How to Perform",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/accounting/common-size-analysis/",
+    "site": "Corporate Finance Institute",
+    "why": "Restating each balance-sheet line as a share of total assets to compare firms."
+   },
+   {
+    "title": "Common size balance sheet definition",
+    "url": "https://accountingtools.com/articles/common-size-balance-sheet",
+    "site": "AccountingTools",
+    "why": "How analysts use percentage-of-assets views to compare firms and spot trends."
+   }
+  ]
  },
  "r1-fsa-05": {
   "videos": [
@@ -2561,13 +3184,20 @@
     "why": "Damodaran builds free cash flow to equity from net income, reinvestment and net debt."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 5, Understanding Cash Flow Statements",
-   "note": "Shows how to derive free cash flow to firm and equity and use cash-flow ratios.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "FCFF vs FCFE - Differences, Valuation Multiples, Discount Rates",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/fcff-vs-fcfe",
+    "site": "Corporate Finance Institute",
+    "why": "Formulas for FCFF and FCFE and why one uses WACC, the other cost of equity."
+   },
+   {
+    "title": "What is Free Cash Flow?",
+    "url": "https://www.morningstar.in/posts/72820/what-is-free-cash-flow.aspx",
+    "site": "Morningstar India",
+    "why": "Damodaran's primer extract: FCFE vs FCFF and three ways investors use FCF."
+   }
+  ]
  },
  "r1-fsa-08": {
   "videos": [
@@ -2590,13 +3220,20 @@
     "why": "CFA-aligned lesson on leases, pensions and share-based pay and their balance-sheet effects."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 10, Non-Current (Long-Term) Liabilities",
-   "note": "Explains leases, pension basics and how they change reported debt and equity.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "IFRS 16, Leases",
+    "url": "https://accaglobal.com/uk/en/student/exam-support-resources/fundamentals-exams-study-resources/f7/technical-articles/ifrs16.html",
+    "site": "ACCA",
+    "why": "Right-of-use asset and lease liability with a worked example and ratio effects."
+   },
+   {
+    "title": "Post-Employment Benefits",
+    "url": "https://www.fe.training/free-resources/accounting/post-employment-benefits/",
+    "site": "Financial Edge Training",
+    "why": "Defined benefit vs contribution plans, funding and how deficits hit the balance sheet."
+   }
+  ]
  },
  "r1-fsa-10": {
   "videos": [
@@ -2619,13 +3256,20 @@
     "why": "Three cash flow statement patterns that hint earnings are not turning into cash."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 11, Financial Reporting Quality",
-   "note": "Lays out the quality spectrum and the warning signs of aggressive accounting.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Earnings Quality: Learning from Past Cases of Corporate Misreporting and Improving Analytical Models",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2013/earnings-quality-learning-from-past-cases-of-corporate-misreporting-and-improving-analytical-models",
+    "site": "CFA Institute Market Integrity Insights",
+    "why": "Red flags from Enron to Autonomy: accruals, earnings-cash gaps, acquisition accounting."
+   },
+   {
+    "title": "Why Firms Restate Annual Earnings and Why Investors Should Beware",
+    "url": "https://knowledge.wharton.upenn.edu/article/why-firms-restate-annual-earnings-and-why-investors-should-beware/",
+    "site": "Knowledge at Wharton",
+    "why": "Research on 225 restatements showing high accruals as an early warning sign."
+   }
+  ]
  },
  "r1-fsa-11": {
   "videos": [
@@ -2648,13 +3292,20 @@
     "why": "Shows how ratio, trend and common-size analysis fit together."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 6, Financial Analysis Techniques",
-   "note": "Covers activity, liquidity, solvency and profitability ratios and the DuPont breakdown.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "DuPont Analysis - Learn How To Create A DuPont Analysis Model",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/dupont-analysis",
+    "site": "Corporate Finance Institute",
+    "why": "ROE split into margin, asset turnover and leverage, with industry contrasts."
+   },
+   {
+    "title": "How to master DuPont analysis – a powerful tool for smarter investing?",
+    "url": "https://www.hl.co.uk/news/how-to-master-dupont-analysis-a-powerful-tool-for-smarter-investing",
+    "site": "Hargreaves Lansdown",
+    "why": "DuPont applied to NVIDIA and Unilever to show different routes to high ROE."
+   }
+  ]
  },
  "r1-fsa-12": {
   "videos": [
@@ -2677,13 +3328,20 @@
     "why": "Shows how to project balance sheet lines from drivers so the model balances."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 13, Financial Statement Modeling",
-   "note": "Builds revenue, cost and balance sheet forecasts into a working model step by step.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "What is a 3 Statement Model?",
+    "url": "https://corporatefinanceinstitute.com/resources/financial-modeling/3-statement-model/",
+    "site": "Corporate Finance Institute",
+    "why": "Step-by-step build: revenue down to EBITDA, working capital, PP&E and debt schedules."
+   },
+   {
+    "title": "Financial Modeling Guide for Beginners",
+    "url": "https://www.fe.training/free-resources/financial-modeling/financial-modeling-guide-for-beginners/",
+    "site": "Financial Edge Training",
+    "why": "A ten-step roadmap from historical inputs to a linked forecast model."
+   }
+  ]
  },
  "r1-equity-01": {
   "videos": [
@@ -2706,13 +3364,20 @@
     "why": "Focuses on preference shares: cumulative, participating and convertible types and their risk versus common shares."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 1, Overview of Equity Securities",
-   "note": "Compares common and preference shares by rights, claims, risk and return.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Common vs Preferred Shares",
+    "url": "https://corporatefinanceinstitute.com/learn/resources/equities/common-vs-preferred-shares",
+    "site": "Corporate Finance Institute",
+    "why": "Voting, fixed vs variable dividends, claim order, cumulative and convertible preferreds."
+   },
+   {
+    "title": "The difference between preferred stock and common stock",
+    "url": "https://accountingtools.com/articles/the-difference-between-preferred-stock-and-common-stock",
+    "site": "AccountingTools",
+    "why": "Short comparison of fixed vs board-set dividends, votes and payout priority."
+   }
+  ]
  },
  "r1-equity-02": {
   "videos": [
@@ -2736,13 +3401,20 @@
     "why": "Short summary that includes share classes, voting rights and investing in foreign equity."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 1, Overview of Equity Securities",
-   "note": "Explains share classes and voting rights and how they shape shareholder power.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Dual-Class Shares: From Google to Alibaba, Is It a Troubling Trend for Investors?",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2014/dual-class-shares-from-google-to-alibaba-is-it-a-troubling-trend-for-investors",
+    "site": "CFA Institute Market Integrity Insights",
+    "why": "How super-voting shares split control from ownership, and why Alibaba listed in New York."
+   },
+   {
+    "title": "Sunset Provisions for Dual-Class Share Structures?",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2019/sunset-provisions-for-dual-class-share-structures",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Research on insider voting power vs cash-flow rights, and time limits on super-votes."
+   }
+  ]
  },
  "r1-equity-04": {
   "videos": [
@@ -2765,13 +3437,20 @@
     "why": "A short worked example splitting a share return into dividend yield and capital gain, the first step."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 5, Return Concepts",
-   "note": "Separates required, expected and realised returns and their sources.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "The Importance of Dividend Yields and Earnings Growth to Stock Returns",
+    "url": "https://my.morningstar.com/my/news/115525/the-importance-of-dividend-yields-and-earnings-growth-to-stock-returns.aspx",
+    "site": "Morningstar",
+    "why": "Splits total return into dividends, earnings growth and P/E change, with data."
+   },
+   {
+    "title": "In Practice Summary: Build in Buybacks for Better Forecasts",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2017/in-practice-summary-build-in-buybacks-for-better-forecasts",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why total payout (dividends plus buybacks) explains long-run equity returns better."
+   }
+  ]
  },
  "r1-equity-05": {
   "videos": [
@@ -2794,13 +3473,20 @@
     "why": "Damodaran sets out why value differs from price and the intrinsic, relative and option-based approaches."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 3, Equity Valuation: Concepts and Basic Tools",
-   "note": "Introduces intrinsic value and the present value, multiples and asset-based model families.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Intrinsic Value vs. Market Value: Key Differences Explained",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/intrinsic-value-vs-market-value/",
+    "site": "Corporate Finance Institute",
+    "why": "Value from fundamentals vs today's price, with DCF and asset-based approaches."
+   },
+   {
+    "title": "How Morningstar Values Stocks",
+    "url": "https://morningstar.co.uk/uk/news/107823/how-morningstar-values-stocks.aspx",
+    "site": "Morningstar UK",
+    "why": "A valuation lead explains DCF fair value and buying with a margin of safety."
+   }
+  ]
  },
  "r1-equity-08": {
   "videos": [
@@ -2823,13 +3509,20 @@
     "why": "A tutor walk-through of forecasting revenue, margins, capital spending and working capital for valuation."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 6, Industry and Company Analysis",
-   "note": "Turns a company story into forecast revenue, margins and cash with worked examples.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Aswath Damodaran: Reliable Investment Valuations Balance Numbers and Narratives",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2014/aswath-damodaran-the-most-reliable-investment-valuations-balance-numbers-and-narratives",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Damodaran's six steps for tying every forecast number to a believable story."
+   },
+   {
+    "title": "A Disruptive Cab Ride to Riches: The Uber Payoff",
+    "url": "https://aswathdamodaran.blogspot.com/2014/06/a-disruptive-cab-ride-to-riches-uber.html",
+    "site": "Aswath Damodaran (Musings on Markets)",
+    "why": "A full worked example turning Uber's story into market size, share, margins and value."
+   }
+  ]
  },
  "r1-equity-09": {
   "videos": [
@@ -2852,13 +3545,20 @@
     "why": "Applies industry classification, life-cycle stage and competitive forces exactly as the reading frames them."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 12, Introduction to Industry and Company Analysis",
-   "note": "Covers industry structure, competitive forces and life-cycle position.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "The Five Forces",
+    "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx",
+    "site": "Harvard Business School Institute for Strategy and Competitiveness",
+    "why": "Porter's own institute on the five forces that set an industry's profits."
+   },
+   {
+    "title": "Industry Life Cycle - Definition, Stages, Consideration",
+    "url": "https://corporatefinanceinstitute.com/resources/management/industry-life-cycle",
+    "site": "Corporate Finance Institute",
+    "why": "Launch to decline: how growth, competition, margins and payouts change by stage."
+   }
+  ]
  },
  "r1-equity-10": {
   "videos": [
@@ -2881,13 +3581,20 @@
     "why": "Damodaran shows how a story about a company past and future becomes the numbers in a valuation."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 2, Introduction to Industry and Company Analysis",
-   "note": "Shows how to read a company’s position and history to judge its prospects.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "How to Measure a Company's Competitive Advantage",
+    "url": "https://www.morningstar.com/stocks/how-measure-companys-competitive-advantage",
+    "site": "Morningstar",
+    "why": "Five moat sources and how lasting advantage shapes a company's future returns."
+   },
+   {
+    "title": "Competitive Advantage Period: The Neglected Value Driver",
+    "url": "https://www.morganstanley.com/im/en-ie/institutional-investor/insights/consilient-observer/the-neglected-value-driver.html",
+    "site": "Morgan Stanley Counterpoint Global (Mauboussin)",
+    "why": "How long high ROIC lasts and fades; summary page links the free full report."
+   }
+  ]
  },
  "r1-equity-11": {
   "videos": [
@@ -2910,13 +3617,20 @@
     "why": "A reader-side guide to ratings, target prices and estimates, and what to question in a report."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 4, Equity Valuation: Applications and Processes",
-   "note": "Walks through the equity valuation process an analyst follows from understanding the business to a conclusion.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "Getting Started with Equity Research Reports",
+    "url": "https://www.schwab.com/learn/story/getting-started-with-equity-research-reports",
+    "site": "Charles Schwab",
+    "why": "What's inside a report (ratings, estimates, risks) and why it isn't the final word."
+   },
+   {
+    "title": "Equity Research Report: Definition, Types, and Key Components",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/equity-research-report",
+    "site": "Corporate Finance Institute",
+    "why": "Section by section: rating, target price, thesis, valuation and risks."
+   }
+  ]
  },
  "r1-fi-01": {
   "videos": [
@@ -2939,13 +3653,20 @@
     "why": "Covers the bond indenture, covenants, seniority and legal and tax features that define a bond."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Fixed Income Securities: Defining Elements",
-   "note": "Explains issuer, maturity, coupon, seniority and covenants as the building blocks of a bond.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Bonds",
+    "url": "https://www.finra.org/investors/learn-to-invest/types-investments/bonds",
+    "site": "FINRA",
+    "why": "Plain guide to issuer, maturity, coupon, call features and how a bond pays you."
+   },
+   {
+    "title": "Debt Covenants: Definition, Uses, Reasons, and List",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/debt-covenants/",
+    "site": "Corporate Finance Institute",
+    "why": "What positive and negative covenants require of a borrower, with common examples."
+   }
+  ]
  },
  "r1-fi-02": {
   "videos": [
@@ -2968,13 +3689,20 @@
     "why": "An older lecture on coupon structures and repayment terms that shape when and how bonds pay."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Fixed Income Securities: Defining Elements",
-   "note": "Describes bullet, amortising, floating, step-up and contingent cash-flow structures.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Fixed-Income Cash Flow Structures and Contingency Provisions",
+    "url": "https://analystprep.com/cfa-level-1-exam/fixed-income/fixed-income-cash-flow-structures-and-contingency-provisions/",
+    "site": "AnalystPrep",
+    "why": "Bullet, amortising, floating, step-up, zero-coupon and convertible structures, at CFA exam depth."
+   },
+   {
+    "title": "Types of Bonds",
+    "url": "https://www.finra.org/investors/learn-to-invest/types-investments/bonds/types-of-bonds",
+    "site": "FINRA",
+    "why": "Short investor guide to zero-coupon, floating-rate and convertible bonds and who issues them."
+   }
+  ]
  },
  "r1-fi-03": {
   "videos": [
@@ -2997,13 +3725,20 @@
     "why": "Covers bond market sectors, primary issuance methods and secondary trading, including how dealers make markets."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Fixed Income Markets: Issuance, Trading, and Funding",
-   "note": "Explains how bonds are issued, who buys them and how they trade afterwards.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Bonds 103: Consider Various Ways of Investing in Bonds",
+    "url": "https://www.pimco.com/au/en/resources/education/bonds-103-consider-various-ways-of-investing-in-bonds",
+    "site": "PIMCO",
+    "why": "How new bonds reach investors in the primary market and then trade over the counter."
+   },
+   {
+    "title": "What is the bond market",
+    "url": "https://investor.vanguard.com/investor-resources-education/portfolio-management/bond-markets",
+    "site": "Vanguard",
+    "why": "Who issues and buys bonds, and why trading happens over the counter, not on exchanges."
+   }
+  ]
  },
  "r1-fi-04": {
   "videos": [
@@ -3026,13 +3761,20 @@
     "why": "A plain-English primer on why companies issue bonds and how coupon, maturity and credit risk fit together."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Fixed Income Markets: Issuance, Trading, and Funding",
-   "note": "Covers commercial paper, bank loans, corporate bonds and short-term funding.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Commercial Paper - Overview, How It Works, Risks",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/finance/commercial-paper/",
+    "site": "Corporate Finance Institute",
+    "why": "What commercial paper is, who issues it, typical maturities and its risks versus bank credit."
+   },
+   {
+    "title": "The Commercial Paper Funding Facility",
+    "url": "https://libertystreeteconomics.newyorkfed.org/2020/05/the-commercial-paper-funding-facility/",
+    "site": "Federal Reserve Bank of New York (Liberty Street Economics)",
+    "why": "Real case: how firms rely on commercial paper and what happened when it froze in 2020."
+   }
+  ]
  },
  "r1-fi-05": {
   "videos": [
@@ -3055,13 +3797,20 @@
     "why": "An IMF primer on why and how governments borrow in bond markets, and the limits on that borrowing."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Fixed Income Markets: Issuance, Trading, and Funding",
-   "note": "Covers sovereign, sub-sovereign and agency bonds and how they are sold.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "How Do Treasury Auctions Work?",
+    "url": "https://www.schwab.com/learn/story/how-do-treasury-auctions-work",
+    "site": "Charles Schwab",
+    "why": "Competitive and non-competitive bids and the role of primary dealers in sovereign auctions."
+   },
+   {
+    "title": "Types of Fixed Income",
+    "url": "https://www.pimco.com/gb/en/resources/education-center/fixed-income/types-of-fixed-income",
+    "site": "PIMCO",
+    "why": "Compares sovereign, agency and local-government bonds and how their risks differ."
+   }
+  ]
  },
  "r1-fi-07": {
   "videos": [
@@ -3084,13 +3833,20 @@
     "why": "Lecture on benchmark yields and what absolute and relative yield spreads tell you about a bond."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Introduction to Fixed-Income Valuation",
-   "note": "Explains yield conventions and the G-, I- and Z-spreads with numerical examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Yield and Yield Spread Measures for Fixed-rate Bonds",
+    "url": "https://analystprep.com/cfa-level-1-exam/fixed-income/yield-and-yield-spread-measures-for-fixed-rate-bonds/",
+    "site": "AnalystPrep",
+    "why": "Yield conventions, current yield and G-, I- and Z-spreads worked at CFA exam depth."
+   },
+   {
+    "title": "Credit Spread - Overview, How to Calculate, Example",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/credit/credit-spread",
+    "site": "Corporate Finance Institute",
+    "why": "Why a corporate bond yields more than a same-maturity Treasury and what the spread signals."
+   }
+  ]
  },
  "r1-fi-08": {
   "videos": [
@@ -3113,13 +3869,20 @@
     "why": "A class on valuing floaters: discounting at reference rate plus discount margin, and solving for that margin."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Introduction to Fixed-Income Valuation",
-   "note": "Covers quoted and discount margins on floaters and money-market yield measures.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Floating Rate Note - Overview, Definition, and Breakdown of Risks",
+    "url": "https://corporatefinanceinstitute.com/resources/fixed-income/floating-rate-note/",
+    "site": "Corporate Finance Institute",
+    "why": "How a floater's coupon is a reference rate plus a fixed spread that resets."
+   },
+   {
+    "title": "Discount Yield Explained: T-Bills, Money Market Instruments, and How It Differs from Bond Equivalent Yield",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/finance/discount-yield/",
+    "site": "Corporate Finance Institute",
+    "why": "Money-market quoting: discount yield versus bond-equivalent yield, with T-bill examples."
+   }
+  ]
  },
  "r1-fi-13": {
   "videos": [
@@ -3142,13 +3905,20 @@
     "why": "A professor connects yield curve shifts with duration and convexity, the base for curve-based risk measures."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Understanding Fixed-Income Risk and Return",
-   "note": "Explains effective duration and convexity, key rate durations and empirical duration.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Key Rate Duration",
+    "url": "https://corporatefinanceinstitute.com/resources/fixed-income/key-rate-duration",
+    "site": "Corporate Finance Institute",
+    "why": "How key rate durations show sensitivity to moves at single points on the curve."
+   },
+   {
+    "title": "A Bond Convexity Primer",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2013/a-bond-convexity-primer/",
+    "site": "CFA Institute (Enterprising Investor)",
+    "why": "Intuition for convexity: why duration alone misprices large yield moves."
+   }
+  ]
  },
  "r1-fi-14": {
   "videos": [
@@ -3171,13 +3941,20 @@
     "why": "Explains what a credit spread is, what drives it, and how it compensates investors for default risk."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Fundamentals of Credit Analysis",
-   "note": "Builds expected loss from default probability and loss severity, and explains ratings.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Understanding Credit Ratings",
+    "url": "https://www.spglobal.com/ratings/en/credit-ratings/about/understanding-credit-ratings",
+    "site": "S&P Global Ratings",
+    "why": "The AAA-to-D scale, investment vs speculative grade, straight from a rating agency."
+   },
+   {
+    "title": "Expected Loss (EL): Overview, How to Calculate, Importance in Credit Risk Management",
+    "url": "https://corporatefinanceinstitute.com/resources/risk-management/expected-loss/",
+    "site": "Corporate Finance Institute",
+    "why": "Expected loss as default probability times loss severity times exposure, with an example."
+   }
+  ]
  },
  "r1-fi-15": {
   "videos": [
@@ -3200,13 +3977,20 @@
     "why": "The IMF explains why governments borrow, what makes sovereign debt sustainable, and what happens when it is not."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Fundamentals of Credit Analysis",
-   "note": "Applies credit analysis to sovereigns: ability and willingness to pay.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "What Is Sovereign Debt?",
+    "url": "https://www.imf.org/en/Publications/fandd/issues/2022/12/basics-what-is-sovereign-debt",
+    "site": "IMF Finance & Development",
+    "why": "Why governments borrow, how sovereign debt works and what leads to defaults."
+   },
+   {
+    "title": "Understanding Credit Ratings: The Basics",
+    "url": "https://www.undp.org/africa/credit-ratings-resource-platform/understanding-credit-ratings-basics",
+    "site": "UNDP",
+    "why": "How agencies rate countries, including institutions and a sovereign's willingness to repay."
+   }
+  ]
  },
  "r1-fi-16": {
   "videos": [
@@ -3229,13 +4013,20 @@
     "why": "Shows how lenders judge a borrower in practice, from cash flow capacity to collateral and covenants."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Fundamentals of Credit Analysis",
-   "note": "Explains the four Cs and leverage and coverage ratios for corporate debt.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "5 Cs of Credit - Overview, Credit Risk, Framework",
+    "url": "https://corporatefinanceinstitute.com/resources/knowledge/credit/5-cs-of-credit",
+    "site": "Corporate Finance Institute",
+    "why": "Capacity, capital, collateral, conditions and character: the lender's checklist."
+   },
+   {
+    "title": "Credit Analysis Ratios - List of Ratios and Interpretation",
+    "url": "https://corporatefinanceinstitute.com/resources/commercial-lending/credit-analysis-ratios/",
+    "site": "Corporate Finance Institute",
+    "why": "Leverage and coverage ratios and how to read them when judging a borrower."
+   }
+  ]
  },
  "r1-deriv-01": {
   "videos": [
@@ -3258,13 +4049,20 @@
     "why": "A professor lecture on Hull chapter 1: exchange and OTC markets, contract types and who trades them."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Derivative Markets and Instruments",
-   "note": "Defines derivatives and compares exchange-traded and OTC markets and the role of clearing.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Derivatives - Definition, Types & How They Work",
+    "url": "https://corporatefinanceinstitute.com/resources/derivatives/derivatives-market/",
+    "site": "Corporate Finance Institute",
+    "why": "What a derivative is, and how exchange-traded and over-the-counter markets differ."
+   },
+   {
+    "title": "Central clearing: an essential post-trade function",
+    "url": "https://www.optiver.com/insights/explainers/central-clearing-an-essential-post-trade-function/",
+    "site": "Optiver",
+    "why": "How a central counterparty steps between buyer and seller to cut counterparty risk."
+   }
+  ]
  },
  "r1-deriv-02": {
   "videos": [
@@ -3287,13 +4085,20 @@
     "why": "Lecture on how forward contracts work, delivery versus cash settlement, and the credit risk each side carries."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Derivative Markets and Instruments",
-   "note": "Contrasts forward commitments with contingent claims, including credit derivatives.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Understanding the basics: derivatives",
+    "url": "https://www.borsaitaliana.it/derivati/formazione/home/understanding-the-basics.en.htm",
+    "site": "Borsa Italiana",
+    "why": "An exchange's plain guide to futures and options and how their payoffs and risks differ."
+   },
+   {
+    "title": "Credit Default Swaps",
+    "url": "https://global.pimco.com/en-us/resources/education/understanding-credit-default-swaps",
+    "site": "PIMCO",
+    "why": "How a credit default swap works as insurance against a borrower's default."
+   }
+  ]
  },
  "r1-deriv-03": {
   "videos": [
@@ -3316,13 +4121,20 @@
     "why": "Shows hedgers, speculators and arbitrageurs at work, and how leverage turns derivatives into big losses."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Derivative Markets and Instruments",
-   "note": "Explains why firms and investors use derivatives and the risks involved.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "The Changing Use of Derivatives: More Hedging, Less Speculation",
+    "url": "https://knowledge.wharton.upenn.edu/article/the-changing-use-of-derivatives-more-hedging-less-speculation/",
+    "site": "Knowledge at Wharton",
+    "why": "How firms hedge currency, rate and commodity risk, and why speculation fell out of favour."
+   },
+   {
+    "title": "Case Study 3: Metallgesellschaft (MG)",
+    "url": "https://courses.ems.psu.edu/ebf301/node/571",
+    "site": "Penn State (EBF 301 course page)",
+    "why": "Real case of a hedge gone wrong: basis, funding and accounting risk in derivatives."
+   }
+  ]
  },
  "r1-deriv-06": {
   "videos": [
@@ -3345,13 +4157,20 @@
     "why": "Covers futures pricing by cost of carry, daily mark-to-market, and why futures and forward prices can differ."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Basics of Derivative Pricing and Valuation",
-   "note": "Explains daily settlement and margin, and why futures and forward prices can differ.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Mark-to-Market",
+    "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market.html",
+    "site": "CME Group",
+    "why": "Daily settlement and margin: how futures gains and losses are paid every day."
+   },
+   {
+    "title": "Cash Flow in Metals Futures vs Forwards",
+    "url": "https://www.cmegroup.com/education/courses/introduction-to-base-metals/cash-flow-in-metals-futures-vs-forwards.html",
+    "site": "CME Group",
+    "why": "Side-by-side cash flows showing why daily-settled futures differ from forwards paid at the end."
+   }
+  ]
  },
  "r1-deriv-07": {
   "videos": [
@@ -3374,13 +4193,20 @@
     "why": "Lecture on swap mechanics: notional, netted payments and how interest rate swaps change exposure."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Pricing and Valuation of Forward Commitments",
-   "note": "Treats a swap as a series of forwards to set its fixed rate and value it.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Understanding Interest Rate Swaps",
+    "url": "https://pimco.com/us/en/resources/education/understanding-interest-rate-swaps",
+    "site": "PIMCO",
+    "why": "Fixed and floating legs of a plain vanilla swap and why investors use them."
+   },
+   {
+    "title": "Determining interest rate forwards and their application to swap valuation",
+    "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/professional-exams-study-resources/p4/technical-articles/interest-rate-swap-valuation.html",
+    "site": "ACCA",
+    "why": "Worked numbers: build forward rates, value a swap as forwards, set its fixed rate."
+   }
+  ]
  },
  "r1-deriv-08": {
   "videos": [
@@ -3403,13 +4229,20 @@
     "why": "Lecture on option terms, moneyness, intrinsic and time value, and the lower bounds on option prices."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Basics of Derivative Pricing and Valuation",
-   "note": "Separates intrinsic from time value and shows what drives an option’s price.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "Calculating Options Moneyness & Intrinsic Value",
+    "url": "https://www.cmegroup.com/education/courses/introduction-to-options/calculating-options-moneyness-and-intrinsic-value.html",
+    "site": "CME Group",
+    "why": "In, at and out of the money, intrinsic value and time value with simple examples."
+   },
+   {
+    "title": "How option pricing works: a timely refresher",
+    "url": "https://www.home.saxo/content/articles/options/how-option-pricing-works-a-timely-refresher-06022018",
+    "site": "Saxo (by the Options Industry Council)",
+    "why": "Each driver of an option's price: underlying, strike, time, volatility, rates, dividends."
+   }
+  ]
  },
  "r1-deriv-10": {
   "videos": [
@@ -3432,13 +4265,20 @@
     "why": "Works the one-period binomial tree: hedge ratio, risk-neutral probabilities and discounting the expected payoff."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Valuation of Contingent Claims",
-   "note": "Builds the one-period binomial model with hedge ratio and risk-neutral probabilities.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "The Binomial Model for Pricing Options",
+    "url": "https://www.sjsu.edu/faculty/watkins/binomial.htm",
+    "site": "San José State University (Thayer Watkins)",
+    "why": "Short one-period model: up and down states, hedge ratio, riskless portfolio, option value."
+   },
+   {
+    "title": "Binomial Options-Pricing Model",
+    "url": "https://gregorygundersen.com/blog/2023/06/03/binomial-options-pricing-model",
+    "site": "Gregory Gundersen (blog)",
+    "why": "Step-by-step derivation with a replicating portfolio and risk-neutral probabilities."
+   }
+  ]
  },
  "r1-alt-01": {
   "videos": [
@@ -3461,13 +4301,20 @@
     "why": "A finance professor explains what makes alternatives different: illiquidity, fees, valuation and return reporting."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 2, Introduction to Alternative Investments",
-   "note": "Explains direct, co-investment and fund routes and limited partnership structures.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Private Equity Fund Structure: Diagram & How to Structure a PE Fund",
+    "url": "https://www.carta.com/learn/private-funds/private-equity/pe-fund-structures/",
+    "site": "Carta",
+    "why": "Limited partnership anatomy: GP, LPs, management fee and carried interest, with a diagram."
+   },
+   {
+    "title": "What Is a Co-investment?",
+    "url": "https://eqtgroup.com/thinq/Education/what-is-a-co-investment",
+    "site": "EQT (ThinQ)",
+    "why": "How co-investing beside a fund works and why LPs use it to cut fees."
+   }
+  ]
  },
  "r1-alt-03": {
   "videos": [
@@ -3490,13 +4337,20 @@
     "why": "Walks through private equity stages and private debt forms, with how investors gain exposure and exit."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Private Equity Investments",
-   "note": "Covers venture, growth and buyout investing and how private capital earns returns.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Private Equity",
+    "url": "https://www.blackrock.com/uk/solutions/insights/inside-alternatives/private-equity",
+    "site": "BlackRock",
+    "why": "Venture, growth and buyout strategies and how value creation and exits generate returns."
+   },
+   {
+    "title": "Understanding private equity strategies",
+    "url": "https://www.juliusbaer.com/en/insights/how-to-invest/private-equity-strategies/",
+    "site": "Julius Baer",
+    "why": "Compares venture, growth, buyout and private debt by risk, stage and return source."
+   }
+  ]
  },
  "r1-alt-04": {
   "videos": [
@@ -3519,13 +4373,20 @@
     "why": "Lecture on real estate forms and the income, cost and comparable sales approaches to valuing property."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Real Estate Investments",
-   "note": "Explains property types and valuing income property with a cap rate.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Capitalization Rate - Definition, Formula, Investing Guide",
+    "url": "https://corporatefinanceinstitute.com/resources/commercial-real-estate/cap-rate/",
+    "site": "Corporate Finance Institute",
+    "why": "Cap rate as net operating income over value, and using it to price a property."
+   },
+   {
+    "title": "Infrastructure: A Primer",
+    "url": "https://hamiltonlane.com/en-us/education/private-markets-education/infrastructure-primer",
+    "site": "Hamilton Lane",
+    "why": "Infrastructure sectors, greenfield versus brownfield, key risks and historical performance."
+   }
+  ]
  },
  "r1-alt-05": {
   "videos": [
@@ -3548,13 +4409,20 @@
     "why": "Separates contango from normal backwardation, the futures-curve shapes behind commodity roll returns."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 5, Introduction to Commodities and Commodity Derivatives",
-   "note": "Explains commodity return sources, including roll yield, and the risks involved.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Commodity ETFs/ETPs: The 3 sources of return",
+    "url": "https://www.fidelity.com/learning-center/investment-products/etf/commodity-etfs-sources-return",
+    "site": "Fidelity",
+    "why": "Spot return, roll yield and collateral yield: where commodity futures returns come from."
+   },
+   {
+    "title": "Is farmland a good investment? Comparing risk and returns to other asset classes",
+    "url": "https://ag.purdue.edu/commercialag/home/paer-article/is-farmland-a-good-investment-comparing-risk-and-returns-to-other-asset-classes/",
+    "site": "Purdue University (Center for Commercial Agriculture)",
+    "why": "Farmland's rent income and land appreciation, and its risk and return against stocks and bonds."
+   }
+  ]
  },
  "r1-alt-06": {
   "videos": [
@@ -3577,13 +4445,20 @@
     "why": "A plain-language look at how hedge funds are structured, use leverage and short selling, and why they fail."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 6, Hedge Fund Strategies",
-   "note": "Describes the main hedge fund strategies and the risks each carries.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Hedge Fund Strategies",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/buy-side/hedge-funds/hedge-fund-strategies/",
+    "site": "Corporate Finance Institute",
+    "why": "Long/short equity, global macro, event-driven and relative value strategies explained."
+   },
+   {
+    "title": "Hedge Funds",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/hedge-funds",
+    "site": "SEC Investor.gov",
+    "why": "The regulator's view: who may invest, typical fees, lock-ups and key risks."
+   }
+  ]
  },
  "r1-alt-07": {
   "videos": [
@@ -3606,13 +4481,20 @@
     "why": "Gary Gensler MIT lecture on what blockchains do and the economic role crypto assets claim; a long lecture."
    }
   ],
-  "book": {
-   "title": "Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction (1st ed., 2016)",
-   "author": "Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller, Steven Goldfeder",
-   "part": "Chapter 1, Introduction to Cryptography and Cryptocurrencies",
-   "note": "Builds a blockchain from hash pointers and signatures, so crypto stops feeling magical.",
-   "url": "https://press.princeton.edu/index%2ephp/books/hardcover/9780691171692/bitcoin-and-cryptocurrency-technologies"
-  }
+  "articles": [
+   {
+    "title": "What are cryptoassets (cryptocurrencies)?",
+    "url": "https://www.bankofengland.co.uk/explainers/what-are-cryptocurrencies",
+    "site": "Bank of England",
+    "why": "A central bank's plain guide to cryptoassets, blockchain ledgers and the risks to investors."
+   },
+   {
+    "title": "What Are Cryptocurrencies like Bitcoin, Ethereum and Ripple?",
+    "url": "https://www.imf.org/en/publications/fandd/issues/2018/06/what-are-cryptocurrencies-like-bitcoin-basics",
+    "site": "IMF Finance & Development",
+    "why": "How distributed ledgers work, how coins differ, and policy concerns such as misuse."
+   }
+  ]
  },
  "r1-port-03": {
   "videos": [
@@ -3635,13 +4517,20 @@
     "why": "A lecture on why diversification matters and how investor needs differ across institutions and individuals."
    }
   ],
-  "book": {
-   "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
-   "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
-   "part": "Chapter 4, Portfolio Management: An Overview",
-   "note": "Explains why portfolios beat single holdings, the management process and investor types.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470915803,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Asset Allocation and Diversification",
+    "url": "https://www.finra.org/investors/learn-to-invest/key-investing-concepts/diversifying-your-portfolio",
+    "site": "FINRA",
+    "why": "Why spreading money across holdings and asset classes cuts the risk of one big loss."
+   },
+   {
+    "title": "The Seven Kinds of Asset Owner Institutions",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2018/the-seven-kinds-of-asset-owner-institutions",
+    "site": "CFA Institute (Enterprising Investor)",
+    "why": "Pensions, endowments, insurers, sovereign funds and others: what each needs from a portfolio."
+   }
+  ]
  },
  "r1-port-04": {
   "videos": [
@@ -3664,13 +4553,20 @@
     "why": "Lecture on the investment policy statement: return objectives, risk tolerance and the client constraints."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 2: Asset Allocation (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 1, Basics of Portfolio Planning and Construction",
-   "note": "Shows how to write an IPS and turn it into an asset allocation.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-2-978-1-119-78796-9"
-  }
+  "articles": [
+   {
+    "title": "Four Considerations for Strong Investment Policy Statements",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2021/four-considerations-for-strong-investment-policy-statements",
+    "site": "CFA Institute (Enterprising Investor)",
+    "why": "What a strong IPS sets out: roles, return and risk objectives, constraints and benchmarks."
+   },
+   {
+    "title": "Investment policy statement",
+    "url": "https://www.finiki.org/wiki/Investment_Policy_Statement",
+    "site": "finiki (Canadian financial wiki)",
+    "why": "A personal IPS in practice: goals, risk tolerance, target asset allocation and rebalancing rules."
+   }
+  ]
  },
  "r1-port-05": {
   "videos": [
@@ -3693,13 +4589,20 @@
     "why": "Sorts each bias into cognitive or emotional, with how it shows up in investment decisions."
    }
   ],
-  "book": {
-   "title": "Behavioral Finance and Wealth Management (2nd ed., 2012)",
-   "author": "Michael M. Pompian",
-   "part": "Chapter 3, Introduction to Behavioral Biases",
-   "note": "Sorts biases into belief and emotional types, with how each shows in decisions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/behavioral-finance-and-wealth-management-978-1-118-01432-5"
-  }
+  "articles": [
+   {
+    "title": "7 common behavioural biases that drive investor decisions",
+    "url": "https://www.weforum.org/stories/financial-and-monetary-systems/7-common-behavioural-biases-that-drive-investor-decisions/",
+    "site": "World Economic Forum",
+    "why": "Overconfidence, anchoring, loss aversion and more, each with a short investing example."
+   },
+   {
+    "title": "4 Emotional Biases to Avoid",
+    "url": "https://morningstar.co.uk/uk/news/210056/4-emotional-biases-to-avoid.aspx",
+    "site": "Morningstar",
+    "why": "Loss aversion, overconfidence, regret aversion and self-control bias, and how to counter each."
+   }
+  ]
  },
  "r1-port-06": {
   "videos": [
@@ -3722,13 +4625,20 @@
     "why": "Continues with measuring exposures and setting limits, tying risk choices to an organisation risk tolerance."
    }
   ],
-  "book": {
-   "title": "Derivatives (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 10, Introduction to Risk Management",
-   "note": "Covers risk governance, tolerance, and identifying, measuring and modifying risk.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/derivatives-978-1-119-85057-1"
-  }
+  "articles": [
+   {
+    "title": "ERM and Risk Appetite",
+    "url": "https://www.garp.org/risk-intelligence/culture-governance/erm-risk-appetite-250801",
+    "site": "GARP",
+    "why": "Risk governance in practice: who owns risk, setting appetite and tolerance, board oversight."
+   },
+   {
+    "title": "How to Determine Your Risk Tolerance Level",
+    "url": "https://www.schwab.com/learn/story/whats-your-risk-capacity",
+    "site": "Charles Schwab",
+    "why": "Willingness versus ability to bear risk, and how to adjust a portfolio to fit both."
+   }
+  ]
  },
  "r1-ethics-01": {
   "videos": [
@@ -3751,13 +4661,20 @@
     "why": "A full lecture on why ethics underpins trust in finance and how to work through an ethical dilemma."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Front section: Ethics and the Investment Industry (including Applying an Ethical Framework)",
-   "note": "Explains why ethics matters in finance and gives a framework for ethical decisions.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Ethical decision making",
+    "url": "https://www.cfainstitute.org/insights/professional-learning/ethics-resources/ethical-decision-making",
+    "site": "CFA Institute",
+    "why": "The Identify, Consider, Act, Reflect framework that the curriculum uses for dilemmas."
+   },
+   {
+    "title": "A Framework for Ethical Decision Making",
+    "url": "https://www.scu.edu/ethics/ethics-resources/ethical-decision-making/a-framework-for-ethical-decision-making/",
+    "site": "Santa Clara University (Markkula Center for Applied Ethics)",
+    "why": "A wider lens: rights, justice, utilitarian and other approaches, in a step-by-step process."
+   }
+  ]
  },
  "r1-ethics-03": {
   "videos": [
@@ -3780,13 +4697,20 @@
     "why": "Continues Standard I with misrepresentation and plagiarism, then misconduct, through practice cases."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard I: Professionalism (I(A) to I(E))",
-   "note": "Official guidance and cases on law, independence, misrepresentation, misconduct and competence.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard I(A) Knowledge of the Law",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-i-a",
+    "site": "CFA Institute",
+    "why": "Official guidance: following the stricter rule, and what to do about others' violations."
+   },
+   {
+    "title": "Standard I(B) Independence and Objectivity",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-i-b",
+    "site": "CFA Institute",
+    "why": "Gifts, issuer-paid research and pressure from bankers, with examples and compliance steps."
+   }
+  ]
  },
  "r1-ethics-04": {
   "videos": [
@@ -3809,13 +4733,20 @@
     "why": "A full lecture on insider information and market manipulation, with how the mosaic theory protects analysts."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard II: Integrity of Capital Markets (II(A) and II(B))",
-   "note": "Official guidance and cases on material nonpublic information and market manipulation.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard II(B) Market Manipulation",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-ii-b",
+    "site": "CFA Institute",
+    "why": "Official guidance on information-based and transaction-based manipulation, with worked cases."
+   },
+   {
+    "title": "Insider Trading",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/insider-trading",
+    "site": "SEC Investor.gov",
+    "why": "The regulator's short take on illegal insider trading, tipping and real enforcement patterns."
+   }
+  ]
  },
  "r1-ethics-05": {
   "videos": [
@@ -3838,13 +4769,20 @@
     "why": "Works a suitability case: matching advice to the client profile and the written investment policy."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard III: Duties to Clients (III(A) to III(E))",
-   "note": "Official guidance and cases on loyalty, fair dealing, suitability, performance and confidentiality.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard III(A) Loyalty, Prudence, and Care",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-iii-a",
+    "site": "CFA Institute",
+    "why": "Who the client is, putting their interests first, and soft dollars, with worked examples."
+   },
+   {
+    "title": "Standard III(C) Suitability",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-iii-c",
+    "site": "CFA Institute",
+    "why": "Knowing the client, writing an IPS and judging suitability, with compliance practices."
+   }
+  ]
  },
  "r1-ethics-06": {
   "videos": [
@@ -3867,13 +4805,20 @@
     "why": "An older full lecture on Standard IV that slows down on independent practice and leaving an employer."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard IV: Duties to Employers (IV(A) to IV(C))",
-   "note": "Official guidance and cases on loyalty, outside compensation and supervision.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard IV(A) Loyalty",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-iv-a",
+    "site": "CFA Institute",
+    "why": "Official guidance on duties to an employer, leaving a firm, and whistleblowing, with examples."
+   },
+   {
+    "title": "SAC Capital Advisors and Exercising Supervisory Responsibility",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2013/sac-capital-advisors-and-exercising-supervisory-responsibility",
+    "site": "CFA Institute (Market Integrity Insights)",
+    "why": "Real case: what supervisors must do under Standard IV(C), seen through the SAC Capital scandal."
+   }
+  ]
  },
  "r1-ethics-07": {
   "videos": [
@@ -3896,13 +4841,20 @@
     "why": "A short case on Standard V(C): which records support a recommendation and who must keep them."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard V: Investment Analysis, Recommendations, and Actions (V(A) to V(C))",
-   "note": "Official guidance and cases on reasonable basis, client communication and record keeping.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard V(A) Diligence and Reasonable Basis",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-a",
+    "site": "CFA Institute",
+    "why": "What a reasonable basis means: using third-party research, quant models and group decisions."
+   },
+   {
+    "title": "Standard V(B) Communication with Clients and Prospective Clients",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-b",
+    "site": "CFA Institute",
+    "why": "Disclosing process and risks, and separating fact from opinion, with worked examples."
+   }
+  ]
  },
  "r1-ethics-08": {
   "videos": [
@@ -3925,13 +4877,20 @@
     "why": "A review session on spotting conflicts of interest and handling them through disclosure and trade priority."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard VI: Conflicts of Interest (VI(A) to VI(C))",
-   "note": "Official guidance and cases on conflicts, priority of transactions and referral fees.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard VI(A) Avoid or Disclose Conflicts",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-vi-a",
+    "site": "CFA Institute",
+    "why": "Official guidance on spotting, avoiding and disclosing conflicts, with seven worked examples."
+   },
+   {
+    "title": "Staff Bulletin: Standards of Conduct for Broker-Dealers and Investment Advisers Conflicts of Interest",
+    "url": "https://www.sec.gov/tm/iabd-staff-bulletin-conflicts-interest",
+    "site": "U.S. SEC",
+    "why": "A regulator's view of real conflicts, such as pay incentives, and how firms must handle them."
+   }
+  ]
  },
  "r1-ethics-09": {
   "videos": [
@@ -3954,13 +4913,20 @@
     "why": "An older full lecture on Standard VII with extra examples on using the CFA designation correctly."
    }
   ],
-  "book": {
-   "title": "Standards of Practice Handbook (12th ed., 2024)",
-   "author": "CFA Institute",
-   "part": "Standard VII: Responsibilities as a CFA Institute Member or CFA Candidate (VII(A) and VII(B))",
-   "note": "Official guidance on conduct in the program and referring to the designation.",
-   "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards"
-  }
+  "articles": [
+   {
+    "title": "Standard VII(A) Conduct as Participants in CFA Institute Programs",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-vii-a",
+    "site": "CFA Institute",
+    "why": "What counts as cheating or misusing exam information, with real-style examples."
+   },
+   {
+    "title": "Standard VII(B) Reference to CFA Institute, the CFA Designation, and the CFA Program",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-vii-b",
+    "site": "CFA Institute",
+    "why": "Correct and incorrect ways to use the CFA marks and describe candidacy."
+   }
+  ]
  },
  "r2-quant-04": {
   "videos": [
@@ -3983,13 +4949,20 @@
     "why": "Visual intuition for modelling a yes/no outcome with an S-shaped curve and log-odds."
    }
   ],
-  "book": {
-   "title": "An Introduction to Statistical Learning with Applications in Python (1st ed., 2023)",
-   "author": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor",
-   "part": "Linear Regression chapter (with qualitative predictors and outliers/high-leverage points); logistic regression is in the Classification chapter",
-   "note": "Intuitive, visual treatment of dummy variables, influential points and logistic regression.",
-   "url": "https://www.statlearning.com/"
-  }
+  "articles": [
+   {
+    "title": "11 Influential Points",
+    "url": "https://online.stat.psu.edu/stat501/Lesson11",
+    "site": "Penn State STAT 501",
+    "why": "Leverage, outliers and Cook's distance worked through step by step with plots."
+   },
+   {
+    "title": "What is logistic regression?",
+    "url": "https://www.ibm.com/topics/logistic-regression",
+    "site": "IBM",
+    "why": "Log-odds, the sigmoid curve and reading coefficients as odds ratios, in plain terms."
+   }
+  ]
  },
  "r2-fsa-05": {
   "videos": [
@@ -4012,13 +4985,20 @@
     "why": "A forensic accountant explains the Beneish M-score ratios that flag likely manipulation."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 17, Evaluating Quality of Financial Reports",
-   "note": "Gives a step-by-step quality check and the models that flag manipulation.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "Detecting Earnings Manipulation and Fraud: A Light Tutorial on Probit Analysis",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2013/detetecting-earnings-manipulation-and-fraud-a-light-tutorial-on-probit-analysis",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "How the Beneish M-score flags manipulation, its cutoff and its limits."
+   },
+   {
+    "title": "CFO Diaries: The Inside Skinny on Earnings Manipulations",
+    "url": "https://alphaarchitect.com/2014/04/cfo-diaries-inside-skinny-earnings-manipulations/",
+    "site": "Alpha Architect",
+    "why": "What surveyed CFOs admit about how often and why earnings get distorted, plus red flags."
+   }
+  ]
  },
  "r2-fsa-06": {
   "videos": [
@@ -4041,13 +5021,20 @@
     "why": "Shows how to bring lease commitments onto the balance sheet and how that changes debt and returns."
    }
   ],
-  "book": {
-   "title": "International Financial Statement Analysis (4th ed., 2020)",
-   "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
-   "part": "Chapter 18, Integration of Financial Statement Analysis Techniques",
-   "note": "Works one full case through DuPont, segments, accruals and off-balance-sheet adjustments.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/international-financial-statement-analysis-978-1-119-62805-7"
-  }
+  "articles": [
+   {
+    "title": "DuPont Analysis",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/dupont-analysis",
+    "site": "Corporate Finance Institute",
+    "why": "Three- and five-step ROE breakdowns showing what really drives returns."
+   },
+   {
+    "title": "Relevant Adjustments for Improving Quality and Comparability with Similar Companies",
+    "url": "https://analystprep.com/study-notes/cfa-level-2/evaluating-quality-companys-financial-data-relevant-adjustments-improving-quality-comparability-similar-companies",
+    "site": "AnalystPrep",
+    "why": "Adjusting leverage and coverage for leases, guarantees and other off-balance-sheet items."
+   }
+  ]
  },
  "r2-corp-02": {
   "videos": [
@@ -4070,13 +5057,20 @@
     "why": "A sceptical counterpoint: which ESG claims show up in value and which are just marketing."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 15, Environmental, Social, and Governance (ESG) Considerations in Investment Analysis",
-   "note": "Shows how to find material ESG factors and build them into valuation.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Using ESG Factors for Equity Valuation",
+    "url": "https://rpc.cfainstitute.org/research/cfa-magazine/2014/using-esg-factors-for-equity-valuation",
+    "site": "CFA Institute (CFA Magazine)",
+    "why": "Three ways to put ESG into value: discount rate, cash flows or multiples."
+   },
+   {
+    "title": "Incorporating ESG Metrics into the Business Valuation",
+    "url": "https://www.pwc.com/ke/en/blog/incorporating-esg-metrics-into-the-business-valuation.html",
+    "site": "PwC",
+    "why": "Why to put ESG into DCF cash flows rather than the discount rate, with examples."
+   }
+  ]
  },
  "r2-corp-04": {
   "videos": [
@@ -4099,13 +5093,20 @@
     "why": "How to value synergy and control in an acquisition without overpaying for them."
    }
   ],
-  "book": {
-   "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 14, Corporate Restructurings",
-   "note": "Explains investment, divestment and restructuring actions and how to value them.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/corporate-finance-978-1-119-74376-7"
-  }
+  "articles": [
+   {
+    "title": "Maximizing Value: Choose the Right Exit Route",
+    "url": "https://www.bcg.com/publications/2014/mergers-acquisitions-divestitures-maximizing-value",
+    "site": "BCG",
+    "why": "Trade sale vs spin-off vs carve-out, with evidence on which creates most value."
+   },
+   {
+    "title": "What Are Corporate Spinoffs and How Do They Impact Investors?",
+    "url": "https://www.finra.org/investors/insights/corporate-spinoffs",
+    "site": "FINRA",
+    "why": "Why companies spin off units and what it means for shareholders and taxes."
+   }
+  ]
  },
  "r2-equity-01": {
   "videos": [
@@ -4128,13 +5129,20 @@
     "why": "Short explanation of intrinsic value, mispricing and why price and value can differ."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 4, Equity Valuation: Applications and Processes",
-   "note": "Walks through the valuation process and matching the model to the company.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "The Valuation Process",
+    "url": "https://analystprep.com/study-notes/cfa-level-2/the-valuation-process/",
+    "site": "AnalystPrep",
+    "why": "The five steps of valuation, with depth on understanding the business first."
+   },
+   {
+    "title": "Valuation Methods: Three Main Approaches to Value a Business",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/valuation-methods/",
+    "site": "Corporate Finance Institute",
+    "why": "DCF, comparables and precedent deals side by side, with when each fits."
+   }
+  ]
  },
  "r2-equity-02": {
   "videos": [
@@ -4157,13 +5165,20 @@
     "why": "Splits a share price into no-growth value plus PVGO, showing what the market pays for growth."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 7, Discounted Dividend Valuation",
-   "note": "Builds Gordon growth, two-stage and H-models and the value of growth opportunities.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "H-Model",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/h-model/",
+    "site": "Corporate Finance Institute",
+    "why": "The H-model formula for fading growth, with a worked dividend example."
+   },
+   {
+    "title": "What Is the DDM (Dividend Discount Model)?",
+    "url": "https://www.fool.com/terms/d/dividend-discount-model",
+    "site": "The Motley Fool",
+    "why": "Gordon growth and multi-period dividend models with a worked example and limits."
+   }
+  ]
  },
  "r2-equity-04": {
   "videos": [
@@ -4186,13 +5201,20 @@
     "why": "Derives a justified P/E from the Gordon growth model, linking multiples to fundamentals."
    }
   ],
-  "book": {
-   "title": "Equity Asset Valuation (4th ed., 2020)",
-   "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
-   "part": "Chapter 9, Market-Based Valuation: Price and Enterprise Value Multiples",
-   "note": "Explains price and EV multiples, justified multiples and choosing comparables.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
-  }
+  "articles": [
+   {
+    "title": "The right role for multiples in valuation",
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-right-role-for-multiples-in-valuation",
+    "site": "McKinsey & Company",
+    "why": "Picking true peers and using forward EV multiples properly when comparing companies."
+   },
+   {
+    "title": "Justified Price to Earnings Ratio",
+    "url": "https://corporatefinanceinstitute.com/resources/valuation/justified-price-to-earnings-ratio",
+    "site": "Corporate Finance Institute",
+    "why": "Deriving the justified P/E from the Gordon growth model and payout ratio."
+   }
+  ]
  },
  "r2-fi-01": {
   "videos": [
@@ -4215,13 +5237,20 @@
     "why": "Explains how the swap rate curve relates to spot rates, groundwork for swap spreads."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 7, The Term Structure and Interest Rate Dynamics",
-   "note": "Covers forward rates, riding the curve, swap spreads and yield curve theories.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "Constructing forward interest rates in FRED",
+    "url": "https://fred.stlouisfed.org/blog/2023/05/constructing-forward-interest-rates-in-fred",
+    "site": "Federal Reserve Bank of St. Louis (FRED Blog)",
+    "why": "Deriving forward rates from spot rates by no-arbitrage, with real Treasury data."
+   },
+   {
+    "title": "The Long and the Short of It: The Term Structure of Interest Rates",
+    "url": "https://www.americanactionforum.org/insight/the-long-and-the-short-of-it-the-term-structure-of-interest-rates/",
+    "site": "American Action Forum",
+    "why": "Expectations, segmentation and preferred habitat theories, with the 2008 QE case."
+   }
+  ]
  },
  "r2-alt-04": {
   "videos": [
@@ -4244,13 +5273,20 @@
     "why": "A worked look at merger arbitrage, the classic event-driven trade, and its deal-break risk."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 14, Hedge Fund Strategies",
-   "note": "Explains each strategy family, how it makes money and its typical risks.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Hedge Fund Strategies",
+    "url": "https://corporatefinanceinstitute.com/resources/career-map/buy-side/hedge-funds/hedge-fund-strategies/",
+    "site": "Corporate Finance Institute",
+    "why": "Macro, event-driven, relative value and long/short strategies with simple examples."
+   },
+   {
+    "title": "Hedge Fund Strategies (Preqin Academy lesson 3.1)",
+    "url": "https://preqin.com/academy/lesson-3-hedge-funds/hedge-fund-strategies",
+    "site": "Preqin Academy",
+    "why": "Each strategy family and the specific risks it carries, from a data provider."
+   }
+  ]
  },
  "r2-port-01": {
   "videos": [
@@ -4273,13 +5309,20 @@
     "why": "Links the slope of the yield curve to growth expectations and the business cycle."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Capital Market Expectations, Part 1: Framework and Macro Considerations",
-   "note": "Links growth, inflation and the cycle to bond, equity and property returns.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Factors That Influence Bond Market Performance",
+    "url": "https://www.pimco.com/ca/en/resources/education-center/fixed-income/factors-that-influence-bond-market-performance",
+    "site": "PIMCO",
+    "why": "How inflation and recession-to-recovery phases move bond and equity returns."
+   },
+   {
+    "title": "How economic factors impact asset performance",
+    "url": "https://www.ssga.com/us/en/individual/insights/how-economic-factors-impact-asset-performance",
+    "site": "State Street Investment Management",
+    "why": "Real growth and inflation shocks and how stocks, bonds and gold reacted."
+   }
+  ]
  },
  "r2-port-03": {
   "videos": [
@@ -4302,13 +5345,20 @@
     "why": "What tracking error and tracking difference measure and what causes an ETF to lag its index."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 2: Asset Allocation (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 9, Exchange Traded Funds: Mechanics and Applications",
-   "note": "Explains creation and redemption, tracking error, premiums, discounts and holding costs.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-2-978-1-119-78796-9"
-  }
+  "articles": [
+   {
+    "title": "What Is the ETF Creation / Redemption Mechanism?",
+    "url": "https://www.etf.com/sections/etf-basics/what-etf-creation-redemption-mechanism",
+    "site": "ETF.com",
+    "why": "How authorized participants create and redeem shares to keep price near NAV."
+   },
+   {
+    "title": "Understanding tracking error and tracking difference for an ETF",
+    "url": "https://www.fidelity.com/learning-center/investment-products/etf/tracking-error-and-tracking-difference",
+    "site": "Fidelity",
+    "why": "Tracking difference vs tracking error and the costs that cause them."
+   }
+  ]
  },
  "r2-port-04": {
   "videos": [
@@ -4331,13 +5381,20 @@
     "why": "Shows fundamental factors (size, value, profitability, investment) at work in a real portfolio."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 12, Using Multifactor Models",
-   "note": "Compares macro, fundamental and statistical factor models and their uses in risk and return.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Macroeconomic Factor Models, Fundamental Factor Models, and Statistical Factor Models",
+    "url": "https://analystprep.com/study-notes/cfa-level-2/describe-and-compare-macroeconomic-factor-models-fundamental-factor-models-and-statistical-factor-models/",
+    "site": "AnalystPrep",
+    "why": "Compares the three factor-model types with a worked macro factor example."
+   },
+   {
+    "title": "Factor Models at 50: Innovation that Changed Investing",
+    "url": "https://www.msci.com/research-and-insights/blog-post/factor-models-at-50-innovation-that-changed-investing",
+    "site": "MSCI",
+    "why": "How Barra-style factor models break risk into parts and are used in practice."
+   }
+  ]
  },
  "r2-port-05": {
   "videos": [
@@ -4360,13 +5417,20 @@
     "why": "A risk expert's lecture on designing stress scenarios and turning them into loss estimates."
    }
   ],
-  "book": {
-   "title": "Quantitative Investment Analysis (4th ed., 2020)",
-   "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
-   "part": "Chapter 13, Measuring and Managing Market Risk",
-   "note": "Explains VaR, expected shortfall, stress tests and sensitivity measures with examples.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/quantitative-investment-analysis-978-1-119-74362-0"
-  }
+  "articles": [
+   {
+    "title": "Value at Risk (VaR)",
+    "url": "https://corporatefinanceinstitute.com/resources/risk-management/value-at-risk-var/",
+    "site": "Corporate Finance Institute",
+    "why": "Historical, parametric and Monte Carlo VaR explained with their trade-offs."
+   },
+   {
+    "title": "Why is the FRTB Expected Shortfall Calculation Designed as It Is?",
+    "url": "https://bpi.com/why-is-the-frtb-expected-shortfall-calculation-designed-as-it-is/",
+    "site": "Bank Policy Institute",
+    "why": "Worked example of where VaR misses tail losses and expected shortfall catches them."
+   }
+  ]
  },
  "r3-aa-05": {
   "videos": [
@@ -4381,15 +5445,29 @@
     "url": "https://www.youtube.com/watch?v=vsZqz0fatlo",
     "channel": "WEALTHTRACK",
     "why": "Explains asset location: which holdings belong in taxable versus tax-advantaged accounts and why."
+   },
+   {
+    "title": "Asset Allocation – Constructed Response Set – Bruce Halton – (Level III CFA®)",
+    "url": "https://www.youtube.com/watch?v=F0yaoMvRVmE",
+    "channel": "AnalystPrep",
+    "length": "11:13",
+    "why": "Works a Level III written case where real-world limits shape the allocation you recommend."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 7, Asset Allocation with Real-World Constraints",
-   "note": "Shows how size, liquidity, horizon, regulation and taxes reshape an allocation.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Three Key Decisions in Formulating an Asset Allocation Strategy",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2015/three-key-decisions-in-formulating-an-asset-allocation-strategy",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "How fund size and skill shape asset class choice, active vs passive and in-house vs external."
+   },
+   {
+    "title": "Asset location can lead to lower taxes. Here's how to get more value.",
+    "url": "https://investor.vanguard.com/investor-resources-education/article/asset-location-can-lead-to-lower-taxes",
+    "site": "Vanguard",
+    "why": "How taxes change where each asset should be held, and rebalancing tax costs."
+   }
+  ]
  },
  "r3-pc-01": {
   "videos": [
@@ -4412,13 +5490,20 @@
     "why": "The evidence behind passive versus active equity management and why costs matter."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 3: Equity Portfolio Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 3, Overview of Equity Portfolio Management",
-   "note": "Covers equity roles, segments, income and costs, and passive versus active choices.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-3-978-1-119-78925-3"
-  }
+  "articles": [
+   {
+    "title": "Active vs. Passive Mutual Fund Performance: When Do Active Managers Win?",
+    "url": "https://www.morningstar.com/business/insights/blog/active-vs-passive-investing",
+    "site": "Morningstar",
+    "why": "Evidence on how often active equity managers beat passive peers, by category."
+   },
+   {
+    "title": "Understanding the benefits of securities lending",
+    "url": "https://investor.vanguard.com/investor-resources-education/article/understanding-securities-lending",
+    "site": "Vanguard",
+    "why": "How lending shares earns equity funds extra income, and the collateral and risks."
+   }
+  ]
  },
  "r3-pc-02": {
   "videos": [
@@ -4441,13 +5526,20 @@
     "why": "Shows how yield, price changes and reinvestment combine into a bond fund's return."
    }
   ],
-  "book": {
-   "title": "Fixed Income Analysis (5th ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 12, Overview of Fixed-Income Portfolio Management",
-   "note": "Explains bond roles, mandates, liquidity and the sources of fixed-income return.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/fixed-income-analysis-978-1-119-85054-0"
-  }
+  "articles": [
+   {
+    "title": "How bonds can strengthen your portfolio",
+    "url": "https://investor.vanguard.com/investor-resources-education/article/how-bonds-can-strengthen-portfolio",
+    "site": "Vanguard",
+    "why": "Bonds as diversifier, income source and inflation-beater, with long-run evidence."
+   },
+   {
+    "title": "What is liability-driven investing?",
+    "url": "https://russellinvestments.com/ca/blog/what-is-liability-driven-investing",
+    "site": "Russell Investments",
+    "why": "How liability-based bond mandates hedge rate and inflation risk for pensions."
+   }
+  ]
  },
  "r3-pc-03": {
   "videos": [
@@ -4470,13 +5562,20 @@
     "why": "Yale's endowment chief explains why long-horizon investors hold alternatives and how he sizes them."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 2: Asset Allocation (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 8, Asset Allocation to Alternative Investments",
-   "note": "Covers what alternatives add, sizing them and planning liquidity for private funds.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-2-978-1-119-78796-9"
-  }
+  "articles": [
+   {
+    "title": "Private investments: How much should I own?",
+    "url": "https://www.wellington.com/en-us/institutional/insights/private-investments-how-much-should-i-own",
+    "site": "Wellington Management",
+    "why": "Sizing a private allocation between illiquidity tolerance and the return you need."
+   },
+   {
+    "title": "Building and Maintaining a Desired Exposure to Private Markets",
+    "url": "https://www.pgim.com/white-paper/building-and-maintaining-desired-exposure-private-markets",
+    "site": "PGIM",
+    "why": "Commitment pacing and cash-flow modelling to reach and hold a private-markets target."
+   }
+  ]
  },
  "r3-pc-05": {
   "videos": [
@@ -4499,13 +5598,20 @@
     "why": "A real pension institution explains how it invests to match its liabilities, the core pension objective."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 17, Portfolio Management for Institutional Investors",
-   "note": "Compares pensions, sovereign funds, endowments, insurers and banks on objectives and constraints.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "The Seven Kinds of Asset Owner Institutions",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2018/the-seven-kinds-of-asset-owner-institutions",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Pensions, insurers, SWFs, endowments and family offices: size, aims and typical approach."
+   },
+   {
+    "title": "Frequently asked questions: Liability-driven investing (LDI) for pension plans",
+    "url": "https://www.milliman.com/en/insight/frequently-asked-questions-liability-driven-investing-pension",
+    "site": "Milliman",
+    "why": "Why pension objectives centre on liabilities, funded status and hedging, in Q&A form."
+   }
+  ]
  },
  "r3-pc-07": {
   "videos": [
@@ -4528,13 +5634,20 @@
     "why": "Norway's fund manager explains how it sets risk limits around its mandate, a live SWF case."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 2: Asset Allocation (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 10, Case Study in Portfolio Management: Institutional",
-   "note": "A full institutional case applying objectives, constraints and allocation decisions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-2-978-1-119-78796-9"
-  }
+  "articles": [
+   {
+    "title": "Investments (How the fund is invested)",
+    "url": "https://nbim.no/en/the-fund/how-we-invest",
+    "site": "Norges Bank Investment Management",
+    "why": "A real sovereign wealth fund's mandate, governance and equity-bond-real asset mix."
+   },
+   {
+    "title": "Investment Objectives of Sovereign Wealth Funds: A Shifting Paradigm",
+    "url": "https://www.imf.org/en/publications/wp/issues/2016/12/31/investment-objectives-of-sovereign-wealth-funds-a-shifting-paradigm-24598",
+    "site": "International Monetary Fund (working paper)",
+    "why": "How fund type (stabilisation, savings, reserve) should shape objectives and allocation."
+   }
+  ]
  },
  "r3-perf-02": {
   "videos": [
@@ -4557,13 +5670,20 @@
     "why": "What operational due diligence checks beyond returns: controls, valuation, custody and conflicts."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 20, Investment Manager Selection",
-   "note": "Covers screening, due diligence and fee structures when hiring a manager.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Choosing Investment Managers: A Guide for Institutional Investors",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2013/choosing-investment-managers-a-guide-for-institutional-investors",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why hiring on past performance backfires and how to separate skill from luck."
+   },
+   {
+    "title": "The ins and outs of performance fees",
+    "url": "https://morningstar.co.uk/uk/news/64227/the-ins-and-outs-of-performance-fees.aspx",
+    "site": "Morningstar",
+    "why": "Judging performance fees: fair hurdles, symmetric fulcrum fees and high-water marks."
+   }
+  ]
  },
  "r3-ethics-10": {
   "videos": [
@@ -4574,13 +5694,20 @@
     "why": "A CFA society session on the ethical dilemmas asset management firms face, the ground the Code covers."
    }
   ],
-  "book": {
-   "title": "Asset Manager Code",
-   "author": "CFA Institute",
-   "part": "The Asset Manager Code and its guidance",
-   "note": "The code itself, read alongside its guidance, shows what firms commit to.",
-   "url": "https://rpc.cfainstitute.org/codes-and-standards/asset-manager-code"
-  }
+  "articles": [
+   {
+    "title": "Asset Manager Code",
+    "url": "https://rpc.cfainstitute.org/codes-and-standards/asset-manager-code",
+    "site": "CFA Institute Research and Policy Center",
+    "why": "The code's six areas of firm duties, with a link to the full code text."
+   },
+   {
+    "title": "Asset Manager Code of Professional Conduct: Benefits for Investment Professionals",
+    "url": "https://rpc.cfainstitute.org/blogs/market-integrity-insights/2013/asset-manager-code-of-professional-conduct-benefits-for-investment-professionals",
+    "site": "CFA Institute Market Integrity Insights",
+    "why": "How pension funds and managers use the code in due diligence and to win trust."
+   }
+  ]
  },
  "r3-pwpm-03": {
   "videos": [
@@ -4603,13 +5730,20 @@
     "why": "Calculates tracking error as the volatility of active return, the active-risk side of the reading."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 3: Equity Portfolio Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 7, Active Equity Investing: Portfolio Construction",
-   "note": "Explains active weights, active share, active risk and position sizing.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/investments-securities-13fi3/portfolio-management-in-practice-volume-3-978-1-119-78925-3"
-  }
+  "articles": [
+   {
+    "title": "No Skill? Well, Active Share Won't Save You!",
+    "url": "https://alphaarchitect.com/2019/08/05/no-skill-well-active-share-wont-save-you/",
+    "site": "Alpha Architect",
+    "why": "Research on how active share limits, tracking error and manager skill interact."
+   },
+   {
+    "title": "How to Measure a Fund's Level of Active Management",
+    "url": "https://morningstar.co.uk/uk/news/147726/how-to-measure-a-funds-level-of-active-management.aspx",
+    "site": "Morningstar",
+    "why": "Active share vs tracking error, and the grid that spots closet indexers."
+   }
+  ]
  },
  "r3-pwpm-08": {
   "videos": [
@@ -4632,13 +5766,20 @@
     "why": "Yale's endowment chief explains why long-horizon investors hold alternatives and how he sizes them."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 17, Portfolio Management for Institutional Investors",
-   "note": "Explains endowment objectives, spending rules and typical allocations among other institutions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "How exactly does the spending policy work?",
+    "url": "https://provost.yale.edu/how-exactly-does-spending-policy-work",
+    "site": "Yale University (Office of the Provost)",
+    "why": "Yale's real smoothing spending rule, the 80/20 blend and target rate, step by step."
+   },
+   {
+    "title": "Overview of Yale's Endowment",
+    "url": "https://www.yale.edu/funding-yale-home/overview-yales-endowment",
+    "site": "Yale University",
+    "why": "Why an endowment aims for perpetual support and how that shapes its equity tilt."
+   }
+  ]
  },
  "r3-pwpmk-02": {
   "videos": [
@@ -4661,13 +5802,20 @@
     "why": "Follows a deal from sourcing through value creation to exit, the GP side of the process."
    }
   ],
-  "book": {
-   "title": "Alternative Investments (1st ed., 2022)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 4, Private Equity Investments",
-   "note": "Covers fundraising, investing and exits, and how investors evaluate managers.",
-   "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/finanz-und-anlagewesen-13fi/kapitalanlagen-u-wertpapiere-13fi3/alternative-investments-978-1-119-85060-1"
-  }
+  "articles": [
+   {
+    "title": "Understanding the fund lifecycle and investment strategies at each stage",
+    "url": "https://carta.com/learn/private-funds/management/fund-lifecycle/",
+    "site": "Carta",
+    "why": "Fundraising, investing, managing and exiting a fund, and what LPs watch at each stage."
+   },
+   {
+    "title": "Limited partners step up due diligence",
+    "url": "https://www.bain.com/insights/limited-partners-step-up-due-diligence/",
+    "site": "Bain & Company",
+    "why": "What LPs probe when choosing a GP: discipline, operating skill and firm health."
+   }
+  ]
  },
  "r3-pwpw-01": {
   "videos": [
@@ -4690,13 +5838,20 @@
     "why": "Core-curriculum overview of private clients, their goals and the adviser's role."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 15, Overview of Private Wealth Management",
-   "note": "Describes client segments, the industry and how private clients differ from institutions.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "US wealth management: Amid market turbulence, an industry converges",
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/us-wealth-management-amid-market-turbulence-an-industry-converges",
+    "site": "McKinsey & Company",
+    "why": "Wirehouses, RIAs, banks and digital firms, adviser models and industry economics."
+   },
+   {
+    "title": "Investment Advisers",
+    "url": "https://www.investor.gov/introduction-investing/getting-started/working-investment-professional/investment-advisers",
+    "site": "Investor.gov (US SEC)",
+    "why": "How advisers are paid, the conflicts that creates and questions clients should ask."
+   }
+  ]
  },
  "r3-pwpw-02": {
   "videos": [
@@ -4719,13 +5874,20 @@
     "why": "A behavioural finance professor on the wants and emotions behind clients' money decisions."
    }
   ],
-  "book": {
-   "title": "Behavioral Finance and Wealth Management (2nd ed., 2012)",
-   "author": "Michael M. Pompian",
-   "part": "Chapter 27, Behavioral Investor Types",
-   "note": "Gives practical profiles for reading wealthy clients’ goals and behaviour.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/behavioral-finance-and-wealth-management-978-1-118-01432-5"
-  }
+  "articles": [
+   {
+    "title": "The Hidden Money Narratives Driving Client Behavior",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/hidden-money-narratives-driving-client-behavior",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "How family money history shapes a wealthy client's goals, risk and liquidity choices."
+   },
+   {
+    "title": "Ashvin B. Chhabra: Understanding Goals Is the Value Proposition",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2015/ashvin-chhabra-on-wealth-management-the-value-proposition-lies-in-understanding-client-goals",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Splitting a wealthy client's goals into safety, market and aspiration buckets."
+   }
+  ]
  },
  "r3-pwpw-03": {
   "videos": [
@@ -4740,15 +5902,28 @@
     "url": "https://www.youtube.com/watch?v=D_748K5Wa-Y",
     "channel": "The Rational Reminder Podcast",
     "why": "Retirement planning through the lens of financial economics: longevity risk, annuities and spending."
+   },
+   {
+    "title": "Investment Planning (2025 Level III CFA® – Private Markets – Learning Module 4)",
+    "url": "https://www.youtube.com/watch?v=dXW5MlsYi74",
+    "channel": "AnalystPrep",
+    "why": "Level III lesson on turning a client’s goals, taxes and constraints into an investment plan."
    }
   ],
-  "book": {
-   "title": "Private Wealth: Wealth Management in Practice (1st ed., 2009)",
-   "author": "Stephen M. Horan (ed.), CFA Institute Investment Series",
-   "part": "Chapter 3, Lifetime Financial Advice: Human Capital, Asset Allocation, and Insurance",
-   "note": "Treats the family balance sheet, including human capital, as one planning problem.",
-   "url": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470381132,descCd-tableOfContents.html"
-  }
+  "articles": [
+   {
+    "title": "Your Client's Biggest Asset Isn't in Their Portfolio",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/clients-biggest-asset-isnt-their-portfolio",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Counting future earnings (human capital) on the balance sheet when setting allocation."
+   },
+   {
+    "title": "An Introduction to 529 Plans - Investor Bulletin",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/introduction-529-plans-investor-bulletin",
+    "site": "Investor.gov (US SEC)",
+    "why": "Education savings vs prepaid tuition plans, their tax benefits and withdrawal rules."
+   }
+  ]
  },
  "r3-pwpw-04": {
   "videos": [
@@ -4771,13 +5946,20 @@
     "why": "How to turn a client's goals, horizon and risk capacity into an actual asset mix."
    }
   ],
-  "book": {
-   "title": "Goals-Based Wealth Management (1st ed., 2015)",
-   "author": "Jean L. P. Brunel",
-   "part": "Chapter 6, Goals-Based Strategic Asset Allocation",
-   "note": "Shows how client goals become separate sub-portfolios and an overall allocation.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/goals-based-wealth-management-978-1-118-99590-7"
-  }
+  "articles": [
+   {
+    "title": "Goals-Based Investing: Should It Be the Norm?",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2019/goals-based-investing-should-it-be-the-norm",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why risk is shortfall against goals, and how advisers add value by planning to them."
+   },
+   {
+    "title": "Investment policy statement: What it is and why you should have one",
+    "url": "https://www.usbank.com/investing/financial-perspectives/investing-insights/investment-policy-statement.html",
+    "site": "U.S. Bank",
+    "why": "What goes into a private client IPS: purpose, objectives, constraints, allocation, reviews."
+   }
+  ]
  },
  "r3-pwpw-06": {
   "videos": [
@@ -4800,13 +5982,20 @@
     "why": "Practical rebalancing: when drift calls for action and how to do it tax-efficiently."
    }
   ],
-  "book": {
-   "title": "Goals-Based Wealth Management (1st ed., 2015)",
-   "author": "Jean L. P. Brunel",
-   "part": "Chapter 12, Portfolio Reporting",
-   "note": "Explains reporting that keeps clients engaged and supports reviews and rebalancing.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/goals-based-wealth-management-978-1-118-99590-7"
-  }
+  "articles": [
+   {
+    "title": "Rebalancing your portfolio: How to rebalance",
+    "url": "https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio",
+    "site": "Vanguard",
+    "why": "Calendar, threshold and combined rebalancing, plus ways to cut trading costs and tax."
+   },
+   {
+    "title": "What Do Clients Want? Five Tips for Better Adviser-Client Relationships",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2012/what-do-clients-want-five-tips-for-better-adviser-client-relationships",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Keeping the relationship working: written reviews, honest bad news, frequent contact."
+   }
+  ]
  },
  "r3-pwpw-07": {
   "videos": [
@@ -4821,15 +6010,28 @@
     "url": "https://www.youtube.com/watch?v=GTlCu3PEqng",
     "channel": "HSGUniStGallen",
     "why": "A St. Gallen professor on the options for passing a family business to the next generation."
+   },
+   {
+    "title": "Estate Planning and When to Use Trusts - J. Rozelle & J Schuhmacher",
+    "url": "https://www.youtube.com/watch?v=Z12HCeE8nyI",
+    "channel": "Bogleheads",
+    "why": "Talk on wills, trusts and passing on wealth, from the nonprofit Bogleheads investor conference."
    }
   ],
-  "book": {
-   "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
-   "author": "CFA Institute (CFA Institute Investment Series)",
-   "part": "Chapter 16, Topics in Private Wealth Management",
-   "note": "Covers estate, gift and wealth transfer planning and managing wealth across generations.",
-   "url": "https://www.wiley-vch.de/en/areas-interest/finance-economics-law/portfolio-management-in-practice-volume-1-978-1-119-74369-9"
-  }
+  "articles": [
+   {
+    "title": "Estate planning checklist and basics: What you need to know",
+    "url": "https://investor.vanguard.com/investor-resources-education/article/estate-planning-basics",
+    "site": "Vanguard",
+    "why": "Wills, revocable vs irrevocable trusts, gift tax rules and beneficiary designations."
+   },
+   {
+    "title": "Tools for Handling the Psychology of Family Governance and Intergenerational Wealth Transfer",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2012/tools-for-family-governance-and-intergenerational-wealth-transfer/",
+    "site": "CFA Institute Enterprising Investor",
+    "why": "Why wealth transfers fail and five steps to prepare heirs and family governance."
+   }
+  ]
  }
 });
 })();

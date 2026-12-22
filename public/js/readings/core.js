@@ -54,8 +54,8 @@
       '<div class="rd-qa">' + c.qa.map((x, i) => '<details class="rd-q"><summary><span class="rd-qn">' + (i + 1) + '</span><span>' + x.q + '</span></summary><div class="rd-a">' + x.a + '</div></details>').join('') + '</div>';
   }
 
-  /* "Watch and read": three videos and one book reading per page, filled from window.RESOURCES[id] when that data
-     exists (another part of the site curates it). Accepts { videos: [{ title, url, channel }], book: { title, author, part, note } }.
+  /* "Watch and read": three videos and two free articles per page, filled from window.RESOURCES[id] when that data
+     exists (another part of the site curates it). Accepts { videos: [{ title, url, channel }], articles: [{ title, url, site, why }] }.
      Only https links are shown. With no data the slot stays hidden. */
   function resourcesSlot(el, id) {
     const all = window.RESOURCES || {}, R = all[id];
@@ -63,12 +63,12 @@
     if (window.VideoJumpFill) setTimeout(() => window.VideoJumpFill(id), 0);
     if (!R) { el.hidden = true; return; }
     const vids = (R.videos || R.youtube || []).filter(v => v && safe(v.url)).slice(0, 3);
-    const b = R.book || R.reading || null;
-    if (!vids.length && !b) { el.hidden = true; return; }
+    const arts = (R.articles || []).filter(a => a && safe(a.url)).slice(0, 3);
+    if (!vids.length && !arts.length) { el.hidden = true; return; }
     el.innerHTML = '<section class="rd-res" aria-labelledby="res-' + id + '"><h3 id="res-' + id + '">Watch and read</h3>' +
       (vids.length ? '<ul class="rd-vids">' + vids.map(v => '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title || 'Video') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (v.channel || v.length ? '<span class="small muted"> · ' + esc([v.channel, v.length].filter(Boolean).join(' · ')) + '</span>' : '') + (v.why ? '<span class="small rd-why">' + esc(v.why) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
-      (b ? '<p class="rd-book"><span class="rd-lab">Book reading</span>' + (b.url && safe(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>' : esc(b.title || '')) + (b.author ? ', ' + esc(b.author) : '') + (b.part ? ' · ' + esc(b.part) : '') + (b.note ? '<span class="small muted" style="display:block">' + esc(b.note) + '</span>' : '') + '</p>' : '') +
-      '<p class="small muted rd-ext">Videos open on YouTube and books on the publisher’s site, in a new tab. Neither is made by this site or by CFA Institute.</p>' +
+      (arts.length ? '<h4 class="rd-more-h">Read more</h4><ul class="rd-vids rd-arts">' + arts.map(a => '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title || 'Article') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (a.site ? '<span class="small muted"> · ' + esc(a.site) + '</span>' : '') + (a.why ? '<span class="small rd-why">' + esc(a.why) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
+      '<p class="small muted rd-ext">Videos open on YouTube and articles on their own sites, in a new tab. All are free; none is made by this site or by CFA Institute.</p>' +
       '</section>';
   }
 
