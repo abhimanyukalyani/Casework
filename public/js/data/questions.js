@@ -588,5 +588,38 @@ window.QUESTIONS = [
     { text: '12.07%', tag: 'input', why: 'This uses the pre-tax cost of debt. Use 9% × (1 − 25%) = 6.75%.' },
     { text: '10.18%', tag: 'formula', why: 'This weights debt and equity equally. With debt-to-equity of 0.5, debt is 1/3 of capital and equity 2/3.' }
   ],
-  explain: 'Cost of equity 7% + 1.10 × 6% = 13.6%. WACC = 2/3 × 13.6% + 1/3 × 6.75% = 11.32%.' }
+  explain: 'Cost of equity 7% + 1.10 × 6% = 13.6%. WACC = 2/3 × 13.6% + 1/3 × 6.75% = 11.32%.' },
+/* Active management (Level II) */
+{ id: 'q-am-1', topic: 'l2-active-management', set: 'tungabhadra',
+  stem: 'Manager P’s expected information ratio is closest to:',
+  options: [
+    { text: '0.49', correct: true },
+    { text: '2.70', tag: 'formula', why: 'This multiplies by the number of bets. The law uses the square root of breadth: √30 ≈ 5.48.' },
+    { text: '0.09', tag: 'misread', why: 'That is the information coefficient, the skill per bet. Breadth scales it up.' }
+  ],
+  explain: 'IR = TC × IC × √BR = 1 × 0.09 × √30 = 0.49.' },
+{ id: 'q-am-2', topic: 'l2-active-management', set: 'tungabhadra',
+  stem: 'Manager Q’s expected active return is closest to:',
+  options: [
+    { text: '1.84%', correct: true },
+    { text: '3.67%', tag: 'formula', why: 'This leaves out the transfer coefficient of 0.5, which halves the information ratio.' },
+    { text: '0.37%', tag: 'misread', why: 'That is the information ratio, 0.37, read as a percentage. Multiply it by the 5% active risk.' }
+  ],
+  explain: 'IR = 0.5 × 0.03 × √600 = 0.37. Expected active return = 0.37 × 5% = 1.84%.' },
+{ id: 'q-am-3', topic: 'l2-active-management', set: 'tungabhadra',
+  stem: 'If the fund combines Manager P with the benchmark, the active risk that maximises its Sharpe ratio is closest to:',
+  options: [
+    { text: '22.5%', correct: true },
+    { text: '11.4%', tag: 'formula', why: 'This turns the ratio upside down. Optimal active risk = IR ÷ benchmark Sharpe × benchmark volatility.' },
+    { text: '5.0%', tag: 'misread', why: 'That is the active risk the manager plans to run, not the level that maximises the fund’s Sharpe ratio.' }
+  ],
+  explain: '0.49 ÷ 0.35 × 16% = 22.5%. That is far more active risk than most funds would accept, which is why the 5% plan is below the optimum.' },
+{ id: 'q-am-4', topic: 'l2-active-management', set: 'tungabhadra',
+  stem: 'At that optimal active risk, the fund’s Sharpe ratio would be closest to:',
+  options: [
+    { text: '0.60', correct: true },
+    { text: '0.84', tag: 'formula', why: 'Sharpe and information ratios combine as squares: √(0.35² + 0.49²), not 0.35 + 0.49.' },
+    { text: '0.49', tag: 'misread', why: 'That is the manager’s information ratio alone. The fund also earns the benchmark’s Sharpe ratio.' }
+  ],
+  explain: '√(0.35² + 0.49²) = √0.3655 = 0.60.' }
 ];

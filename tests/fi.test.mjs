@@ -213,5 +213,14 @@ near('AR(1) four steps ahead', tf[3], 2.0768, 1e-9);
 near('inflation case level', TS.mrl(0.12, 0.4), 0.2, 1e-12);
 near('seasonal lag t-stat', 0.49 * Math.sqrt(40), 3.10, 0.005);
 check2('unit root has no level', TS.mrl(0.4, 1) === null);
+
+require('../public/js/tools/active-management.js');
+const AM = globalThis.window.AM;
+near('fundamental law (plan example)', AM.ir(0.05, 400, 1), 1.0, 1e-12);
+near('Manager P IR', AM.ir(0.09, 30, 1), 0.4930, 0.0001);
+near('Manager Q IR', AM.ir(0.03, 600, 0.5), 0.3674, 0.0001);
+near('Manager Q active return', AM.ir(0.03, 600, 0.5) * 0.05, 0.018371, 0.000001);
+near('optimal active risk, P', AM.optRisk(AM.ir(0.09, 30, 1), 0.35, 0.16), 0.22535, 0.00001);
+near('max Sharpe with P', AM.maxSharpe(AM.ir(0.09, 30, 1), 0.35), 0.6046, 0.0001);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

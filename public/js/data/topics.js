@@ -188,7 +188,7 @@ window.TOPICS = [
   struggle: 'The fundamental law, multifactor models and VaR feel abstract.',
   method: 'Manager simulator that changes skill and the number of bets.',
   example: 'Information coefficient 0.05 across 400 independent bets: information ratio of about 1.0.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-ethics-vignettes', level: 2, subject: 'ethics', title: 'Ethics in vignettes',
   struggle: 'Breaches are subtler inside long cases.',
   method: 'Long case with several small breaches to find and name.',

@@ -174,6 +174,11 @@ await p.click('[data-p="none"]'); await p.waitForTimeout(40);
 check('ts spot: wrong pick hints Dickey-Fuller', (await p.locator('#tsBody').innerText()).includes('Dickey-Fuller'));
 for (const k of ['unit', 'seas', 'spur', 'arch', 'none']) { await p.click('[data-p="' + k + '"]'); await p.click('[data-x="' + k + '"]'); await p.click('#tsNext'); await p.waitForTimeout(30); }
 check('ts spot: 4 of 5 first try', (await p.locator('#tsBody').innerText()).includes('4 of 5'));
+// active management: IR 1.00 by default; long-only quant preset halves it
+await p.goto('http://127.0.0.1:8787/#/topic/l2-active-management'); await p.waitForTimeout(200);
+check('am: IR 1.00', (await p.locator('#amRes').innerText()).includes('1.00'));
+await p.click('[data-pr="0.03,500,0.5"]'); await p.waitForTimeout(50);
+check('am: long-only quant IR 0.34', (await p.locator('#amRes').innerText()).includes('0.34') && (await p.locator('#amNote').innerText()).includes('Constraints'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
