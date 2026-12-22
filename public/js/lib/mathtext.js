@@ -10,7 +10,7 @@
   'use strict';
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', 'ᵗ': 't', 'ⁿ': 'n', 'ᵀ': 'T', 'ᵏ': 'k', '⁻': '-', '⁺': '+', '⁽': '(', '⁾': ')' };
   const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₜ': 't', 'ₙ': 'n', 'ₖ': 'k', 'ᵢ': 'i', 'ⱼ': 'j', 'ₘ': 'm', 'ₚ': 'p', 'ₓ': 'x', 'ₑ': 'e', 'ₐ': 'a', '₋': '-', '₊': '+', '₍': '(', '₎': ')' };
-  const GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'varepsilon', 'θ': 'theta', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'mu', 'µ': 'mu', 'π': 'pi', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'φ': 'varphi', 'χ': 'chi', 'ω': 'omega', 'Δ': 'Delta', 'Σ': 'Sigma', 'Φ': 'Phi', 'Π': 'Pi', 'Ω': 'Omega', '∂': 'partial' };
+  const GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'varepsilon', 'θ': 'theta', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'mu', 'µ': 'mu', 'π': 'pi', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'φ': 'varphi', 'χ': 'chi', 'ψ': 'psi', 'η': 'eta', 'Ψ': 'Psi', 'Γ': 'Gamma', 'Λ': 'Lambda', 'ω': 'omega', 'Δ': 'Delta', 'Σ': 'Sigma', 'Φ': 'Phi', 'Π': 'Pi', 'Ω': 'Omega', '∂': 'partial' };
   const FN = { ln: '\\ln', log: '\\log', exp: '\\exp', max: '\\max', min: '\\min' };
   const REL = { '=': '=', '≈': '\\approx', '≤': '\\le', '≥': '\\ge', '<': '<', '>': '>', '≠': '\\ne', '→': '\\to' };
   const cls = Object.keys(SUP).join(''), clb = Object.keys(SUB).join('');
