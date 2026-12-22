@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 24 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 24'));
+check('level filter gives 26 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 26'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -326,6 +326,9 @@ check('options: straddle breakevens 89 and 111', (await p.locator('#osRes').inne
 await p.goto('http://127.0.0.1:8787/#/topic/l3-attribution'); await p.waitForTimeout(200);
 check('attribution: excess return +1.00%', (await p.locator('#atRes').innerText()).includes('+1.00%'));
 check('attribution: Banks allocation +0.20%', (await p.locator('#atRows').innerText()).includes('+0.20%'));
+// trading costs: shortfall 1,110
+await p.goto('http://127.0.0.1:8787/#/topic/l3-trading-costs'); await p.waitForTimeout(200);
+check('trading costs: shortfall ₹1,110', (await p.locator('#tcRes').innerText()).includes('₹1,110'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

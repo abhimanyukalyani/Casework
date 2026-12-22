@@ -1221,5 +1221,29 @@ window.QUESTIONS = [
     { text: 'A large selection effect and a small allocation effect', tag: 'misread', why: 'Selection measures stock picks within sectors. A manager who tracks the benchmark’s stocks adds little there.' },
     { text: 'A large interaction effect only', tag: 'formula', why: 'Interaction needs both a weight bet and a return gap within the sector. With benchmark-like stocks, the return gap is small.' }
   ],
-  explain: 'Sector weight bets show up as allocation; stock picking within sectors shows up as selection.' }
+  explain: 'Sector weight bets show up as allocation; stock picking within sectors shows up as selection.' },
+{ id: 'q-tc-1', topic: 'l3-trading-costs', set: 'buy-order',
+  stem: 'The delay cost is closest to:',
+  options: [
+    { text: '₹80', correct: true },
+    { text: '₹100', tag: 'input', why: 'This charges delay on all 1,000 shares. Delay counts only on the 800 that filled; the rest is a missed-trade cost.' },
+    { text: '₹120', tag: 'misread', why: 'That is the execution cost: 800 × (20.25 − 20.10).' }
+  ],
+  explain: 'Delay = 800 × (20.10 − 20.00) = ₹80.' },
+{ id: 'q-tc-2', topic: 'l3-trading-costs', set: 'buy-order',
+  stem: 'The missed-trade (opportunity) cost is closest to:',
+  options: [
+    { text: '₹120', correct: true },
+    { text: '₹100', tag: 'input', why: 'This measures from the arrival price. Unfilled shares are measured from the decision price, 20.00.' },
+    { text: '₹600', tag: 'formula', why: 'This charges all 1,000 shares. Only the 200 unfilled shares are a missed trade.' }
+  ],
+  explain: 'Missed trade = 200 × (20.60 − 20.00) = ₹120.' },
+{ id: 'q-tc-3', topic: 'l3-trading-costs', set: 'buy-order',
+  stem: 'Total implementation shortfall is closest to:',
+  options: [
+    { text: '₹328', correct: true },
+    { text: '₹320', tag: 'formula', why: 'This leaves out the commission: 800 × ₹0.01 = ₹8.' },
+    { text: '₹600', tag: 'misread', why: 'That is the paper portfolio’s gain. Shortfall is the paper gain less the actual gain of ₹272.' }
+  ],
+  explain: 'Delay 80 + execution 800 × 0.15 = 120 + missed trade 120 + fees 8 = ₹328. Check: paper gain 600 − actual gain (800 × 0.35 − 8 = 272) = 328.' }
 ];

@@ -295,7 +295,7 @@ window.TOPICS = [
   struggle: 'The parts of implementation shortfall are easy to mix up.',
   method: 'Trade simulator that splits cost into delay, execution and missed trade.',
   example: 'Half an order fills above the decision price and the rest is cancelled: split the shortfall.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l3-ethics-gips', level: 3, subject: 'ethics', title: 'Ethics and GIPS',
   struggle: 'Applying the rules to firm-level cases.',
   method: 'Firm review case with compliance gaps to find.',

@@ -245,5 +245,9 @@ window.CARDS = [
 { id: 'c3-23', level: 3, subject: 'portfolio', topic: 'l3-attribution', front: 'Allocation effect (Brinson-Fachler)',
   back: '(Fund sector weight − benchmark sector weight) × (benchmark sector return − total benchmark return). Overweight by 5 points, sector 12%, benchmark 8%: +0.20%.' },
 { id: 'c3-24', level: 3, subject: 'portfolio', topic: 'l3-attribution', front: 'Selection and interaction effects',
-  back: 'Selection: benchmark weight × (fund sector return − benchmark sector return). Interaction: weight gap × return gap. Allocation + selection + interaction = excess return.' }
+  back: 'Selection: benchmark weight × (fund sector return − benchmark sector return). Interaction: weight gap × return gap. Allocation + selection + interaction = excess return.' },
+{ id: 'c3-25', level: 3, subject: 'portfolio', topic: 'l3-trading-costs', front: 'Parts of implementation shortfall (buy order)',
+  back: 'Delay: filled × (arrival − decision). Execution: filled × (fill − arrival). Missed trade: unfilled × (cancel − decision). Plus fees.' },
+{ id: 'c3-26', level: 3, subject: 'portfolio', topic: 'l3-trading-costs', front: 'Implementation shortfall',
+  back: 'Paper portfolio gain (every share at the decision price) − actual portfolio gain. It equals delay + execution + missed trade + fees.' }
 ];
