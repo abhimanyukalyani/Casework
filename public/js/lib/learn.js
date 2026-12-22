@@ -61,7 +61,7 @@
       (n ? n + ' video' + (n > 1 ? 's' : '') : '') + (n && R.book ? ' and a book chapter' : R.book ? 'A book chapter' : '') + '</button>';
   };
   window.VideoJumpFill = id => document.querySelectorAll('[data-vjump="' + id + '"]').forEach(el => { el.outerHTML = window.VideoJump(id); });
-  document.addEventListener('click', e => {
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
     const t = document.getElementById(b.dataset.jump); if (!t) return;
     const lif = t.closest('details'); if (lif && !lif.open) lif.open = true;
