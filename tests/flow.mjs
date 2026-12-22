@@ -291,6 +291,11 @@ check('cash flow builder: all signs right gives 57', (await p.locator('#cfOut').
 await p.fill('#case #sc0', '24'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
 await p.fill('#case #sc1', '15'); await p.click('#case [data-check="1"]'); await p.waitForTimeout(50);
 check('cash flow case: receivables sign flip caught', (await p.locator('#case #sc1Fb').innerText()).includes('subtraction'));
+// deferred tax: 12.5 liability; slower gives an asset
+await p.goto('http://127.0.0.1:8787/#/topic/l1-deferred-tax'); await p.waitForTimeout(200);
+check('deferred tax: 12.5 liability in year 1', (await p.locator('#dtRows').innerText()).includes('12.5 liability'));
+await p.click('[data-t="slow"]'); await p.waitForTimeout(100);
+check('deferred tax: slower tax depreciation gives an asset', (await p.locator('#dtRows').innerText()).includes('12.5 asset'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

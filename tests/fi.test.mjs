@@ -395,5 +395,17 @@ near('plan example: CFO 57', CFI.cfo({ ni: 50, dep: 10, dRec: 8, dPay: 5 }), 57,
 near('Nila CFO 144', CFI.cfo(CFI.nila), 144, 1e-12);
 near('Nila working capital nets to zero', -CFI.nila.dRec - CFI.nila.dInv + CFI.nila.dPay + CFI.nila.dAccr, 0, 1e-12);
 near('practice q1 CFO', CFI.cfo({ ni: 80, dep: 20, dInv: -10, dRec: 15, dPay: -5 }), 90, 1e-12);
+require('../public/js/tools/deferred-tax.js');
+const DTX = globalThis.window.DTX;
+const dtl = DTX.ledger(300, [100, 100, 100], [150, 150, 0], 0.25, 500);
+near('plan example: DTL 12.5 in year 1', dtl[0].dt, 12.5, 1e-12);
+near('DTL 25 in year 2', dtl[1].dt, 25, 1e-12);
+near('DTL reverses to 0 in year 3', dtl[2].dt, 0, 1e-12);
+near('tax expense 100 every year', dtl.reduce((s, r) => s + r.expense, 0), 300, 1e-12);
+near('slower tax depreciation: DTA of 12.5', DTX.ledger(300, [100, 100, 100], [50, 100, 150], 0.25, 500)[0].dt, -12.5, 1e-12);
+near('Pamba DTL year 1', DTX.pamba[0].dt, 60, 1e-12);
+near('Pamba tax payable year 1', DTX.pamba[0].payable, 240, 1e-12);
+near('Pamba tax expense year 1', DTX.pamba[0].expense, 300, 1e-12);
+near('Pamba DTL back to 0 in year 4', DTX.pamba[3].dt, 0, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

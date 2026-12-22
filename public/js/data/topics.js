@@ -46,7 +46,7 @@ window.TOPICS = [
   struggle: 'The direction of DTA vs DTL and the role of the tax base.',
   method: 'Side-by-side book vs tax ledger that builds the deferred tax balance each year.',
   example: 'Machine of 300, book depreciation 100 a year, tax depreciation 150 in year 1, 25% rate: DTL of 12.5.',
-  path: ['builder', 'case'] },
+  path: ['builder', 'case'], built: true },
 { id: 'l1-bond-duration', level: 1, subject: 'fixed-income', title: 'Bond pricing, yields, duration and convexity',
   struggle: 'Many yield measures; the formulas are known but not trusted under time pressure.',
   method: 'Price-yield curve with the duration tangent and convexity correction drawn live.',
