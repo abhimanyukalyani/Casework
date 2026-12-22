@@ -236,6 +236,14 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-two-asset-risk'); await p.waitFor
 check('two-asset: default risk 11.18%', (await p.locator('#taRes').innerText()).includes('11.18%'));
 await p.locator('#taR').evaluate(e => { e.value = -1; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
 check('two-asset: correlation -1 removes risk at 33.3%', (await p.locator('#taNote').innerText()).includes('33.3%'));
+// hedge fund fees: default 114.40, hard hurdle 115.40, then the Kaveri case's high-water mark step
+await p.goto('http://127.0.0.1:8787/#/topic/l1-hedge-fund-fees'); await p.waitForTimeout(200);
+check('hedge fund fees: plan example 114.40', (await p.locator('#hfRes').innerText()).includes('114.40'));
+await p.click('[data-g="hurdle"][data-v="hard"]'); await p.waitForTimeout(100);
+check('hedge fund fees: hard hurdle 115.40', (await p.locator('#hfRes').innerText()).includes('115.40'));
+for (const [i, v] of [[0, '3.6'], [1, '176.4'], [2, '4.3']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
+await p.fill('#case #sc3', '6.86'); await p.click('#case [data-check="3"]'); await p.waitForTimeout(50);
+check('hedge fund fees: ignoring the high-water mark is caught', (await p.locator('#case #sc3Fb').innerText()).includes('high-water mark'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

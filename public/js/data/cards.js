@@ -59,6 +59,10 @@ window.CARDS = [
   back: 'w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂. Risk is its square root. 50/50 in 20% and 10% risk at zero correlation: 11.18%.' },
 { id: 'c1-28', level: 1, subject: 'portfolio', topic: 'l1-two-asset-risk', front: 'When does mixing two assets cut risk below the weighted average?',
   back: 'Whenever correlation is below +1. At −1, the right weights remove risk entirely. Expected return stays the weighted average either way.' },
+{ id: 'c1-29', level: 1, subject: 'alternatives', topic: 'l1-hedge-fund-fees', front: 'Soft hurdle or hard hurdle?',
+  back: 'Soft: once the gain clears the hurdle, the incentive fee applies to the whole gain. Hard: the fee applies only to the gain above the hurdle.' },
+{ id: 'c1-30', level: 1, subject: 'alternatives', topic: 'l1-hedge-fund-fees', front: 'What does a high-water mark do?',
+  back: 'No incentive fee until the investor’s holding is back above its previous peak, so the fund is not paid twice for making up the same loss.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

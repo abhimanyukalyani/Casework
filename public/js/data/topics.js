@@ -116,7 +116,7 @@ window.TOPICS = [
   struggle: 'The order of fees, hurdles and high-water marks.',
   method: 'Fee calculator with switches for each fee term.',
   example: 'Fund grows 100 to 120, 2% management fee on starting assets, 20% incentive fee on gains after that fee: investor nets 114.4, a 14.4% return.',
-  path: ['calculator', 'case'] },
+  path: ['calculator', 'case'], built: true },
 { id: 'l1-two-asset-risk', level: 1, subject: 'portfolio', title: 'Two-asset portfolio risk', added: 'suited',
   struggle: 'How correlation cuts risk.',
   method: 'Correlation slider that redraws the risk of a two-asset mix.',
