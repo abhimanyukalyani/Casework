@@ -66,7 +66,7 @@ const reset = () => { for (const k of Object.keys(mem)) delete mem[k]; W.Store.r
   P.markUsed(id);
   s = P.topicStats(id);
   ok('all questions right twice, cards known, tool used: solid', s.status === 'solid', { status: s.status, acc: s.acc, known: s.cKnown });
-  ok('accuracy counts every answer: 6 of 7', Math.abs(s.acc - 6 / 7) < 1e-9, s.acc);
+  ok('accuracy counts every answer: ' + (2 * qs.length) + ' of ' + (2 * qs.length + 1), Math.abs(s.acc - 2 * qs.length / (2 * qs.length + 1)) < 1e-9, s.acc);
   const O = P.overview();
   ok('overview rolls up: 1 topic tried at Level I', O.levels[0].tried === 1 && O.all.tried === 1);
   ok('fixed-income subject at Level I shows it', O.levels[0].subjects.find(x => x.id === 'fixed-income').tried === 1);
