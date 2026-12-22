@@ -76,7 +76,7 @@ window.TOPICS = [
   struggle: 'Quote direction and which currency is the base.',
   method: 'Mini currency desk with quotes to convert.',
   example: 'USD/INR 83.00 and EUR/USD 1.08 give EUR/INR 89.64.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-ethics', level: 1, subject: 'ethics', title: 'Ethics standards',
   struggle: 'The rules are clear on their own but blur inside a scenario.',
   method: 'Branching scenarios where each choice shows which standard it breaks.',

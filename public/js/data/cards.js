@@ -83,6 +83,10 @@ window.CARDS = [
   back: 'Value = D₁ ÷ (r − g), with D₁ next year’s dividend. D₁ 2, r 10%, g 5%: 40. Needs g below r.' },
 { id: 'c1-40', level: 1, subject: 'equity', topic: 'l1-ddm-multiples', front: 'Justified forward P/E',
   back: 'Payout ratio ÷ (r − g). It is the Gordon model divided by next year’s earnings: 50% payout, r 10%, g 5% gives 10×.' },
+{ id: 'c1-41', level: 1, subject: 'economics', topic: 'l1-fx-cross-rates', front: 'Building a cross rate',
+  back: 'Chain the quotes so the middle currency cancels: dollars per euro × rupees per dollar = rupees per euro. 1.08 × 83.00 = 89.64.' },
+{ id: 'c1-42', level: 1, subject: 'economics', topic: 'l1-fx-cross-rates', front: 'Forward premium or discount?',
+  back: 'Forward = spot × (1 + price-currency rate) ÷ (1 + base-currency rate). The lower-rate currency trades at a forward premium.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

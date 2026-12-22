@@ -1005,5 +1005,29 @@ window.QUESTIONS = [
     { text: 'The required return is above 10%', tag: 'misread', why: 'Any required return works as long as it is above the growth rate.' },
     { text: 'The company pays out less than half of its earnings', tag: 'input', why: 'A low payout lowers the dividend, but the model still gives a value.' }
   ],
-  explain: 'With g ≥ r, the denominator r − g is zero or negative, so the formula breaks down. A firm cannot grow faster than its required return for ever.' }
+  explain: 'With g ≥ r, the denominator r − g is zero or negative, so the formula breaks down. A firm cannot grow faster than its required return for ever.' },
+{ id: 'q-fx-1', topic: 'l1-fx-cross-rates',
+  stem: 'GBP/USD is 1.25 (dollars per pound) and USD/INR is 83.00 (rupees per dollar). GBP/INR, in rupees per pound, is closest to:',
+  options: [
+    { text: '103.75', correct: true },
+    { text: '66.40', tag: 'formula', why: 'This divides 83.00 by 1.25. Dollars per pound times rupees per dollar cancels the dollars: multiply.' },
+    { text: '0.0151', tag: 'misread', why: 'This is 1.25 ÷ 83.00, which has no meaning here. Check that the middle currency cancels.' }
+  ],
+  explain: '1.25 dollars per pound × 83.00 rupees per dollar = 103.75 rupees per pound.' },
+{ id: 'q-fx-2', topic: 'l1-fx-cross-rates',
+  stem: 'EUR/USD spot is 1.1000 and the six-month forward points are +45. The six-month forward rate is closest to:',
+  options: [
+    { text: '1.1045', correct: true },
+    { text: '1.1450', tag: 'input', why: 'Points are in the fourth decimal place for this pair: 45 points = 0.0045.' },
+    { text: '1.0955', tag: 'sign', why: 'Positive points are added to spot. The euro trades at a forward premium here.' }
+  ],
+  explain: '1.1000 + 45 ÷ 10,000 = 1.1045.' },
+{ id: 'q-fx-3', topic: 'l1-fx-cross-rates',
+  stem: 'One-year rates are 3% in euros and 5% in dollars. In the EUR/USD quote, the euro most likely:',
+  options: [
+    { text: 'Trades at a forward premium', correct: true },
+    { text: 'Trades at a forward discount, because its interest rate is lower', tag: 'sign', why: 'The lower-rate currency trades at a forward premium. Otherwise borrowing euros to invest in dollars and selling the dollars forward would lock in a riskless profit.' },
+    { text: 'Has a forward rate equal to spot', tag: 'misread', why: 'Forward equals spot only when the two interest rates are equal.' }
+  ],
+  explain: 'Forward = spot × (1 + 5%) ÷ (1 + 3%), which is above spot, so the euro buys more dollars forward than today: a premium.' }
 ];

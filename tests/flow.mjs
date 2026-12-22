@@ -273,6 +273,12 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-ddm-multiples'); await p.waitForT
 check('ddm: value 40.00 and P/E 10.00', (await p.locator('#ddRes').innerText()).includes('40.00') && (await p.locator('#ddRes').innerText()).includes('10.00×'));
 await p.locator('#ddG').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.locator('#ddR').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
 check('ddm: growth at the required return gives no answer', (await p.locator('#ddRes').innerText()).includes('no answer'));
+// FX cross: 89.64 and +209.7 points; equal rates give zero points
+await p.goto('http://127.0.0.1:8787/#/topic/l1-fx-cross-rates'); await p.waitForTimeout(200);
+check('fx: EUR/INR 89.64', (await p.locator('#fxRes').innerText()).includes('89.64'));
+check('fx: forward points +209.7', (await p.locator('#fxFwd').innerText()).includes('+209.7'));
+await p.locator('#fxIe').evaluate(e => { e.value = 5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('fx: equal rates, zero points', (await p.locator('#fxNote').innerText()).includes('zero points'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
