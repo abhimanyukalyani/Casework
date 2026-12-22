@@ -62,6 +62,12 @@ for (const [key, v] of Object.entries(nums.steps)) {
   const ans = [...stepsPart.matchAll(/\{ ask: [\s\S]*?ans: (-?[\d.]+)/g)].map(m => Number(m[1]));
   if (Math.abs(ans[+n - 1] - v) > 0.006 + Math.abs(v) * 1e-9) fail.push(key + ': site ' + ans[+n - 1] + ', check ' + v);
 }
+// every checked case step needs an independent figure
+for (const t of pages) {
+  const block = src.split("id: '" + t.id + "'")[1]; if (!block) continue;
+  const n = [...block.split('questions:')[0].matchAll(/\{ ask: /g)].length;
+  for (let i = 1; i <= n; i++) if (!((t.id + '#' + i) in nums.steps)) fail.push(t.id + ' step ' + i + ': no independent check');
+}
 console.log(R.length + ' readings mapped; ' + pages.length + ' reading pages; ' + ids.size + ' questions; ' + Object.keys(nums.questions).length + ' numeric answers and ' + Object.keys(nums.steps).length + ' case steps checked a second way.');
 if (fail.length) { console.log(fail.join('\n')); process.exit(1); }
 console.log('All reading checks pass.');
