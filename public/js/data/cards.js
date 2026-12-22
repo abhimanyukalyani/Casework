@@ -79,6 +79,10 @@ window.CARDS = [
   back: 'Purchase price × (1 − initial margin) ÷ (1 − maintenance margin). Buy at 50, 50% and 25%: 33.33.' },
 { id: 'c1-38', level: 1, subject: 'equity', topic: 'l1-margin', front: 'Leverage ratio when buying on margin',
   back: '1 ÷ initial margin. At 50% margin, leverage is 2: a 10% price move is a 20% move in your equity, before interest.' },
+{ id: 'c1-39', level: 1, subject: 'equity', topic: 'l1-ddm-multiples', front: 'Gordon growth model',
+  back: 'Value = D₁ ÷ (r − g), with D₁ next year’s dividend. D₁ 2, r 10%, g 5%: 40. Needs g below r.' },
+{ id: 'c1-40', level: 1, subject: 'equity', topic: 'l1-ddm-multiples', front: 'Justified forward P/E',
+  back: 'Payout ratio ÷ (r − g). It is the Gordon model divided by next year’s earnings: 50% payout, r 10%, g 5% gives 10×.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

@@ -268,6 +268,11 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-margin'); await p.waitForTimeout(
 check('margin: call price 33.33', (await p.locator('#mgRes').innerText()).includes('33.33'));
 await p.locator('#mgP').evaluate(e => { e.value = 30; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
 check('margin: price 30 triggers a call', (await p.locator('#mgNote').innerText()).startsWith('Margin call'));
+// DDM basics: value 40, P/E 10; g = r gives no answer
+await p.goto('http://127.0.0.1:8787/#/topic/l1-ddm-multiples'); await p.waitForTimeout(200);
+check('ddm: value 40.00 and P/E 10.00', (await p.locator('#ddRes').innerText()).includes('40.00') && (await p.locator('#ddRes').innerText()).includes('10.00×'));
+await p.locator('#ddG').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.locator('#ddR').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('ddm: growth at the required return gives no answer', (await p.locator('#ddRes').innerText()).includes('no answer'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

@@ -981,5 +981,29 @@ window.QUESTIONS = [
     { text: '1.67', tag: 'input', why: 'This uses the borrowed share, 60%. Leverage is 1 ÷ the initial margin.' },
     { text: '0.4', tag: 'formula', why: 'This is the margin itself. Leverage is its reciprocal: 1 ÷ 0.40.' }
   ],
-  explain: 'Leverage = 1 ÷ 0.40 = 2.5: a 10% move in the price moves the investor’s equity by about 25%.' }
+  explain: 'Leverage = 1 ÷ 0.40 = 2.5: a 10% move in the price moves the investor’s equity by about 25%.' },
+{ id: 'q-dd-1', topic: 'l1-ddm-multiples',
+  stem: 'A company has just paid a dividend of 2.00. Dividends grow at 6% a year for ever and the required return is 11%. The share’s value is closest to:',
+  options: [
+    { text: '42.40', correct: true },
+    { text: '40.00', tag: 'input', why: 'This uses the dividend just paid. The model needs next year’s dividend: 2.00 × 1.06 = 2.12.' },
+    { text: '19.27', tag: 'formula', why: 'This divides by the required return alone. Divide by r − g: 11% − 6% = 5%.' }
+  ],
+  explain: 'D₁ = 2.00 × 1.06 = 2.12. Value = 2.12 ÷ (0.11 − 0.06) = 42.40.' },
+{ id: 'q-dd-2', topic: 'l1-ddm-multiples',
+  stem: 'Next year’s dividend is 3.00, the required return is 9% and growth is 5%. If the growth estimate rises to 6%, the value becomes closest to:',
+  options: [
+    { text: '100.00', correct: true },
+    { text: '78.75', tag: 'formula', why: 'This grows the old value of 75 by 5%. Growth sits in the denominator: the gap r − g shrinks from 4% to 3%.' },
+    { text: '75.00', tag: 'misread', why: 'This is the value before the change. A one-point rise in growth cuts r − g by a quarter here.' }
+  ],
+  explain: '3.00 ÷ (0.09 − 0.06) = 100.00, up from 3.00 ÷ 0.04 = 75.00. A small change in g moves value a lot when r − g is small.' },
+{ id: 'q-dd-3', topic: 'l1-ddm-multiples',
+  stem: 'The constant-growth dividend discount model gives no sensible value when:',
+  options: [
+    { text: 'The growth rate is at or above the required return', correct: true },
+    { text: 'The required return is above 10%', tag: 'misread', why: 'Any required return works as long as it is above the growth rate.' },
+    { text: 'The company pays out less than half of its earnings', tag: 'input', why: 'A low payout lowers the dividend, but the model still gives a value.' }
+  ],
+  explain: 'With g ≥ r, the denominator r − g is zero or negative, so the formula breaks down. A firm cannot grow faster than its required return for ever.' }
 ];

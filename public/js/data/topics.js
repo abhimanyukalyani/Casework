@@ -106,7 +106,7 @@ window.TOPICS = [
   struggle: 'Choosing inputs and seeing how sensitive value is to them; the equities topic is expanded for 2027.',
   method: 'Valuation sliders for the dividend, required return and growth.',
   example: 'Next dividend 2, required return 10%, growth 5%: value of 40.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-securitization', level: 1, subject: 'fixed-income', title: 'Securitization: ABS and MBS', added: 'hard',
   struggle: 'Tranches, loss order and prepayment risk feel abstract.',
   method: 'Waterfall builder that sends losses and prepayments through the tranches.',
