@@ -2,7 +2,7 @@
    Same structure and look as the reading pages (rd- classes): the big picture, the idea with an everyday example,
    the exam traps, a worked walk-through that matches the topic's own tool or case, and where it connects.
    It becomes Step 1 of each topic's path. Content is in js/data/learn-l*.js (window.LEARN).
-   Videos and a book come from window.RESOURCES[id] when that data exists; until then the slot stays hidden. */
+   Videos and free articles come from window.RESOURCES[id] when that data exists; until then the slot stays hidden. */
 (function () {
   'use strict';
   const FORMATS = window.FORMATS, TOPICS = window.TOPICS || [], LEARN = window.LEARN || {};
@@ -42,23 +42,24 @@
     if (window.VideoJumpFill) setTimeout(() => window.VideoJumpFill(id), 0);
     if (!R) { el.hidden = true; return; }
     const vids = (R.videos || R.youtube || []).filter(v => v && safe(v.url)).slice(0, 3);
-    const b = R.book || R.reading || null;
-    if (!vids.length && !b) { el.hidden = true; return; }
+    const arts = (R.articles || []).filter(a => a && safe(a.url)).slice(0, 3);
+    if (!vids.length && !arts.length) { el.hidden = true; return; }
     el.innerHTML = '<section class="rd-res" aria-labelledby="res-' + id + '"><h3 id="res-' + id + '">Watch and read</h3>' +
       (vids.length ? '<ul class="rd-vids">' + vids.map(v => '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title || 'Video') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (v.channel || v.length ? '<span class="small muted"> · ' + esc([v.channel, v.length].filter(Boolean).join(' · ')) + '</span>' : '') + (v.why ? '<span class="small rd-why">' + esc(v.why) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
-      (b ? '<p class="rd-book"><span class="rd-lab">Book reading</span>' + (b.url && safe(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>' : esc(b.title || '')) + (b.author ? ', ' + esc(b.author) : '') + (b.part ? ' · ' + esc(b.part) : '') + (b.note ? '<span class="small muted" style="display:block">' + esc(b.note) + '</span>' : '') + '</p>' : '') +
-      '<p class="small muted rd-ext">Videos open on YouTube and books on the publisher’s site, in a new tab. Neither is made by this site or by CFA Institute.</p>' +
+      (arts.length ? '<h4 class="rd-more-h">Read more</h4><ul class="rd-vids rd-arts">' + arts.map(a => '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title || 'Article') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (a.site ? '<span class="small muted"> · ' + esc(a.site) + '</span>' : '') + (a.why ? '<span class="small rd-why">' + esc(a.why) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
+      '<p class="small muted rd-ext">Videos open on YouTube and articles on their own sites, in a new tab. All are free; none is made by this site or by CFA Institute.</p>' +
       '</section>';
   }
   window.LearnResources = resourcesSlot;
 
-  /* A button near the top of every lesson, reading and topic page that jumps to its videos and book */
+  /* A button near the top of every lesson, reading and topic page that jumps to its videos and free articles */
   window.VideoJump = function (id) {
     const R = (window.RESOURCES || {})[id]; if (!R) return '';
     const n = (R.videos || []).filter(v => v && /^https:\/\//.test(v.url || '')).length;
-    if (!n && !R.book) return '';
+    const a = (R.articles || []).filter(x => x && /^https:\/\//.test(x.url || '')).length;
+    if (!n && !a) return '';
     return '<button type="button" class="vid-jump" data-jump="res-' + esc(id) + '"><span class="vid-play" aria-hidden="true">▶</span>' +
-      (n ? n + ' video' + (n > 1 ? 's' : '') : '') + (n && R.book ? ' and a book chapter' : R.book ? 'A book chapter' : '') + '</button>';
+      (n ? n + ' video' + (n > 1 ? 's' : '') : '') + (n && a ? ' and ' + a + ' article' + (a > 1 ? 's' : '') : a ? a + ' article' + (a > 1 ? 's' : '') : '') + '</button>';
   };
   window.VideoJumpFill = id => document.querySelectorAll('[data-vjump="' + id + '"]').forEach(el => { el.outerHTML = window.VideoJump(id); });
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
