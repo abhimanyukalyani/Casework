@@ -7,14 +7,31 @@ import { readdirSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis.window || {};
 const FI = require('../public/js/lib/fi.js');
+const DV = require('../public/js/lib/dv.js');
 for (const f of readdirSync(new URL('../public/js/tools/', import.meta.url))) require('../public/js/tools/' + f);
 require('../public/js/data/questions.js');
 const W = globalThis.window;
-const { TVM, HYP, CFI, INV, LLA, PCP, NPV, WC, LEV, MARGIN, DDM, SEC, HFF, TWO, FXC, CAPM, TS, FCF, IPS, CME, OVL, L3M, L3W, OPT, CR, PM, TRC } = W;
+const { CDS, ML, COC, AM, COM, TRC: TC, TVM, HYP, CFI, INV, LLA, PCP, NPV, WC, LEV, MARGIN, DDM, SEC, HFF, TWO, FXC, CAPM, TS, FCF, IPS, CME, OVL, L3M, L3W, OPT, CR, PM, TRC } = W;
 const tr = [{ name: 'Senior', size: 70 }, { name: 'Mezzanine', size: 20 }, { name: 'Equity', size: 10 }];
 const bo = PM.buyout({ entryEbitda: 50, entryMult: 10, entryDebt: 300, exitEbitda: 80, exitMult: 9, exitDebt: 200, years: 5 });
 const covered = [{ type: 'stock', qty: 1, k: 100 }, { type: 'call', qty: -1, k: 110, prem: 3 }];
 const S = {
+  // Level I and II answers through the bond, swap, credit and valuation libraries
+  'q-bd-1': 100 * FI.estimate(5.2, 40, -0.005).total, 'q-bd-2': FI.price(100, 0.04, 3, 1, 0.05),
+  'q4-bd-1': 100 * FI.estimate(6, 0, 0.005).total,
+  'q-sf-1': 100 * FI.bootstrap([0.02, 0.03])[1], 'q-sf-3': FI.priceWithSpots(100, 0.05, FI.bootstrap([0.02, 0.03, 0.04])),
+  'q4-sf-1': 100 * FI.forward([0.02, 0.03], 1, 2),
+  'q-rt-1': FI.valueBond(FI.calibrateTree([0.03, 0.035, 0.04], 0.15), 5, 100).value,
+  'q-rt-2': FI.valueBond(FI.calibrateTree([0.03, 0.035, 0.04], 0.15), 5, 100, { type: 'call', price: 100 }).value,
+  'q-vs-2': 100 * DV.swapRate([0.035, 0.04, 0.045]), 'q-vs-3': DV.payFixedValue(0.03, [0.035, 0.04, 0.045], 1e7),
+  'q-cd-2': CDS.table(0.02, 0.4).cva, 'q-cd-3': CDS.table(0.02, 0.4).fv,
+  'q-fc-2': FCF.value(8, 0.15, 4, 0.05, 0.11).v,
+  'q-ml-1': ML.metrics(45, 30, 15, 910).precision, 'q-ml-2': ML.metrics(45, 30, 15, 910).recall, 'q-ml-3': ML.metrics(45, 30, 15, 910).f1,
+  'q-cc-1': COC.unlever(1.28, 0.8, 0.25), 'q-cc-2': COC.relever(0.8, 0.5, 0.25),
+  'q-am-1': AM.ir(0.09, 30, 1), 'q-es-2': AM.ir(0.05, 100, 1),
+  'q-co-1': 100 * COM.roll(200, 196), 'q-co-4': 100 * COM.roll(100, 103),
+  'q-ta-1': 100 * TWO.sd(0.6, 0.25, 0.15, 0.3),
+  'q-tc-3': TC.shortfall({ size: 1000, decision: 20, arrival: 20.10, exec: 20.25, filled: 800, cancel: 20.60, fee: 0.01 }).total,
   'q-tv-1': TVM.pvAnnuity(1000, 0.08, 5), 'q-tv-2': 100 * TVM.ear(0.10, 4), 'q-tv-3': TVM.fv(5000, 0.06, 12, 3), 'q4-tv-1': TVM.fv(10000, 0.08, 4, 3),
   'q4-ht-1': HYP.z(3, 12, 64),
   'q4-cf-1': CFI.cfo({ ni: 100, dep: 20, dRec: 15, dPay: 10 }), 'q-cf-1': CFI.cfo({ ni: 80, dep: 20, dPay: 10, dRec: 15, dInv: 5 }),
