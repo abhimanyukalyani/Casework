@@ -1,19 +1,20 @@
 // Learn and Practice pages render for every level, subject, chapter and lesson, with working links.
 // node tests/lessons-render.mjs   (no browser needed: the views build HTML strings)
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 const html = readFileSync('public/index.html', 'utf8');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-const want = s => /^js\/(data|readings|lessons)\//.test(s) || s === 'js/lib/learn.js';
+const want = s => /^js\/(data|readings|lessons)\//.test(s) || ['js/lib/learn.js', 'js/lib/mathtext.js', 'js/lib/figs.js', 'vendor/katex/katex.min.js'].includes(s);
 const mem = {};
 const ctx = { console, localStorage: { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = String(v); } } };
 ctx.window = ctx; ctx.window.window = ctx;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 ctx.App = { esc, crumbs: items => '<ol class="crumbs">' + items.map(i => '<li>' + esc(i[0]) + '</li>').join('') + '</ol>' };
 ctx.FORMATS = {};
-ctx.document = { title: '' };
+ctx.document = { title: '' }; ctx.location = { hash: '' };
 vm.createContext(ctx);
 for (const s of scripts.filter(want)) vm.runInContext(readFileSync('public/' + s, 'utf8'), ctx, { filename: s });
+for (const f of readdirSync('public/js/lessons').filter(f => /^l[123]-/.test(f))) vm.runInContext(readFileSync('public/js/lessons/' + f, 'utf8'), ctx, { filename: f }); /* fetched on demand on the site */
 let fails = 0, pages = 0;
 const ok = (c, m) => { if (!c) { console.log('FAIL ' + m); fails++; } };
 const TOPICS = ctx.TOPICS, READINGS = ctx.READINGS, LESSONS = ctx.LESSONS;
@@ -41,11 +42,24 @@ for (const l of [1, 2, 3]) {
 for (const id of Object.keys(LESSONS)) {
   const r = READINGS.find(x => x.id === id);
   ok(r, id + ' is a reading in the curriculum map');
-  const h = page('lesson', ['lesson', id]);
-  const L = LESSONS[id];
-  L.sections.forEach(s => ok(h.includes('id="sec-' + s.id + '"'), id + ' section ' + s.id + ' rendered'));
+  const L = LESSONS[id], N = L.sections.length;
+  ok(ctx.LESSON_INDEX[id] && ctx.LESSON_INDEX[id].sections.map(s => s[0]).join() === L.sections.map(s => s.id).join(), id + ' is in the lesson index');
+  const open = page('lesson', ['lesson', id]);
+  ok(open.includes('?s=' + L.sections[0].id), id + ' opening page leads to the first section');
+  L.sections.forEach((s, i) => {
+    const h = page('lesson', ['lesson', id], { s: s.id }), where = id + ' ' + s.id;
+    ok(h.includes('class="ls-next" href="#/lesson/' + id + '?s=' + (i + 1 < N ? L.sections[i + 1].id : 'recap') + '"'), where + ' has a Next section button');
+    ok((h.match(/aria-current="page"/g) || []).length === 1, where + ' is marked in the contents');
+    ok(!/katex-error|`|\*\*|&lt;b/.test(h), where + ' typesets every formula');
+    ok((h.match(/class="ls-formula/g) || []).length === s.blocks.filter(b => b.formula).length, where + ' puts every formula on a card');
+    ok(!/class="(q|qopt|practice)/.test(h), where + ' has no questions on the page');
+    /* the reading order on the page is the order of the text */
+    const plain = h.replace(/<[^>]+>/g, ''); let at = -1;
+    s.blocks.filter(b => b.p && !/[`*&<>"]/.test(b.p)).forEach(b => { const k = plain.indexOf(b.p); ok(k > at, where + ' keeps its order: ' + b.p.slice(0, 50)); at = k; });
+  });
+  const h = page('lesson', ['lesson', id], { s: 'recap' });
+  ok(!/katex-error|`/.test(h), id + ' recap typesets');
   ok(h.includes('#/practice/' + r.level + '/' + r.area + '/' + id), id + ' ends with a link to its practice');
-  ok(!/class="(q|qopt|practice)/.test(h), id + ' has no questions on the lesson page');
   page('practice', ['practice', String(r.level), r.area, id]);
 }
 /* topic pages for chapters taught in full open on a pointer to the lesson */

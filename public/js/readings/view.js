@@ -105,7 +105,7 @@
     const rel = r.related.map(id => topic(id)).filter(Boolean).filter(t => !h.includes(t));
     const linkList = h.length > 1 ? '<span class="rd-also small">Taught in ' + h.map(t => '<a href="#/topic/' + t.id + '">' + esc(t.title) + (t.level !== r.level ? ' (Level ' + ROMAN[t.level] + ')' : '') + '</a>').join(' and ') + '</span>' : '';
     const relList = rel.length ? '<span class="rd-also small muted">See also ' + rel.map(t => '<a href="#/topic/' + t.id + '">' + esc(t.title) + '</a>').join(', ') + '</span>' : '';
-    const lesson = (window.LESSONS || {})[r.id];
+    const lesson = (window.LESSON_INDEX || {})[r.id];
     const title = lesson ? '<a class="rd-t" href="#/lesson/' + r.id + '">' + esc(r.title) + '</a>' : main && h.length === 1 ? '<a class="rd-t" href="#/topic/' + main.id + '">' + esc(r.title) + '</a>' : '<span class="rd-t">' + esc(r.title) + '</span>';
     return '<li class="rd-row' + (h.length ? '' : ' pending') + '" id="' + r.id + '"><span class="rd-lm tnum" aria-label="Learning module ' + r.n + '">' + r.n + '</span><div class="rd-body">' + title +
       '<span class="rd-gist small">' + esc(r.gist) + '</span>' +
