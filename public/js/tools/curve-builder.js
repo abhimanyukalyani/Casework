@@ -51,12 +51,15 @@
           (100 + cpn).toFixed(2) + ' ÷ (1 + z' + sub(n) + ')^' + n + ' = 100 − ' + pv.toFixed(4) + ' = ' + rest.toFixed(4) + '\n' +
           '(1 + z' + sub(n) + ')^' + n + ' = ' + (100 + cpn).toFixed(2) + ' ÷ ' + rest.toFixed(4) + ' = ' + growth.toFixed(6) + '</div>' +
           (done ? '<p class="callout ok small" style="margin:10px 0 0">z' + sub(n) + ' = ' + growth.toFixed(6) + '^(1/' + n + ') − 1 = <strong>' + p(z[k]) + '</strong></p>'
-            : '<div class="answer-row"><label for="z' + n + '" class="small" style="font-weight:600">Your z' + sub(n) + '</label><input id="z' + n + '" type="number" step="0.001" inputmode="decimal" aria-describedby="fb' + n + '"><span class="unit">%</span><button class="btn small" data-check="' + n + '">Check</button><button class="btn small" data-show="' + n + '">Show me</button></div><p class="small" id="fb' + n + '" aria-live="polite" style="margin:8px 0 0"></p>')) +
+            : '<div class="answer-row"><label for="z' + n + '" class="small" style="font-weight:600">Your z' + sub(n) + '</label><input id="z' + n + '" type="number" step="0.001" inputmode="decimal" placeholder="e.g. 3.015" aria-describedby="fb' + n + '"><span class="unit">%</span><button class="btn small" data-check="' + n + '">Check</button><button class="btn small" data-show="' + n + '">Show me</button></div><p class="small" id="fb' + n + '" aria-live="polite" style="margin:8px 0 0"></p>')) +
           '</div>';
       }
       el.querySelector('#cbSteps').innerHTML = html;
       el.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => {
-        const n = +b.dataset.check, v = parseFloat(el.querySelector('#z' + n).value), fb = el.querySelector('#fb' + n), truth = z[n - 1] * 100;
+        const n = +b.dataset.check, fb = el.querySelector('#fb' + n), truth = z[n - 1] * 100;
+        let v = parseFloat(el.querySelector('#z' + n).value);
+        /* Accept a decimal such as 0.03015 as well as a percent such as 3.015 */
+        if (isFinite(v) && v > 0 && v < 0.5 && truth > 0.5) v *= 100;
         if (!isFinite(v)) { fb.textContent = 'Enter the rate in percent, for example 3.015.'; return; }
         if (Math.abs(v - truth) < 0.006) { state.solved[n - 1] = true; draw(); return; }
         fb.innerHTML = '<span class="weak">Not quite.</span> ' + (Math.abs(v - par[n - 1]) < 0.006 ? 'That is the par yield. When the curve slopes, the spot rate differs from it.' : 'Take the growth factor above to the power 1/' + n + ', then subtract 1.');

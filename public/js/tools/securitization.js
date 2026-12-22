@@ -69,7 +69,7 @@
       q('#scEq').textContent = 'Equity tranche: ' + T[2].size + '. Credit enhancement for the senior tranche: ' + (T[1].size + T[2].size) + '% of the pool.';
       q('#scBars').innerHTML = bars(L, 'loss', 'loses');
       if (!s.guessed) {
-        q('#scGuess').innerHTML = T.map((t, i) => '<label class="small" for="scG' + i + '" style="font-weight:600">' + t.name + '</label><input id="scG' + i + '" type="number" min="0" step="1" style="width:84px">').join('') + '<button class="btn small" id="scCheck">Check</button><button class="btn small" id="scShow">Show me</button>';
+        q('#scGuess').innerHTML = T.map((t, i) => '<label class="small" for="scG' + i + '" style="font-weight:600">' + t.name + '</label><input id="scG' + i + '" type="number" min="0" step="1" placeholder="0" style="width:84px">').join('') + '<button class="btn small" id="scCheck">Check</button><button class="btn small" id="scShow">Show me</button>';
         q('#scFb').textContent = '';
         q('#scCheck').addEventListener('click', () => {
           const g = T.map((_, i) => parseFloat(q('#scG' + i).value));

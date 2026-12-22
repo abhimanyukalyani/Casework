@@ -364,7 +364,8 @@
           : '<p class="small muted">No wrong answers yet. When you miss an exam-style question, it is tagged here as a wrong input, wrong formula, wrong sign or misread case.</p>') + '</div>' +
       '</div>' +
       '<section class="section"><h2>Questions to try again</h2>' + (weakQ.length ? '<p class="sub">Answer each one again. Two right answers in a row clears it.</p>' +
-        weakQ.map(q => { const t = topic(q.topic); return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + '</p>' + renderQ(q); }).join('')
+        weakQ.map(q => { const t = topic(q.topic), V = q.set && CONTENT[t.id] && CONTENT[t.id].vignette; return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + '</p>' +
+          (V ? '<details class="vignette" style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show the case this question uses</summary><div style="margin-top:10px">' + V + '</div></details>' : '') + renderQ(q); }).join('')
         : '<p class="empty-note">Nothing to try again yet. Try the exam-style questions on <a href="#/topic/l1-bond-duration">bond duration</a>, <a href="#/topic/l1-spot-forward-par">spot and forward rates</a> or <a href="#/topic/l2-rate-tree-callable">callable bonds</a>.</p>') +
       '</section></div>';
   }
