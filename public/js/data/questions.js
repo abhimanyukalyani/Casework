@@ -753,5 +753,38 @@ window.QUESTIONS = [
     { text: 'Accuracy leaves out the true negatives', tag: 'formula', why: 'Accuracy includes them, which is the problem: the 910 easy cases swamp the 60 that matter.' },
     { text: 'Accuracy only applies to regression models', tag: 'misread', why: 'Accuracy is a classification measure. It just misleads when one class is rare.' }
   ],
-  explain: 'With 60 frauds in 1,000, a model that never flags anything scores 940 ÷ 1,000 = 94%. Precision, recall and F1 focus on the rare class.' }
+  explain: 'With 60 frauds in 1,000, a model that never flags anything scores 940 ÷ 1,000 = 94%. Precision, recall and F1 focus on the rare class.' },
+/* Backtesting (Level II) */
+{ id: 'q-bt-1', topic: 'l2-backtesting', set: 'rohan',
+  stem: 'Building the universe from today’s index members introduces:',
+  options: [
+    { text: 'Survivorship bias, which most likely overstates the strategy’s return', correct: true },
+    { text: 'Look-ahead bias, which most likely overstates the strategy’s return', tag: 'misread', why: 'Look-ahead is about using information before it was public. This is about which companies are in the sample.' },
+    { text: 'Survivorship bias, which most likely understates the strategy’s return', tag: 'sign', why: 'The missing companies are mostly ones that failed or shrank, so leaving them out flatters the results.' }
+  ],
+  explain: 'Companies that were delisted or dropped from the index since 2006 are missing. A real investor would have held some of them, and many did badly.' },
+{ id: 'q-bt-2', topic: 'l2-backtesting', set: 'rohan',
+  stem: 'Forming portfolios on 1 April with earnings for the year ended 31 March is a problem because:',
+  options: [
+    { text: 'Those earnings are not published until weeks or months later', correct: true },
+    { text: 'It is not a problem: the earnings belong to the year that has just ended', tag: 'formula', why: 'The question is when the data became public, not which period it covers.' },
+    { text: 'Annual earnings are too old to be useful', tag: 'misread', why: 'The trouble is the opposite: they are used before anyone could have had them.' }
+  ],
+  explain: 'This is look-ahead bias. Use point-in-time data, or lag accounting figures by the time companies take to report.' },
+{ id: 'q-bt-3', topic: 'l2-backtesting', set: 'rohan',
+  stem: 'The best response to Rohan having tried 150 combinations is to:',
+  options: [
+    { text: 'Test the chosen rule on data it was not built on', correct: true },
+    { text: 'Rerun all 150 combinations on a longer slice of the same data', tag: 'formula', why: 'Searching harder on the same data only finds more chance patterns.' },
+    { text: 'Accept a lower t-stat, since he tested so many', tag: 'sign', why: 'The more versions tried, the higher the bar should be, not lower.' }
+  ],
+  explain: 'Data snooping: the best of 150 tries looks good partly by luck. Hold out data for a true out-of-sample test, or demand a much higher t-stat.' },
+{ id: 'q-bt-4', topic: 'l2-backtesting', set: 'rohan',
+  stem: 'Once the biases are fixed, Rohan’s reported 7% a year edge over the market will most likely:',
+  options: [
+    { text: 'Shrink, possibly to very little', correct: true },
+    { text: 'Grow, because fixing biases adds data', tag: 'sign', why: 'Each of these biases flatters a backtest, so removing them lowers the return.' },
+    { text: 'Stay the same, because the biases cancel out', tag: 'formula', why: 'They all push the same way: towards results that look better than an investor could have achieved.' }
+  ],
+  explain: 'Survivorship, look-ahead and data snooping all inflate backtested returns. Real-world costs cut them further.' }
 ];

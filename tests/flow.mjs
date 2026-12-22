@@ -203,6 +203,13 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-machine-learning'); await p.waitF
 check('ml: precision 0.800, F1 0.727', (await p.locator('#mlRes').innerText()).includes('0.800') && (await p.locator('#mlRes').innerText()).includes('0.727'));
 await p.locator('#mlTh').fill('0.9'); await p.waitForTimeout(50);
 check('ml: high threshold means high precision, low recall', (await p.locator('#mlNote').innerText()).includes('High precision'));
+// backtesting: fixing all four flaws leaves 9.1%; spot game feedback
+await p.goto('http://127.0.0.1:8787/#/topic/l2-backtesting'); await p.waitForTimeout(200);
+for (const k of ['surv', 'look', 'snoop', 'cost']) { await p.click('[data-f="' + k + '"]'); await p.waitForTimeout(30); }
+check('backtest: 9.1% after all fixes', (await p.locator('#btRes').innerText()).includes('9.1%'));
+await p.click('[data-s="0"][data-b="surv"]'); await p.click('[data-s="3"][data-b="snoop"]'); await p.waitForTimeout(40);
+const bts = await p.locator('#btSpot').innerText();
+check('backtest spot: right and wrong feedback', bts.includes('Right. Today') && bts.includes('Not this one'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

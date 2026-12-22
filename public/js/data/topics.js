@@ -233,7 +233,7 @@ window.TOPICS = [
   struggle: 'Survivorship and look-ahead bias are hard to see in results.',
   method: 'Backtest workbench where each bias can be switched on and off.',
   example: 'Add delisted firms back to the data and watch a strategy’s past return fall.',
-  path: ['spot', 'practice'] },
+  path: ['spot', 'practice'], built: true },
 { id: 'l2-growth-accounting', level: 2, subject: 'economics', title: 'Economic growth accounting', added: 'suited',
   struggle: 'Splitting growth into capital, labour and productivity.',
   method: 'Growth calculator with a country case.',

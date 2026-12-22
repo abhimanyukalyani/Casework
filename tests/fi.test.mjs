@@ -260,5 +260,9 @@ near('fraud recall', m2.recall, 0.75, 1e-12);
 near('fraud accuracy', m2.accuracy, 0.955, 1e-12);
 near('fraud F1', m2.f1, 0.6667, 0.0001);
 near('threshold 0.5 flags 38', ML.atThreshold(0.5).tp + ML.atThreshold(0.5).fp, 38, 0);
+
+require('../public/js/tools/backtesting.js');
+const BT = globalThis.window.BT;
+near('backtest: all four fixes leave 9.1%', BT.NAIVE - BT.FIXES.reduce((a, f) => a + f.d, 0), 9.1, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
