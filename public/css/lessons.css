@@ -30,9 +30,10 @@ body.ls-wide .page-head .lede { max-width: none; }
 .ls-panel-in > summary::before { content: ''; width: 18px; height: 12px; flex: none; background: linear-gradient(var(--navy) 2px, transparent 2px 5px, var(--navy) 5px 7px, transparent 7px 10px, var(--navy) 10px 12px); }
 .ls-pos { margin-left: auto; font-weight: 500; font-size: 14px; color: var(--mute); }
 .ls-panel-top { padding: 4px var(--gutter) 12px; }
-.ls-up { font-size: 14px; text-decoration: none; color: var(--blue-700); }
+.ls-up { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.4; text-decoration: none; color: var(--blue-700); }
+.ls-up .nb { display: inline-block; } /* the subject's name stays in one piece; only a name wider than the panel folds */
 .ls-up:hover { text-decoration: underline; }
-.ls-ptitle { font: 600 18px/1.3 var(--serif); color: var(--navy); margin: 8px 0 10px; }
+.ls-ptitle { font: 600 18px/1.3 var(--serif); color: var(--navy); margin: 14px 0 12px; }
 .ls-pdone { font-size: 13px; color: var(--mute); margin: 6px 0 0; }
 .ls-toc { list-style: none; margin: 0; padding: 0 0 8px; font-size: 15px; line-height: 1.35; }
 .ls-toc a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; padding: 9px var(--gutter); text-decoration: none; color: var(--ink-2); border-left: 4px solid transparent; }
@@ -250,7 +251,7 @@ body.ls-wide .page-head .lede { max-width: none; }
 /* ---------- hiding the contents: the lesson alone ---------- */
 .ls-hide, .ls-fbar { display: none; }
 @media (min-width: 1000px) {
-  .ls-hide { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--navy); font: 600 14px/1.3 var(--sans); cursor: pointer; }
+  .ls-hide { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--navy); font: 600 14px/1.3 var(--sans); cursor: pointer; }
   .ls-hide:hover { background: var(--blue-50); border-color: var(--blue-300); }
   .ls-focus .site-head, .ls-focus .ls-panel, .ls-focus .tabbar, .ls-focus .site-foot { display: none; }
   .ls-focus .ls-shell { display: block; }
