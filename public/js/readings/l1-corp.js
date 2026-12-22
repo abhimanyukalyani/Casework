@@ -5,6 +5,7 @@
 
   Rd({
     id: 'r1-corp-01',
+    walk: { intro: "A two-person design studio wants to take outside investors.", steps: ["Today: a general partnership, so both partners have unlimited liability.", "Need: investors want limited liability and shares they can sell later.", "Choice: form a private company; investors buy shares.", "Trade-off: more rules and reporting, and profits paid out are taxed twice."] },
     struggle: 'Several legal forms that differ on five or six features at once: liability, taxes, ownership, control and access to money.',
     flow: 'A business picks a legal form. That choice decides who owns it, who is liable for its debts, how it is taxed and how easily it can raise money. Listing on an exchange is the last step, and it changes who the owners are and how they can sell.',
     ideas: [
@@ -76,6 +77,7 @@
 
   Rd({
     id: 'r1-corp-02',
+    walk: { intro: "A company considers a risky new product line financed with debt.", steps: ["Shareholders: gain the upside, lose at most their investment.", "Lenders: get the same interest either way, but face default risk if it fails.", "Employees and suppliers: gain jobs and orders if it works, lose them if it fails.", "So expect lenders to push for covenants, and shareholders to push for the plan."] },
     struggle: 'Each group around a company wants something different, and the same decision can help one group and hurt another.',
     flow: 'A company is a meeting place for people with different stakes. Shareholders and lenders supply money; staff, customers, suppliers and governments supply other things. Understanding what each wants, and how their aims clash, is the base for governance.',
     ideas: [
@@ -147,6 +149,7 @@
 
   Rd({
     id: 'r1-corp-03',
+    walk: { intro: "Checking a company’s governance in four questions.", steps: ["Is the board mostly independent, with a separate chair and CEO?", "Is pay tied to long-run performance?", "Do insiders control votes beyond their stake (dual-class shares)?", "Are there related-party deals or frequent auditor changes?"] },
     struggle: 'Governance is a long list of mechanisms. The way in is the conflicts they are meant to solve.',
     flow: 'Owners and managers are often different people, and their interests don’t match. Governance is the set of rules and bodies that keeps managers working for owners and other stakeholders. Good governance lowers risk and can raise value; weak governance shows up in specific warning signs.',
     ideas: [
@@ -218,6 +221,7 @@
 
   Rd({
     id: 'r1-corp-06',
+    walk: { intro: "A company is half debt and half equity. Debt costs 8% before tax, equity 14%, tax rate 30%.", steps: ["After-tax cost of debt: 8% × (1 − 0.30) = 5.6%.", "Weighted debt: 0.5 × 5.6% = 2.8%.", "Weighted equity: 0.5 × 14% = 7%.", "WACC: 2.8% + 7% = <b>9.8%</b>."], end: "Only the debt gets the tax adjustment, because only interest is tax-deductible." },
     struggle: 'Modigliani-Miller sounds abstract, and it is easy to forget which version (with or without taxes) says what.',
     flow: 'Start with the cost of each source of money and blend them into the weighted average cost of capital. Then ask whether the mix matters: in a perfect world it doesn’t; with taxes, debt helps; with the costs of financial distress, too much debt hurts. The best mix sits in between.',
     ideas: [
@@ -295,6 +299,7 @@
 
   Rd({
     id: 'r1-corp-07',
+    walk: { intro: "A gym charges ₹2,000 a month, spends ₹4,000 in ads to win each member, earns a 50% margin, and members stay 10 months.", steps: ["Monthly margin per member: 50% × 2,000 = ₹1,000.", "Lifetime margin: 1,000 × 10 = ₹10,000.", "After the cost of winning them: 10,000 − 4,000 = ₹6,000 per member.", "If members stayed only 4 months, each would be worth zero."] },
     struggle: 'Describing a business model clearly, and seeing which features make profits last.',
     flow: 'Ask who the customer is and what problem the company solves for them, how it delivers and prices that, and how it makes money. Then ask what protects those profits, and what changes could break the model.',
     ideas: [

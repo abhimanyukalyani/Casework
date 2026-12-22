@@ -5,6 +5,7 @@
 
   Rd({
     id: 'r1-quant-01',
+    walk: { intro: "A share is bought at ₹200, pays a ₹6 dividend and is sold a year later at ₹214. The next year it falls 10%.", steps: ["Price gain: 214 − 200 = 14.", "Add the income: 14 + 6 = 20.", "Divide by what you paid: 20 ÷ 200 = <b>10%</b> for year 1.", "Chain the two years: 1.10 × 0.90 = 0.99, a total of <b>−1%</b>.", "Arithmetic mean: (10 − 10) ÷ 2 = 0%. Geometric mean: √0.99 − 1 = <b>−0.50%</b> a year."], end: "The arithmetic mean says “break-even”; the geometric mean shows the small loss you actually made." },
     struggle: 'Choosing the right average: the arithmetic mean flatters a volatile investment, and annualising by simple multiplication is wrong.',
     flow: 'Start with one period’s return, chain periods together, then pick the average that answers your question, and finally put returns of different lengths on the same yearly footing.',
     ideas: [
@@ -95,6 +96,7 @@
   });
   Rd({
     id: 'r1-quant-02',
+    walk: { intro: "You put ₹100 into a fund. It rises 10% to ₹110. You add ₹100 more (₹210 invested), and it then falls 10% to ₹189.", steps: ["Time-weighted: chain the fund’s two returns, 1.10 × 0.90 − 1 = <b>−1%</b> over the two periods, whatever you added.", "Money-weighted: find r so that 100 + 100 ÷ (1 + r) = 189 ÷ (1 + r)².", "Solving gives r ≈ <b>−3.7%</b> a period.", "Real return check: a 6% nominal return with 4% inflation is 1.06 ÷ 1.04 − 1 = 1.92%."], end: "Your return is worse than the fund’s because more of your money was in during the fall." },
     struggle: 'Money-weighted and time-weighted returns can tell opposite stories about the same fund, and it is easy to use the wrong one.',
     flow: 'One set of prices can give several returns. Decide whose skill you are judging (the manager’s or the investor’s timing), then whether fees, taxes, inflation and borrowing are in or out.',
     ideas: [
@@ -177,6 +179,7 @@
 
   Rd({
     id: 'r1-quant-03',
+    walk: { intro: "Over three years a fund beats its benchmark by +2%, 0% and −2%.", steps: ["Average active return: (2 + 0 − 2) ÷ 3 = 0%.", "Deviations from 0: 2, 0, −2; squared: 4, 0, 4; sum 8.", "Sample variance: 8 ÷ (3 − 1) = 4.", "Tracking error: √4 = <b>2%</b>."], end: "On average the fund matched its benchmark, but it strayed from it by about 2% a year." },
     struggle: 'A return means little on its own. The hard part is picking a fair yardstick and measuring how far the portfolio strayed from it.',
     flow: 'Pick a benchmark that matches what the manager was asked to do, compare returns to get the active return, then measure how much that active return wobbles.',
     ideas: [
@@ -253,6 +256,7 @@
 
   Rd({
     id: 'r1-quant-05',
+    walk: { intro: "Three yearly returns: 4%, 8% and 12%.", steps: ["Mean: (4 + 8 + 12) ÷ 3 = 8%.", "Deviations: −4, 0, 4; squared and added: 16 + 0 + 16 = 32.", "Sample variance: 32 ÷ (3 − 1) = 16; standard deviation √16 = <b>4%</b>.", "Coefficient of variation: 4 ÷ 8 = <b>0.5</b> units of risk per unit of return."] },
     struggle: 'Variance, skew and kurtosis are easy to define and hard to read: what does a negative skew actually mean for an investor?',
     flow: 'Describe a set of returns in four steps: where the centre is, how spread out it is, whether it leans one way, and how fat its tails are.',
     ideas: [
@@ -336,6 +340,7 @@
 
   Rd({
     id: 'r1-quant-06',
+    walk: { intro: "Returns are normal with a mean of 10% and a standard deviation of 20%. How likely is a year below −10%? Below −30%?", steps: ["z for −10%: (−10 − 10) ÷ 20 = −1. About 16% of outcomes lie below one standard deviation under the mean.", "z for −30%: (−30 − 10) ÷ 20 = −2. About 2.3% lie below two standard deviations.", "So roughly one year in six loses more than 10%, and about one in 44 loses more than 30%."] },
     struggle: 'Turning a mean and a standard deviation into a probability, and knowing when a normal curve is the wrong tool.',
     flow: 'Learn the shape of the normal curve, use z-scores to read probabilities from it, apply that to the risk of falling short, then see why prices are modelled as lognormal.',
     ideas: [
@@ -418,6 +423,7 @@
 
   Rd({
     id: 'r1-quant-09',
+    walk: { intro: "Will ₹10 lakh grow to ₹20 lakh in 10 years? A Monte Carlo run, step by step.", steps: ["Pick the driver: yearly return. Give it a distribution, say mean 8%, standard deviation 15%.", "Draw 10 random yearly returns and grow ₹10 lakh through them; note the ending value.", "Repeat 10,000 times.", "Count the paths that end above ₹20 lakh, say 4,600 of them: about a 46% chance.", "Re-run with a lower mean or bootstrapped history to see how sensitive the answer is."] },
     struggle: 'Simulation sounds like a black box. The steps are simple; the hard part is knowing what each method assumes.',
     flow: 'When a formula can’t give the answer, generate many possible futures, value the position in each, and read the answer off the spread of results. The methods differ only in where the possible futures come from.',
     ideas: [
@@ -489,6 +495,7 @@
 
   Rd({
     id: 'r1-quant-10',
+    walk: { intro: "Monthly data: mean X = 4, mean Y = 10, sum of cross-products = 30, sum of squared X deviations = 20.", steps: ["Slope: 30 ÷ 20 = <b>1.5</b>.", "Intercept: 10 − 1.5 × 4 = <b>4</b>.", "The line: Y = 4 + 1.5X.", "Predict at X = 6: 4 + 1.5 × 6 = <b>13</b>."] },
     struggle: 'Reading a regression output: which number is the slope, what R² really says, and when a slope is significant.',
     flow: 'Fit the line by least squares, use it to predict, judge how well it fits with R² and the standard error, and test whether the slope is really there.',
     ideas: [
@@ -571,6 +578,7 @@
 
   Rd({
     id: 'r1-quant-11',
+    walk: { intro: "A bank wants to flag card transactions that might be fraud.", steps: ["Data: past transactions labelled fraud or not, plus amounts, times and places (structured) and customer chat notes (unstructured).", "Clean it: remove duplicates, fill or drop gaps, put amounts in one currency.", "Choose the approach: labels exist, so supervised learning.", "Split the data: train on 70%, test on the 30% the model hasn’t seen.", "Judge it on the test set; a big gap between training and test scores means overfitting."] },
     struggle: 'Many new terms (structured, unstructured, supervised, overfitting) without a feel for how they fit into an analyst’s work.',
     flow: 'Data comes in many shapes; it has to be cleaned before use; then a model learns from it, either from labelled examples or by finding groups on its own; and the danger throughout is learning noise.',
     ideas: [

@@ -91,6 +91,54 @@ S['r1-corp-06#4'] = 10 + (10 - 6) * 0.5
 Q['q-r1-corp-06-1'] = round(0.3 * 8 * (1 - 0.3) + 0.7 * 11, 2)
 Q['q-r1-corp-07-3'] = 0.4 * 500 * 15 - 4000
 
+# r1-fsa-02 EPS
+S['r1-fsa-02#1'] = (1000 - 100) / 450
+S['r1-fsa-02#2'] = 40 - 40 * 20 / 25
+S['r1-fsa-02#3'] = round((900 + 45) / (450 + 8 + 30), 2)
+Q['q-r1-fsa-02-1'] = (500 - 50) / 300
+Q['q-r1-fsa-02-2'] = 100 - 100 * 10 / 20
+# r1-fsa-03 balance sheet
+S['r1-fsa-03#1'] = 300 / 200
+S['r1-fsa-03#2'] = (50 + 30 + 100) / 200
+S['r1-fsa-03#3'] = 120 / 1000 * 100
+S['r1-fsa-03#4'] = 250 / 500
+Q['q-r1-fsa-03-1'] = 450 / 300
+Q['q-r1-fsa-03-2'] = (60 + 90) / 300
+# r1-fsa-05 cash flows II
+S['r1-fsa-05#1'] = 400 + 50 * (1 - 0.25) - 150
+S['r1-fsa-05#2'] = 400 - 150 + 30
+S['r1-fsa-05#3'] = 400 / 1000
+S['r1-fsa-05#4'] = 400 / 320
+Q['q-r1-fsa-05-1'] = 250 + 40 * 0.7 - 100
+Q['q-r1-fsa-05-2'] = 250 - 100 - 20
+Q['q-r1-fsa-05-3'] = 800 - 30
+# r1-fsa-08 leases and pensions
+pv = sum(100 / 1.08 ** t for t in range(1, 6))
+S['r1-fsa-08#1'] = round(pv, 2)
+S['r1-fsa-08#2'] = round(pv * 0.08, 2)
+S['r1-fsa-08#3'] = round(pv * 1.08 - 100, 2)
+S['r1-fsa-08#4'] = round(pv / 5, 2)
+Q['q-r1-fsa-08-1'] = round(sum(200 / 1.06 ** t for t in (1, 2, 3)), 2)
+Q['q-r1-fsa-08-2'] = 800 - 700
+# r1-fsa-11 ratios
+S['r1-fsa-11#1'] = 120 / 1500 * 100
+S['r1-fsa-11#2'] = 1500 / 1000
+S['r1-fsa-11#3'] = 1000 / 400
+S['r1-fsa-11#4'] = round(120 / 400 * 100, 2)
+S['r1-fsa-11#5'] = round(365 / (900 / 150), 2)
+Q['q-r1-fsa-11-1'] = 5 * 2 * 3
+Q['q-r1-fsa-11-2'] = round(365 / 8, 1)
+Q['q-r1-fsa-11-3'] = 300 / 60
+# r1-fsa-12 modelling
+rev = 1000 * 1.08; gp = 0.4 * rev; ebit = gp - (150 + 0.1 * rev)
+S['r1-fsa-12#1'] = rev
+S['r1-fsa-12#2'] = round(gp, 1)
+S['r1-fsa-12#3'] = round(ebit, 1)
+S['r1-fsa-12#4'] = round((ebit - 20) * 0.75, 1)
+S['r1-fsa-12#5'] = round(rev * 45 / 365, 1)
+Q['q-r1-fsa-12-1'] = 500 * 1.06
+Q['q-r1-fsa-12-2'] = 730 * 36.5 / 365
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))

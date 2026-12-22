@@ -19,6 +19,7 @@ const ids = new Set();
 for (const t of pages) {
   const C = W.TOPIC_CONTENT[t.id];
   if (!C || !C.explain) fail.push(t.id + ': no explainer');
+  if (!/rd-walk/.test([].concat(C.explain)[0])) fail.push(t.id + ': no walk-through in Learn it first');
   const qs = W.QUESTIONS.filter(q => q.topic === t.id), cs = W.CARDS.filter(c => c.topic === t.id);
   if (qs.length < 4) fail.push(t.id + ': fewer than 4 questions');
   if (cs.length < 5) fail.push(t.id + ': fewer than 5 cards');

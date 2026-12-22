@@ -5,6 +5,7 @@
 
   Rd({
     id: 'r1-fi-01',
+    walk: { intro: "A 10-year, 7% senior unsecured bond with ₹1,000 par, issued three years ago by an Indian bank in US dollars in Singapore.", steps: ["Yearly interest: 7% × 1,000 = 70 per bond.", "Tenor: 10 − 3 = 7 years left.", "Ranking: senior unsecured, so behind any secured debt but ahead of subordinated debt.", "Type: a dollar bond sold outside the US, so a Eurobond."] },
     struggle: 'Lots of new words at once: tenor, indenture, covenant, seniority. Each one is simple, but they blur together.',
     flow: 'A bond is a loan written down in a standard form. First come the basic terms of the loan, then who gets paid first if things go wrong, then the promises the borrower makes, and last the legal home of the bond.',
     ideas: [

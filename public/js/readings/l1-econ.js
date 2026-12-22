@@ -5,6 +5,7 @@
 
   Rd({
     id: 'r1-econ-01',
+    walk: { intro: "A town’s three bakeries hold 50%, 30% and 20% of sales. A nearby town has one baker facing demand P = 60 − Q, so MR = 60 − 2Q, with marginal cost 20.", steps: ["HHI: 0.50² + 0.30² + 0.20² = 0.25 + 0.09 + 0.04 = <b>0.38</b>.", "Monopoly output: set MR = MC, 60 − 2Q = 20, so Q = <b>20</b>.", "Monopoly price from demand: P = 60 − 20 = <b>40</b>, double the marginal cost."] },
     struggle: 'Four market structures with similar-sounding features, and the profit-maximising rule (MR = MC) that has to be applied in each.',
     flow: 'How many sellers there are, and how different their products are, decides how much power each firm has over price. Every firm still produces where marginal revenue equals marginal cost; what changes is what that means for price and profit.',
     ideas: [
@@ -89,6 +90,7 @@
 
   Rd({
     id: 'r1-econ-02',
+    walk: { intro: "Placing the economy in its cycle from a handful of data.", steps: ["Check output growth: positive but slowing after a peak points to a slowdown.", "Check the leading indicators (orders, permits, yield curve) for where it goes next.", "Use coincident indicators (production, employment) to confirm where it is now.", "Treat lagging indicators (unemployment, unit labour costs) as confirmation of where it has been."] },
     struggle: 'Remembering which indicators lead, which move with, and which lag the cycle, and why inventories and credit swing so much.',
     flow: 'Economies grow in waves. Learn the four phases, then the forces that push the economy from one to the next (inventories, credit, confidence), and finally the indicators that tell you where you are.',
     ideas: [
@@ -160,6 +162,7 @@
 
   Rd({
     id: 'r1-econ-03',
+    walk: { intro: "The government spends ₹100 crore more. Households spend 80% of extra after-tax income; the tax rate is 25%.", steps: ["Share of each extra rupee spent again: 0.8 × (1 − 0.25) = 0.6.", "Multiplier: 1 ÷ (1 − 0.6) = 2.5.", "Total effect before offsets: 2.5 × 100 = ₹250 crore.", "Then ask what cuts it: crowding out, lags, and households saving in expectation of future taxes."] },
     struggle: 'Fiscal policy looks simple (spend more, tax less) until you add lags, crowding out and the difference between deliberate and automatic changes.',
     flow: 'Government uses spending and taxes to steady the economy. Some changes happen by themselves; others are chosen. How much they move output depends on the multiplier, and their effect is weakened by delays and by private spending they push out.',
     ideas: [
@@ -232,6 +235,7 @@
 
   Rd({
     id: 'r1-econ-04',
+    walk: { intro: "Trend real growth is 3%, the inflation target 4%, the policy rate 6%.", steps: ["Neutral rate: 3% + 4% = 7%.", "Compare: 6% is below 7%, so policy is expansionary.", "If inflation is above target and rising, the bank is likely to raise rates toward or above 7%."] },
     struggle: 'The chain from a central bank’s rate decision to prices in the shops is long, and its limits (liquidity traps, credibility) are easy to forget.',
     flow: 'A central bank wants stable prices. It moves a short-term rate, which travels through markets, credit and expectations to spending and inflation. Whether policy is loose or tight depends on where the rate sits against a neutral level.',
     ideas: [
@@ -307,6 +311,7 @@
 
   Rd({
     id: 'r1-econ-05',
+    walk: { intro: "A trade dispute threatens a company’s exports.", steps: ["Who is acting and why: two governments protecting key industries.", "Which tool: tariffs and export controls, economic tools.", "Which type of risk: thematic (building over years), with possible event dates at trade talks.", "Size it: likelihood, velocity (how fast it would hit sales) and size of impact on profit."] },
     struggle: 'Geopolitics feels like news, not finance. The reading gives a framework to turn it into investment risk.',
     flow: 'Countries choose how much to cooperate and how far to open their economies. Those two choices define the world we are in. Within it, governments use security, economic and financial tools, and each event can be judged by how likely it is, how fast it hits and how big it is.',
     ideas: [
@@ -378,6 +383,7 @@
 
   Rd({
     id: 'r1-econ-06',
+    walk: { intro: "In an hour, Country A makes 6 shirts or 3 phones; Country B makes 4 shirts or 1 phone.", steps: ["A’s cost of a phone: 6 ÷ 3 = 2 shirts. B’s: 4 ÷ 1 = 4 shirts.", "A gives up less for a phone, so A specialises in phones.", "B’s cost of a shirt: ¼ phone; A’s: ½ phone. B specialises in shirts.", "Both gain by trading at any price between 2 and 4 shirts per phone."] },
     struggle: 'Comparative advantage is counter-intuitive, and the effects of tariffs, quotas and subsidies on each group are easy to mix up.',
     flow: 'Countries gain from trade by specialising in what they give up least to make. Barriers such as tariffs protect some groups at a cost to others and to the country as a whole. Trading blocs remove barriers in steps, from free trade areas to full economic union.',
     ideas: [
@@ -449,6 +455,7 @@
 
   Rd({
     id: 'r1-econ-07',
+    walk: { intro: "A country imports more than it exports by ₹50,000 crore.", steps: ["Current account: a deficit of ₹50,000 crore.", "It must be paid for: foreigners buy its bonds, shares or companies, a financial account surplus of about ₹50,000 crore.", "If those inflows stop, the currency comes under pressure.", "With a fixed exchange rate, the central bank must sell reserves, raise rates or limit outflows."] },
     struggle: 'Many players, many exchange-rate regimes, and three balance-of-payments accounts that must add up.',
     flow: 'Money moves across borders to pay for goods (the current account) and to buy assets (the financial account). The FX market is where that money changes currency. How freely a currency floats depends on the regime its country picks, and some countries limit capital flows.',
     ideas: [
