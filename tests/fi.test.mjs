@@ -249,5 +249,16 @@ near('REIT NAV per unit', rr.navps, 21.8333, 0.0001);
 near('REIT FFO per unit', rr.ffops, 2.25, 1e-12);
 near('REIT AFFO per unit', rr.affops, 2.0, 1e-12);
 near('REIT NAV at 8%', RE.reit(Object.assign({}, RE.R, { cap: 0.08 })).navps, 19.75, 1e-9);
+
+require('../public/js/tools/ml-metrics.js');
+const ML = globalThis.window.ML, m1 = ML.metrics(40, 10, 20, 30), m2 = ML.metrics(45, 30, 15, 910);
+near('precision (plan example)', m1.precision, 0.8, 1e-12);
+near('recall (plan example)', m1.recall, 0.6667, 0.0001);
+near('F1 (plan example)', m1.f1, 0.7273, 0.0001);
+near('fraud precision', m2.precision, 0.6, 1e-12);
+near('fraud recall', m2.recall, 0.75, 1e-12);
+near('fraud accuracy', m2.accuracy, 0.955, 1e-12);
+near('fraud F1', m2.f1, 0.6667, 0.0001);
+near('threshold 0.5 flags 38', ML.atThreshold(0.5).tp + ML.atThreshold(0.5).fp, 38, 0);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

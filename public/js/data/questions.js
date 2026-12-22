@@ -720,5 +720,38 @@ window.QUESTIONS = [
     { text: '24.21', tag: 'sign', why: 'A higher cap rate means a lower price for the same income, so values fall. 24.21 is the result for 7.0%.' },
     { text: '21.83', tag: 'misread', why: 'NAV is based on current market values, so a change in cap rates changes it.' }
   ],
-  explain: 'Properties: 50 ÷ 0.08 = 625. NAV = 625 + 20 − 250 = 395, or 19.75 per unit, down about 9.5% while the properties fell about 6.3%.' }
+  explain: 'Properties: 50 ÷ 0.08 = 625. NAV = 625 + 20 − 250 = 395, or 19.75 per unit, down about 9.5% while the properties fell about 6.3%.' },
+/* Machine learning (Level II) */
+{ id: 'q-ml-1', topic: 'l2-machine-learning', set: 'fraud',
+  stem: 'The fraud model’s precision is closest to:',
+  options: [
+    { text: '0.60', correct: true },
+    { text: '0.75', tag: 'misread', why: 'That is recall: the share of all frauds it caught. Precision is the share of its flags that were fraud.' },
+    { text: '0.955', tag: 'formula', why: 'That is accuracy, which counts the many genuine transactions it cleared.' }
+  ],
+  explain: 'Precision = TP ÷ (TP + FP) = 45 ÷ 75 = 0.60.' },
+{ id: 'q-ml-2', topic: 'l2-machine-learning', set: 'fraud',
+  stem: 'The model’s recall is closest to:',
+  options: [
+    { text: '0.75', correct: true },
+    { text: '0.60', tag: 'misread', why: 'That is precision. Recall divides by all the real frauds, caught or missed.' },
+    { text: '0.25', tag: 'formula', why: 'That is the share of frauds it missed, 15 ÷ 60.' }
+  ],
+  explain: 'Recall = TP ÷ (TP + FN) = 45 ÷ 60 = 0.75.' },
+{ id: 'q-ml-3', topic: 'l2-machine-learning', set: 'fraud',
+  stem: 'The model’s F1 score is closest to:',
+  options: [
+    { text: '0.667', correct: true },
+    { text: '0.675', tag: 'formula', why: 'That is the simple average of precision and recall. F1 is their harmonic mean, which leans towards the lower one.' },
+    { text: '0.450', tag: 'input', why: 'That is precision × recall. F1 = 2 × P × R ÷ (P + R).' }
+  ],
+  explain: 'F1 = 2 × 0.60 × 0.75 ÷ (0.60 + 0.75) = 0.90 ÷ 1.35 = 0.667.' },
+{ id: 'q-ml-4', topic: 'l2-machine-learning', set: 'fraud',
+  stem: 'The model’s accuracy of 95.5% overstates its usefulness mainly because:',
+  options: [
+    { text: 'Fraud is rare: flagging nothing at all would still be 94% accurate', correct: true },
+    { text: 'Accuracy leaves out the true negatives', tag: 'formula', why: 'Accuracy includes them, which is the problem: the 910 easy cases swamp the 60 that matter.' },
+    { text: 'Accuracy only applies to regression models', tag: 'misread', why: 'Accuracy is a classification measure. It just misleads when one class is rare.' }
+  ],
+  explain: 'With 60 frauds in 1,000, a model that never flags anything scores 940 ÷ 1,000 = 94%. Precision, recall and F1 focus on the rare class.' }
 ];

@@ -203,7 +203,7 @@ window.TOPICS = [
   struggle: 'Many methods, overfitting, and reading model performance.',
   method: 'Model sandbox with training and test data and a confusion matrix.',
   example: '40 true positives, 10 false positives, 20 false negatives: precision 0.80, recall about 0.67, F1 about 0.73.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-cost-of-capital', level: 2, subject: 'corporate', title: 'Cost of capital: levering beta and country risk', added: 'suited',
   struggle: 'Moving beta between capital structures.',
   method: 'Beta converter linked to a cost-of-capital build.',

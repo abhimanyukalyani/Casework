@@ -198,6 +198,11 @@ check('real estate: vacancy slip explained', (await p.locator('#sc0Fb').innerTex
 for (const [i, v] of [[0, '8.55'], [1, '6'], [2, '80'], [3, '21.83'], [4, '2.25']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(40); }
 await p.locator('#reC').fill('8'); await p.waitForTimeout(50);
 check('real estate: NAV 19.75 at 8%', (await p.locator('#reRes').innerText()).includes('19.75'));
+// machine learning: example matrix, then threshold extremes
+await p.goto('http://127.0.0.1:8787/#/topic/l2-machine-learning'); await p.waitForTimeout(200);
+check('ml: precision 0.800, F1 0.727', (await p.locator('#mlRes').innerText()).includes('0.800') && (await p.locator('#mlRes').innerText()).includes('0.727'));
+await p.locator('#mlTh').fill('0.9'); await p.waitForTimeout(50);
+check('ml: high threshold means high precision, low recall', (await p.locator('#mlNote').innerText()).includes('High precision'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
