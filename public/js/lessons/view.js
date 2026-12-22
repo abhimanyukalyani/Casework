@@ -337,7 +337,10 @@
       content.explain = '<div class="ls-pointer"><p>This page is for practice. The ideas behind it are taught in full, step by step, in ' +
         (withLesson.length > 1 ? 'these chapters' : 'this chapter') + ':</p><ul>' +
         withLesson.map(r => '<li><a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a> <span class="small muted">' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + ', about ' + INDEX[r.id].minutes + ' minutes</span></li>').join('') +
-        '</ul><p class="small muted">Already read it? Carry on below.</p></div>';
+        '</ul><p class="small muted">Already read it? Carry on below.</p><p class="rd-skip small"><span data-vjump="' + esc(t.id) + '"></span></p></div>';
+      /* keep this page's videos and free articles under the pointer, as on every other topic page */
+      const tid = t.id, pointer = content.explain;
+      content.explain = [pointer, el => { if (window.LearnResources) window.LearnResources(el, tid); }];
     });
   })();
 

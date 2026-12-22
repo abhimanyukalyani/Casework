@@ -41,8 +41,11 @@ for (const w of [1366, 390]) {
     await p.goto(BASE + '#/lesson/' + id, { waitUntil: 'networkidle' }); await p.waitForTimeout(250);
     const o = await probe(p, id + ' opening', w);
     if (o.missing) continue;
-    const vj = await p.locator('.vid-jump').count(), vids = await p.locator('.rd-vids li').count();
-    if (!vj || !vids) problems.push(w + 'px ' + id + ' opening: video button ' + vj + ', videos ' + vids);
+    const vj = await p.locator('.vid-jump').count(), vids = await p.locator('.rd-vids:not(.rd-arts) li').count(), arts = await p.locator('.rd-arts li').count();
+    const vjText = vj ? (await p.locator('.vid-jump').first().innerText()).replace(/[^\w ]/g, '').trim() : '';
+    if (!vj || vids < 3 || arts < 2) problems.push(w + 'px ' + id + ' opening: video button ' + vj + ', videos ' + vids + ', articles ' + arts);
+    if (vj && !/^\d+ videos? and \d+ articles?$/.test(vjText)) problems.push(w + 'px ' + id + ' opening: button reads "' + vjText + '"');
+    if (/(^|[^a-z])book chapter|wiley/i.test(await p.locator('main').innerText())) problems.push(w + 'px ' + id + ' opening: book text left');
     /* every contents link opens a page with that section's heading */
     if (w > 700) {
       const links = await p.$$eval('.ls-toc a', as => as.map(a => a.getAttribute('href')));
@@ -50,7 +53,7 @@ for (const w of [1366, 390]) {
     }
     await p.goto(BASE + '#/lesson/' + id + '?s=recap', { waitUntil: 'networkidle' }); await p.waitForTimeout(250);
     await probe(p, id + ' recap', w);
-    if (!(await p.locator('.rd-vids li').count())) problems.push(w + 'px ' + id + ' recap: no videos');
+    if (!(await p.locator('.rd-vids:not(.rd-arts) li').count()) || !(await p.locator('.rd-arts li').count())) problems.push(w + 'px ' + id + ' recap: videos or articles missing');
     if (!(await p.locator('.ls-practise a').count())) problems.push(w + 'px ' + id + ' recap: no link to practice');
   }
   /* one whole chapter per subject, by Next section */
