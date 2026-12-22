@@ -213,7 +213,7 @@ window.TOPICS = [
   struggle: 'When a debt-funded buyback raises or lowers EPS.',
   method: 'Buyback simulator comparing earnings yield with the after-tax cost of debt.',
   example: 'Earnings 100, 50 shares at 40; borrow 400 at 5% with 25% tax to buy 10 shares: EPS rises from 2.00 to 2.125.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-private-company', level: 2, subject: 'equity', title: 'Private company valuation', added: 'hard',
   struggle: 'Stacking discounts for lack of control and marketability.',
   method: 'Discount stack tool applied to a small-firm case.',

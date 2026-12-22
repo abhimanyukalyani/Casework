@@ -230,5 +230,14 @@ near('Malnad control value', pv.ctrl, 140, 1e-9);
 near('DLOC from a 25% premium', pv.dloc, 0.2, 1e-12);
 near('combined discount (plan example)', pv.total, 0.4, 1e-12);
 near('Malnad 10% stake', pv.stakeVal, 8.4, 1e-9);
+
+require('../public/js/tools/buybacks.js');
+const BBx = globalThis.window.BB, b1 = BBx.buyback(100, 50, 40, 1000, 400, 0.05, 0.25), b2 = BBx.buyback(60, 30, 25, 900, 150, 0.08, 0.25);
+near('buyback EPS (plan example)', b1.eps, 2.125, 1e-12);
+near('buyback BVPS falls above book', b1.bv, 15, 1e-12);
+near('buyback break-even price', b1.breakeven, 53.3333, 0.0001);
+near('Krishna EPS', b2.eps, 2.125, 1e-12);
+near('Krishna BVPS', b2.bv, 31.25, 1e-12);
+near('Krishna break-even price', b2.breakeven, 33.3333, 0.0001);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

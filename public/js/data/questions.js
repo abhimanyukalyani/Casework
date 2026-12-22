@@ -654,5 +654,38 @@ window.QUESTIONS = [
     { text: 'A minority value, so no control discount is needed', tag: 'sign', why: 'Only a controlling owner could cut the founder’s pay. Adding it back gives a control value.' },
     { text: 'A liquidation value of the company’s assets', tag: 'misread', why: 'It capitalises earnings from running the business, so it is a going-concern value.' }
   ],
-  explain: 'Normalising for things only a controlling owner could change produces a control value. A 10% holder cannot change the founder’s pay, so a control discount applies.' }
+  explain: 'Normalising for things only a controlling owner could change produces a control value. A 10% holder cannot change the founder’s pay, so a control discount applies.' },
+/* Dividends and share buybacks (Level II) */
+{ id: 'q-bb-1', topic: 'l2-dividends-buybacks', set: 'krishna',
+  stem: 'Krishna Mills’ EPS after the buyback is closest to:',
+  options: [
+    { text: '2.13', correct: true },
+    { text: '2.00', tag: 'formula', why: 'This charges the full 12 of interest. Interest is tax-deductible, so the cost is 150 × 8% × 0.75 = 9.' },
+    { text: '2.50', tag: 'input', why: 'This leaves out the interest on the new debt.' }
+  ],
+  explain: 'Shares bought: 150 ÷ 25 = 6, leaving 24. Earnings: 60 − 9 = 51. EPS: 51 ÷ 24 = 2.125, up from 2.00.' },
+{ id: 'q-bb-2', topic: 'l2-dividends-buybacks', set: 'krishna',
+  stem: 'EPS rises because:',
+  options: [
+    { text: 'The earnings yield of 8% is above the after-tax cost of debt of 6%', correct: true },
+    { text: 'Buying back shares always raises EPS', tag: 'formula', why: 'Not when the shares are dear: if the earnings yield is below the after-tax cost of debt, EPS falls.' },
+    { text: 'The shares trade below their book value', tag: 'misread', why: 'That decides what happens to book value per share, not EPS.' }
+  ],
+  explain: 'Earnings yield = 2.00 ÷ 25 = 8%. After-tax cost of debt = 8% × 0.75 = 6%. The shares bought earned more than the debt costs.' },
+{ id: 'q-bb-3', topic: 'l2-dividends-buybacks', set: 'krishna',
+  stem: 'Book value per share after the buyback is closest to:',
+  options: [
+    { text: '31.25', correct: true },
+    { text: '25.00', tag: 'formula', why: 'This divides by the old 30 shares. Only 24 remain.' },
+    { text: '30.00', tag: 'misread', why: 'That is book value per share before the buyback.' }
+  ],
+  explain: '(900 − 150) ÷ 24 = 31.25. It rises because the shares were bought at 25, below their book value of 30.' },
+{ id: 'q-bb-4', topic: 'l2-dividends-buybacks', set: 'krishna',
+  stem: 'Above what share price would the same debt-funded buyback reduce EPS?',
+  options: [
+    { text: '33.33', correct: true },
+    { text: '30.00', tag: 'input', why: 'That is book value per share, which decides the effect on book value, not on EPS.' },
+    { text: '25.00', tag: 'misread', why: 'That is today’s price, at which EPS rises.' }
+  ],
+  explain: 'EPS is unchanged when the earnings yield equals the after-tax cost of debt: 2.00 ÷ price = 6%, so price = 33.33.' }
 ];

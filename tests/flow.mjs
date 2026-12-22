@@ -186,6 +186,11 @@ await p.fill('#sc3', '45'); await p.click('[data-check="3"]');
 check('private: adding discounts explained', (await p.locator('#sc3Fb').innerText()).includes('multiply'));
 await p.fill('#sc3', '40%'); await p.click('[data-check="3"]'); await p.fill('#sc4', '8.40'); await p.click('[data-check="4"]'); await p.waitForTimeout(50);
 check('private: stack ends at 8.40', (await p.locator('#pcStack').innerText()).includes('8.40'));
+// buyback: EPS 2.125 at 40; above the 53.33 break-even, EPS falls
+await p.goto('http://127.0.0.1:8787/#/topic/l2-dividends-buybacks'); await p.waitForTimeout(200);
+check('buyback EPS 2.125', (await p.locator('#bbRes').innerText()).includes('2.125'));
+await p.locator('#bbP').fill('70'); await p.waitForTimeout(50);
+check('buyback at 70: EPS falls', (await p.locator('#bbNote').innerText()).startsWith('EPS falls'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
