@@ -25,6 +25,21 @@ a vignette). Every wrong option in practice names the mistake it most likely com
 questions and cards go to the review list.
 - Progress (missed cards and questions) is saved in the browser with localStorage. No sign-in yet.
 
+## Every reading (`#/readings`)
+All 203 readings of the 2027 curriculum (Level I 102, Level II 51, Level III 28 core plus the three pathways) are
+listed in curriculum order in `public/js/data/readings.js`. Each reading has one home: 100 are taught by the
+hands-on topics, and the other 103 have their own reading page.
+- `public/js/readings/core.js` builds a reading page from one `window.Reading({...})` entry: Learn it first
+  (ideas in plain words, an everyday example and an exam trap each, then a worked walk-through and where the
+  reading sits), the Watch and read slot (filled from `window.RESOURCES` when it exists), a checked step-by-step
+  case for calculation readings or a think-then-open case for descriptive ones, practice questions and flashcards.
+  Reading pages join `window.TOPICS` with `kind: 'reading'`, so practice, review, flashcards, search and progress
+  work for them unchanged.
+- Content is in `public/js/readings/l1-*.js`, `l2-*.js` and `l3-*.js`; `view.js` draws the Readings pages.
+- `node tests/readings.test.mjs` checks the map (203 readings, every reference real), the shape of every reading
+  page, and compares every numeric answer and every case step with independent figures in
+  `tests/readings_numbers.py`. It fails if any numeric answer or case step has no independent check.
+
 ## Study platform (`public/js/platform/`)
 - **Today** (`#/today`): cards due, streak, accuracy, this week's plan, topics to fix next, where you left off.
 - **Progress** (`#/progress`): every level and subject (tried, accuracy, weak items, with each topic's status inside),
@@ -64,6 +79,7 @@ questions and cards go to the review list.
 - `node tests/learn-check.mjs`: every topic has Learn it first, and every walk-through number is worked again.
 - `node tests/qbank-depth.mjs` fails if any topic has fewer than 8 genuinely different questions or 3 concept questions (table in docs/QBANK-DEPTH.md); `node tests/hand-depth-check.mjs` works every numeric hand-written depth answer a second way.
 - `node tests/ask-worker.mjs` checks the Ask panel's free-model service; `node tests/ask-flow.mjs` clicks through the panel (see docs/ASK.md).
+- `node tests/readings.test.mjs` checks every reading page and works every reading number a second way (see Every reading above).
 - `node tests/review.mjs` misses one question on every topic at 320 px and checks each lands on the review list, that every wrong answer has a mistake tag, and that question IDs are unique.
 - `python3 tests/qcheck.py` works out every numeric exam answer again in Python and fails if any numeric answer has no check.
 - `node tests/qsite.mjs` recomputes 76 exam answers through the site's own calculator functions, as a second check beside the Python one.

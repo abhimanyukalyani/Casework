@@ -23,7 +23,8 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 62 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 62'));
+const l3Cards = await p.evaluate(() => window.CARDS.filter(c => c.level === 3).length);
+check('level filter gives every Level III card (' + l3Cards + ')', l3Cards > 62 && (await p.locator('#fcPos').innerText()).includes('of ' + l3Cards));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
