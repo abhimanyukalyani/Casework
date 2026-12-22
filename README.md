@@ -61,6 +61,7 @@ questions and cards go to the review list.
 - `node tests/flow.mjs` clicks through flashcards, practice, review and the tools.
 - `node tests/look.mjs` checks subject cards, the stacked cards (at least five places, still under reduced motion) and that the question bank starts with nothing picked.
 - `node tests/qbank-history.mjs` checks the Your sessions page: filters, score trend, resume and discard.
+- `node tests/learn-check.mjs`: every topic has Learn it first, and every walk-through number is worked again.
 - `node tests/qbank-depth.mjs` fails if any topic has fewer than 8 genuinely different questions or 3 concept questions (table in docs/QBANK-DEPTH.md); `node tests/hand-depth-check.mjs` works every numeric hand-written depth answer a second way.
 - `node tests/ask-worker.mjs` checks the Ask panel's free-model service; `node tests/ask-flow.mjs` clicks through the panel (see docs/ASK.md).
 - `node tests/review.mjs` misses one question on every topic at 320 px and checks each lands on the review list, that every wrong answer has a mistake tag, and that question IDs are unique.
