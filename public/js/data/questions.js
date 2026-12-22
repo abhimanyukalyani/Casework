@@ -1125,5 +1125,29 @@ window.QUESTIONS = [
     { text: '5,955.08', tag: 'formula', why: 'This compounds once a year. Monthly compounding uses 0.5% a month over 36 months.' },
     { text: '5,900.00', tag: 'input', why: 'This is simple interest, 6% of 5,000 for three years, with no interest on interest.' }
   ],
-  explain: '5,000 × (1 + 0.06 ÷ 12)^36 = 5,983.40.' }
+  explain: '5,000 × (1 + 0.06 ÷ 12)^36 = 5,983.40.' },
+{ id: 'q-ht-1', topic: 'l1-hypothesis-testing',
+  stem: 'A manager’s average monthly alpha over 36 months is 0.6%. Monthly volatility is known to be 4%. The z-statistic for testing whether true alpha is zero is closest to:',
+  options: [
+    { text: '0.90', correct: true },
+    { text: '0.15', tag: 'formula', why: 'This divides by the volatility of one month. Divide by the standard error of the average: 4% ÷ √36 = 0.667%.' },
+    { text: '5.40', tag: 'input', why: 'This multiplies by the number of months instead of its square root.' }
+  ],
+  explain: 'Standard error = 4% ÷ √36 = 0.667%. z = 0.6% ÷ 0.667% = 0.90, well below the one-tailed 5% critical value of 1.645: no evidence of skill.' },
+{ id: 'q-ht-2', topic: 'l1-hypothesis-testing',
+  stem: 'Testing whether managers have skill (null: no skill), a Type I error is best described as:',
+  options: [
+    { text: 'Concluding that a manager has skill when they have none', correct: true },
+    { text: 'Failing to spot a manager who really has skill', tag: 'misread', why: 'That is a Type II error: not rejecting a false null hypothesis.' },
+    { text: 'Choosing the wrong test statistic', tag: 'formula', why: 'Type I and Type II errors are about the conclusion, not the choice of test.' }
+  ],
+  explain: 'A Type I error rejects a true null hypothesis. Its probability is the significance level.' },
+{ id: 'q-ht-3', topic: 'l1-hypothesis-testing',
+  stem: 'A test gives a p-value of 0.03. At the 5% significance level, the analyst should:',
+  options: [
+    { text: 'Reject the null hypothesis', correct: true },
+    { text: 'Fail to reject the null hypothesis', tag: 'sign', why: 'Reject when the p-value is below the significance level: 0.03 is below 0.05.' },
+    { text: 'Conclude there is a 3% chance the null hypothesis is true', tag: 'misread', why: 'The p-value is the chance of a result this extreme if the null were true, not the chance that the null is true.' }
+  ],
+  explain: 'The p-value is the smallest significance level at which the null would be rejected. 3% is below 5%, so reject.' }
 ];

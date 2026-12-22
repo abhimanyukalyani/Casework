@@ -26,7 +26,7 @@ window.TOPICS = [
   struggle: 'Type I and II errors and p-values feel abstract.',
   method: 'Simulation that draws thousands of samples so errors happen in front of you.',
   example: 'Test whether a fund manager has skill; see how often luck alone passes the test.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-cash-flow-indirect', level: 1, subject: 'fsa', title: 'Cash flow statement: indirect method',
   struggle: 'The sign of working-capital changes is easy to flip, and the data is often incomplete.',
   method: 'Build cash flow from operations line by line from two balance sheets and an income statement.',

@@ -427,5 +427,12 @@ near('practice q1 ordinary annuity', Math.round(TVM.pvAnnuity(1000, 0.08, 5, fal
 near('annuity due', Math.round(TVM.pvAnnuity(1000, 0.08, 5, true) * 100) / 100, 4312.13, 1e-9);
 near('practice q2 EAR', Math.round(TVM.ear(0.10, 4) * 10000) / 100, 10.38, 1e-9);
 near('practice q3 future value', Math.round(TVM.fv(5000, 0.06, 12, 3) * 100) / 100, 5983.40, 1e-9);
+require('../public/js/tools/hypothesis-testing.js');
+const HYP = globalThis.window.HYP;
+near('normal CDF at 1.645', HYP.N(1.645), 0.95, 1e-3);
+near('practice q1 z-statistic', HYP.z(0.006, 0.04, 36), 0.9, 1e-9);
+near('power: 0.5% alpha, 36 months, 5%', HYP.power(0.005, 0.04, 36, 0.05), 1 - HYP.N(1.645 - 0.75), 1e-9);
+near('no skill: simulated pass rate near 5%', HYP.simulate(0, 0.04, 36, 0.05, 2000, 1).rate, 0.05, 0.015);
+near('skill: simulated power near the formula', HYP.simulate(0.005, 0.04, 36, 0.05, 2000, 9).rate, HYP.power(0.005, 0.04, 36, 0.05), 0.03);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

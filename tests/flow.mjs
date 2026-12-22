@@ -308,6 +308,11 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-time-value'); await p.waitForTime
 check('time value: ordinary annuity 3,992.71', (await p.locator('#tvRes').innerText()).includes('3,992.71'));
 await p.click('[data-due="1"]'); await p.waitForTimeout(100);
 check('time value: annuity due 4,312.13', (await p.locator('#tvRes').innerText()).includes('4,312.13'));
+// hypothesis testing: no skill shows Type I errors; skill shows Type II
+await p.goto('http://127.0.0.1:8787/#/topic/l1-hypothesis-testing'); await p.waitForTimeout(400);
+check('hypothesis: no-skill passes are Type I errors', (await p.locator('#htRes').innerText()).includes('Type I'));
+await p.locator('#htA').evaluate(e => { e.value = 0.5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
+check('hypothesis: skilled managers missed are Type II errors', (await p.locator('#htRes').innerText()).includes('Type II'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
