@@ -37,5 +37,23 @@ near('straight bond on tree = spot price', straight, FI.priceWithSpots(100, .05,
 near('straight bond', straight, 102.7925, 0.0001);
 near('callable at 100', FI.valueBond(tree, 5, 100, { type: 'call', price: 100 }).value, 101.7441, 0.0001);
 near('callable at 25% vol', FI.valueBond(FI.calibrateTree([.03, .035, .04], 0.25), 5, 100, { type: 'call', price: 100 }).value, 101.3076, 0.0001);
+// Securitization and immunisation tools (they register on window)
+globalThis.window = globalThis.window || {};
+require('../public/js/tools/securitization.js');
+require('../public/js/tools/immunisation.js');
+const SEC = globalThis.window.SEC, IMM = globalThis.window.IMM;
+const two = [{ name: 'Senior', size: 80 }, { name: 'Junior', size: 20 }];
+near('case: loss 15 on junior', SEC.allocateLosses(two, 15)[1].loss, 15, 1e-9);
+near('case: loss 25 hits senior by 5', SEC.allocateLosses(two, 25)[0].loss, 5, 1e-9);
+near('builder default: loss 15 on 70/20/10, mezz loses 5', SEC.allocateLosses([{ size: 70 }, { size: 20 }, { size: 10 }], 15)[1].loss, 5, 1e-9);
+near('prepay 30 goes to A first', SEC.allocatePrincipal([{ size: 70 }, { size: 20 }, { size: 10 }], 30)[0].paid, 30, 1e-9);
+const bar = IMM.build(1e6, 7, 0.05, [{ t: 3, w: 5 / 9 }, { t: 12, w: 4 / 9 }]);
+near('PV of liability', bar.PL, 710681.33, 0.01);
+near('barbell duration', bar.dur, 7, 1e-9);
+near('barbell convexity', bar.conv, 68.934, 0.001);
+near('liability convexity', bar.liabConv, 50.794, 0.001);
+near('barbell surplus, +1% parallel', bar.surplus(() => 0.01), 595.74, 0.01);
+near('barbell surplus, +1% steepening twist', bar.surplus(t => 0.01 * (t - 7) / 5), -24795.52, 0.01);
+near('bullet surplus, same twist', IMM.build(1e6, 7, 0.05, [{ t: 7, w: 1 }]).surplus(t => 0.01 * (t - 7) / 5), 0, 1e-6);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

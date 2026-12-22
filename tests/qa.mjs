@@ -9,7 +9,7 @@ const only = process.argv[4] ? process.argv[4].split(',') : null;
 const routes = [
   ['home', '#/'], ['level1', '#/level/1'], ['level2-fi', '#/level/2/fixed-income'], ['subject-fi', '#/subject/fixed-income'],
   ['topic-bond', '#/topic/l1-bond-duration'], ['topic-curve', '#/topic/l1-spot-forward-par'], ['topic-tree', '#/topic/l2-rate-tree-callable'],
-  ['topic-planned', '#/topic/l3-ips'], ['flashcards', '#/flashcards'], ['review', '#/review'], ['search', '#/search?q=duration'], ['about', '#/about']
+  ['topic-sec', '#/topic/l1-securitization'], ['topic-imm', '#/topic/l3-immunisation'], ['topic-planned', '#/topic/l3-ips'], ['flashcards', '#/flashcards'], ['review', '#/review'], ['search', '#/search?q=duration'], ['about', '#/about']
 ].filter(r => !only || only.includes(r[0]));
 const widths = [320, 390, 768, 1280];
 const fs = await import('node:fs'); fs.mkdirSync(out, { recursive: true });

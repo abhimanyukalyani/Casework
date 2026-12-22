@@ -91,5 +91,38 @@ window.QUESTIONS = [
     { text: 'It rises', tag: 'sign', why: 'The investor is short the call. A more valuable call means a less valuable callable bond.' },
     { text: 'It stays the same, because the par curve is unchanged', tag: 'formula', why: 'Only the straight bond is unchanged. The option’s value depends on volatility.' }
   ],
-  explain: 'With 25% volatility instead of 15%, the straight bond stays at 102.79 but the callable bond falls to about 101.31.' }
+  explain: 'With 25% volatility instead of 15%, the straight bond stays at 102.79 but the callable bond falls to about 101.31.' },
+/* Immunisation (Level III item set) */
+{ id: 'q-im-1', topic: 'l3-immunisation', set: 'okafor',
+  stem: 'How much must the trust invest today to immunise the payment?',
+  options: [
+    { text: '710,681', correct: true },
+    { text: '1,000,000', tag: 'misread', why: 'That is the payment in year 7, not its value today.' },
+    { text: '650,000', tag: 'formula', why: 'This takes off 5% a year as simple interest. Discount with compounding: 1,000,000 ÷ 1.05⁷.' }
+  ],
+  explain: '1,000,000 ÷ 1.05⁷ = 1,000,000 ÷ 1.4071 = 710,681. Either portfolio costs this much today.' },
+{ id: 'q-im-2', topic: 'l3-immunisation', set: 'okafor',
+  stem: 'What share of the barbell goes into the 3-year bond?',
+  options: [
+    { text: '55.6%', correct: true },
+    { text: '44.4%', tag: 'sign', why: 'That is the weight in the 12-year bond. The short bond needs more weight to pull duration down to 7.' },
+    { text: '50.0%', tag: 'formula', why: 'An even split gives a duration of 7.5 years, not 7.' }
+  ],
+  explain: 'Solve w × 3 + (1 − w) × 12 = 7: w = 5 ÷ 9 = 55.6% in the 3-year bond and 44.4% in the 12-year bond.' },
+{ id: 'q-im-3', topic: 'l3-immunisation', set: 'okafor',
+  stem: 'Straight after buying, all yields rise by 1 percentage point. Which statement about the barbell is most accurate?',
+  options: [
+    { text: 'It still covers the liability, with a small surplus', correct: true },
+    { text: 'It falls short, because its bonds lose value', tag: 'sign', why: 'The liability’s value falls too, and by slightly more, because the barbell has more convexity.' },
+    { text: 'Nothing changes, because zero-coupon bonds don’t move with yields', tag: 'formula', why: 'Zero-coupon bonds are the most rate-sensitive for their duration.' }
+  ],
+  explain: 'With matched duration, a parallel shift moves assets and liability almost equally. The barbell’s higher convexity (68.9 against 50.8) leaves a surplus of about 596.' },
+{ id: 'q-im-4', topic: 'l3-immunisation', set: 'okafor',
+  stem: 'Instead, the curve steepens around year 7: the 3-year yield falls to 4.2% and the 12-year yield rises to 6.0%, while the 7-year yield stays at 5%. The barbell is now:',
+  options: [
+    { text: 'About 24,800 short of the liability', correct: true },
+    { text: 'Still fully covered, because its duration matches', tag: 'formula', why: 'Duration matching only protects against parallel shifts. A twist moves the two ends differently.' },
+    { text: 'Unaffected, because the 7-year yield didn’t move', tag: 'misread', why: 'The barbell holds no 7-year bond. Its 12-year bond loses more than its 3-year bond gains.' }
+  ],
+  explain: 'The bullet would be exactly covered, since it sits at the pivot. The barbell’s spread of cash flows around the horizon is what exposes it, which is why the third condition is to keep convexity as low as possible.' }
 ];

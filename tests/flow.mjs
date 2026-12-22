@@ -45,6 +45,18 @@ await p.fill('#rcMkt', '101.00'); await p.waitForTimeout(100);
 const oas = await p.locator('#rcRes').innerText();
 check('OAS computed', /Option-adjusted spread\s*[\d.]+ bp/.test(oas));
 console.log(oas.match(/Option-adjusted spread\s*([\d.\-]+) bp/));
+// securitization: 70/20/10 with loss 15 -> 0, 5, 10
+await p.goto('http://127.0.0.1:8787/#/topic/l1-securitization'); await p.waitForTimeout(200);
+await p.fill('#scG0', '10.5'); await p.fill('#scG1', '3'); await p.fill('#scG2', '1.5'); await p.click('#scCheck');
+check('pro-rata guess explained', (await p.locator('#scFb').innerText()).includes('in proportion'));
+await p.fill('#scG0', '0'); await p.fill('#scG1', '5'); await p.fill('#scG2', '10'); await p.click('#scCheck');
+check('right loss split accepted', (await p.locator('#scFb').innerText()).startsWith('Right'));
+// immunisation: steepening twist leaves barbell short
+await p.goto('http://127.0.0.1:8787/#/topic/l3-immunisation'); await p.waitForTimeout(200);
+await p.locator('#imTw').fill('100'); await p.waitForTimeout(100);
+check('twist shows shortfall of 24,796', (await p.locator('#imRes').innerText()).includes('−24,796'));
+await p.click('[data-k="bullet"]'); await p.waitForTimeout(100);
+check('bullet survives the twist', (await p.locator('#imNote').innerText()).includes('exactly matches'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
