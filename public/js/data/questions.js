@@ -1582,5 +1582,510 @@ window.QUESTIONS = [
     { text: '32.0%', tag: 'formula', why: 'This is the simple average gain (160% ÷ 5). IRR compounds: 2.6^(1/5) − 1.' },
     { text: '26.0%', tag: 'misread', why: 'This reads 2.6× as 26%. The multiple needs converting to an annual rate.' }
   ],
-  explain: '2.6^(1/5) − 1 = 21.1%.' }
+  explain: '2.6^(1/5) − 1 = 21.1%.' },
+/* ---------- Fourth-question depth: every topic has at least four exam-style questions ---------- */
+{ id: 'q4-tv-1', topic: 'l1-time-value',
+  stem: '10,000 is deposited at 8% a year, compounded quarterly, for 3 years. The ending value is closest to:',
+  options: [
+    { text: '12,682', correct: true },
+    { text: '12,400', tag: 'formula', why: 'This is simple interest. Compound at 2% a quarter for 12 quarters.' },
+    { text: '12,597', tag: 'input', why: 'This compounds once a year. Quarterly compounding uses 2% for 12 periods.' }
+  ],
+  explain: '10,000 × 1.02^12 = 12,682.' },
+{ id: 'q4-ht-1', topic: 'l1-hypothesis-testing',
+  stem: 'A sample of 64 has a mean of 103 and a standard deviation of 12. Testing whether the population mean is 100, the test statistic is:',
+  options: [
+    { text: '2.00', correct: true },
+    { text: '0.25', tag: 'formula', why: 'This divides by the standard deviation, not the standard error. Divide by 12 ÷ √64 = 1.5.' },
+    { text: '16.00', tag: 'formula', why: 'This multiplies by n instead of dividing by the standard error.' }
+  ],
+  explain: 'Standard error = 12 ÷ √64 = 1.5. Test statistic = (103 − 100) ÷ 1.5 = 2.00.' },
+{ id: 'q4-cf-1', topic: 'l1-cash-flow-indirect',
+  stem: 'Net income is 100 and depreciation is 20. Receivables rose by 15 and payables rose by 10. Cash flow from operations is:',
+  options: [
+    { text: '115', correct: true },
+    { text: '145', tag: 'sign', why: 'A rise in receivables uses cash, so it is subtracted.' },
+    { text: '95', tag: 'sign', why: 'A rise in payables is a source of cash, so it is added.' }
+  ],
+  explain: '100 + 20 − 15 + 10 = 115.' },
+{ id: 'q4-in-1', topic: 'l1-inventory',
+  stem: 'A firm starts with 100 units at 10, buys 100 more at 12 and sells 150. Ending inventory under FIFO is:',
+  options: [
+    { text: '600', correct: true },
+    { text: '500', tag: 'formula', why: 'This is LIFO, which leaves the oldest, cheapest units in inventory.' },
+    { text: '550', tag: 'input', why: 'This uses the average cost of 11. FIFO leaves the newest units, at 12.' }
+  ],
+  explain: 'FIFO sells the oldest units first, so the 50 left were bought at 12: 50 × 12 = 600.' },
+{ id: 'q4-la-1', topic: 'l1-long-lived-assets',
+  stem: 'An asset costs 100,000, has a salvage value of 10,000 and a 5-year life. First-year depreciation under double-declining balance is:',
+  options: [
+    { text: '40,000', correct: true },
+    { text: '36,000', tag: 'formula', why: 'DDB applies the rate to the full book value. Salvage only caps how far it can go.' },
+    { text: '18,000', tag: 'misread', why: 'This is straight-line: (100,000 − 10,000) ÷ 5.' }
+  ],
+  explain: 'Rate = 2 ÷ 5 = 40%. 40% × 100,000 = 40,000.' },
+{ id: 'q4-dt-3', topic: 'l1-deferred-tax',
+  stem: 'A company carries a deferred tax liability of 25 on a temporary difference of 100 at a 25% tax rate. The tax rate is cut to 20%. The liability becomes:',
+  options: [
+    { text: '20', correct: true },
+    { text: '25', tag: 'misread', why: 'Deferred tax is remeasured at the new rate when the law changes.' },
+    { text: '30', tag: 'sign', why: 'A lower rate means less tax owed later, so the liability falls.' }
+  ],
+  explain: '100 × 20% = 20. The fall of 5 reduces income tax expense in the year of the change.' },
+{ id: 'q4-dt-4', topic: 'l1-deferred-tax',
+  stem: 'Taxes payable are 80. During the year the deferred tax liability rose by 10 and the deferred tax asset rose by 4. Income tax expense is:',
+  options: [
+    { text: '86', correct: true },
+    { text: '94', tag: 'sign', why: 'A rise in the deferred tax asset reduces tax expense.' },
+    { text: '80', tag: 'misread', why: 'This is the cash tax only. Expense also reflects the change in deferred taxes.' }
+  ],
+  explain: 'Expense = payable + increase in DTL − increase in DTA = 80 + 10 − 4 = 86.' },
+{ id: 'q4-bd-1', topic: 'l1-bond-duration',
+  stem: 'A bond has a modified duration of 6. Its yield rises by 50 basis points. The approximate price change is:',
+  options: [
+    { text: '−3.0%', correct: true },
+    { text: '+3.0%', tag: 'sign', why: 'Prices fall when yields rise.' },
+    { text: '−0.3%', tag: 'input', why: '50 basis points is 0.50%, or 0.005.' }
+  ],
+  explain: '−6 × 0.005 = −3.0%.' },
+{ id: 'q4-sf-1', topic: 'l1-spot-forward-par',
+  stem: 'The one-year spot rate is 2% and the two-year spot rate is 3%. The one-year rate one year forward is closest to:',
+  options: [
+    { text: '4.01%', correct: true },
+    { text: '2.50%', tag: 'formula', why: 'This averages the two spot rates. The forward must make one two-year investment equal two one-year ones.' },
+    { text: '1.00%', tag: 'formula', why: 'This is the gap between the spot rates, not the forward rate.' }
+  ],
+  explain: '1.03² ÷ 1.02 − 1 = 4.01%.' },
+{ id: 'q4-fp-1', topic: 'l1-forward-pricing',
+  stem: 'A share pays no dividend and trades at 50. The risk-free rate is 4% a year. The no-arbitrage six-month forward price is closest to:',
+  options: [
+    { text: '50.99', correct: true },
+    { text: '52.00', tag: 'input', why: 'This carries the share for a full year. The contract is for six months.' },
+    { text: '49.03', tag: 'sign', why: 'This discounts the spot price. The forward compounds it at the risk-free rate.' }
+  ],
+  explain: '50 × 1.04^0.5 = 50.99.' },
+{ id: 'q4-pcp-3', topic: 'l1-put-call-parity',
+  stem: 'A call costs 10, a put costs 5, the stock is at 100 and the present value of the strike is 97. The arbitrage profit per share available today is:',
+  options: [
+    { text: '2.00', correct: true },
+    { text: '5.00', tag: 'input', why: 'This uses the strike of 100, not its present value of 97.' },
+    { text: '0', tag: 'misread', why: 'The fiduciary call (10 + 97 = 107) costs more than the protective put (100 + 5 = 105), so there is a gap to capture.' }
+  ],
+  explain: 'Sell the fiduciary call for 107 (write the call, borrow 97) and buy the protective put for 105 (stock plus put). The 2.00 is locked in.' },
+{ id: 'q4-pcp-4', topic: 'l1-put-call-parity',
+  stem: 'A one-year call with a strike of 50 costs 6.00, the stock is at 50 and the risk-free rate is 4%. The put with the same strike and expiry should cost closest to:',
+  options: [
+    { text: '4.08', correct: true },
+    { text: '6.00', tag: 'formula', why: 'Puts and calls cost the same only when the strike equals the forward price, not the spot.' },
+    { text: '7.92', tag: 'sign', why: 'Parity gives p = c − S + PV(X), not c + S − PV(X).' }
+  ],
+  explain: 'p = 6.00 − 50 + 50 ÷ 1.04 = 6.00 − 50 + 48.08 = 4.08.' },
+{ id: 'q4-cm-1', topic: 'l1-capm-sml',
+  stem: 'The risk-free rate is 3%, the market return is 9% and a stock with a beta of 1.5 is expected to return 12%. On the security market line, the stock is:',
+  options: [
+    { text: 'Fairly priced', correct: true },
+    { text: 'Undervalued', tag: 'misread', why: 'Its expected return equals the CAPM required return, so it sits on the line.' },
+    { text: 'Overvalued', tag: 'misread', why: 'Its expected return equals the CAPM required return, so it sits on the line.' }
+  ],
+  explain: 'Required return = 3% + 1.5 × (9% − 3%) = 12%, the same as expected.' },
+{ id: 'q4-fx-1', topic: 'l1-fx-cross-rates',
+  stem: 'USD/INR spot is 83.00. One-year interest rates are 6.5% in India and 4.5% in the US. The one-year forward rate is closest to:',
+  options: [
+    { text: '84.59', correct: true },
+    { text: '81.44', tag: 'formula', why: 'This flips the ratio. The higher-rate currency, the rupee, trades at a forward discount, so more rupees per dollar.' },
+    { text: '84.66', tag: 'formula', why: 'This adds the 2% rate gap. Covered parity uses the ratio 1.065 ÷ 1.045.' }
+  ],
+  explain: '83.00 × 1.065 ÷ 1.045 = 84.59.' },
+{ id: 'q4-et-1', topic: 'l1-ethics',
+  stem: 'A client sends an analyst an expensive gift to thank her for last year’s strong returns. Under the Standards she should:',
+  options: [
+    { text: 'Disclose the gift to her employer', correct: true },
+    { text: 'Refuse it in every case', tag: 'misread', why: 'A gift for past service may be accepted once disclosed. It does not compromise her independence going forward.' },
+    { text: 'Accept it and tell no one', tag: 'misread', why: 'Client gifts must be disclosed to the employer so it can judge any conflict.' }
+  ],
+  explain: 'Gifts from clients for past performance are allowed with disclosure to the employer. Pay tied to future performance needs written consent.' },
+{ id: 'q4-npv-3', topic: 'l1-npv-irr',
+  stem: 'A project costs 1,000 and pays 600 at the end of each of the next two years. Its IRR is closest to:',
+  options: [
+    { text: '13.1%', correct: true },
+    { text: '10.0%', tag: 'misread', why: 'That is a typical cost of capital, not the project’s own rate. At 10% the NPV is still positive.' },
+    { text: '20.0%', tag: 'formula', why: 'This is the total gain of 200 over the cost, ignoring timing.' }
+  ],
+  explain: 'Solve 600 ÷ (1 + r) + 600 ÷ (1 + r)² = 1,000: r = 13.1%.' },
+{ id: 'q4-npv-4', topic: 'l1-npv-irr',
+  stem: 'The same project (cost 1,000, two payments of 600) is valued at a 10% cost of capital. Its profitability index is closest to:',
+  options: [
+    { text: '1.04', correct: true },
+    { text: '0.04', tag: 'formula', why: 'This is NPV ÷ cost. The index is the present value of inflows ÷ cost.' },
+    { text: '1.20', tag: 'formula', why: 'This uses undiscounted inflows.' }
+  ],
+  explain: 'PV of inflows = 1,041.32. 1,041.32 ÷ 1,000 = 1.04.' },
+{ id: 'q4-wc-3', topic: 'l1-working-capital',
+  stem: 'Cost of goods sold is 2,400 and average inventory is 400. Days of inventory on hand (365-day year) is closest to:',
+  options: [
+    { text: '60.8', correct: true },
+    { text: '6.0', tag: 'misread', why: 'This is inventory turnover, a count of times a year, not days.' },
+    { text: '60.0', tag: 'input', why: 'This uses a 360-day year.' }
+  ],
+  explain: 'Turnover = 2,400 ÷ 400 = 6. Days = 365 ÷ 6 = 60.8.' },
+{ id: 'q4-wc-4', topic: 'l1-working-capital',
+  stem: 'A company issues 90-day commercial paper at 98.8 per 100 of face value. The effective annual cost is closest to:',
+  options: [
+    { text: '5.0%', correct: true },
+    { text: '1.2%', tag: 'misread', why: 'This is the cost for 90 days. Annualise it.' },
+    { text: '4.9%', tag: 'formula', why: 'This annualises with simple interest. The effective rate compounds over 365 ÷ 90 periods.' }
+  ],
+  explain: '(100 ÷ 98.8)^(365/90) − 1 = 5.0%.' },
+{ id: 'q4-lv-1', topic: 'l1-leverage',
+  stem: 'A firm has a degree of operating leverage of 2. EBIT is 100 and interest is 20. Its degree of total leverage is:',
+  options: [
+    { text: '2.5', correct: true },
+    { text: '3.25', tag: 'formula', why: 'This adds DOL and DFL. Total leverage multiplies them.' },
+    { text: '1.6', tag: 'formula', why: 'This divides DOL by DFL. Multiply them.' }
+  ],
+  explain: 'DFL = 100 ÷ (100 − 20) = 1.25. DTL = 2 × 1.25 = 2.5.' },
+{ id: 'q4-mg-1', topic: 'l1-margin',
+  stem: 'An investor buys a share at 100 with 50% initial margin. The price rises to 110. Ignoring interest and dividends, the return on the investor’s equity is:',
+  options: [
+    { text: '20%', correct: true },
+    { text: '10%', tag: 'misread', why: 'This is the share’s return. The investor put up only half the price.' },
+    { text: '5%', tag: 'formula', why: 'This multiplies by the margin instead of dividing. Leverage is 1 ÷ 50% = 2.' }
+  ],
+  explain: 'Gain 10 on equity of 50 = 20%.' },
+{ id: 'q4-dd-1', topic: 'l1-ddm-multiples',
+  stem: 'A firm pays out 40% of earnings, its required return is 10% and dividends grow at 6%. Its justified forward (leading) P/E is:',
+  options: [
+    { text: '10.0', correct: true },
+    { text: '10.6', tag: 'misread', why: 'This is the trailing P/E, which multiplies by 1 + g.' },
+    { text: '6.7', tag: 'formula', why: 'This divides the payout by g. Divide by r − g.' }
+  ],
+  explain: '0.40 ÷ (0.10 − 0.06) = 10.0.' },
+{ id: 'q4-sec-3', topic: 'l1-securitization',
+  stem: 'A 100 million pool backs a senior tranche of 70, mezzanine of 20 and equity of 10. The subordination protecting the senior tranche is:',
+  options: [
+    { text: '30%', correct: true },
+    { text: '10%', tag: 'input', why: 'This counts only the equity tranche. Mezzanine also stands ahead of the senior tranche in taking losses.' },
+    { text: '70%', tag: 'misread', why: 'That is the senior tranche’s own size, not the cushion below it.' }
+  ],
+  explain: 'Everything below the senior tranche absorbs losses first: (20 + 10) ÷ 100 = 30%.' },
+{ id: 'q4-sec-4', topic: 'l1-securitization',
+  stem: 'A loan pool yields 7%, the tranches pay a weighted coupon of 5% and servicing costs 0.5%. The excess spread is:',
+  options: [
+    { text: '1.5%', correct: true },
+    { text: '2.0%', tag: 'formula', why: 'This forgets the servicing fee.' },
+    { text: '6.5%', tag: 'formula', why: 'This forgets the coupons paid to investors.' }
+  ],
+  explain: '7% − 5% − 0.5% = 1.5%, a first cushion against losses.' },
+{ id: 'q4-hf-3', topic: 'l1-hedge-fund-fees',
+  stem: 'A fund earns 15% gross. Its incentive fee is 20% of returns above a 5% hard hurdle, with no management fee. The investor’s net return is:',
+  options: [
+    { text: '13.0%', correct: true },
+    { text: '12.0%', tag: 'misread', why: 'This charges the fee on the whole 15%, as a soft hurdle would. A hard hurdle charges only above 5%.' },
+    { text: '15.0%', tag: 'misread', why: 'The fund cleared the hurdle, so a fee is due.' }
+  ],
+  explain: 'Fee = 20% × (15% − 5%) = 2%. Net = 13%.' },
+{ id: 'q4-hf-4', topic: 'l1-hedge-fund-fees',
+  stem: 'A fund starts at 100 and ends at 110 before fees. It charges 2% on ending assets and 20% on the gain after the management fee. The net return is closest to:',
+  options: [
+    { text: '6.24%', correct: true },
+    { text: '6.40%', tag: 'input', why: 'This charges 2% on starting assets. Here it is on the ending 110.' },
+    { text: '7.80%', tag: 'formula', why: 'This deducts the management fee only.' }
+  ],
+  explain: 'Management fee 2% × 110 = 2.2. Incentive fee 20% × (110 − 2.2 − 100) = 1.56. Net 110 − 2.2 − 1.56 = 106.24, or 6.24%.' },
+{ id: 'q4-tr-1', topic: 'l1-two-asset-risk',
+  stem: 'Asset A has a standard deviation of 20% and asset B 10%, with a correlation of −1. The weight in A that gives a zero-risk portfolio is:',
+  options: [
+    { text: '1/3', correct: true },
+    { text: '2/3', tag: 'misread', why: 'That is the weight in B. Put less in the riskier asset.' },
+    { text: '1/2', tag: 'formula', why: 'Equal weights leave 5% of risk. Weight A by σB ÷ (σA + σB).' }
+  ],
+  explain: 'w(A) = 10 ÷ (20 + 10) = 1/3. Then 1/3 × 20% − 2/3 × 10% = 0.' },
+{ id: 'q4-fc-1', topic: 'l2-fcff-fcfe',
+  stem: 'Cash flow from operations is 200, interest paid is 30, the tax rate is 25% and capital spending is 80. FCFF is:',
+  options: [
+    { text: '142.5', correct: true },
+    { text: '120.0', tag: 'misread', why: 'This leaves out the after-tax interest. CFO is after interest, and FCFF adds it back.' },
+    { text: '97.5', tag: 'sign', why: 'After-tax interest is added back to CFO, not subtracted.' }
+  ],
+  explain: 'FCFF = CFO + interest × (1 − t) − capital spending = 200 + 22.5 − 80 = 142.5.' },
+{ id: 'q4-vs-1', topic: 'l2-valuing-forwards-swaps',
+  stem: 'Pune Traders is long a forward to buy dollars at 84.00 rupees in three months. The forward rate for the same date is now 85.00 and the rupee rate is 6% a year. The forward’s value per dollar, in rupees, is closest to:',
+  options: [
+    { text: '0.99', correct: true },
+    { text: '1.00', tag: 'misread', why: 'The gain is received at delivery, so it is discounted three months.' },
+    { text: '−0.99', tag: 'sign', why: 'The right to buy at 84 when the market forward is 85 is worth something to the buyer.' }
+  ],
+  explain: '(85.00 − 84.00) ÷ 1.06^0.25 = 0.99.' },
+{ id: 'q4-ts-3', topic: 'l2-time-series',
+  stem: 'An analyst fits an AR(1) model and the slope estimate is 1.0. The series is most likely:',
+  options: [
+    { text: 'A random walk, so the analyst should model its first differences', correct: true },
+    { text: 'Covariance stationary with a mean of 1.0', tag: 'misread', why: 'A slope of 1 means no mean reversion: the mean-reverting level b0 ÷ (1 − b1) is undefined.' },
+    { text: 'Ready to forecast as fitted', tag: 'misread', why: 'Regression results on a unit-root series are unreliable.' }
+  ],
+  explain: 'A unit root means the series is not covariance stationary. Differencing usually makes it stationary.' },
+{ id: 'q4-ts-4', topic: 'l2-time-series',
+  stem: 'A model of quarterly sales shows a significant residual autocorrelation at lag 4 only. The best fix is to:',
+  options: [
+    { text: 'Add a seasonal lag-4 term to the model', correct: true },
+    { text: 'Drop the first lag', tag: 'misread', why: 'The problem is a missing seasonal pattern, not the first lag.' },
+    { text: 'Take logs of the series', tag: 'misread', why: 'Logs help with exponential growth, not with seasonality.' }
+  ],
+  explain: 'A lag-4 pattern in quarterly data is seasonality. Add x(t−4) and recheck the residuals.' },
+{ id: 'q4-cr-1', topic: 'l3-constructed-response',
+  stem: 'A question asks you to “calculate” a required return. How do you best protect your marks?',
+  options: [
+    { text: 'Show the formula and inputs, then the answer', correct: true },
+    { text: 'Write only the final number', tag: 'misread', why: 'If the number is wrong, nothing shows the method that might earn part of the credit.' },
+    { text: 'Explain the theory in a paragraph first', tag: 'misread', why: 'Theory takes time and earns nothing on a calculation.' }
+  ],
+  explain: 'Showing the working lets a grader follow your method and give credit for the parts that are right.' },
+{ id: 'q4-cr-2', topic: 'l3-constructed-response',
+  stem: 'A question asks you to “identify” one constraint in the investment policy statement. The best answer is:',
+  options: [
+    { text: 'One short phrase naming the constraint, such as “liquidity: 200,000 needed in six months”', correct: true },
+    { text: 'A paragraph on every constraint', tag: 'misread', why: 'Identify asks for one item named, not a survey.' },
+    { text: 'The constraint plus three others in case', tag: 'misread', why: 'Listing extra items wastes time and can cost credit if the first is wrong.' }
+  ],
+  explain: 'Identify means name it. Explain or justify would call for reasons.' },
+{ id: 'q4-ips-3', topic: 'l3-ips',
+  stem: 'A client needs 4% a year for spending, expects 2.5% inflation and pays 0.5% in fees. Using the additive method, her required return is:',
+  options: [
+    { text: '7.0%', correct: true },
+    { text: '6.5%', tag: 'misread', why: 'This leaves out fees, which also come out of the portfolio.' },
+    { text: '4.0%', tag: 'misread', why: 'This covers spending only. The portfolio would shrink in real terms.' }
+  ],
+  explain: '4% + 2.5% + 0.5% = 7.0%.' },
+{ id: 'q4-ips-4', topic: 'l3-ips',
+  stem: 'A 60-year-old plans to retire at 65 and then live off the portfolio. Her time horizon is best described as:',
+  options: [
+    { text: 'Long term and multi-stage: five years to retirement, then retirement itself', correct: true },
+    { text: 'Five years', tag: 'misread', why: 'Retirement is a change of stage, not the end of the horizon.' },
+    { text: 'Short term, because she is close to retirement', tag: 'misread', why: 'The money has to last through retirement, which may run decades.' }
+  ],
+  explain: 'Horizons break into stages when needs change. Hers has two, and the second is long.' },
+{ id: 'q4-bf-3', topic: 'l3-behavioural',
+  stem: 'A client treats a bonus as “play money” and takes far more risk with it than with his salary savings. This is:',
+  options: [
+    { text: 'Mental accounting, a cognitive error', correct: true },
+    { text: 'Loss aversion, an emotional bias', tag: 'misread', why: 'He is separating money by its source, not reacting to losses.' },
+    { text: 'Overconfidence, an emotional bias', tag: 'misread', why: 'The behaviour turns on labelling money, not on overrating his skill.' }
+  ],
+  explain: 'Mental accounting treats money differently by label. Because it is cognitive, education can usually moderate it.' },
+{ id: 'q4-bf-4', topic: 'l3-behavioural',
+  stem: 'A client keeps an inherited portfolio exactly as it was, though it no longer suits him, because changing it feels uncomfortable. This is:',
+  options: [
+    { text: 'Status quo bias, an emotional bias', correct: true },
+    { text: 'Anchoring, a cognitive error', tag: 'misread', why: 'Anchoring sticks to a number. Here he avoids change itself.' },
+    { text: 'Confirmation bias, a cognitive error', tag: 'misread', why: 'He is not filtering evidence. He prefers to leave things as they are.' }
+  ],
+  explain: 'Status quo bias is a preference for inaction. Endowment bias, valuing what you already own, often comes with it.' },
+{ id: 'q4-cme-1', topic: 'l3-cme',
+  stem: 'Using Grinold-Kroner: dividend yield 2%, inflation 2%, real earnings growth 3%, shares outstanding falling 1% a year, no change in valuation. Expected equity return is:',
+  options: [
+    { text: '8.0%', correct: true },
+    { text: '6.0%', tag: 'sign', why: 'Falling share count is a buyback yield and adds to return: the term is −ΔS.' },
+    { text: '7.0%', tag: 'formula', why: 'This leaves out the change in shares outstanding.' }
+  ],
+  explain: '2% + (2% + 3%) − (−1%) + 0 = 8.0%.' },
+{ id: 'q4-cme-2', topic: 'l3-cme',
+  stem: 'Neutral real rate 2.5%, inflation 4%, inflation target 2%, output gap +1%. With weights of 0.5, the Taylor rule policy rate is:',
+  options: [
+    { text: '8.0%', correct: true },
+    { text: '7.0%', tag: 'formula', why: 'This leaves out the inflation-gap term, 0.5 × (4% − 2%).' },
+    { text: '6.0%', tag: 'input', why: 'This uses the 2% target in place of current inflation of 4%.' }
+  ],
+  explain: '2.5% + 4% + 0.5 × (4% − 2%) + 0.5 × 1% = 8.0%.' },
+{ id: 'q4-aa-3', topic: 'l3-asset-allocation',
+  stem: 'An allocation has an expected return of 8% and a standard deviation of 15%. For an investor with risk aversion of 4, its risk-adjusted utility, E(R) − ½λσ², is:',
+  options: [
+    { text: '3.5%', correct: true },
+    { text: '−1.0%', tag: 'formula', why: 'This forgets the ½.' },
+    { text: '8.0%', tag: 'misread', why: 'This ignores the penalty for risk.' }
+  ],
+  explain: '8% − 0.5 × 4 × 0.15² = 8% − 4.5% = 3.5%.' },
+{ id: 'q4-aa-4', topic: 'l3-asset-allocation',
+  stem: 'With no strong views on asset classes, the usual starting point for a strategic asset allocation is:',
+  options: [
+    { text: 'The global market portfolio, weighted by market value', correct: true },
+    { text: 'Equal weights in every asset class', tag: 'misread', why: 'Equal weights express a view. Market weights are the neutral starting point.' },
+    { text: '100% in the asset with the highest expected return', tag: 'misread', why: 'This ignores risk and diversification.' }
+  ],
+  explain: 'Market-value weights reflect what all investors together hold. Views or constraints then justify moves away from them.' },
+{ id: 'q4-ov-1', topic: 'l3-overlay-derivatives',
+  stem: 'An equity portfolio of ₹50 crore has a beta of 1.0. The manager wants a beta of 0.6 using index futures with a beta of 1.0 and a contract value of ₹10 lakh. The trade is:',
+  options: [
+    { text: 'Sell 200 contracts', correct: true },
+    { text: 'Buy 200 contracts', tag: 'sign', why: 'Lowering beta means selling futures.' },
+    { text: 'Sell 300 contracts', tag: 'input', why: 'This uses the target beta alone. Use the change, 0.6 − 1.0.' }
+  ],
+  explain: '(0.6 − 1.0) ÷ 1.0 × ₹50 crore ÷ ₹10 lakh = −0.4 × 500 = −200: sell 200.' },
+{ id: 'q4-ov-2', topic: 'l3-overlay-derivatives',
+  stem: 'A 100 million bond portfolio has a duration of 4. The target is 6. Each futures contract has a basis point value of 80. The trade is closest to:',
+  options: [
+    { text: 'Buy 250 contracts', correct: true },
+    { text: 'Sell 250 contracts', tag: 'sign', why: 'Raising duration means buying futures.' },
+    { text: 'Buy 750 contracts', tag: 'formula', why: 'This uses the full target BPV of 60,000. Use the gap, 60,000 − 40,000.' }
+  ],
+  explain: 'Portfolio BPV = 100m × 4 × 0.0001 = 40,000. Target = 60,000. (60,000 − 40,000) ÷ 80 = 250 to buy.' },
+{ id: 'q4-ccy-1', topic: 'l3-currency-management',
+  stem: 'A portfolio is 100% in euro assets, 80% hedged with forwards. The euro falls 5% and the assets are flat in euros. The currency loss as a share of the portfolio is about:',
+  options: [
+    { text: '−1.0%', correct: true },
+    { text: '−5.0%', tag: 'misread', why: 'This treats the whole portfolio as unhedged. Only 20% is exposed.' },
+    { text: '−4.0%', tag: 'sign', why: 'This applies the fall to the hedged 80%. The hedge offsets that part.' }
+  ],
+  explain: '20% unhedged × −5% = −1.0%.' },
+{ id: 'q4-ccy-2', topic: 'l3-currency-management',
+  stem: 'A manager allowed to take active currency views expects the foreign currency to strengthen. Compared with the strategic hedge ratio, she would most likely:',
+  options: [
+    { text: 'Hedge less', correct: true },
+    { text: 'Hedge more', tag: 'sign', why: 'Hedging would give away the expected gain.' },
+    { text: 'Leave the hedge unchanged, since views are not allowed', tag: 'misread', why: 'The case says active views are allowed within limits.' }
+  ],
+  explain: 'Keeping more exposure to a currency expected to rise lets the portfolio benefit from it.' },
+{ id: 'q4-at-1', topic: 'l3-attribution',
+  stem: 'A sector has a benchmark weight of 40%. The portfolio’s stocks in it returned 10% and the benchmark’s returned 8%. The selection effect is:',
+  options: [
+    { text: '0.8%', correct: true },
+    { text: '1.0%', tag: 'input', why: 'This uses the portfolio weight of 50%. Selection uses the benchmark weight.' },
+    { text: '2.0%', tag: 'formula', why: 'This is the return gap alone. Weight it by 40%.' }
+  ],
+  explain: '40% × (10% − 8%) = 0.8%.' },
+{ id: 'q4-tc-1', topic: 'l3-trading-costs',
+  stem: 'A buy order fills at an average of 100.20 when the day’s VWAP is 100.00. The VWAP slippage cost is:',
+  options: [
+    { text: '20 basis points', correct: true },
+    { text: '−20 basis points', tag: 'sign', why: 'Paying above VWAP on a buy is a cost.' },
+    { text: '2 basis points', tag: 'input', why: '0.20 on 100 is 0.20%, or 20 basis points.' }
+  ],
+  explain: '(100.20 − 100.00) ÷ 100.00 = 0.20% = 20 bp.' },
+{ id: 'q4-tx-3', topic: 'l3-taxes-concentrated',
+  stem: '100 is invested at 8% a year for 10 years in a tax-deferred account, with gains taxed at 30% only at the end. The ending value after tax is closest to:',
+  options: [
+    { text: '181.1', correct: true },
+    { text: '172.4', tag: 'misread', why: 'This taxes returns every year. Deferral lets the full 8% compound.' },
+    { text: '151.1', tag: 'formula', why: 'This taxes the principal too. Only the gain is taxed.' }
+  ],
+  explain: '100 + (1.08^10 − 1) × 100 × 0.70 = 100 + 115.9 × 0.70 = 181.1.' },
+{ id: 'q4-tx-4', topic: 'l3-taxes-concentrated',
+  stem: 'A client realises a 10,000 capital loss to offset gains taxed at 30%. The tax saved now is:',
+  options: [
+    { text: '3,000', correct: true },
+    { text: '10,000', tag: 'misread', why: 'The loss saves tax on 10,000 of gains, not 10,000 itself.' },
+    { text: '7,000', tag: 'formula', why: 'This is the loss after tax, not the tax saved.' }
+  ],
+  explain: '10,000 × 30% = 3,000. Part of the benefit is timing: buying back at a lower basis raises future gains.' },
+{ id: 'q4-eg-1', topic: 'l3-ethics-gips',
+  stem: 'For a composite of separately managed accounts where the manager does not control client cash flows, GIPS requires returns to be:',
+  options: [
+    { text: 'Time-weighted', correct: true },
+    { text: 'Money-weighted', tag: 'misread', why: 'Money-weighted returns suit cases where the manager controls cash flows, such as many private funds.' },
+    { text: 'Whichever is higher', tag: 'misread', why: 'Picking the better number would defeat fair presentation.' }
+  ],
+  explain: 'Time-weighted returns remove the effect of client deposits and withdrawals, which the manager does not choose.' },
+{ id: 'q4-eg-2', topic: 'l3-ethics-gips',
+  stem: 'An analyst copies paragraphs from a broker’s report into her own research without credit. This breaches:',
+  options: [
+    { text: 'Standard I(C), Misrepresentation', correct: true },
+    { text: 'No Standard, since the report was public', tag: 'misread', why: 'Presenting others’ work as your own is plagiarism, whether or not it was public.' },
+    { text: 'Standard III(B), Fair Dealing', tag: 'misread', why: 'Fair dealing is about treating clients fairly. Using work without credit is misrepresentation.' }
+  ],
+  explain: 'Using others’ work without attribution misrepresents it as your own.' },
+{ id: 'q4-os-1', topic: 'l3-option-strategies',
+  stem: 'An investor owns a share bought at 100 and writes a call with a strike of 110 for a premium of 3. The breakeven share price at expiry is:',
+  options: [
+    { text: '97', correct: true },
+    { text: '103', tag: 'sign', why: 'The premium lowers the breakeven. It is received, not paid.' },
+    { text: '113', tag: 'formula', why: 'This is strike plus premium, the breakeven for a call buyer.' }
+  ],
+  explain: 'Breakeven = purchase price − premium = 100 − 3 = 97. Maximum profit is 110 − 100 + 3 = 13.' },
+{ id: 'q4-es-1', topic: 'l3-equity-strategies',
+  stem: 'A fund holds 60% in stock A and 40% in B. Its benchmark holds 50% A, 30% B and 20% C. Active share is:',
+  options: [
+    { text: '20%', correct: true },
+    { text: '40%', tag: 'formula', why: 'This forgets to halve the sum of absolute weight differences.' },
+    { text: '10%', tag: 'input', why: 'This counts stock A only.' }
+  ],
+  explain: '½ × (|60 − 50| + |40 − 30| + |0 − 20|) = ½ × 40 = 20%.' },
+{ id: 'q4-es-2', topic: 'l3-equity-strategies',
+  stem: 'A manager has high active share but low tracking error. The manager is best described as:',
+  options: [
+    { text: 'A diversified stock picker', correct: true },
+    { text: 'A closet indexer', tag: 'misread', why: 'Closet indexers have low active share and low tracking error.' },
+    { text: 'A concentrated sector rotator', tag: 'misread', why: 'Big factor or sector bets would show high tracking error.' }
+  ],
+  explain: 'Holdings differ a lot from the index, but the bets are spread out so they do not add much risk.' },
+{ id: 'q4-cs-1', topic: 'l3-credit-strategies',
+  stem: 'A bond with a 2% spread and a spread duration of 5 is held for one year. Its spread widens by 30 basis points and there is no default. The excess return is about:',
+  options: [
+    { text: '0.5%', correct: true },
+    { text: '3.5%', tag: 'sign', why: 'Spread widening lowers the price, so it is subtracted.' },
+    { text: '2.0%', tag: 'misread', why: 'This ignores the price loss from wider spreads.' }
+  ],
+  explain: '2% − 5 × 0.30% = 2% − 1.5% = 0.5%.' },
+{ id: 'q4-ps-1', topic: 'l3-private-structures',
+  stem: 'A private equity fund has called 100, distributed 60 and holds investments valued at 90. Its DPI is:',
+  options: [
+    { text: '0.60', correct: true },
+    { text: '1.50', tag: 'misread', why: 'This is TVPI, which adds the unrealised 90. DPI counts cash returned only.' },
+    { text: '0.90', tag: 'input', why: 'This uses the remaining value. DPI is distributions ÷ paid-in.' }
+  ],
+  explain: 'DPI = 60 ÷ 100 = 0.60. TVPI = (60 + 90) ÷ 100 = 1.50.' },
+{ id: 'q4-ps-2', topic: 'l3-private-structures',
+  stem: 'Which carried-interest waterfall is generally more favourable to limited partners?',
+  options: [
+    { text: 'European (whole-fund): carry only after all capital and the hurdle are returned', correct: true },
+    { text: 'American (deal-by-deal): carry on each profitable deal as it exits', tag: 'misread', why: 'Deal-by-deal pays the manager earlier, before losses on later deals are known.' },
+    { text: 'They are always the same', tag: 'misread', why: 'Timing differs, and with it the risk that the manager is overpaid.' }
+  ],
+  explain: 'A whole-fund waterfall makes the manager wait until investors are whole, so clawbacks are less often needed.' },
+{ id: 'q4-bo-1', topic: 'l3-buyouts',
+  stem: 'A company was bought at 10× EBITDA of 50 and sold at 9× EBITDA of 80. How much of the change in enterprise value came from EBITDA growth, valued at the entry multiple?',
+  options: [
+    { text: '300', correct: true },
+    { text: '270', tag: 'input', why: 'This values the growth at the exit multiple of 9. Here the growth is valued at entry, and the multiple change is valued on exit EBITDA.' },
+    { text: '220', tag: 'misread', why: 'That is the total change, after the fall in the multiple took away 80.' }
+  ],
+  explain: '(80 − 50) × 10 = 300. Multiple change (9 − 10) × 80 = −80. Total 720 − 500 = 220.' },
+{ id: 'q4-bo-2', topic: 'l3-buyouts',
+  stem: 'In the same deal, debt fell from 300 to 200 and enterprise value rose from 500 to 720. Of the 320 rise in equity value, debt repayment accounts for:',
+  options: [
+    { text: '100', correct: true },
+    { text: '200', tag: 'input', why: 'This is the debt left at exit, not the amount repaid.' },
+    { text: '300', tag: 'input', why: 'This is the starting debt.' }
+  ],
+  explain: 'Equity went from 200 to 520. 220 came from enterprise value and 100 from paying down debt.' },
+{ id: 'q4-pd-1', topic: 'l3-private-debt',
+  stem: 'A direct loan pays a floating base rate of 4% plus a 5.5% spread, and was issued at 98 (2 points of discount) with a 4-year life. Its approximate yield is:',
+  options: [
+    { text: '10.0%', correct: true },
+    { text: '9.5%', tag: 'misread', why: 'This ignores the discount, which adds about 0.5% a year.' },
+    { text: '11.5%', tag: 'formula', why: 'This adds the whole 2 points in one year. Spread it over the 4-year life.' }
+  ],
+  explain: '4% + 5.5% + 2 ÷ 4 = 10.0%, roughly.' },
+{ id: 'q4-pd-2', topic: 'l3-private-debt',
+  stem: 'A borrower is worth 250 in restructuring. Senior lenders are owed 150 and mezzanine lenders 150. Under absolute priority, the mezzanine recovery is closest to:',
+  options: [
+    { text: '66.7%', correct: true },
+    { text: '83.3%', tag: 'formula', why: 'This shares value pro rata. Senior lenders are paid in full first.' },
+    { text: '100%', tag: 'misread', why: 'After seniors take 150, only 100 is left for 150 of mezzanine claims.' }
+  ],
+  explain: 'Seniors get 150. Mezzanine gets the remaining 100 of 150 owed: 66.7%.' },
+{ id: 'q4-ra-1', topic: 'l3-real-assets',
+  stem: 'A property earns net operating income of 12 million and comparable assets trade at a 6% cap rate. Its value is:',
+  options: [
+    { text: '200 million', correct: true },
+    { text: '0.72 million', tag: 'formula', why: 'This multiplies income by the cap rate. Divide instead.' },
+    { text: '212 million', tag: 'misread', why: 'This adds a year’s income to the value.' }
+  ],
+  explain: '12 ÷ 0.06 = 200 million.' },
+{ id: 'q4-ra-2', topic: 'l3-real-assets',
+  stem: 'Compared with a brownfield infrastructure asset, a greenfield project usually carries:',
+  options: [
+    { text: 'More risk, from construction and uncertain demand', correct: true },
+    { text: 'Less risk, because it is new', tag: 'misread', why: 'New projects have no operating history and must still be built.' },
+    { text: 'The same risk, since both are infrastructure', tag: 'misread', why: 'Stage matters: operating assets have known cash flows.' }
+  ],
+  explain: 'Brownfield assets already operate and earn. Greenfield adds construction, cost and demand risk, for a higher expected return.' }
 ];
