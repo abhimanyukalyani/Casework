@@ -852,5 +852,38 @@ window.QUESTIONS = [
     { text: '80%, which falls short of the 100% minimum', tag: 'formula', why: 'That divides outflows by liquid assets. LCR = liquid assets ÷ 30-day net outflows.' },
     { text: '12.5%, which meets the 10% minimum', tag: 'input', why: 'This divides liquid assets by risk-weighted assets. The LCR compares them with 30 days of net outflows.' }
   ],
-  explain: '150 ÷ 120 = 125%. Kosi could meet a month of stressed outflows from its liquid assets alone.' }
+  explain: '150 ÷ 120 = 125%. Kosi could meet a month of stressed outflows from its liquid assets alone.' },
+/* Commodities (Level II) */
+{ id: 'q-co-1', topic: 'l2-commodities', set: 'copper',
+  stem: 'The fund’s roll return when it rolls the copper position is closest to:',
+  options: [
+    { text: '+2.00%', correct: true },
+    { text: '−2.00%', tag: 'sign', why: 'The fund sells the expiring contract at 200 and buys the next at 196: it rolls into a cheaper contract, which is a gain.' },
+    { text: '+2.04%', tag: 'formula', why: 'This divides by the next contract’s price. Divide by the expiring contract’s price, 200.' }
+  ],
+  explain: 'Roll return = (200 − 196) ÷ 200 = +2.00%. The curve is in backwardation.' },
+{ id: 'q-co-2', topic: 'l2-commodities', set: 'copper',
+  stem: 'The fund’s total return for the year is closest to:',
+  options: [
+    { text: '10%', correct: true },
+    { text: '5%', tag: 'formula', why: 'This leaves out the collateral return. A fully collateralised position also earns interest on its cash.' },
+    { text: '6%', tag: 'sign', why: 'This subtracts the roll return. In backwardation the roll adds to the return.' }
+  ],
+  explain: 'Price return 3% + roll return 2% + collateral return 5% = 10%.' },
+{ id: 'q-co-3', topic: 'l2-commodities', set: 'copper',
+  stem: 'The copper curve is best described as:',
+  options: [
+    { text: 'In backwardation, which often signals tight supplies and a high convenience yield', correct: true },
+    { text: 'In contango, because the near contract is dearer', tag: 'misread', why: 'Contango means later contracts are dearer. Here the next contract, at 196, is cheaper.' },
+    { text: 'In backwardation, caused by high storage costs', tag: 'formula', why: 'High storage costs push later contracts up, towards contango, not down.' }
+  ],
+  explain: 'A downward-sloping curve is backwardation. The theory of storage links it to scarce inventories, where holding the physical commodity now is valuable.' },
+{ id: 'q-co-4', topic: 'l2-commodities', set: 'copper',
+  stem: 'Another fund rolls a position from an expiring contract at 100 into the next at 103. Its roll return is closest to:',
+  options: [
+    { text: '−3.00%', correct: true },
+    { text: '−2.91%', tag: 'formula', why: 'This divides by the next contract’s price, 103. Divide by the expiring contract’s price, 100.' },
+    { text: '+3.00%', tag: 'sign', why: 'Rolling into a dearer contract in contango is a loss for a long position.' }
+  ],
+  explain: '(100 − 103) ÷ 100 = −3.00%.' }
 ];

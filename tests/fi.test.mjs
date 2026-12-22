@@ -281,5 +281,11 @@ near('Kosi NPL ratio', sf.nplRatio, 0.05, 1e-12);
 near('Kosi provision coverage', sf.cover, 0.6, 1e-12);
 near('Kosi LCR', sf.lcr, 1.25, 1e-12);
 near('Kosi CET1 after writing off unprovided bad loans', (90 - 24) / 1000, 0.066, 1e-12);
+
+require('../public/js/tools/commodities.js');
+const COM = globalThis.window.COM;
+near('roll return, contango example (near-price convention)', COM.roll(100, 103), -0.03, 1e-12);
+near('copper roll return', COM.roll(200, 196), 0.02, 1e-12);
+near('copper total return', COM.total(0.03, COM.roll(200, 196), 0.05), 0.10, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

@@ -131,6 +131,8 @@ window.CARDS = [
   back: 'As a candidate in the CFA Program, naming the levels passed. Never as a partial charterholder, and without claiming the designation early.' },
 { id: 'c2-39', level: 2, subject: 'corporate', topic: 'l2-cost-of-capital', front: 'Country risk premium in the cost of equity',
   back: 'CRP = sovereign yield spread × (equity market volatility ÷ bond market volatility). Cost of equity = rf + β × (equity risk premium + CRP).' },
+{ id: 'c2-40', level: 2, subject: 'alternatives', topic: 'l2-commodities', front: 'Roll return on a long futures position',
+  back: '(Expiring contract price − next contract price) ÷ expiring contract price. Negative in contango, positive in backwardation. 100 into 103: −3.0%.' },
 /* ---------- Level III ---------- */
 { id: 'c3-01', level: 3, subject: 'exam-skills', topic: 'l3-constructed-response', front: 'What earns the marks in a “justify” answer?',
   back: 'A clear choice plus reasons tied to the case facts. Criticising the other options earns little unless the question asks for it.' },

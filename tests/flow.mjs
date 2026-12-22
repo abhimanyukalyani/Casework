@@ -221,6 +221,11 @@ await p.fill('#sc0', '1,200,000'); await p.click('[data-check="0"]');
 check('sharepay: spread over vesting explained', (await p.locator('#sc0Fb').innerText()).includes('spread over the 4 years'));
 for (const [i, v] of [[0, '300,000'], [1, '9'], [2, '5'], [3, '60'], [4, '125']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(40); }
 check('sharepay: Kosi table shows LCR 125%', (await p.locator('.scase-end').innerText()).includes('125%'));
+// commodities: contango default −3.00%, backwardation note
+await p.goto('http://127.0.0.1:8787/#/topic/l2-commodities'); await p.waitForTimeout(200);
+check('commodities: roll −3.00%, total +6.00%', (await p.locator('#coRes').innerText()).includes('−3.00%') && (await p.locator('#coRes').innerText()).includes('+6.00%'));
+await p.locator('#coF').fill('97'); await p.waitForTimeout(40);
+check('commodities: backwardation explained', (await p.locator('#coNote').innerText()).startsWith('Backwardation'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
