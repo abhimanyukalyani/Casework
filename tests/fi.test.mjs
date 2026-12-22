@@ -121,5 +121,11 @@ near('Kestrel RI value', kx.v, 45.00, 1e-9);
 near('Kestrel Gordon value', kx.ddm, 45.00, 1e-9);
 near('Kestrel P/B', kx.pb, 2.25, 1e-9);
 near('Kestrel at ROE 10%: book value', RIx.ri(20, 0.10, 0.10, 0.6).v, 20.00, 1e-9);
+
+near('Iyer BP statistic', 40 * 0.20, 8.0, 1e-12);
+near('Iyer adjusted R²', 1 - (1 - 0.6) * 39 / 36, 0.5667, 0.0001);
+near('Iyer VIF', 1 / (1 - 0.9), 10, 1e-9);
+near('loan losses BP statistic', 60 * 0.12, 7.2, 1e-9);
+[[0.71, 2, 48, 55.1], [0.38, 2, 60, 17.5], [0.29, 2, 72, 14.1], [0.64, 2, 55, 46.2], [0.52, 2, 50, 25.5]].forEach(([r2, k, n, F], i) => near('printout ' + (i + 1) + ' F-stat', (r2 / k) / ((1 - r2) / (n - k - 1)), F, 0.05));
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

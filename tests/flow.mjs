@@ -107,6 +107,15 @@ await p.locator('#riRoe').fill('10'); await p.waitForTimeout(80);
 check('ROE 10%: value equals book', (await p.locator('#riRes').innerText()).includes('20.00'));
 await p.click('[data-f="1"][data-m="ri"]'); await p.waitForTimeout(60);
 check('sorter: Orbit Labs residual income is right', (await p.locator('#riFit').innerText()).includes('Right. With no dividends'));
+// regression detective: wrong pick gets a clue, right pick then fix
+await p.goto('http://127.0.0.1:8787/#/topic/l2-regression'); await p.waitForTimeout(200);
+await p.click('[data-p="het"]'); await p.waitForTimeout(60);
+check('regression: wrong pick points at the VIFs', (await p.locator('#rgBody').innerText()).includes('VIFs'));
+await p.click('[data-p="mc"]'); await p.click('[data-x="mc"]'); await p.waitForTimeout(60);
+check('regression: multicollinearity fix accepted', (await p.locator('#rgBody').innerText()).includes('standard errors are inflated'));
+for (const k of ['het', 'ser', 'none', 'form']) { await p.click('#rgNext'); await p.click('[data-p="' + k + '"]'); await p.click('[data-x="' + k + '"]'); await p.waitForTimeout(40); }
+await p.click('#rgNext');
+check('regression: score 4 of 5 at first try', (await p.locator('#rgBody').innerText()).includes('4 of 5'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

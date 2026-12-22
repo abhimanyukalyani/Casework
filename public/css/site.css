@@ -340,3 +340,5 @@ table.data td.r { white-space: nowrap; }
 .tally-row small { grid-column: 1 / -1; color: var(--mute); font-size: 13px; }
 .tally-row.total { background: var(--blue-50); font-weight: 600; }
 .tally-row.total small { font-weight: 400; }
+table.data.tight th, table.data.tight td { padding: 8px 6px; font-size: 14px; }
+@media (max-width: 400px) { table.data.tight th, table.data.tight td { padding: 7px 4px; font-size: 13px; } }

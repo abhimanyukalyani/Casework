@@ -324,5 +324,38 @@ window.QUESTIONS = [
     { text: '45.00, unchanged', tag: 'misread', why: 'The value came from earning more than 10%. That excess is now gone.' },
     { text: 'Zero, since residual income is zero', tag: 'formula', why: 'Zero residual income means no value above book. The book value of 20.00 remains.' }
   ],
-  explain: 'With ROE equal to the required return, residual income is zero each year, so value = book value + 0 = 20.00. The price-to-book ratio is 1.' }
+  explain: 'With ROE equal to the required return, residual income is zero each year, so value = book value + 0 = 20.00. The price-to-book ratio is 1.' },
+/* Multiple regression (Level II) */
+{ id: 'q-rg-1', topic: 'l2-regression', set: 'iyer',
+  stem: 'At the 5% level, the Breusch-Pagan test on Iyer’s model leads her to:',
+  options: [
+    { text: 'Reject no heteroskedasticity: 8.00 is above 7.81', correct: true },
+    { text: 'Not reject: 8.00 is below 9.49', tag: 'input', why: 'The test has one degree of freedom per independent variable, so 3, not 4. The critical value is 7.81.' },
+    { text: 'Reject, which shows the residuals are serially correlated', tag: 'misread', why: 'Breusch-Pagan tests for conditional heteroskedasticity. Serial correlation needs the Breusch-Godfrey test.' }
+  ],
+  explain: 'BP = n × R² of the squared-residual regression = 40 × 0.20 = 8.00, against a chi-square critical value of 7.81 with 3 degrees of freedom. Reject: there is conditional heteroskedasticity.' },
+{ id: 'q-rg-2', topic: 'l2-regression', set: 'iyer',
+  stem: 'Given the test result, the most likely effect on Iyer’s regression is that:',
+  options: [
+    { text: 'The coefficients are unbiased, but the standard errors are unreliable and t-stats likely too high', correct: true },
+    { text: 'The coefficients are biased and inconsistent', tag: 'formula', why: 'Conditional heteroskedasticity leaves the coefficient estimates unbiased. It is the standard errors that go wrong.' },
+    { text: 'The standard errors are too large, so she will find too few significant slopes', tag: 'sign', why: 'Usually the opposite: standard errors are understated, so too many slopes look significant.' }
+  ],
+  explain: 'The fix is robust (White-corrected) standard errors. The coefficients themselves do not change.' },
+{ id: 'q-rg-3', topic: 'l2-regression', set: 'iyer',
+  stem: 'The variance inflation factor for Iyer’s second independent variable is closest to:',
+  options: [
+    { text: '10.0', correct: true },
+    { text: '1.11', tag: 'formula', why: 'This is 1 ÷ R². The VIF is 1 ÷ (1 − R²).' },
+    { text: '0.10', tag: 'input', why: 'That is 1 − R², the part of the variable the others do not explain. Take its reciprocal.' }
+  ],
+  explain: 'VIF = 1 ÷ (1 − 0.90) = 10. A VIF above 5 calls for a closer look, and above 10 points to serious multicollinearity.' },
+{ id: 'q-rg-4', topic: 'l2-regression', set: 'iyer',
+  stem: 'The adjusted R² of Iyer’s regression is closest to:',
+  options: [
+    { text: '0.567', correct: true },
+    { text: '0.600', tag: 'formula', why: 'That is the unadjusted R². Adjusted R² charges for each independent variable.' },
+    { text: '0.578', tag: 'input', why: 'This divides by n − k = 37. Use n − k − 1 = 36.' }
+  ],
+  explain: 'Adjusted R² = 1 − (1 − 0.60) × (40 − 1) ÷ (40 − 3 − 1) = 1 − 0.40 × 39 ÷ 36 = 0.567.' }
 ];

@@ -178,7 +178,7 @@ window.TOPICS = [
   struggle: 'Spotting heteroskedasticity, serial correlation and multicollinearity from output.',
   method: 'Regression output detective: residual plots and tables with one hidden problem.',
   example: 'High R-squared but no significant slopes: name the problem and the fix.',
-  path: ['spot', 'practice'] },
+  path: ['spot', 'practice'], built: true },
 { id: 'l2-parity-conditions', level: 2, subject: 'economics', title: 'Exchange rate parity conditions',
   struggle: 'Which parity holds, and in which direction.',
   method: 'Currency lab linking interest rates, forwards and expected spot rates.',
