@@ -72,6 +72,17 @@ Q['q-r1-quant-10-2'] = 1.2 + 0.6 * 4
 Q['q-r1-quant-10-3'] = (100 - 40) / 100
 Q['q-r1-quant-10-4'] = round(math.sqrt(40 / 20), 2)
 
+# r1-econ-01 market structures
+S['r1-econ-01#1'] = (100 - 20) / 4
+S['r1-econ-01#2'] = 100 - 2 * (100 - 20) / 4
+hhi = sum(x * x for x in (0.4, 0.3, 0.2, 0.1))
+S['r1-econ-01#3'] = round(hhi, 2)
+S['r1-econ-01#4'] = round(1 / hhi, 2)
+Q['q-r1-econ-01-1'] = 0.5 ** 2 * 2
+Q['q-r1-econ-03-1'] = round(1 / (1 - 0.75 * (1 - 0.2)), 1)
+Q['q-r1-econ-04-1'] = 2.5 + 2
+Q['q-r1-econ-07-4'] = round((1 - 83 / 85) * 100, 2)  # stated as a fall
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))

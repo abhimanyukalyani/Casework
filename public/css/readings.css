@@ -57,3 +57,9 @@ a.rd-t { color: var(--blue-700); }
 
 /* the "readings this page teaches" panel on topic pages */
 .rd-covers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+
+/* Watch and read */
+.rd-res { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.rd-res h3 { margin: 0 0 8px; font: 600 17px var(--serif); color: var(--navy); }
+.rd-vids { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.rd-book { margin: 0; }

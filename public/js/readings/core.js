@@ -31,6 +31,22 @@
       '<div class="rd-qa">' + c.qa.map((x, i) => '<details class="rd-q"><summary><span class="rd-qn">' + (i + 1) + '</span><span>' + x.q + '</span></summary><div class="rd-a">' + x.a + '</div></details>').join('') + '</div>';
   }
 
+  /* "Watch and read": three videos and one book reading per page, filled from window.RESOURCES[id] when that data
+     exists (another part of the site curates it). Accepts { videos: [{ title, url, channel }], book: { title, author, part, note } }.
+     Only https links are shown. With no data the slot stays hidden. */
+  function resourcesSlot(el, id) {
+    const all = window.RESOURCES || {}, R = all[id];
+    const safe = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+    if (!R) { el.hidden = true; return; }
+    const vids = (R.videos || R.youtube || []).filter(v => v && safe(v.url)).slice(0, 3);
+    const b = R.book || R.reading || null;
+    if (!vids.length && !b) { el.hidden = true; return; }
+    el.innerHTML = '<section class="rd-res" aria-labelledby="res-' + id + '"><h3 id="res-' + id + '">Watch and read</h3>' +
+      (vids.length ? '<ul class="rd-vids">' + vids.map(v => '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title || 'Video') + '<span class="sr-only"> (opens in a new tab)</span></a>' + (v.channel ? '<span class="small muted"> · ' + esc(v.channel) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
+      (b ? '<p class="rd-book"><span class="rd-lab">Book reading</span>' + (b.url && safe(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>' : esc(b.title || '')) + (b.author ? ', ' + esc(b.author) : '') + (b.part ? ' · ' + esc(b.part) : '') + (b.note ? '<span class="small muted" style="display:block">' + esc(b.note) + '</span>' : '') + '</p>' : '') +
+      '</section>';
+  }
+
   window.Reading = function (d) {
     const r = byId[d.id];
     if (!r) { console.warn('Reading not in the map:', d.id); return; }
@@ -44,7 +60,7 @@
       path, built: true
     });
     const titles = { explain: 'The ideas in plain words' };
-    const content = { titles, explain: ideasHtml(d) };
+    const content = { titles, explain: [ideasHtml(d), el => resourcesSlot(el, r.id)] };
     if (hasCase) {
       const f = d.case.steps ? 'builder' : 'case';
       titles[f] = d.case.title;
@@ -57,4 +73,5 @@
     window.READING_BUILT[r.id] = true;
   };
   window.ReadingEsc = esc;
+  window.ReadingResources = resourcesSlot;
 })();
