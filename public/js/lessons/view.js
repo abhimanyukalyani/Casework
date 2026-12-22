@@ -13,6 +13,8 @@
   const LESSONS = window.LESSONS || {};      /* lessons loaded so far, with their text */
   const INDEX = window.LESSON_INDEX || {};   /* every lesson that exists: minutes and section headings */
   const LP = window.LessonProgress;
+  /* chapters shown as one numbered path down the page, with the reason each section follows the last (needs parts, q and link in the lesson) */
+  const FLOW = window.LESSON_FLOW = window.LESSON_FLOW || { 'r2-fi-01': 1 };
   const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
   const A = () => window.App;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -194,6 +196,46 @@
     flush();
     return rows.join('');
   }
+  /* ---------- the guided path: one step after another, straight down the page ---------- */
+  /* A new step starts at each subheading and at each worked example; the closing traps, tips and key point are the last step. */
+  function steps(blocks) {
+    const out = []; let end = blocks.length;
+    while (end > 0 && (blocks[end - 1].key || blocks[end - 1].trap || blocks[end - 1].tip)) end--;
+    blocks.slice(0, end).forEach(b => {
+      if (b.h3) out.push({ h: b.h3.replace(/^\d+\.\s+/, ''), kind: 'Idea', items: [] });
+      else if (b.worked) out.push({ h: b.worked.title.replace(/^Worked example:\s*/i, '').replace(/^./, c => c.toUpperCase()), kind: 'Worked example', items: [b] });
+      else { if (!out.length) out.push({ h: 'The idea', kind: 'Idea', items: [] }); out[out.length - 1].items.push(b); }
+    });
+    const real = out.filter(x => x.items.length);
+    if (end < blocks.length) real.push({ h: 'Before you move on', kind: 'Check', items: blocks.slice(end) });
+    return real;
+  }
+  function workedInStep(w) {
+    return '<section class="ls-worked">' + (w.setup ? '<div class="ls-w-ask"><span class="ls-lab">The question</span><p>' + md(w.setup) + '</p></div>' : '') +
+      '<ol class="ls-steps">' + w.steps.map(x => '<li><div>' + mdStep(x) + '</div></li>').join('') + '</ol>' + (w.answer ? '<div class="ls-answer"><span class="ls-lab">Answer</span><p>' + md(w.answer) + '</p></div>' : '') + '</section>';
+  }
+  function pathBody(S) {
+    const list = steps(S.blocks);
+    return (S.link || S.q ? '<div class="ls-bridge">' + (S.link ? '<p>' + md(S.link) + '</p>' : '') + (S.q ? '<p class="ls-q"><span class="ls-lab">The question this section answers</span>' + md(S.q) + '</p>' : '') + '</div>' : '') +
+      (list.length > 1 ? '<nav class="ls-onpage" aria-label="Steps on this page"><span class="ls-lab">On this page, in order</span><ol>' + list.map((x, i) => '<li><button type="button" data-jump="' + i + '"><b class="tnum">' + (i + 1) + '</b><span>' + md(x.h) + '</span></button></li>').join('') + '</ol></nav>' : '') +
+      '<ol class="ls-path-steps">' + list.map((x, i) => '<li class="ls-st" id="st-' + i + '" tabindex="-1"><div class="ls-st-head"><span class="ls-st-n tnum" aria-hidden="true">' + (i + 1) + '</span><div><span class="ls-lab">' + x.kind + '</span><h2>' + md(x.h) + '</h2></div></div>' +
+        '<div class="ls-st-body">' + x.items.map(b => b.worked ? workedInStep(b.worked) : block(b)).join('') + '</div></li>').join('') + '</ol>';
+  }
+  /* where you are on the way through a chapter: learn, recap, practise, next chapter */
+  function wayStrip(r, stage, detail) {
+    const nx = siblings(r).next, base = '#/lesson/' + r.id;
+    const it = (k, label, href, sub) => '<li' + (k === stage ? ' class="now" aria-current="step"' : '') + '><a href="' + href + '"><b>' + label + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</a></li>';
+    return '<nav class="ls-way" aria-label="The way through this chapter"><ol>' + it('learn', 'Learn', base, stage === 'learn' ? detail : plural(INDEX[r.id].sections.length, 'section')) + it('recap', 'Recap', base + '?s=recap', 'One page') +
+      it('practice', 'Practise', pracLink(r), 'Questions and cases') + (nx ? it('next', 'Next chapter', chLink(nx), nx.title) : '') + '</ol></nav>';
+  }
+  /* the chapter as a chain of questions, on its opening page */
+  function chapterMap(r, L) {
+    const prog = LP.read(r.id), base = '#/lesson/' + r.id, at = p => L.sections.findIndex(x => x.id === p.from);
+    return '<section class="ls-map" aria-labelledby="h-map"><h2 class="ls-h2" id="h-map">The path through this chapter</h2><p>' + plural(L.parts.length, 'part') + ', read in order. Each section answers one question, and its answer raises the next.</p><ol>' +
+      L.parts.map((p, k) => { const a = at(p), z = k + 1 < L.parts.length ? at(L.parts[k + 1]) : L.sections.length;
+        return '<li class="ls-part"><div class="ls-part-h"><span class="ls-lab">Part ' + (k + 1) + '</span><h3>' + md(p.h) + '</h3><p>' + md(p.why) + '</p></div><ol>' +
+          L.sections.slice(a, z).map((x, j) => '<li><a href="' + base + '?s=' + x.id + '"><span class="ls-tn tnum">' + (prog[x.id] ? '✓' : r.n + '.' + (a + j + 1)) + '</span><span><b>' + md(x.q || x.h) + '</b><span class="ls-map-t">' + md(x.h) + '</span></span></a></li>').join('') + '</ol></li>'; }).join('') + '</ol></section>';
+  }
   function siblings(r) {
     const all = R().filter(x => x.level === r.level);
     const i = all.findIndex(x => x.id === r.id);
@@ -207,15 +249,16 @@
     const item = (sid, n, label, cls) => '<li class="' + (cls || '') + (sid === at ? ' here' : '') + '"><a href="#/lesson/' + r.id + (sid ? '?s=' + sid : '') + '"' + (sid === at ? ' aria-current="page"' : '') + '><span class="ls-tn tnum">' + n + '</span><span>' + label + '</span></a></li>';
     const pos = I.sections.findIndex(s => s[0] === at);
     return '<nav class="ls-panel" aria-label="Contents of this chapter"><details class="ls-panel-in" open><summary><span>Contents</span><span class="ls-pos">' + (pos >= 0 ? 'Section ' + (pos + 1) + ' of ' + I.sections.length : at === 'recap' ? 'Recap' : 'Chapter opening') + '</span></summary>' +
-      '<div class="ls-panel-top"><a class="ls-up" href="#/learn/' + r.level + '/' + r.area + '">← ' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + '</a>' +
+      '<div class="ls-panel-top"><button type="button" class="ls-hide" data-focus="1"><span aria-hidden="true">«</span> Hide contents</button><a class="ls-up" href="#/learn/' + r.level + '/' + r.area + '">← ' + esc(r.areaName) + ', Level ' + ROMAN[r.level] + '</a>' +
       '<p class="ls-ptitle">' + r.n + '. ' + esc(r.title) + '</p>' + bar(done, I.sections.length, done + ' of ' + I.sections.length + ' sections read') + '<p class="ls-pdone" id="lsDone">' + (done ? done + ' of ' + I.sections.length + ' sections read' : plural(I.sections.length, 'section') + ', about ' + I.minutes + ' minutes') + '</p></div>' +
-      '<ol class="ls-toc">' + item('', '', 'Chapter opening') + I.sections.map((s, i) => item(s[0], prog[s[0]] ? '✓' : r.n + '.' + (i + 1), esc(s[1]), prog[s[0]] ? 'done' : '')).join('') +
+      '<ol class="ls-toc">' + item('', '', 'Chapter opening') + I.sections.map((s, i) => { const k = FLOW[r.id] && I.parts ? I.parts.findIndex(p => p[1] === i) : -1;
+        return (k >= 0 ? '<li class="ls-toc-part"><span>Part ' + (k + 1) + '</span> ' + esc(I.parts[k][0]) + '</li>' : '') + item(s[0], prog[s[0]] ? '✓' : r.n + '.' + (i + 1), esc(s[1]), prog[s[0]] ? 'done' : ''); }).join('') +
       item('recap', '', 'Recap, formulas and terms') + '</ol><a class="ls-toprac" href="' + pracLink(r) + '">Practise this chapter</a></details></nav>';
   }
   /* the row at the end of every page: back on the left, on to the next section on the right */
   const stepNav = (prev, next, mark) => '<nav class="ls-step" aria-label="Move through the chapter">' +
     (prev ? '<a class="ls-prev" href="' + prev[0] + '"><span class="ls-k">← Previous</span><span class="ls-to">' + esc(prev[1]) + '</span></a>' : '<span></span>') +
-    (next ? '<a class="ls-next" href="' + next[0] + '"' + (mark ? ' data-read="' + mark + '"' : '') + '><span class="ls-k">' + esc(next[2] || 'Next section') + ' <span class="arrow-go" aria-hidden="true">→</span></span><span class="ls-to">' + esc(next[1]) + '</span></a>' : '') + '</nav>';
+    (next ? '<a class="ls-next" href="' + next[0] + '"' + (mark ? ' data-read="' + mark + '"' : '') + '><span class="ls-k">' + esc(next[2] || 'Next section') + ' <span class="arrow-go" aria-hidden="true">→</span></span><span class="ls-to">' + esc(next[1]) + '</span>' + (next[3] ? '<span class="ls-to ls-to-q">' + md(next[3]) + '</span>' : '') + '</a>' : '') + '</nav>';
 
   function lessonPage(id, params) {
     const r = reading(id), L = LESSONS[id];
@@ -227,33 +270,61 @@
     const link = k => k < 0 ? [base, 'Chapter opening'] : k >= N ? [base + '?s=recap', 'Recap, formulas and terms'] : [base + '?s=' + L.sections[k].id, L.sections[k].h];
     document.title = (S ? S.h : at === 'recap' ? 'Recap: ' + r.title : r.title) + ' · ' + lv + ' · Casework';
     let page;
-    if (S) {
+    const flow = FLOW[id] && L.parts, partOf = k => { let n = 0; L.parts.forEach((p, j) => { if (L.sections.findIndex(x => x.id === p.from) <= k) n = j; }); return n; };
+    if (S && flow) {
+      const k = partOf(i), nx = L.sections[i + 1], turn = nx && partOf(i + 1) !== k ? L.parts[k + 1] : null;
+      page = wayStrip(r, 'learn', 'Section ' + (i + 1) + ' of ' + N) + '<header class="ls-shead"><p class="ls-where-am-i">Part ' + (k + 1) + ' of ' + L.parts.length + ': ' + md(L.parts[k].h) + '</p><h1><span class="ls-sn tnum">' + r.n + '.' + (i + 1) + '</span> ' + md(S.h) + '</h1></header>' +
+        '<div class="ls-body ls-flow">' + pathBody(S) + '</div>' + (turn ? '<p class="ls-turn"><b>That completes part ' + (k + 1) + '.</b> Part ' + (k + 2) + ': ' + md(turn.h) + '. ' + md(turn.why) + '</p>' : '') +
+        stepNav(link(i - 1), nx ? [link(i + 1)[0], r.n + '.' + (i + 2) + ' ' + nx.h, 'Next section', nx.q] : link(N).concat('Next: recap'), S.id);
+    } else if (S) {
       page = '<header class="ls-shead"><p class="ls-where-am-i">Chapter ' + r.n + ' · Section ' + (i + 1) + ' of ' + N + '</p><h1><span class="ls-sn tnum">' + r.n + '.' + (i + 1) + '</span> ' + md(S.h) + '</h1></header>' +
         '<div class="ls-body">' + layout(S.blocks) + '</div>' + stepNav(link(i - 1), link(i + 1), S.id);
     } else if (at === 'recap') {
       const sib = siblings(r), resKey = (window.RESOURCES || {})[id] ? id : (homes(r)[0] || {}).id;
-      page = '<header class="ls-shead"><p class="ls-where-am-i">Chapter ' + r.n + ' · Recap</p><h1>What to take away from this chapter</h1></header><div class="ls-body">' +
+      page = (flow ? wayStrip(r, 'recap') : '') + '<header class="ls-shead"><p class="ls-where-am-i">Chapter ' + r.n + ' · Recap</p><h1>What to take away from this chapter</h1></header><div class="ls-body">' +
         '<ul class="ls-takeaways">' + L.recap.map(x => '<li>' + md(x) + '</li>').join('') + '</ul>' +
         (L.formulas && L.formulas.length ? '<h2 class="ls-h2">Formula sheet</h2><div class="ls-fsheet">' + L.formulas.map(([k, f]) => '<figure class="ls-formula small-card' + (f.length > 58 ? ' wide' : '') + '"><figcaption>' + md(k) + '</figcaption><div class="ls-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('') + '</div></figure>').join('') + '</div>' : '') +
         (L.glossary && L.glossary.length ? '<h2 class="ls-h2">Key terms</h2><dl class="ls-gloss">' + L.glossary.map(([k, d]) => '<div><dt>' + md(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl>' : '') +
         '<div data-res="' + esc(resKey || '') + '"></div>' +
         '<aside class="ls-practise" aria-labelledby="h-prac"><div><h2 id="h-prac">Finished the chapter?</h2><p>When you feel ready, test yourself on chapter ' + r.n + ' in the Practice section: questions, worked cases and flashcards, with the mistakes you make saved for review.</p></div>' +
         '<a class="btn primary" href="' + pracLink(r) + '">Practise chapter ' + r.n + ' <span class="arrow-go" aria-hidden="true">→</span></a></aside></div>' +
-        stepNav(link(N - 1), sib.next ? [chLink(sib.next), sib.next.title + (sib.next.area !== r.area ? ' (' + sib.next.areaName + ')' : ''), 'Next chapter'] : null);
+        stepNav(link(N - 1), flow ? [pracLink(r), 'Questions, worked cases and flashcards on what you have just read', 'Next: practise chapter ' + r.n] : sib.next ? [chLink(sib.next), sib.next.title + (sib.next.area !== r.area ? ' (' + sib.next.areaName + ')' : ''), 'Next chapter'] : null);
     } else {
       const prog = LP.read(id), done = L.sections.filter(s => prog[s.id]).length, k = L.sections.findIndex(s => !prog[s.id]);
       const before = (L.before || []).map(reading).filter(Boolean);
       const go = done && k > 0 ? link(k).concat('Continue') : link(0).concat('Start with the first section');
-      page = '<header class="ls-shead ls-open">' + sectionSwitch('learn', r.level, r.area, id) + '<p class="ls-where-am-i">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p><h1>' + esc(r.title) + '</h1></header>' +
-        '<div class="ls-body"><div class="ls-row"><div class="ls-text ls-why"><p>' + md(L.why) + '</p><p class="ls-facts"><span><b>' + N + '</b> sections, one to a page</span><span><b>' + L.minutes + '</b> minutes to read carefully</span></p>' +
+      const intro = '<div class="ls-text ls-why"><p>' + md(L.why) + '</p><p class="ls-facts"><span><b>' + N + '</b> sections, one to a page</span><span><b>' + L.minutes + '</b> minutes to read carefully</span></p>' +
         '<p><a class="btn primary" href="' + go[0] + '">' + go[2] + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' +
-        (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => INDEX[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div>' +
-        '<div class="ls-side-by"><section class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul></section></div></div></div>' +
-        stepNav(null, link(0).concat('First section'));
+        (before.length ? '<p class="small muted">Helps to know first: ' + before.map(b => INDEX[b.id] ? '<a href="#/lesson/' + b.id + '">' + esc(b.title) + '</a>' : '<a href="#/learn/' + b.level + '/' + b.area + '">' + esc(b.title) + '</a> (Level ' + ROMAN[b.level] + ')').join(', ') + '</p>' : '') + '</div>';
+      const goals = '<section class="ls-outcomes"><h2>By the end you will be able to</h2><ul>' + L.outcomes.map(o => '<li>' + md(o) + '</li>').join('') + '</ul></section>';
+      page = (flow ? wayStrip(r, 'learn', 'Start here') : '') + '<header class="ls-shead ls-open">' + (flow ? '' : sectionSwitch('learn', r.level, r.area, id)) + '<p class="ls-where-am-i">' + lv + ' · ' + esc(name) + ' · Chapter ' + r.n + ' of ' + list.length + '</p><h1>' + esc(r.title) + '</h1></header>' +
+        '<div class="ls-body">' + (flow ? intro + chapterMap(r, L) + goals : '<div class="ls-row">' + intro + '<div class="ls-side-by">' + goals + '</div></div>') + '</div>' +
+        stepNav(null, link(0).concat('First section', flow ? L.sections[0].q : ''));
     }
-    return '<div class="ls-shell">' + contents(r, at) + '<article class="ls-page" data-lesson="' + id + '" data-at="' + at + '">' + page + '</article></div>';
+    /* with the contents hidden, this bar is the way back to them */
+    const focusBar = '<div class="ls-fbar"><button type="button" class="btn small" data-focus="0"><span aria-hidden="true">☰</span> Show contents</button><span class="ls-fbar-t">' + r.n + '. ' + esc(r.title) + '</span><span class="ls-pos">' + (S ? 'Section ' + (i + 1) + ' of ' + N : at === 'recap' ? 'Recap' : 'Chapter opening') + '</span></div>';
+    return focusBar + '<div class="ls-shell">' + contents(r, at) + '<article class="ls-page" data-lesson="' + id + '" data-at="' + at + '">' + page + '</article></div>';
+  }
+  /* the reader can hide the contents (and the site's own bars) and read the lesson alone; the choice is kept between pages */
+  const FKEY = 'casework-lesson-focus';
+  let focusOn = false; try { focusOn = localStorage.getItem(FKEY) === '1'; } catch (e) { /* private mode */ }
+  function setFocus(on, main) {
+    focusOn = on; try { localStorage.setItem(FKEY, on ? '1' : '0'); } catch (e) { /* private mode */ }
+    document.body.classList.toggle('ls-focus', on);
+    const b = main && main.querySelector('[data-focus="' + (on ? 0 : 1) + '"]'); if (b) b.focus({ preventScroll: true });
   }
   function wireLesson(main) {
+    document.body.classList.toggle('ls-focus', focusOn);
+    main.querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => {
+      /* keep the reader on the same line of the lesson when the page changes shape */
+      const art = main.querySelector('.ls-page'), mark = [...art.querySelectorAll('.ls-st, .ls-body > *')].find(x => x.getBoundingClientRect().bottom > 120), y = mark && mark.getBoundingClientRect().top;
+      setFocus(b.dataset.focus === '1', main);
+      if (mark && window.scrollY > 120) window.scrollBy(0, mark.getBoundingClientRect().top - y);
+    }));
+    main.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+      const t = main.querySelector('#st-' + b.dataset.jump); if (!t) return;
+      t.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); t.focus({ preventScroll: true });
+    }));
     /* moving on marks the page just read */
     const art = main.querySelector('.ls-page');
     main.querySelectorAll('[data-read]').forEach(a => a.addEventListener('click', () => LP.set(art.dataset.lesson, a.dataset.read, true)));
@@ -315,6 +386,7 @@
             (h.some(t => t.level !== r.level) ? '<span class="small muted">Practised with the ' + h.filter(t => t.level !== r.level).map(t => 'Level ' + ROMAN[t.level]).join(', ') + ' topic, which covers the same skills.</span>' : '') +
             (tried ? '<span class="chip blue">Started</span>' : '')
             : '<span class="small muted">Practice for this chapter is being written.</span>') +
+          (r.id === focus && FLOW[r.id] && siblings(r).next ? '<a class="ls-onward" href="' + chLink(siblings(r).next) + '">When you are done, go on to the next chapter: <b>' + esc(siblings(r).next.title) + '</b> <span class="arrow-go" aria-hidden="true">→</span></a>' : '') +
           '</div></li>';
       }).join('') + '</ol></div>';
   }

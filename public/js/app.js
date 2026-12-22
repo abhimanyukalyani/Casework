@@ -863,6 +863,7 @@
     else { html = notFound(); nav = 'notfound'; }
     const apply = () => {
       document.body.classList.toggle('ls-wide', ['learn', 'lesson', 'practice'].includes(a)); /* these use the whole screen */
+      if (a !== 'lesson') document.body.classList.remove('ls-focus');
       main.innerHTML = html;
       $$('[data-nav]').forEach(l => { if (l.dataset.nav === nav) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
       setMeta(desc || DESC[nav] || DESC.home);

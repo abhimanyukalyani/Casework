@@ -9,7 +9,7 @@ const rows = [];
 for (const f of readdirSync(dir).filter(f => /^l[123]-[a-z]+-\d\d\.js$/.test(f)).sort())
   vm.runInNewContext(readFileSync(join(dir, f), 'utf8'), { LESSON: (id, L) => {
     if ('l' + id.slice(1) + '.js' !== f) throw new Error(f + ' holds ' + id);
-    rows.push('  ' + JSON.stringify(id) + ': ' + JSON.stringify({ minutes: L.minutes, sections: L.sections.map(s => [s.id, s.h]) }));
+    rows.push('  ' + JSON.stringify(id) + ': ' + JSON.stringify({ minutes: L.minutes, sections: L.sections.map(s => [s.id, s.h]), parts: L.parts && L.parts.map(p => [p.h, L.sections.findIndex(s => s.id === p.from)]) }));
   } });
 const out = '/* Made by build/lessons-index.mjs from the lesson files. Do not edit by hand. */\nObject.assign(window.LESSON_INDEX, {\n' + rows.join(',\n') + '\n});\n';
 const file = join(dir, 'index.js');

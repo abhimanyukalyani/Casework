@@ -98,7 +98,7 @@
   const KINDS = { line, bars, timeline, tree, flow, sides };
   function body(f, W) { return KINDS[f.type](f, W); }
   function html(f, i) {
-    return '<figure class="fg fg-' + f.type + '"><figcaption>' + T(f.title) + '</figcaption><div class="fg-body" data-fig="' + i + '">' + body(f, 560) + '</div>' + (f.note ? '<p class="fg-note">' + T(f.note) + '</p>' : '') + '</figure>';
+    return '<figure class="fg fg-is-' + f.type + '"><figcaption>' + T(f.title) + '</figcaption><div class="fg-body" data-fig="' + i + '">' + body(f, 560) + '</div>' + (f.note ? '<p class="fg-note">' + T(f.note) + '</p>' : '') + '</figure>';
   }
   /* redraw at the real width so text keeps its size on every screen */
   function mount(rootEl, figs) {
