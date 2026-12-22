@@ -178,3 +178,20 @@ body.qb-focus .tabbar { display: none; }
 .qb-subj .c { font: 500 12px var(--sans); color: var(--mute); }
 .qb-subj[aria-pressed='true'] svg, .qb-subj[aria-pressed='true'] .c { color: #fff; }
 .qb-clear { margin-top: 8px; background: none; border: 0; padding: 4px 0; font: 600 14px var(--sans); color: var(--blue-700); text-decoration: underline; cursor: pointer; }
+
+/* ---------- Your sessions ---------- */
+.qb-past-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.qb-hf { margin: 8px 0 0; }
+.qb-trend { margin-top: 16px; }
+.qb-trend-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.qb-trend-h h2 { font-size: 18px; margin: 0; }
+.qb-spark { width: 100%; height: 120px; margin-top: 10px; display: block; }
+.qb-spark .ref { stroke: var(--line-2); stroke-dasharray: 4 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.qb-spark .ln { fill: none; stroke: var(--blue-600); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.qb-spark circle.ok { fill: var(--ok); } .qb-spark circle.low { fill: var(--bad); }
+.qb-spark-k .k { display: inline-block; width: 18px; border-top: 1px dashed var(--line-2); vertical-align: middle; margin-right: 4px; }
+.qb-hist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.qb-hist li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.qb-hist li a { flex: 1; min-width: 0; display: grid; gap: 2px; text-decoration: none; color: var(--ink); }
+.qb-hist .t { font-weight: 600; color: var(--navy); }
+.qb-hist .btn.danger { border-color: var(--bad); color: var(--bad); }
