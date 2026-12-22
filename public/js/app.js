@@ -275,6 +275,7 @@
     const aside = '<aside class="topic-aside">' +
       (t.built ? '<div class="panel path-panel"><p class="eyebrow" style="margin:0 0 6px">Your path for this topic</p><ol class="path">' + path.map(f => '<li><a href="#/topic/' + id + '/' + f + '">' + esc((C.titles && C.titles[f]) || fmtName(f, t.level)) + '</a></li>').join('') + '</ol></div>' : '') +
       (cards.length ? '<a class="btn blue" href="#/flashcards?topic=' + id + '">Flashcards for this topic (' + cards.length + ')</a>' : '') +
+      '<button type="button" class="btn ask-topic" data-ask-topic="' + id + '">Ask AI about this topic</button>' +
       (t.lab ? '<a class="lab-link" href="' + LAB + '" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span><b>Go deeper in the Duration &amp; Derivatives Lab</b><span class="small muted">Free fixed income and derivatives tools, in a new tab</span></span></a>' : '') +
       (siblings.length ? '<div class="panel"><p class="eyebrow" style="margin:0 0 6px">' + esc(S.short) + ' at other levels</p><ul class="topic-list" style="gap:4px">' + siblings.map(x => '<li><a href="#/topic/' + x.id + '" style="font-size:14px">' + lvlName(x.level) + ': ' + esc(x.title) + '</a></li>').join('') + '</ul></div>' : '') +
       '</aside>';
@@ -318,7 +319,8 @@
         $('.fb', box).innerHTML = o.correct
           ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + (window.Store.isWeak(e) ? '<br><span class="small">Get it right once more to clear it from your review list.</span>' : '') + '</div>'
           : '<div class="callout bad"><span class="tag">' + esc(MISTAKES[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>' +
-            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.</p>';
+            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.</p>' +
+            '<button type="button" class="btn small ask-why" data-ask-why="topic" data-qid="' + q.id + '" data-pick="' + btn.dataset.k + '">Ask AI to explain my mistake</button>';
         refreshReviewBadge();
       }));
     });

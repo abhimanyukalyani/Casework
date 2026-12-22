@@ -60,6 +60,7 @@ questions and cards go to the review list.
 - `node tests/qa.mjs http://127.0.0.1:8787/ /tmp/qa` screenshots key pages at 320, 390, 768 and 1280 px and flags sideways overflow.
 - `node tests/flow.mjs` clicks through flashcards, practice, review and the tools.
 - `node tests/look.mjs` checks subject cards, the stacked cards (at least five places, still under reduced motion) and that the question bank starts with nothing picked.
+- `node tests/ask-worker.mjs` checks the Ask panel's free-model service; `node tests/ask-flow.mjs` clicks through the panel (see docs/ASK.md).
 - `node tests/review.mjs` misses one question on every topic at 320 px and checks each lands on the review list, that every wrong answer has a mistake tag, and that question IDs are unique.
 - `python3 tests/qcheck.py` works out every numeric exam answer again in Python and fails if any numeric answer has no check.
 - `node tests/qsite.mjs` recomputes 76 exam answers through the site's own calculator functions, as a second check beside the Python one.

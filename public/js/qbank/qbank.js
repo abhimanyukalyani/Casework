@@ -453,7 +453,8 @@
     const o = q.options[k];
     return (o.correct ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + '</div>'
       : '<div class="callout bad"><span class="tag">' + esc(MISTAKES()[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>') +
-      (q.topic ? '<p class="small" style="margin-top:8px">' + topicLink(q.topic, o.correct ? null : 'See it worked on the topic page') + '</p>' : '');
+      (q.topic ? '<p class="small" style="margin-top:8px">' + topicLink(q.topic, o.correct ? null : 'See it worked on the topic page') + '</p>' : '') +
+      (o.correct ? '' : '<button type="button" class="btn small ask-why" data-ask-why="bank" data-qid="' + esc(q.id) + '" data-pick="' + k + '">Ask AI to explain my mistake</button>');
   }
   function essayMarking(s, key, c) {
     const marks = s.crMarks[key] || [];
