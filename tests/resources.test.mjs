@@ -45,7 +45,8 @@ if (process.argv.includes('--online')) {
   const ua = { 'user-agent': 'Mozilla/5.0 (link check)' };
   const check = async (url, ok) => { try { const r = await fetch(url, { headers: ua, redirect: 'follow' }); return ok(r) ? null : 'HTTP ' + r.status; } catch (e) { return String(e.message || e); } };
   for (const [vid, x] of allVids) {
-    const why = await check('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + vid), r => r.ok);
+    // oEmbed: 200 = public; 401 = public but the owner turned embedding off (the link still works); 400/403/404 = removed or private
+    const why = await check('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + vid), r => r.ok || r.status === 401);
     if (why) fail.push('dead or private video ' + vid + ' (' + x.title + '): ' + why);
   }
   const books = new Set(Object.values(R).map(e => e.book && e.book.url).filter(Boolean));
