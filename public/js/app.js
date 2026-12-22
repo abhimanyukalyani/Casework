@@ -49,6 +49,47 @@
     }).join('') + '</span>';
   }
 
+  /* ---------- subject cards: icon, exam weight, topic count, progress ---------- */
+  const icon = sid => window.SubjIcon(sid);
+  /* Exam weight ranges from the 2027 topic outlines (Level III shows the areas that map onto one subject) */
+  const WEIGHT = {
+    1: { ethics: '10–15%', quant: '11–14%', economics: '6–9%', fsa: '11–14%', corporate: '6–9%', equity: '11–14%', 'fixed-income': '11–14%', derivatives: '6–9%', alternatives: '6–9%', portfolio: '8–12%' },
+    2: { ethics: '10–15%', quant: '5–10%', economics: '5–10%', fsa: '10–15%', corporate: '5–10%', equity: '10–15%', 'fixed-income': '10–15%', derivatives: '5–10%', alternatives: '5–10%', portfolio: '10–15%' },
+    3: { ethics: '10–15%', derivatives: '10–15%', 'private-wealth': '30–35% if chosen', 'private-markets': '30–35% if chosen' }
+  };
+  function subjProgress(list) {
+    const P = window.Progress; if (!P || !list.length) return null;
+    let solid = 0, started = 0, weak = 0;
+    list.forEach(t => { const s = P.topicStats(t.id); if (s.status === 'solid') solid++; else if (s.status !== 'not-started') started++; weak += s.weak; });
+    return { solid, started, weak, total: list.length };
+  }
+  function progressBits(p) {
+    if (!p) return '';
+    const pct = Math.round(100 * (p.solid + p.started * 0.4) / p.total);
+    const txt = !p.solid && !p.started ? 'Not started' : (p.solid ? p.solid + ' solid' : '') + (p.solid && p.started ? ', ' : '') + (p.started ? p.started + ' in progress' : '') + (p.weak ? ' · ' + p.weak + ' to review' : '');
+    return '<span class="bar" role="img" aria-label="Your progress: ' + esc(txt) + '"><i style="width:' + pct + '%"></i></span><span class="pr">' + esc(txt) + '</span>';
+  }
+  /* One card. n = level (or null for all levels) */
+  function subjectCard(s, n, href) {
+    const list = byLS(n || null, s.id);
+    const w = n && WEIGHT[n] ? WEIGHT[n][s.id] : null;
+    const meta = [plural(list.length, 'topic')];
+    if (n === 3) meta.push(s.note ? 'Pathway' : 'Core');
+    if (w) meta.push(w + ' of the exam');
+    if (!n) meta.push([1, 2, 3].filter(l => byLS(l, s.id).length).map(l => ROMAN[l]).join(' · ') || 'No topics yet');
+    return '<div class="stack"><a class="subj-card" href="' + href + '"><span class="ic">' + icon(s.id) + '</span><span class="nm">' + esc(s.name) + '</span>' +
+      '<span class="meta">' + meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span>' + progressBits(subjProgress(list)) + '</a></div>';
+  }
+  function subjectCards(n, hrefOf) {
+    const subs = SUBJECTS.filter(s => byLS(n || null, s.id).length);
+    return '<div class="subj-cards">' + subs.map(s => subjectCard(s, n, hrefOf(s))).join('') + '</div>';
+  }
+  function subjectStrip(n, sid) {
+    const subs = SUBJECTS.filter(s => byLS(n, s.id).length);
+    return '<nav class="subj-strip" aria-label="Subjects at ' + lvlName(n) + '"><a href="#/level/' + n + '" aria-current="false">All subjects</a>' +
+      subs.map(s => '<a href="#/level/' + n + '/' + s.id + '" aria-current="' + (sid === s.id) + '">' + icon(s.id) + esc(s.short) + '</a>').join('') + '</nav>';
+  }
+
   /* ---------- views ---------- */
   function viewHome() {
     document.title = SITE + ': learn hard CFA® Program topics by applying them';
@@ -90,8 +131,8 @@
       '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Each level has its own kind of hard. Pick yours, then a subject.</p><div class="level-cards">' +
         LEVELS.map(L => {
           const all = byLS(L.n);
-          return '<a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
-            '<span class="meta"><span>' + plural(all.length, 'topic') + '</span><span>' + plural(cardsAt(L.n), 'flashcard') + '</span></span></a>';
+          return '<div class="stack"><a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
+            '<span class="meta"><span>' + plural(all.length, 'topic') + '</span><span>' + plural(cardsAt(L.n), 'flashcard') + '</span></span></a></div>';
         }).join('') +
       '</div></section>' +
 
@@ -101,9 +142,9 @@
           '<span class="fmt">' + (t.path || []).map(f => esc(fmtName(f, t.level))).join(' → ') + '</span></a></li>').join('') +
       '</ul></section>' +
 
-      '<section class="section"><h2>Browse by subject</h2><p class="sub">Levels sit inside each subject, so you can drop back a level on the same idea in one tap.</p><div class="subject-grid">' +
-        SUBJECTS.map(s => '<a class="subject-tile" href="#/subject/' + s.id + '"><span class="nm">' + esc(s.name) + '</span>' + (s.note ? '<span class="small muted">' + esc(s.note) + '</span>' : '') + lvlDots(s.id) + '</a>').join('') +
-      '</div></section>' +
+      '<section class="section"><h2>Browse by subject</h2><p class="sub">Levels sit inside each subject, so you can drop back a level on the same idea in one tap.</p>' +
+        subjectCards(null, s => '#/subject/' + s.id) +
+      '</section>' +
 
       '<section class="section split">' +
         '<div class="panel blue"><h3>No fixed lesson plan</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each topic picks its own path from these formats.</p><div class="chips">' +
@@ -135,9 +176,7 @@
     const L = LEVELS.find(x => x.n === n);
     if (!L) return notFound();
     const subjects = SUBJECTS.filter(s => byLS(n, s.id).length);
-    const tabs = '<nav class="tabs" aria-label="Subjects at ' + L.name + '"><a href="#/level/' + n + '" aria-current="' + (!sid) + '">All subjects</a>' +
-      subjects.map(s => '<a href="#/level/' + n + '/' + s.id + '" aria-current="' + (sid === s.id) + '">' + esc(s.short) + '</a>').join('') + '</nav>' +
-      '<nav class="tabs" aria-label="Other levels">' + LEVELS.map(x => '<a href="#/level/' + x.n + (sid && byLS(x.n, sid).length ? '/' + sid : '') + '" aria-current="' + (x.n === n) + '">' + x.name + '</a>').join('') + '</nav>';
+    const otherLv = '<nav class="tabs" aria-label="Other levels">' + LEVELS.map(x => '<a href="#/level/' + x.n + (sid && byLS(x.n, sid).length ? '/' + sid : '') + '" aria-current="' + (x.n === n) + '">' + x.name + '</a>').join('') + '</nav>';
     if (sid) {
       const S = subj(sid);
       if (!S) return notFound();
@@ -146,13 +185,17 @@
       const other = [1, 2, 3].filter(x => x !== n && byLS(x, sid).length);
       return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name, '#/level/' + n], [S.name]]) +
         '<header class="page-head"><h1>' + esc(S.name) + ' at ' + L.name + '</h1><p class="lede">' + plural(list.length, 'topic') + '. ' +
-        (other.length ? 'Also at ' + other.map(x => '<a href="#/level/' + x + '/' + sid + '">' + lvlName(x) + '</a>').join(' and ') + '.' : '') + '</p>' + tabs + '</header>' +
+        (other.length ? 'Also at ' + other.map(x => '<a href="#/level/' + x + '/' + sid + '">' + lvlName(x) + '</a>').join(' and ') + '.' : '') + '</p>' + subjectStrip(n, sid) + otherLv + '</header>' +
         '<section class="section" style="margin-top:20px">' + (list.length ? topicList(list) : '<p class="empty-note">This subject has no hard topics listed at ' + L.name + ' yet. <a href="#/subject/' + sid + '">See it at every level</a>.</p>') + '</section></div>';
     }
     document.title = L.name + ' · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name]]) +
-      '<header class="page-head"><p class="eyebrow">' + plural(byLS(n).length, 'topic') + '</p><h1>' + L.name + '</h1><p class="lede">' + esc(L.blurb) + '</p>' + tabs + '</header>' +
-      subjects.map(s => '<section class="subject-block"><h3><a href="#/level/' + n + '/' + s.id + '">' + esc(s.name) + '</a><span class="n">' + plural(byLS(n, s.id).length, 'topic') + '</span></h3>' + topicList(byLS(n, s.id)) + '</section>').join('') + '</div>';
+      '<header class="page-head"><p class="eyebrow">' + plural(byLS(n).length, 'topic') + '</p><h1>' + L.name + '</h1><p class="lede">' + esc(L.blurb) + '</p>' + otherLv + '</header>' +
+      '<section class="section" style="margin-top:12px" aria-labelledby="pickSubj"><h2 id="pickSubj">Pick a subject</h2>' +
+        '<p class="sub">' + (n < 3 ? 'Each card shows the share of the exam from the 2027 topic outline, so you can see where the marks are.' : 'Level III has core subjects for everyone and one pathway you choose. Shares come from the 2027 topic outline where one subject maps onto one area.') + '</p>' +
+        subjectCards(n, s => '#/level/' + n + '/' + s.id) + '</section>' +
+      '<details class="every-topic section"><summary>Or see every ' + L.name + ' topic in one list</summary>' +
+      subjects.map(s => '<section class="subject-block"><h3><a href="#/level/' + n + '/' + s.id + '">' + esc(s.name) + '</a><span class="n">' + plural(byLS(n, s.id).length, 'topic') + '</span></h3>' + topicList(byLS(n, s.id)) + '</section>').join('') + '</details></div>';
   }
 
   function viewSubject(sid) {
@@ -163,7 +206,7 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Subjects', '#/subjects'], [S.name]]) +
       '<header class="page-head"><p class="eyebrow">' + plural(total, 'topic') + (S.note ? ' · ' + esc(S.note) : '') + '</p><h1>' + esc(S.name) + '</h1>' +
       '<p class="lede">The same ideas get harder at each level. Start at your level, or drop back one to rebuild the basics.</p>' +
-      '<nav class="tabs" aria-label="Other subjects">' + SUBJECTS.map(s => '<a href="#/subject/' + s.id + '" aria-current="' + (s.id === sid) + '">' + esc(s.short) + '</a>').join('') + '</nav></header>' +
+      '<nav class="subj-strip" aria-label="Other subjects">' + SUBJECTS.map(s => '<a href="#/subject/' + s.id + '" aria-current="' + (s.id === sid) + '">' + icon(s.id) + esc(s.short) + '</a>').join('') + '</nav></header>' +
       '<div class="cols3 section" style="margin-top:20px">' + [1, 2, 3].map(l => '<section><h3><a href="#/level/' + l + '/' + sid + '" style="text-decoration:none;color:inherit">' + lvlName(l) + '</a></h3>' +
         (byLS(l, sid).length ? topicList(byLS(l, sid)) : '<p class="empty-note">No hard topics listed at this level.</p>') + '</section>').join('') + '</div></div>';
   }
@@ -182,14 +225,14 @@
       '<div class="levels-choose section" style="margin-top:16px">' + LEVELS.map(L => {
         const subs = SUBJECTS.filter(s => byLS(L.n, s.id).length);
         const qs = QUESTIONS.filter(q => { const t = topic(q.topic); return t && t.level === L.n; }).length;
-        return '<section class="panel level-choice" aria-labelledby="lvH' + L.n + '">' +
+        return '<div class="stack"><section class="panel level-choice" aria-labelledby="lvH' + L.n + '">' +
           '<h2 id="lvH' + L.n + '"><a href="#/level/' + L.n + '">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></a></h2>' +
           '<p>' + esc(L.blurb) + '</p>' +
           '<p class="small muted">The exam: ' + esc(EXAM_SHAPE[L.n]) + '</p>' +
           '<p class="meta small"><span>' + plural(byLS(L.n).length, 'topic') + '</span> · <span>' + plural(qs, 'practice question') + '</span> · <span>' + plural(cardsAt(L.n), 'flashcard') + '</span></p>' +
           '<div class="chips" aria-label="Subjects at ' + L.name + '">' + subs.map(sx => '<a class="chip" href="#/level/' + L.n + '/' + sx.id + '">' + esc(sx.short) + '</a>').join('') + '</div>' +
-          '<a class="btn small" href="#/level/' + L.n + '">See all ' + L.name + ' topics</a>' +
-        '</section>';
+          '<a class="btn small" href="#/level/' + L.n + '">Open ' + L.name + '</a>' +
+        '</section></div>';
       }).join('') + '</div>' +
       '<p class="small muted section">Not sure yet? Browse by <a href="#/subjects">subject</a> to see each one across all three levels, or <a href="#/search">search</a> for a topic.</p></div>';
   }
@@ -198,7 +241,7 @@
     document.title = 'Subjects · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Subjects']]) +
       '<header class="page-head"><h1>Subjects</h1><p class="lede">Every topic is tagged with its subject and level. Pick a subject to see it across Levels I, II and III.</p></header>' +
-      '<div class="subject-grid section" style="margin-top:16px">' + SUBJECTS.map(s => '<a class="subject-tile" href="#/subject/' + s.id + '"><span class="nm">' + esc(s.name) + '</span>' + (s.note ? '<span class="small muted">' + esc(s.note) + '</span>' : '') + lvlDots(s.id) + '</a>').join('') + '</div></div>';
+      '<div class="section" style="margin-top:4px">' + subjectCards(null, s => '#/subject/' + s.id) + '</div></div>';
   }
 
   /* Topic page */
@@ -299,7 +342,7 @@
       '</div>' +
       '<div class="fc-toggles" style="margin-bottom:16px"><button class="btn small" id="fcShuf" aria-pressed="' + fc.shuffle + '">Shuffle</button><button class="btn small" id="fcRev" aria-pressed="' + fc.reverse + '">Answer first</button><button class="btn small" id="fcRestart">Restart</button></div>' +
       '<div class="fc-meta"><span id="fcPos"></span><span id="fcScore"></span></div><div class="prog"><i id="fcBar"></i></div>' +
-      '<div class="stage" id="fcStage"><div class="fcard" id="fcCard" role="group" aria-label="Flashcard">' +
+      '<div class="stage stack fc-stack" id="fcStage"><div class="fcard" id="fcCard" role="group" aria-label="Flashcard">' +
         '<div class="face front"><div class="top"><span id="fcFrontLbl"></span><span id="fcFrontTag"></span></div><div class="txt" id="fcFront"></div></div>' +
         '<div class="face back" aria-hidden="true"><div class="top"><span id="fcBackLbl"></span><span id="fcBackTag"></span></div><div class="txt" id="fcBack"></div></div>' +
         '<span class="sr" id="fcSay" aria-live="polite"></span>' +
@@ -486,7 +529,7 @@
       '</div>' +
       '<section class="panel rv-filters" aria-label="Narrow the review">' +
         '<div class="rv-row"><span class="rv-lbl">Level</span><div class="pf-chipset">' + chip('All levels', { level: '', subject: '' }, !f.level) + [1, 2, 3].map(l => chip('Level ' + ROMAN[l], { level: l, subject: f.subject && TOPICS.some(t => t.level === l && t.subject === f.subject) ? f.subject : '' }, f.level === l)).join('') + '</div></div>' +
-        '<div class="rv-row"><label class="rv-lbl" for="rvSubject">Subject</label><select id="rvSubject"><option value="">All subjects</option>' + subjectsHere.map(sx => '<option value="' + sx.id + '"' + (f.subject === sx.id ? ' selected' : '') + '>' + esc(sx.name) + '</option>').join('') + '</select></div>' +
+        '<div class="rv-row"><span class="rv-lbl">Subject</span><div class="pf-chipset rv-subj">' + chip('All subjects', { subject: '' }, !f.subject) + subjectsHere.map(sx => chip(icon(sx.id) + esc(sx.short), { subject: sx.id }, f.subject === sx.id)).join('') + '</div></div>' +
         '<div class="rv-row"><span class="rv-lbl">Show</span><div class="pf-chipset">' + chip('Everything', { what: '' }, !f.what) + chip('Topic questions', { what: 'topic' }, f.what === 'topic') + chip('Question bank', { what: 'bank' }, f.what === 'bank') + chip('Flashcards', { what: 'cards' }, f.what === 'cards') + '</div></div>' +
         (f.what !== 'cards' ? '<div class="rv-row"><span class="rv-lbl">Mistake</span><div class="pf-chipset">' + chip('Any', { why: '' }, !f.why) + Object.keys(MISTAKES).map(k => chip(esc(MISTAKES[k]) + (tagCount[k] ? ' <b>' + tagCount[k] + '</b>' : ''), { why: k }, f.why === k)).join('') + '</div></div>' : '') +
         (anyFilter ? '<p class="small" style="margin:8px 0 0"><a href="#/review">Clear all filters</a></p>' : '') +

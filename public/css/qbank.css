@@ -167,3 +167,14 @@ body.qb-focus { background: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) { .qb-prog i, .qb-opt, .qb-case > summary::before { transition: none; } }
 body.qb-focus .tabbar { display: none; }
+
+/* Subject picker: a grid of small cards with an icon and how many questions each holds */
+.qb-chips.qb-subjs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .qb-chips.qb-subjs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .qb-chips.qb-subjs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.qb-subj { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; border-radius: 12px; padding: 8px 10px; min-height: 52px; }
+.qb-subj svg { grid-row: span 2; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--blue-600); }
+.qb-subj .t { font-weight: 600; font-size: 14px; }
+.qb-subj .c { font: 500 12px var(--sans); color: var(--mute); }
+.qb-subj[aria-pressed='true'] svg, .qb-subj[aria-pressed='true'] .c { color: #fff; }
+.qb-clear { margin-top: 8px; background: none; border: 0; padding: 4px 0; font: 600 14px var(--sans); color: var(--blue-700); text-decoration: underline; cursor: pointer; }

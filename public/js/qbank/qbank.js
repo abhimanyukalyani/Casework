@@ -250,8 +250,9 @@
       /* data-qbk/data-qbv, not data-count: the motion layer animates any [data-count] as a number */
       const seg = (name, val, opts) => '<div class="qb-seg" role="radiogroup" aria-label="' + esc(name) + '">' + opts.map(o => '<button type="button" role="radio" data-qbk="' + val + '" data-qbv="' + o[0] + '" aria-checked="' + (String(F[val]) === String(o[0])) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
       $('#qbBuilder', root).innerHTML =
-        '<div class="qb-field"><span class="qb-lbl">Subjects <span class="muted">' + (F.subjects.length ? F.subjects.length + ' picked' : 'all') + '</span></span><div class="qb-chips">' +
-          subs.map(s => '<button type="button" class="qb-chip" data-sub="' + s.id + '" aria-pressed="' + F.subjects.includes(s.id) + '">' + esc(s.short) + '</button>').join('') + '</div></div>' +
+        '<div class="qb-field"><span class="qb-lbl">Subjects <span class="muted">' + (F.subjects.length ? F.subjects.length + ' picked' : 'all') + '</span></span><div class="qb-chips qb-subjs">' +
+          subs.map(s => { const n = P.questions.filter(q => q.level === lv && q.subject === s.id).length; return '<button type="button" class="qb-chip qb-subj" data-sub="' + s.id + '" aria-pressed="' + F.subjects.includes(s.id) + '">' + (window.SubjIcon ? window.SubjIcon(s.id) : '') + '<span class="t">' + esc(s.short) + '</span><span class="c">' + n.toLocaleString() + ' questions</span></button>'; }).join('') + '</div>' +
+          (F.subjects.length ? '<button type="button" class="qb-clear" id="qbSubClear">Clear subjects</button>' : '') + '</div>' +
         '<div class="qb-row2"><div class="field"><label for="qbTopic">Topic</label><select id="qbTopic"><option value="">All topics</option>' + topics.map(t => '<option value="' + t.id + '"' + (F.topic === t.id ? ' selected' : '') + '>' + esc(t.title) + '</option>').join('') + '</select></div>' +
         '<div class="field"><label for="qbStatus">Questions</label><select id="qbStatus">' + [['all', 'All, new ones first'], ['new', 'Only ones I haven’t tried'], ['missed', 'Missed and not yet fixed'], ['flagged', 'Flagged']].map(o => '<option value="' + o[0] + '"' + (F.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div></div>' +
         '<div class="qb-field"><span class="qb-lbl">Difficulty</span>' + seg('Difficulty', 'diff', [['', 'Any'], ['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']]) + '</div>' +
@@ -263,6 +264,7 @@
         '<div class="qb-go"><p class="qb-match" aria-live="polite"><b>' + m.list.length.toLocaleString('en-US') + '</b> ' + unitW + (m.list.length === 1 ? '' : 's') + ' match' + (m.list.length === 1 ? 'es' : '') + '</p>' +
         '<button class="btn primary" id="qbStart"' + (m.list.length ? '' : ' disabled') + '>Start ' + Math.min(+F.count, m.list.length) + ' ' + unitW + (Math.min(+F.count, m.list.length) === 1 ? '' : 's') + '</button></div>' +
         (!m.list.length && F.status !== 'all' ? '<p class="small muted">Nothing matches that filter yet. Try “All, new ones first”.</p>' : '');
+      const clr = $('#qbSubClear', root); if (clr) clr.addEventListener('click', () => { F.subjects = []; F.topic = ''; savePrefs(); builder(); });
       $$('[data-sub]', root).forEach(b => b.addEventListener('click', () => { const s = b.dataset.sub; F.subjects = F.subjects.includes(s) ? F.subjects.filter(x => x !== s) : F.subjects.concat(s); F.topic = ''; savePrefs(); builder(); }));
       $$('[data-qbk]', root).forEach(b => b.addEventListener('click', () => { F[b.dataset.qbk] = b.dataset.qbv; savePrefs(); builder(); }));
       $('#qbTopic', root).addEventListener('change', e => { F.topic = e.target.value; savePrefs(); builder(); });
@@ -294,7 +296,7 @@
       $('#qbMocks', root).innerHTML = h;
       $$('[data-mock]', root).forEach(b => b.addEventListener('click', () => { const s = startMock(+b.dataset.lv, b.dataset.mock); if (s) location.hash = '#/qbank/run/' + s.id; }));
     }
-    const mockBtn = (lv, which, name, sub) => '<button class="qb-mock" data-lv="' + lv + '" data-mock="' + which + '"><span class="n">' + esc(name) + '</span><span class="s">' + esc(sub) + '</span><span class="go" aria-hidden="true">→</span></button>';
+    const mockBtn = (lv, which, name, sub) => '<span class="stack qb-stack"><button class="qb-mock" data-lv="' + lv + '" data-mock="' + which + '"><span class="n">' + esc(name) + '</span><span class="s">' + esc(sub) + '</span><span class="go" aria-hidden="true">→</span></button></span>';
     function perfView() {
       if (!F.level) { const tot = [1, 2, 3].map(l => ({ l, p: perf(l) })).filter(x => x.p.att); $('#qbPerf', root).innerHTML = tot.length ? '<div class="qb-perf-top">' + tot.map(x => '<div><b>' + pct(x.p.right, x.p.att) + '%</b><span>Level ' + ROMAN[x.l] + ' · ' + x.p.att.toLocaleString('en-US') + ' answers</span></div>').join('') + '</div><p class="small muted">Choose a level for accuracy by subject and your weakest topics.</p>' : '<p class="empty-note">No answers yet. Your accuracy by subject and your weakest topics show up here after your first quiz.</p>'; return; }
       const p = perf(F.level);

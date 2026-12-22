@@ -75,13 +75,13 @@
     '</div>';
     h += '<div class="pf-grid">';
     /* due cards */
-    h += '<section class="pf-card"><div class="pf-card-h"><h2>Flashcards due</h2><span class="pf-count">' + dueN + '</span></div>' +
+    h += '<div class="stack pf-stack"><section class="pf-card"><div class="pf-card-h"><h2>Flashcards due</h2><span class="pf-count">' + dueN + '</span></div>' +
       (dueN ? '<p class="pf-p">' + [Q.learning ? Q.learning + ' you missed' : '', Q.review ? Q.review + ' to review' : '', Q.fresh ? Q.fresh + ' new' : ''].filter(Boolean).join(', ') + '. About ' + Math.max(1, Math.round(dueN * 0.4)) + ' minutes.</p>' +
         '<a class="btn primary pf-wide" href="#/flashcards?mode=due">Review ' + plural(dueN, 'card') + '</a>'
         : '<p class="pf-p">Nothing due. ' + (Q.freshLeft ? 'You have had today’s ' + Q.allowance + ' new cards, or set more below.' : 'You have seen every card.') + '</p><a class="btn pf-wide" href="#/flashcards">Browse all cards</a>') +
       '<div class="pf-fore" aria-label="Cards due over the next 7 days">' + fc.map((x, i) => '<div class="f"><span class="n">' + x.count + '</span><i style="height:' + Math.round(x.count / maxF * 100) + '%"></i><span class="d">' + new Date(x.day).toLocaleDateString(undefined, { weekday: 'narrow' }) + '</span></div>').join('') + '</div>' +
       '<p class="pf-note pf-fore-cap">Cards due each day this week, today first.</p><div class="pf-row"><label for="pfNew">New cards a day</label><select id="pfNew" class="pf-sel">' + [0, 5, 10, 15, 20, 30].map(n => '<option' + (n === SRS.newPerDay() ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div>' +
-      '<p class="pf-note">Missed cards come back the same session. Cards you know come back after 1, 3, 7, 14, 30 and 60 days' + (plan && plan.exam ? ', and always before your exam' : '') + '.</p></section>';
+      '<p class="pf-note">Missed cards come back the same session. Cards you know come back after 1, 3, 7, 14, 30 and 60 days' + (plan && plan.exam ? ', and always before your exam' : '') + '.</p></section></div>';
     /* this week's plan */
     h += '<section class="pf-card">' + weekCard(plan, now) + '</section>';
     /* fix next */

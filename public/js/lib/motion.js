@@ -20,7 +20,13 @@
   function swap(fn) {
     if (first || reduced()) { first = false; fn(); return; }
     if (document.startViewTransition) {
-      try { document.startViewTransition(fn); return; } catch (e) { /* fall through */ }
+      try {
+        const vt = document.startViewTransition(fn);
+        /* a transition can be skipped (the phone rotates, the window resizes); the page still updates, so ignore it */
+        const quiet = () => {};
+        if (vt) { if (vt.ready) vt.ready.catch(quiet); if (vt.finished) vt.finished.catch(quiet); if (vt.updateCallbackDone) vt.updateCallbackDone.catch(quiet); }
+        return;
+      } catch (e) { /* fall through */ }
     }
     fn();
     const main = document.getElementById('main');
