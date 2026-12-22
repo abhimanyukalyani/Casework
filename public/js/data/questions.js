@@ -1029,5 +1029,29 @@ window.QUESTIONS = [
     { text: 'Trades at a forward discount, because its interest rate is lower', tag: 'sign', why: 'The lower-rate currency trades at a forward premium. Otherwise borrowing euros to invest in dollars and selling the dollars forward would lock in a riskless profit.' },
     { text: 'Has a forward rate equal to spot', tag: 'misread', why: 'Forward equals spot only when the two interest rates are equal.' }
   ],
-  explain: 'Forward = spot × (1 + 5%) ÷ (1 + 3%), which is above spot, so the euro buys more dollars forward than today: a premium.' }
+  explain: 'Forward = spot × (1 + 5%) ÷ (1 + 3%), which is above spot, so the euro buys more dollars forward than today: a premium.' },
+{ id: 'q-iv-1', topic: 'l1-inventory',
+  stem: 'A firm buys 200 units at 5, then 300 units at 6, and sells 400 units. Under LIFO, cost of goods sold is closest to:',
+  options: [
+    { text: '2,300', correct: true },
+    { text: '2,200', tag: 'misread', why: 'This is FIFO: the 200 oldest units first. LIFO sells the newest 300 units at 6 first.' },
+    { text: '2,240', tag: 'input', why: 'This is the weighted average, 5.60 a unit. LIFO takes costs in order, newest first.' }
+  ],
+  explain: 'LIFO: 300 × 6 + 100 × 5 = 2,300.' },
+{ id: 'q-iv-2', topic: 'l1-inventory',
+  stem: 'Using the same purchases and sales, ending inventory under FIFO is closest to:',
+  options: [
+    { text: '600', correct: true },
+    { text: '500', tag: 'sign', why: 'This is LIFO’s ending inventory, which keeps the oldest units at 5. FIFO keeps the newest units at 6.' },
+    { text: '560', tag: 'input', why: 'This is the weighted-average figure, 100 × 5.60.' }
+  ],
+  explain: 'FIFO sells the oldest units first, so the 100 left are from the 300 bought at 6: 100 × 6 = 600.' },
+{ id: 'q-iv-3', topic: 'l1-inventory',
+  stem: 'When purchase prices are rising and inventory quantities are stable, a firm using FIFO instead of LIFO most likely reports:',
+  options: [
+    { text: 'Higher gross profit and higher ending inventory', correct: true },
+    { text: 'Lower gross profit and lower ending inventory', tag: 'sign', why: 'That is LIFO. FIFO charges the older, cheaper costs to COGS, so profit is higher.' },
+    { text: 'The same gross profit, because total costs are the same', tag: 'misread', why: 'Total costs are the same, but they split differently between COGS and ending inventory.' }
+  ],
+  explain: 'With rising prices, FIFO puts older, cheaper costs into COGS and leaves newer, dearer costs in inventory.' }
 ];

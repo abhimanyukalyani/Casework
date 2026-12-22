@@ -36,7 +36,7 @@ window.TOPICS = [
   struggle: 'Hard to see how one choice moves COGS, profit and ending stock at once.',
   method: 'Shop stock simulator with a method switch.',
   example: 'Buy 100 units at 10, then 100 at 12, sell 150: COGS is 1,600 under FIFO, 1,700 under LIFO, 1,650 under average.',
-  path: ['story', 'calculator', 'practice'] },
+  path: ['story', 'calculator', 'practice'], built: true },
 { id: 'l1-long-lived-assets', level: 1, subject: 'fsa', title: 'Long-lived assets: capitalise vs expense, impairment',
   struggle: 'The effects on profit, assets and cash flow differ by year.',
   method: 'Five-year timeline of one machine purchase, toggled between capitalised and expensed.',

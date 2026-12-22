@@ -379,5 +379,15 @@ near('forward EUR/USD at 5% and 3%', FXC.forward(1.08, 0.05, 0.03, 1), 1.08 * 1.
 near('forward points round to +209.7', Math.round(FXC.points(FXC.forward(1.08, 0.05, 0.03, 1), 1.08, 10000) * 10) / 10, 209.7, 1e-9);
 near('practice q1 GBP/INR', FXC.cross(1.25, 83), 103.75, 1e-9);
 near('practice q2 forward', 1.1 + 45 / 10000, 1.1045, 1e-12);
+require('../public/js/tools/inventory.js');
+const INV = globalThis.window.INV;
+const IB = [[100, 10], [100, 12]];
+near('plan example FIFO COGS', INV.cogs('fifo', IB, 150).cogs, 1600, 1e-9);
+near('plan example LIFO COGS', INV.cogs('lifo', IB, 150).cogs, 1700, 1e-9);
+near('plan example average COGS', INV.cogs('avg', IB, 150).cogs, 1650, 1e-9);
+near('FIFO ending stock', INV.cogs('fifo', IB, 150).ending, 600, 1e-9);
+near('practice q1 LIFO COGS', INV.cogs('lifo', [[200, 5], [300, 6]], 400).cogs, 2300, 1e-9);
+near('practice q2 FIFO ending inventory', INV.cogs('fifo', [[200, 5], [300, 6]], 400).ending, 600, 1e-9);
+near('practice q2 average ending inventory', INV.cogs('avg', [[200, 5], [300, 6]], 400).ending, 560, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

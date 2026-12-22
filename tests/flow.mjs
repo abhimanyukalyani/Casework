@@ -279,6 +279,11 @@ check('fx: EUR/INR 89.64', (await p.locator('#fxRes').innerText()).includes('89.
 check('fx: forward points +209.7', (await p.locator('#fxFwd').innerText()).includes('+209.7'));
 await p.locator('#fxIe').evaluate(e => { e.value = 5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
 check('fx: equal rates, zero points', (await p.locator('#fxNote').innerText()).includes('zero points'));
+// inventory: story 1,600/1,700/1,650; LIFO switch shows 1,700
+await p.goto('http://127.0.0.1:8787/#/topic/l1-inventory'); await p.waitForTimeout(200);
+check('inventory: story shows all three COGS', (await p.locator('#story').innerText()).includes('₹1,650'));
+await p.click('[data-m="lifo"]'); await p.waitForTimeout(100);
+check('inventory: LIFO COGS 1,700', (await p.locator('#ivRes').innerText()).includes('₹1,700'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

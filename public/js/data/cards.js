@@ -87,6 +87,10 @@ window.CARDS = [
   back: 'Chain the quotes so the middle currency cancels: dollars per euro × rupees per dollar = rupees per euro. 1.08 × 83.00 = 89.64.' },
 { id: 'c1-42', level: 1, subject: 'economics', topic: 'l1-fx-cross-rates', front: 'Forward premium or discount?',
   back: 'Forward = spot × (1 + price-currency rate) ÷ (1 + base-currency rate). The lower-rate currency trades at a forward premium.' },
+{ id: 'c1-43', level: 1, subject: 'fsa', topic: 'l1-inventory', front: 'FIFO vs LIFO when prices rise',
+  back: 'FIFO: lower COGS, higher profit and higher ending inventory. LIFO: higher COGS, lower profit and tax, older inventory values. IFRS bans LIFO.' },
+{ id: 'c1-44', level: 1, subject: 'fsa', topic: 'l1-inventory', front: 'What stays the same across inventory methods?',
+  back: 'COGS + ending inventory = total cost of goods available. The method only splits that total. 100 at 10, 100 at 12, sell 150: FIFO 1,600 + 600; LIFO 1,700 + 500.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },
