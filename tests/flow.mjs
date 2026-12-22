@@ -116,6 +116,12 @@ check('regression: multicollinearity fix accepted', (await p.locator('#rgBody').
 for (const k of ['het', 'ser', 'none', 'form']) { await p.click('#rgNext'); await p.click('[data-p="' + k + '"]'); await p.click('[data-x="' + k + '"]'); await p.waitForTimeout(40); }
 await p.click('#rgNext');
 check('regression: score 4 of 5 at first try', (await p.locator('#rgBody').innerText()).includes('4 of 5'));
+// FX translation: default shows −30.90 in OCI; temporal shows +20.40 in NI
+await p.goto('http://127.0.0.1:8787/#/topic/l2-fx-translation'); await p.waitForTimeout(200);
+check('current rate CTA −30.90', (await p.locator('#fxRes').innerText()).includes('−30.90'));
+await p.click('[data-m="tmp"]'); await p.waitForTimeout(60);
+check('temporal gain +20.40, net income 148.80', (await p.locator('#fxRes').innerText()).includes('+20.40') && (await p.locator('#fxRes').innerText()).includes('148.80'));
+check('note gives the other method', (await p.locator('#fxNote').innerText()).includes('−30.90 in other comprehensive income'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

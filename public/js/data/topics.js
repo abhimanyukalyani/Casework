@@ -138,7 +138,7 @@ window.TOPICS = [
   struggle: 'Choosing current rate vs temporal method and where gains and losses land.',
   method: 'Subsidiary statements with a method switch and an exchange-rate slider.',
   example: 'Weaken the foreign currency 10% and see which method moves net income and which moves equity.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l2-share-pay-banks', level: 2, subject: 'fsa', title: 'Share-based pay and financial institutions',
   struggle: 'Dense rules, and ratios unlike other industries.',
   method: 'Short worked cases with the key ratio rebuilt from raw figures.',

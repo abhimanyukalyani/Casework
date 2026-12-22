@@ -357,5 +357,38 @@ window.QUESTIONS = [
     { text: '0.600', tag: 'formula', why: 'That is the unadjusted R². Adjusted R² charges for each independent variable.' },
     { text: '0.578', tag: 'input', why: 'This divides by n − k = 37. Use n − k − 1 = 36.' }
   ],
-  explain: 'Adjusted R² = 1 − (1 − 0.60) × (40 − 1) ÷ (40 − 3 − 1) = 1 − 0.40 × 39 ÷ 36 = 0.567.' }
+  explain: 'Adjusted R² = 1 − (1 − 0.60) × (40 − 1) ÷ (40 − 3 − 1) = 1 − 0.40 × 39 ÷ 36 = 0.567.' },
+/* Currency translation (Level II) */
+{ id: 'q-fx-1', topic: 'l2-fx-translation', set: 'lisbon',
+  stem: 'If Lisbon’s functional currency is the euro, the translation adjustment for the year is closest to:',
+  options: [
+    { text: '−30.90, in other comprehensive income', correct: true },
+    { text: '+20.40, in net income', tag: 'misread', why: 'That is the temporal method, used when the functional currency is the parent’s dollar.' },
+    { text: '−24.00, in other comprehensive income', tag: 'formula', why: 'This covers only the opening net assets. The year’s earnings were also translated at 1.14 but now sit at 1.08: 115 × (1.08 − 1.14) = −6.90 more.' }
+  ],
+  explain: 'Current rate method: exposure is net assets. 200 × (1.08 − 1.20) + 115 × (1.08 − 1.14) = −24.00 − 6.90 = −30.90, booked in other comprehensive income.' },
+{ id: 'q-fx-2', topic: 'l2-fx-translation', set: 'lisbon',
+  stem: 'If Lisbon’s functional currency is instead the US dollar, the remeasurement result in net income is closest to:',
+  options: [
+    { text: 'A gain of 20.40', correct: true },
+    { text: 'A loss of 20.40', tag: 'sign', why: 'Lisbon owes more euros than it holds. When the euro weakens, that net liability shrinks in dollars, which is a gain.' },
+    { text: 'A loss of 30.90', tag: 'misread', why: 'That is the current rate method’s adjustment, which goes to other comprehensive income.' }
+  ],
+  explain: 'Temporal method: exposure is net monetary assets, −250 at the start, plus a net cash inflow of 160 during the year. −250 × (1.08 − 1.20) + 160 × (1.08 − 1.14) = +30.00 − 9.60 = +20.40.' },
+{ id: 'q-fx-3', topic: 'l2-fx-translation', set: 'lisbon',
+  stem: 'Under the temporal method, the factory is shown in the year-end balance sheet at a rate of:',
+  options: [
+    { text: '1.20, the historical rate', correct: true },
+    { text: '1.08, the closing rate', tag: 'formula', why: 'Only monetary items, such as cash and debt, use the closing rate under the temporal method.' },
+    { text: '1.14, the average rate', tag: 'input', why: 'The average rate is for income and expenses that arose evenly through the year, not for the factory.' }
+  ],
+  explain: 'Non-monetary items carried at historical cost, and the depreciation on them, use the rate when the asset was bought: 1.20.' },
+{ id: 'q-fx-4', topic: 'l2-fx-translation', set: 'lisbon',
+  stem: 'Under the current rate method, Lisbon’s net income in dollars is closest to:',
+  options: [
+    { text: '131.10', correct: true },
+    { text: '124.20', tag: 'input', why: 'Income and expenses use the average rate, 1.14, not the closing rate.' },
+    { text: '148.80', tag: 'misread', why: 'That is net income under the temporal method, which includes the remeasurement gain.' }
+  ],
+  explain: '115 × 1.14 = 131.10. Under the current rate method the currency effect stays out of net income.' }
 ];
