@@ -269,5 +269,9 @@ window.CARDS = [
 { id: 'c3-35', level: 3, subject: 'private-markets', topic: 'l3-private-structures', front: 'DPI vs TVPI',
   back: 'DPI = distributions ÷ paid-in capital (cash back). TVPI = (distributions + remaining value) ÷ paid-in. Early in a fund’s life both sit below 1: the J-curve.' },
 { id: 'c3-36', level: 3, subject: 'private-markets', topic: 'l3-real-assets', front: 'Debt service coverage ratio',
-  back: 'Net operating income ÷ debt service. 1.2 crore against 1.0 crore: 1.2×. Lenders set a minimum, often around 1.25×.' }
+  back: 'Net operating income ÷ debt service. 1.2 crore against 1.0 crore: 1.2×. Lenders set a minimum, often around 1.25×.' },
+{ id: 'c3-37', level: 3, subject: 'private-wealth', topic: 'l3-taxes-concentrated', front: 'Taxed yearly, deferred or exempt',
+  back: 'Yearly: (1 + r(1 − t))^n. Deferred: (1 + r)^n − t[(1 + r)^n − 1]. Exempt: (1 + r)^n. 8% at 30% tax: 5.6% a year if taxed yearly.' },
+{ id: 'c3-38', level: 3, subject: 'portfolio', topic: 'l3-equity-strategies', front: 'Active share',
+  back: '½ × Σ |portfolio weight − benchmark weight|. Benchmark 50/50, portfolio 80/20: 30%. Low active share with active fees suggests a closet indexer.' }
 ];

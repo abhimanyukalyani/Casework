@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 36 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 36'));
+check('level filter gives 38 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 38'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -357,6 +357,11 @@ check('private structures: DPI 1.80x', (await p.locator('#psRes').innerText()).i
 await p.goto('http://127.0.0.1:8787/#/topic/l3-real-assets'); await p.waitForTimeout(200);
 await p.fill('#case #sc0', '0.83'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
 check('real assets: inverted coverage caught', (await p.locator('#case #sc0Fb').innerText()).includes('income over debt service'));
+// taxes and equity strategies
+await p.goto('http://127.0.0.1:8787/#/topic/l3-taxes-concentrated'); await p.waitForTimeout(200);
+check('taxes: 5.60% after tax a year', (await p.locator('#txRes').innerText()).includes('5.60%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-equity-strategies'); await p.waitForTimeout(200);
+check('equity strategies: active share 25%', (await p.locator('#asRes').innerText()).includes('25%'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
