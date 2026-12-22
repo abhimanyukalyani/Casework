@@ -83,6 +83,14 @@ Q['q-r1-econ-03-1'] = round(1 / (1 - 0.75 * (1 - 0.2)), 1)
 Q['q-r1-econ-04-1'] = 2.5 + 2
 Q['q-r1-econ-07-4'] = round((1 - 83 / 85) * 100, 2)  # stated as a fall
 
+# r1-corp-06 capital structure
+S['r1-corp-06#1'] = 7 * (1 - 0.25)
+S['r1-corp-06#2'] = round(0.4 * 7 * 0.75 + 0.6 * 12, 2)
+S['r1-corp-06#3'] = 500 + 0.25 * 200
+S['r1-corp-06#4'] = 10 + (10 - 6) * 0.5
+Q['q-r1-corp-06-1'] = round(0.3 * 8 * (1 - 0.3) + 0.7 * 11, 2)
+Q['q-r1-corp-07-3'] = 0.4 * 500 * 15 - 4000
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))

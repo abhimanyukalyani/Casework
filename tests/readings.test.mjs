@@ -33,7 +33,7 @@ for (const t of pages) {
 }
 // numeric answers: the correct option's first number must match the independent figure
 const nums = JSON.parse(execFileSync('python3', [root + 'tests/readings_numbers.py'], { encoding: 'utf8' }));
-const firstNum = s => { const m = String(s).replace(/[−–]/g, '-').replace(/,/g, '').match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
+const firstNum = s => { const m = String(s).replace(/[−–]/g, '-').replace(/[,₹$]/g, '').match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
 let checked = 0;
 for (const [id, v] of Object.entries(nums.questions)) {
   const q = W.QUESTIONS.find(x => x.id === id);
