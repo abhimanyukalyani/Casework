@@ -64,7 +64,7 @@ for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1
   });
   ok(r.note && /laptop or desktop/.test(r.note.text) && r.note.inView && r.note.clear, w + 'px: the first screen says it is best on a laptop or desktop, in view and clear of the scroll hint');
   ok(r.fills && r.top < 80, w + 'px: the first screen fills the view below the header');
-  ok(r.words <= 30 && r.buttons === 1 && r.link === '#/levels', w + 'px: it says what the site is in ' + r.words + ' words, with one button to choose a level');
+  ok(r.words <= 36 && r.buttons === 2 && r.link === '#/learn', w + 'px: it says what the site is in ' + r.words + ' words, with Start learning first and Practise beside it');
   ok(r.h1 === 1 && !r.over, w + 'px: one heading and no sideways overflow');
   await p.close();
 }

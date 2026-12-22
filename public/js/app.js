@@ -105,9 +105,9 @@
     const cardsAt = n => CARDS.filter(c => c.level === n).length;
     return '<section class="intro" aria-labelledby="introH"><div class="intro-in">' +
         '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
-        '<h1 id="introH">Learn the hard CFA topics by doing them.</h1>' +
-        '<p class="intro-sub">Interactive tools, exam-style questions and flashcards. Free, no sign-up.</p>' +
-        '<div class="intro-btns"><a class="btn primary" href="#/levels">Choose your level <span class="arrow-go" aria-hidden="true">→</span></a></div>' +
+        '<h1 id="introH">Learn the CFA curriculum chapter by chapter, then practise it.</h1>' +
+        '<p class="intro-sub">Full lessons with every step worked, then questions, tools and flashcards to practise. Free, no sign-up.</p>' +
+        '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>' +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
       '<div class="wrap home">' +
       '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
