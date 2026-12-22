@@ -219,7 +219,7 @@ a:not([class]) { text-underline-offset: 3px; }
 }
 
 /* Tool fields: values never wrap, and controls line up along the bottom of each row */
-.field output { white-space: nowrap; }
+.field output { white-space: nowrap; flex: none; }
 .fields > .field { display: flex; flex-direction: column; }
 .fields > .field > input[type='range'], .fields > .field > .seg, .fields > .field > select, .fields > .field > input[type='number'] { margin-top: auto; }
 .eyebrow { text-wrap: balance; }
@@ -230,5 +230,30 @@ a:not([class]) { text-underline-offset: 3px; }
 .table-scroll[tabindex]:focus-visible, .formula[tabindex]:focus-visible { outline-offset: 0; }
 @media (max-width: 820px) {
   /* a choice of three or more options, or a written answer, gets the whole row */
-  .fields > .field:has(.seg button:nth-child(3)), .fields > .field:has(textarea) { grid-column: 1 / -1; }
+  .fields > .field:has(.seg), .fields > .field:has(textarea) { grid-column: 1 / -1; }
+}
+
+/* ---------- Pinned results on phones (js/lib/pin.js) ---------- */
+.pin-dock { display: none; }
+@media (max-width: 820px) {
+  .pin-dock {
+    position: fixed; left: 0; right: 0; top: 56px; z-index: 19; display: flex; align-items: center; gap: 8px;
+    padding: 6px var(--gutter); background: rgba(255, 253, 248, .97); backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px -16px rgba(29, 42, 54, .55); cursor: pointer;
+    animation: pin-in var(--dur-base) var(--ease-out) both;
+  }
+  .pin-row { display: flex; gap: 6px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .pin-row::-webkit-scrollbar { display: none; }
+  .pin-item { flex: 1 1 0; min-width: min-content; display: flex; flex-direction: column; gap: 1px; padding: 4px 8px; border-radius: 8px; background: var(--cream); border: 1px solid var(--line); }
+  .pin-item.hl { background: var(--blue-50); border-color: var(--blue-200); }
+  .pin-item .pk { font-size: 11px; line-height: 1.25; color: var(--mute); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .pin-item .pv { margin-top: auto; font: 600 16px/1.2 var(--sans); color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pin-go { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue-100); color: var(--navy); font-weight: 700; }
+  body.has-pin .block { scroll-margin-top: 130px; }
+}
+@keyframes pin-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .pin-dock { animation: none; } }
+@media (max-width: 820px) {
+  .fields .seg { display: flex; width: 100%; }
+  .fields .seg button { flex: 1 1 auto; }
 }

@@ -113,8 +113,8 @@
   }
   function glide(el, from, to) {
     const a = parse(from), b = parse(to);
-    if (!a || !b || a.pre !== b.pre || a.post !== b.post || a.v === b.v) return;
-    if (Math.abs(b.v - a.v) > Math.max(1e6, Math.abs(a.v) * 50)) return;
+    if (!a || !b || a.pre !== b.pre || a.post !== b.post || a.v === b.v) return false;
+    if (Math.abs(b.v - a.v) > Math.max(1e6, Math.abs(a.v) * 50)) return false;
     const t0 = performance.now(), dur = 260, id = (el._glide = (el._glide || 0) + 1);
     el.classList.add('gliding');
     (function step(now) {
@@ -125,6 +125,7 @@
       el._self = false;
       if (p < 1) raf(step); else el.classList.remove('gliding');
     })(t0);
+    return true;
   }
   function scan(root) {
     const tool = root.closest ? (root.closest('.tool, .tool-body, [data-mount], .hero-demo') || root) : root;
@@ -158,6 +159,6 @@
     el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   }
 
-  window.Motion = { reduced, swap, enter, count, scrollTo, scan };
+  window.Motion = { reduced, swap, enter, count, scrollTo, scan, glide: (el, from, to) => { if (reduced() || !glide(el, from, to)) el.textContent = to; } };
   document.addEventListener('DOMContentLoaded', () => { const m = document.getElementById('main'); if (m) watch(m); });
 })();
