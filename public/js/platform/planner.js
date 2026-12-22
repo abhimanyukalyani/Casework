@@ -56,7 +56,8 @@
   }
 
   /* The topics a plan covers, with weight, weakness and priority */
-  function candidates(level, pathway, stats) {
+  function candidates(level, pathway, stats, credit) {
+    credit = credit || {};
     const ts = deps().TOPICS.filter(t => t.level === level).map(t => ({ t, area: areaOf(t, pathway) })).filter(x => x.area);
     const per = {};
     ts.forEach(x => { per[x.area] = (per[x.area] || 0) + 1; });
@@ -67,7 +68,8 @@
       if (s.answers) weakness = 1 - s.acc;
       if (s.weak) weakness = Math.min(1, weakness + 0.3);
       if (s.status === 'solid') weakness = 0.1;
-      return { id: t.id, title: t.title, area, areaName: areaName(level, area), examWeight: WEIGHTS[level][area], weight, weakness, status: s.status, done: s.status === 'solid' || !!s.done, hours: topicHours(t), priority: weight * (0.6 + weakness) };
+      const full = topicHours(t), left = full - (credit[t.id] || 0);
+      return { id: t.id, title: t.title, area, areaName: areaName(level, area), examWeight: WEIGHTS[level][area], weight, weakness, status: s.status, done: s.status === 'solid' || !!s.done || left < 0.25, hours: left < full ? r25(left) : full, fullHours: full, priority: weight * (0.6 + weakness) };
     });
   }
 
@@ -87,7 +89,11 @@
     if (hours > 60) { out.error = 'That is more than 60 hours a week on this site alone. Try the hours you can really keep up.'; return out; }
 
     const stats = deps().Progress ? deps().Progress.allTopicStats(now) : {};
-    const all = candidates(level, settings.pathway, stats);
+    /* hours already put into a topic on earlier days (a long topic is done over several sessions) */
+    const dk = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const credit = {}, todayKey = dk(today);
+    Object.keys(settings.credit || {}).forEach(id => { const byDay = settings.credit[id] || {}; credit[id] = Object.keys(byDay).filter(k => k < todayKey).reduce((a, k) => a + (+byDay[k] || 0), 0); });
+    const all = candidates(level, settings.pathway, stats, credit);
     const todo = all.filter(c => !c.done);
     const solid = all.filter(c => c.done);
 
@@ -193,7 +199,117 @@
     return lines.join('\r\n') + '\r\n';
   }
 
-  const api = { WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, areaOf, areaName, ics, parseDay };
+
+  /* ---------- days: the plan spread over the days you study ---------- */
+  const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const dowOf = t => (new Date(t).getDay() + 6) % 7;     /* Monday = 0 */
+  function studyDays(settings) {
+    const d = Array.isArray(settings.days) ? settings.days.filter(x => x >= 0 && x <= 6) : null;
+    return d && d.length ? d : [0, 1, 2, 3, 4, 5, 6];
+  }
+  /* res: build()'s result; isDone(item) says whether an item no longer needs a slot.
+     Returns every day from today to the day before the exam, each with its items and hours.
+     Rebuilt from today every time, so a skipped day or a topic finished early reshuffles the rest by itself. */
+  function schedule(res, settings, isDone, usedToday) {
+    isDone = isDone || (() => false);
+    usedToday = usedToday || 0;
+    const sd = studyDays(settings), skips = settings.skips || {};
+    const days = [];
+    res.weeks.forEach(w => {
+      const ds = [];
+      for (let t = w.start; t <= w.end; t = addDays(t, 1)) {
+        const key = dayKey(t), dow = dowOf(t);
+        ds.push({ t, key, dow, week: w.i, revision: !!w.revision, study: sd.includes(dow) && !skips[key], skipped: !!skips[key], items: [], hours: 0 });
+      }
+      const open = ds.filter(d => d.study);
+      const items = w.items.filter(it => !isDone(it));
+      if (!open.length) { if (items.length) w.unplaced = items; days.push(...ds); return; }
+      if (w.i === 0 && open[0] && open[0].t === ds[0].t) open[0].hours = usedToday;   /* work already done today fills today's share first */
+      const total = items.reduce((a, it) => a + it.hours, 0) + (w.i === 0 ? usedToday : 0);
+      const cap = Math.max(0.5, total / open.length);
+      let di = 0;
+      items.forEach(it => {
+        let left = it.hours;
+        const pieces = [];
+        while (left > 1e-9) {
+          const d = open[Math.min(di, open.length - 1)], last = di >= open.length - 1;
+          const room = cap - d.hours;
+          if (!last && room < Math.min(left, 0.5) - 1e-9) { di++; continue; }
+          let h = last ? left : Math.min(left, room);
+          if (!last && left - h > 1e-9 && left - h < 0.5) h = left;      /* no tail under 30 minutes */
+          const piece = Object.assign({}, it, { hours: Math.round(h * 4) / 4 || 0.25 });
+          d.items.push(piece); pieces.push(piece); d.hours += h; left -= h;
+          if (!last && d.hours >= cap - 1e-9) di++;
+        }
+        if (pieces.length > 1) pieces.forEach((p, k) => { p.daypart = (k + 1) + ' of ' + pieces.length; });
+      });
+      ds.forEach(d => { if (d.t === ds[0].t && w.i === 0) d.hours = Math.max(0, d.hours - usedToday); });
+      days.push(...ds);
+    });
+    return days;
+  }
+
+  /* ---------- calendar: fixed study blocks, so the calendar never goes stale ---------- */
+  const two = n => String(n).padStart(2, '0');
+  const ymd = t => { const d = new Date(t); return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()); };
+  function blockLength(settings) {
+    const n = studyDays(settings).length;
+    const mins = Math.round((+settings.hours || 0) * 60 / n / 15) * 15;
+    return Math.max(15, Math.min(8 * 60, mins));
+  }
+  function blockTimes(settings, day) {
+    const [hh, mm] = String(settings.time || '19:00').split(':').map(Number);
+    const s = new Date(day); s.setHours(hh || 0, mm || 0, 0, 0);
+    const e = new Date(s.getTime() + blockLength(settings) * 60e3);
+    const f = d => ymd(d.getTime()) + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
+    return { start: f(s), end: f(e) };
+  }
+  const BYDAY = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+  function firstStudyDay(settings, now) {
+    const sd = studyDays(settings);
+    for (let i = 0, t = new Date(now).setHours(0, 0, 0, 0); i < 7; i++, t = addDays(t, 1)) if (sd.includes(dowOf(t))) return t;
+    return new Date(now).setHours(0, 0, 0, 0);
+  }
+  /* One repeating event for the study block (local time, no time zone, so it stays at the hour you chose wherever you are),
+     plus the exam day. The tasks themselves live on the Today page, which reshuffles by itself. */
+  function icsBlocks(settings, now, todayUrl) {
+    const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const fold = line => { const out = []; let s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = ' ' + s.slice(74); } out.push(s); return out.join('\r\n'); };
+    const stamp = new Date(now).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const exam = parseDay(settings.exam);
+    const first = firstStudyDay(settings, now), bt = blockTimes(settings, first);
+    const until = ymd(addDays(exam, -1)) + 'T235959';
+    const L = ['', 'I', 'II', 'III'][+settings.level] || '';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Casework//Study plan//EN', 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT', 'UID:casework-block-' + ymd(exam) + '@casework', 'DTSTAMP:' + stamp,
+      'DTSTART:' + bt.start, 'DTEND:' + bt.end,
+      'RRULE:FREQ=WEEKLY;BYDAY=' + studyDays(settings).map(d => BYDAY[d]).join(',') + ';UNTIL=' + until,
+      fold('SUMMARY:' + esc('CFA Level ' + L + ' study')),
+      fold('DESCRIPTION:' + esc('Open Today for this session\'s tasks. They update by themselves from what you did.' + (todayUrl ? '\n' + todayUrl : ''))),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:CFA study', 'TRIGGER:-PT10M', 'END:VALARM',
+      'END:VEVENT',
+      'BEGIN:VEVENT', 'UID:casework-exam-' + ymd(exam) + '@casework', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + ymd(exam), 'DTEND;VALUE=DATE:' + ymd(addDays(exam, 1)),
+      'SUMMARY:CFA Level ' + L + ' exam', 'END:VEVENT', 'END:VCALENDAR'];
+    return lines.join('\r\n') + '\r\n';
+  }
+  /* Google Calendar's "add event" link for the same repeating block */
+  function googleLink(settings, now, todayUrl) {
+    const exam = parseDay(settings.exam);
+    const first = firstStudyDay(settings, now), bt = blockTimes(settings, first);
+    const L = ['', 'I', 'II', 'III'][+settings.level] || '';
+    const q = [
+      ['action', 'TEMPLATE'],
+      ['text', 'CFA Level ' + L + ' study'],
+      ['dates', bt.start + '/' + bt.end],
+      ['details', 'Open Today for this session\'s tasks. They update by themselves from what you did.' + (todayUrl ? '\n' + todayUrl : '')],
+      ['recur', 'RRULE:FREQ=WEEKLY;BYDAY=' + studyDays(settings).map(d => BYDAY[d]).join(',') + ';UNTIL=' + ymd(addDays(exam, -1))]
+    ];
+    return 'https://calendar.google.com/calendar/render?' + q.map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  }
+
+  const api = { WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, areaOf, areaName, ics, parseDay, schedule, studyDays, blockLength, icsBlocks, googleLink, dayKey, DOW };
   root.Planner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

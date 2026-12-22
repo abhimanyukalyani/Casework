@@ -28,27 +28,64 @@ check('after the session nothing is due today', (await p.locator('.pf-tile').fir
 check('streak shows 1 day', (await p.locator('.pf-tile').nth(1).innerText()).includes('1 day'));
 check('the 7-day forecast shows cards tomorrow', Number((await p.locator('.pf-fore .f').nth(1).locator('.n').innerText())) > 0);
 
-/* plan */
+/* plan: set it once */
 await go(p, '#/plan');
+check('plan starts empty: nothing planned until set up', await p.locator('.pf-week').count() === 0 && (await p.locator('#planOut').innerText()).includes('What you’ll get'));
 await p.click('[data-level="2"]');
 await p.fill('#pfExam', iso(120)); await p.locator('#pfExam').dispatchEvent('change');
 await p.fill('#pfHours', '5'); await p.locator('#pfHours').dispatchEvent('input'); await p.waitForTimeout(150);
+check('plan shows a month calendar first', await p.locator('.mcal .mc.on').count() > 3 && await p.locator('#calWeeks').isHidden());
+check('the first study day opens with its topics', await p.locator('#mDay .pf-plan').count() > 0);
+await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
 check('plan shows weeks', await p.locator('.pf-week').count() >= 17);
 check('pathway field hidden below Level III', await p.locator('#pathF').isHidden());
+/* study only Mon, Wed, Sat */
+for (const d of [1, 3, 4, 6]) await p.click('[data-dow="' + d + '"]');
+await p.waitForTimeout(150);
+check('session length follows the days picked', (await p.locator('#pfBlock').innerText()).includes('3 study days'));
+check('no study set on days you do not study', await p.evaluate(() => [...document.querySelectorAll('.mcal button.mc.on')].every(b => { const d = new Date(b.dataset.day + 'T00:00:00').getDay(); return [1, 3, 6].includes(d); })));
+await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
 const firstTopic = await p.locator('.pf-week.now .pf-plan .t').first().innerText();
 await p.locator('.pf-week.now .pf-plan input').first().check(); await p.waitForTimeout(100);
-check('ticking a topic marks it done', await p.locator('.pf-week.now .pf-plan.done').count() === 1);
+check('ticking a topic marks it done', await p.locator('.pf-week.now .pf-plan.done').count() >= 1);
 await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(150);
-check('plan is remembered and the ticked topic has moved to revision', await p.locator('[data-level="2"][aria-pressed="true"]').count() === 1 && !(await p.locator('.pf-week.now .pf-plan .t').allInnerTexts()).slice(0, 1).includes(firstTopic));
+await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
+check('plan is remembered and the ticked topic has moved on', await p.locator('[data-level="2"][aria-pressed="true"]').count() === 1 && await p.locator('[data-dow="1"][aria-pressed="false"]').count() === 1 && !(await p.locator('.pf-week.now .pf-plan .t').allInnerTexts()).slice(0, 1).includes(firstTopic));
+const gl = await p.locator('#planGoogle').getAttribute('href');
+check('Google Calendar link adds one repeating block until the exam', gl.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE') && decodeURIComponent(gl).includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,SA'));
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#planIcs')]);
-check('calendar file downloads', dl.suggestedFilename() === 'casework-study-plan.ics');
+const icsText = require('node:fs').readFileSync(await dl.path(), 'utf8');
+check('calendar file downloads with the repeating block and the exam', dl.suggestedFilename() === 'cfa-study-block.ics' && icsText.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,SA') && icsText.includes('exam'));
 await p.click('[data-level="3"]'); await p.waitForTimeout(100);
 check('Level III asks for a pathway', (await p.locator('#planErr').innerText()).includes('pathway') && !(await p.locator('#pathF').isHidden()));
 await p.click('[data-path="pw"]'); await p.waitForTimeout(100);
+await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
 check('Level III private wealth plan builds', await p.locator('.pf-week').count() > 3 && (await p.locator('#planOut').innerText()).includes('Investment policy'));
 await p.click('[data-level="2"]'); await p.waitForTimeout(100);
+for (const d of [1, 3, 4, 6]) await p.click('[data-dow="' + d + '"]');   /* back to every day */
+await p.waitForTimeout(150);
 await go(p, '#/today');
-check('Today shows this week from the plan', (await p.locator('.pf-card').nth(1).innerText()).includes('This week') && await p.locator('.pf-card').nth(1).locator('.pf-plan').count() > 0);
+check('Today opens on today’s session with planned topics', (await p.locator('.ss h2').innerText()).includes('Today’s session') && await p.locator('.ss .pf-plan input[data-done]').count() > 0);
+check('Today shows the next 7 days', await p.locator('.ss-strip li').count() === 7);
+const todayTopics = await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts();
+await p.click('[data-skip]'); await p.waitForTimeout(300);
+check('skipping today moves its topics to later days', (await p.locator('.ss').innerText()).includes('took today off') && await p.locator('[data-unskip]').count() === 1);
+await p.click('[data-unskip]'); await p.waitForTimeout(300);
+check('undo skip brings today back', JSON.stringify(await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts()) === JSON.stringify(todayTopics));
+
+/* the plan keeps itself up to date from what you do */
+const planned = await p.locator('.ss .pf-plan:not(.done) input[data-done]').first().getAttribute('data-done');
+await p.evaluate(id => window.Progress.markUsed(id), planned);
+await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
+check('practising part of a long topic counts today’s share', (await p.locator('.ss').innerText()).includes('today’s share') && await p.locator('.ss .pf-plan:not(.done) input[data-done="' + planned + '"]').count() === 0);
+check('the rest of that topic stays planned for later days', (await p.locator('.ss-strip').innerText()).length > 0 && await p.evaluate(id => { const s = window.Planner.build(window.Progress.data().plan, Date.now()); return s.weeks.some(w => w.items.some(it => it.id === id)); }, planned));
+/* earlier sessions covered all but the last half hour, so today's practice finishes it */
+await p.evaluate(id => { const pl = window.Progress.data().plan; pl.credit = { [id]: { '2000-01-01': window.Planner.topicHours(window.TOPICS.find(t => t.id === id)) - 0.5 } }; window.Progress.save(); }, planned);
+await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
+check('finishing a topic’s last share ticks it for you', (await p.locator('.ss').innerText()).includes('Ticked for you') && await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 1);
+await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').uncheck(); await p.waitForTimeout(100);
+await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
+check('unticking sticks until you practise it again', await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 0 && !(await p.locator('.ss').innerText()).includes('Ticked for you'));
 check('exam countdown in the header line', (await p.locator('.pf-head .eyebrow').innerText()).includes('exam in'));
 
 /* topic use and progress */

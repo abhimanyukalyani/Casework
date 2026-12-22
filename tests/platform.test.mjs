@@ -127,6 +127,35 @@ const reset = () => { for (const k of Object.keys(mem)) delete mem[k]; W.Store.r
   const cal = PL.ics(PL.build({ level: 1, exam: '2027-05-20', hours: 6 }, now), 'https://example.test/#/plan');
   ok('calendar file has a week event and the exam', cal.startsWith('BEGIN:VCALENDAR') && cal.includes('DTSTART;VALUE=DATE:20270104') && cal.includes('SUMMARY:CFA Level I exam'));
   ok('calendar lines are folded to 75 characters', cal.split('\r\n').every(l => l.length <= 75));
+
+  /* daily schedule: only on study days, every planned hour placed, skipped days reshuffle */
+  const set = { level: 2, exam: '2027-05-20', hours: 6, days: [0, 2, 4] };
+  const rs = PL.build(set, now), ds = PL.schedule(rs, set);
+  ok('schedule covers every day to the exam', ds.length === Math.round((PL.parseDay(set.exam) - P.dayStart(now)) / 864e5));
+  ok('nothing is planned on days off', ds.filter(d => !d.study).every(d => !d.items.length));
+  ok('study days are Mon, Wed and Fri only', ds.filter(d => d.items.length).every(d => [0, 2, 4].includes(d.dow)));
+  ok('every planned hour lands on a day', rs.weeks.every(w => Math.abs(ds.filter(d => d.week === w.i).reduce((a, d) => a + d.items.reduce((b, it) => b + it.hours, 0), 0) - w.items.reduce((a, it) => a + it.hours, 0)) < 0.3 || w.unplaced));
+  const firstDay = ds.find(d => d.items.length);
+  const skipSet = Object.assign({}, set, { skips: { [firstDay.key]: 1 } });
+  const ds2 = PL.schedule(PL.build(skipSet, now), skipSet);
+  ok('a skipped day gets nothing', !ds2.find(d => d.key === firstDay.key).items.length && ds2.find(d => d.key === firstDay.key).skipped);
+  ok('a skipped day’s topic moves to a later day', ds2.some(d => d.t > firstDay.t && d.items.some(it => it.id === firstDay.items[0].id)));
+  /* credit from earlier sessions shortens a topic; enough credit finishes it */
+  const tId = firstDay.items[0].id, full = PL.topicHours(W.TOPICS.find(t => t.id === tId));
+  const partSet = Object.assign({}, set, { credit: { [tId]: { '2000-01-01': full / 2 } } });
+  const partHours = PL.build(partSet, now).weeks.flatMap(w => w.items).filter(it => it.id === tId && it.kind === 'learn').reduce((a, it) => a + it.hours, 0);
+  ok('half a topic done earlier leaves about half planned', Math.abs(partHours - full / 2) <= 0.25, partHours + ' of ' + full);
+  const fullSet = Object.assign({}, set, { credit: { [tId]: { '2000-01-01': full } } });
+  ok('a topic fully done earlier is not planned to learn again', !PL.build(fullSet, now).weeks.flatMap(w => w.items).some(it => it.id === tId && it.kind === 'learn'));
+  const credToday = Object.assign({}, set, { credit: { [tId]: { [PL.dayKey(now)]: full } } });
+  ok('today’s own work does not reshuffle today', PL.build(credToday, now).weeks.flatMap(w => w.items).some(it => it.id === tId && it.kind === 'learn'));
+  /* the calendar holds one repeating block, so it never needs editing */
+  const blk = PL.icsBlocks(Object.assign({ time: '06:45' }, set), now, 'https://example.test/#/today');
+  ok('block calendar repeats on the study days until the day before the exam', blk.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR;UNTIL=20270519T235959'));
+  ok('block starts at the chosen time and lasts hours ÷ days', blk.includes('T064500') && blk.includes('T084500') && PL.blockLength(set) === 120);
+  ok('block calendar has the exam day and folds lines', blk.includes('DTSTART;VALUE=DATE:20270520') && blk.split('\r\n').every(l => l.length <= 75));
+  const g = PL.googleLink(set, now, 'https://example.test/#/today');
+  ok('Google Calendar link is a repeating template event', g.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE&') && decodeURIComponent(g).includes('recur=RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR;UNTIL=20270519'));
 }
 
 /* ---------- search ---------- */

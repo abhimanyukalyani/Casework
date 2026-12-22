@@ -37,7 +37,7 @@ questions and cards go to the review list.
 - **Search** (`#/search`, `search.js`): ranked search across topics, flashcards and practice questions, with exam shorthand (FCFF, WACC, OAS...),
   "level 2" style filters, and live suggestions under the header search box ("/" focuses it).
 - Its own data lives under the `casework-platform-v1` localStorage key; the Store's key is unchanged.
-- `node tests/platform.test.mjs` checks the logic; `node tests/platform-flow.mjs` clicks through it in a browser.
+- `node tests/platform.test.mjs` checks the logic, including the daily schedule, skipped days, credit for long topics and the repeating calendar block; `node tests/platform-flow.mjs` clicks through it in a browser.
 
 ## Question bank and mocks (`public/js/qbank/`)
 - **QBank** (`#/qbank`): build a quiz by level, subjects, topic, difficulty and status (new, missed and not fixed, flagged),
