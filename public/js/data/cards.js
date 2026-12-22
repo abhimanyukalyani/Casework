@@ -261,5 +261,13 @@ window.CARDS = [
 { id: 'c3-31', level: 3, subject: 'portfolio', topic: 'l3-cme', front: 'Grinold-Kroner expected equity return',
   back: 'Dividend yield − % change in shares + inflation + real earnings growth + % change in P/E. 2% + 3% + 4% with no buybacks or repricing: 9%.' },
 { id: 'c3-32', level: 3, subject: 'derivatives', topic: 'l3-overlay-derivatives', front: 'Futures needed to change duration or beta',
-  back: 'Bonds: (target BPV − portfolio BPV) ÷ futures BPV. Equity: (target beta − beta) ÷ futures beta × portfolio value ÷ contract value. Positive: buy; negative: sell.' }
+  back: 'Bonds: (target BPV − portfolio BPV) ÷ futures BPV. Equity: (target beta − beta) ÷ futures beta × portfolio value ÷ contract value. Positive: buy; negative: sell.' },
+{ id: 'c3-33', level: 3, subject: 'private-markets', topic: 'l3-private-debt', front: 'Fulcrum security',
+  back: 'The class where the company’s value runs out. Its recovery swings most with value, and in a restructuring its holders usually take control.' },
+{ id: 'c3-34', level: 3, subject: 'private-markets', topic: 'l3-buyouts', front: 'Three sources of buyout equity gains',
+  back: 'EBITDA growth, a higher exit multiple and debt paydown. Buy at 500 with 300 debt; exit 8× 90 with 200 debt: equity 520, 2.6× the 200 invested.' },
+{ id: 'c3-35', level: 3, subject: 'private-markets', topic: 'l3-private-structures', front: 'DPI vs TVPI',
+  back: 'DPI = distributions ÷ paid-in capital (cash back). TVPI = (distributions + remaining value) ÷ paid-in. Early in a fund’s life both sit below 1: the J-curve.' },
+{ id: 'c3-36', level: 3, subject: 'private-markets', topic: 'l3-real-assets', front: 'Debt service coverage ratio',
+  back: 'Net operating income ÷ debt service. 1.2 crore against 1.0 crore: 1.2×. Lenders set a minimum, often around 1.25×.' }
 ];

@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 32 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 32'));
+check('level filter gives 36 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 36'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -347,6 +347,16 @@ await p.goto('http://127.0.0.1:8787/#/topic/l3-cme'); await p.waitForTimeout(200
 check('cme: expected return +9.0%', (await p.locator('#cmRows').innerText()).includes('+9.0%'));
 await p.goto('http://127.0.0.1:8787/#/topic/l3-overlay-derivatives'); await p.waitForTimeout(200);
 check('overlay: buy 50 bond futures and 150 index futures', (await p.locator('#ovRes1').innerText()).includes('Buy 50') && (await p.locator('#ovRes2').innerText()).includes('Buy 150'));
+// private markets
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-debt'); await p.waitForTimeout(200);
+check('private debt: junior recovers 50%', (await p.locator('#pdRes').innerText()).includes('50%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-buyouts'); await p.waitForTimeout(200);
+check('buyouts: equity 520 and 2.60x', (await p.locator('#boRes').innerText()).includes('520') && (await p.locator('#boRes').innerText()).includes('2.60×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-structures'); await p.waitForTimeout(200);
+check('private structures: DPI 1.80x', (await p.locator('#psRes').innerText()).includes('1.80×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-real-assets'); await p.waitForTimeout(200);
+await p.fill('#case #sc0', '0.83'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+check('real assets: inverted coverage caught', (await p.locator('#case #sc0Fb').innerText()).includes('income over debt service'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

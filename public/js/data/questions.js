@@ -1277,5 +1277,53 @@ window.QUESTIONS = [
     { text: 'Buy 60 contracts', tag: 'sign', why: 'Lower beta means less market exposure: sell futures.' },
     { text: 'Sell 220 contracts', tag: 'input', why: 'This uses the current beta, 1.1, instead of the change, 0.8 − 1.1.' }
   ],
-  explain: '(0.8 − 1.1) ÷ 1 × ₹20 crore ÷ ₹10 lakh = −60: sell 60.' }
+  explain: '(0.8 − 1.1) ÷ 1 × ₹20 crore ÷ ₹10 lakh = −60: sell 60.' },
+{ id: 'q-pd-1', topic: 'l3-private-debt',
+  stem: 'A company worth 250 has senior claims of 150, mezzanine claims of 100 and subordinated claims of 100. Under absolute priority, the subordinated lenders recover:',
+  options: [
+    { text: '0%', correct: true },
+    { text: '71%', tag: 'misread', why: 'This shares the value pro rata across all 350 of claims. Claims are paid in order of priority, not shared.' },
+    { text: '50%', tag: 'input', why: 'After the senior 150 and mezzanine 100 are paid, nothing of the 250 is left.' }
+  ],
+  explain: 'Senior gets 150, mezzanine 100, and the value is used up: subordinated lenders recover nothing.' },
+{ id: 'q-pd-2', topic: 'l3-private-debt',
+  stem: 'A company worth 120 owes its senior secured lenders 200. Their recovery rate is closest to:',
+  options: [
+    { text: '60%', correct: true },
+    { text: '100%', tag: 'misread', why: 'Being senior gives them first claim, not a guarantee. The value of 120 caps what they get.' },
+    { text: '40%', tag: 'sign', why: 'That is their loss rate, not their recovery.' }
+  ],
+  explain: '120 ÷ 200 = 60%. The senior class is the fulcrum here.' },
+{ id: 'q-ps-1', topic: 'l3-private-structures',
+  stem: 'An investor puts in 100 and receives 250 five years later. The IRR is closest to:',
+  options: [
+    { text: '20.1%', correct: true },
+    { text: '30.0%', tag: 'formula', why: 'This divides the 150 gain by five years without compounding.' },
+    { text: '25.0%', tag: 'input', why: 'This compounds over four years instead of five.' }
+  ],
+  explain: '2.5^(1/5) − 1 = 20.1%.' },
+{ id: 'q-ps-2', topic: 'l3-private-structures',
+  stem: 'A fund has called 80, distributed 60 and holds investments valued at 70. Its DPI is closest to:',
+  options: [
+    { text: '0.75×', correct: true },
+    { text: '1.63×', tag: 'misread', why: 'That is TVPI, which adds the 70 still held. DPI counts cash returned only.' },
+    { text: '0.86×', tag: 'input', why: 'This divides distributions by the value still held. Divide by paid-in capital, 80.' }
+  ],
+  explain: 'DPI = 60 ÷ 80 = 0.75×. TVPI = (60 + 70) ÷ 80 = 1.63×.' },
+{ id: 'q-ra-1', topic: 'l3-real-assets',
+  stem: 'A toll road earns net operating income of ₹45 crore a year and pays debt service of ₹30 crore. Its debt service coverage ratio is:',
+  options: [
+    { text: '1.50×', correct: true },
+    { text: '0.67×', tag: 'formula', why: 'This divides debt service by income. Coverage is income over debt service.' },
+    { text: '15', tag: 'misread', why: 'That is the spare income in ₹ crore, not a ratio.' }
+  ],
+  explain: '45 ÷ 30 = 1.50×.' },
+{ id: 'q-ra-2', topic: 'l3-real-assets',
+  stem: 'A property earns net operating income of ₹6 crore and similar properties trade at a 7.5% cap rate. Its value is closest to:',
+  options: [
+    { text: '₹80 crore', correct: true },
+    { text: '₹6.45 crore', tag: 'misread', why: 'This grows a year’s income by 7.5%. The cap rate turns income into value: income ÷ cap rate.' },
+    { text: '₹0.45 crore', tag: 'formula', why: 'This multiplies income by the cap rate.' }
+  ],
+  explain: '6 ÷ 0.075 = ₹80 crore.' }
 ];

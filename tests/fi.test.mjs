@@ -472,5 +472,18 @@ near('plan example: buy 50 bond futures', OVL.bpvContracts(50000, 70000, 400), 5
 near('practice: sell 60 bond futures', OVL.bpvContracts(80000, 50000, 500), -60, 1e-12);
 near('beta 0.9 to 1.2 on 50 crore: buy 150', OVL.betaContracts(500000000, 0.9, 1.2, 1, 1000000), 150, 1e-9);
 near('practice: beta 1.1 to 0.8 on 20 crore: sell 60', OVL.betaContracts(200000000, 1.1, 0.8, 1, 1000000), -60, 1e-9);
+require('../public/js/tools/private-markets.js');
+const PM = globalThis.window.PM;
+near('plan example: junior recovers 50%', PM.waterfall(300, [200, 200])[1].rec, 0.5, 1e-12);
+near('practice: subordinated recovers 0', PM.waterfall(250, [150, 100, 100])[2].rec, 0, 1e-12);
+near('practice: senior recovers 60%', PM.waterfall(120, [200])[0].rec, 0.6, 1e-12);
+const BO = PM.buyout({ entryEbitda: 62.5, entryMult: 8, entryDebt: 300, exitEbitda: 90, exitMult: 8, exitDebt: 200, years: 5 });
+near('plan example: buyout equity 520', BO.eq1, 520, 1e-9);
+near('plan example: 2.6x', BO.moic, 2.6, 1e-12);
+near('buyout bridge adds up', 200 + BO.growth + BO.multiple + BO.paydown, BO.eq1, 1e-9);
+near('plan example: IRR 20.1%', Math.round(PM.irr([-100, 0, 0, 0, 0, 250]) * 1000) / 10, 20.1, 1e-9);
+near('plan example: DSCR 1.2', PM.dscr(1.2, 1.0), 1.2, 1e-12);
+near('warehouse value at 8% cap', PM.ra.noi / PM.ra.cap, 15, 1e-9);
+near('warehouse loan-to-value', PM.ra.loan / (PM.ra.noi / PM.ra.cap), 2 / 3, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
