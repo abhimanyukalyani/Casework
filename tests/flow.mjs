@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 30 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 30'));
+check('level filter gives 32 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 32'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -342,6 +342,11 @@ await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
 check('ips: above-average risk is marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
 await p.goto('http://127.0.0.1:8787/#/topic/l3-constructed-response'); await p.waitForTimeout(200);
 check('constructed response: two written prompts', (await p.locator('#written textarea').count()) === 2);
+// CME and overlay
+await p.goto('http://127.0.0.1:8787/#/topic/l3-cme'); await p.waitForTimeout(200);
+check('cme: expected return +9.0%', (await p.locator('#cmRows').innerText()).includes('+9.0%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-overlay-derivatives'); await p.waitForTimeout(200);
+check('overlay: buy 50 bond futures and 150 index futures', (await p.locator('#ovRes1').innerText()).includes('Buy 50') && (await p.locator('#ovRes2').innerText()).includes('Buy 150'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

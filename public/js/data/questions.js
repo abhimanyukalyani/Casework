@@ -1245,5 +1245,37 @@ window.QUESTIONS = [
     { text: '₹320', tag: 'formula', why: 'This leaves out the commission: 800 × ₹0.01 = ₹8.' },
     { text: '₹600', tag: 'misread', why: 'That is the paper portfolio’s gain. Shortfall is the paper gain less the actual gain of ₹272.' }
   ],
-  explain: 'Delay 80 + execution 800 × 0.15 = 120 + missed trade 120 + fees 8 = ₹328. Check: paper gain 600 − actual gain (800 × 0.35 − 8 = 272) = 328.' }
+  explain: 'Delay 80 + execution 800 × 0.15 = 120 + missed trade 120 + fees 8 = ₹328. Check: paper gain 600 − actual gain (800 × 0.35 − 8 = 272) = 328.' },
+{ id: 'q-cm3-1', topic: 'l3-cme',
+  stem: 'A market has a dividend yield of 1.5%, buybacks that shrink the share count by 1% a year, expected inflation of 4%, real earnings growth of 3% and a P/E expected to fall 0.5% a year. Its expected return is closest to:',
+  options: [
+    { text: '9.0%', correct: true },
+    { text: '7.0%', tag: 'sign', why: 'Buybacks reduce the share count, which adds to the return: subtract a negative change in shares.' },
+    { text: '9.5%', tag: 'formula', why: 'This leaves out the expected fall in the P/E, which takes 0.5% off.' }
+  ],
+  explain: '1.5% − (−1%) + 4% + 3% − 0.5% = 9.0%.' },
+{ id: 'q-cm3-2', topic: 'l3-cme',
+  stem: 'In the Grinold-Kroner model, the repricing return comes from:',
+  options: [
+    { text: 'The expected change in the price-to-earnings ratio', correct: true },
+    { text: 'The dividend yield', tag: 'misread', why: 'The dividend yield is part of the income return.' },
+    { text: 'Expected inflation', tag: 'input', why: 'Inflation is part of nominal earnings growth.' }
+  ],
+  explain: 'Expected return = income (dividend yield − change in shares) + earnings growth (inflation + real growth) + repricing (change in P/E).' },
+{ id: 'q-ov-1', topic: 'l3-overlay-derivatives',
+  stem: 'A bond portfolio has a basis point value of 80,000. The manager wants to cut it to 50,000 using futures with a basis point value of 500 each. She should:',
+  options: [
+    { text: 'Sell 60 contracts', correct: true },
+    { text: 'Buy 60 contracts', tag: 'sign', why: 'Lowering duration means removing rate exposure, so futures are sold.' },
+    { text: 'Sell 100 contracts', tag: 'formula', why: 'This divides the target by the contract BPV. Use the gap: (50,000 − 80,000) ÷ 500.' }
+  ],
+  explain: '(50,000 − 80,000) ÷ 500 = −60: sell 60.' },
+{ id: 'q-ov-2', topic: 'l3-overlay-derivatives',
+  stem: 'An ₹20 crore equity portfolio has a beta of 1.1. To bring beta down to 0.8 with index futures (beta 1, ₹10 lakh a contract), the manager should:',
+  options: [
+    { text: 'Sell 60 contracts', correct: true },
+    { text: 'Buy 60 contracts', tag: 'sign', why: 'Lower beta means less market exposure: sell futures.' },
+    { text: 'Sell 220 contracts', tag: 'input', why: 'This uses the current beta, 1.1, instead of the change, 0.8 − 1.1.' }
+  ],
+  explain: '(0.8 − 1.1) ÷ 1 × ₹20 crore ÷ ₹10 lakh = −60: sell 60.' }
 ];

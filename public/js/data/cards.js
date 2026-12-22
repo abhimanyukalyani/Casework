@@ -257,5 +257,9 @@ window.CARDS = [
 { id: 'c3-29', level: 3, subject: 'private-wealth', topic: 'l3-ips', front: 'Required return when spending and inflation both matter',
   back: '(1 + spending rate) × (1 + inflation) − 1. Spend 4% with 5% inflation: 9.2% (about 9% if added).' },
 { id: 'c3-30', level: 3, subject: 'private-wealth', topic: 'l3-ips', front: 'Ability vs willingness to take risk',
-  back: 'Ability: what the client can afford (horizon, income, wealth, needs). Willingness: what they can stomach. When they conflict, the policy usually follows the lower, with education.' }
+  back: 'Ability: what the client can afford (horizon, income, wealth, needs). Willingness: what they can stomach. When they conflict, the policy usually follows the lower, with education.' },
+{ id: 'c3-31', level: 3, subject: 'portfolio', topic: 'l3-cme', front: 'Grinold-Kroner expected equity return',
+  back: 'Dividend yield − % change in shares + inflation + real earnings growth + % change in P/E. 2% + 3% + 4% with no buybacks or repricing: 9%.' },
+{ id: 'c3-32', level: 3, subject: 'derivatives', topic: 'l3-overlay-derivatives', front: 'Futures needed to change duration or beta',
+  back: 'Bonds: (target BPV − portfolio BPV) ÷ futures BPV. Equity: (target beta − beta) ÷ futures beta × portfolio value ÷ contract value. Positive: buy; negative: sell.' }
 ];
