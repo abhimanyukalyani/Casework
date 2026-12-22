@@ -8,7 +8,26 @@
   'use strict';
   window.RESOURCES = Object.assign(window.RESOURCES || {}, {
  "l1-time-value": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level I CFA: Quant The Time Value of Money-Lecture 4",
+    "url": "https://www.youtube.com/watch?v=gwzPHCMESv0",
+    "channel": "IFT",
+    "why": "CFA lecture working annuity and uneven cash-flow problems on a timeline, the exam-style way."
+   },
+   {
+    "title": "Ordinary Annuity vs  Annuity Due",
+    "url": "https://www.youtube.com/watch?v=rViT_ODg5Yk",
+    "channel": "Edspira",
+    "why": "Shows why an annuity due is worth one extra period of interest compared with an ordinary annuity."
+   },
+   {
+    "title": "Time value of money | Interest and debt | Finance & Capital Markets | Khan Academy",
+    "url": "https://www.youtube.com/watch?v=733mgqrzNKs",
+    "channel": "Khan Academy",
+    "why": "Builds the intuition for why money today is worth more than money later, before any formulas."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -25,6 +44,18 @@
     "channel": "jbstatistics",
     "length": "8:10",
     "why": "Defines alpha, beta and power with clear pictures, so the two error types stop feeling abstract."
+   },
+   {
+    "title": "Animated introduction to p-values in hypothesis testing",
+    "url": "https://www.youtube.com/watch?v=1q63n3B2Ngc",
+    "channel": "John W. Budd",
+    "why": "A professor's animated walk through what a p-value measures and how it leads to rejecting or not."
+   },
+   {
+    "title": "p-values: What they are and how to interpret them",
+    "url": "https://www.youtube.com/watch?v=vemZtEM63GY",
+    "channel": "StatQuest with Josh Starmer",
+    "why": "Plain explanation of what a small p-value does and does not tell you about a hypothesis."
    }
   ],
   "book": {
@@ -49,6 +80,12 @@
     "url": "https://www.youtube.com/watch?v=8CH-6wdfz0Y",
     "channel": "Accounting Stuff",
     "why": "Beginner walk-through of adding back non-cash items and signing working-capital changes correctly."
+   },
+   {
+    "title": "Level I CFA: FRA Understanding Cash flow Statements-Lecture 3",
+    "url": "https://www.youtube.com/watch?v=iAGWnwdzlEY",
+    "channel": "IFT",
+    "why": "Part of IFT's Level I cash flow lectures, building operating cash flow from incomplete statement data."
    }
   ],
   "book": {
@@ -60,7 +97,26 @@
   }
  },
  "l1-inventory": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "FIFO vs. LIFO vs. Weighted Average Cost",
+    "url": "https://www.youtube.com/watch?v=pGrm501rYWg",
+    "channel": "Edspira",
+    "why": "Runs one set of purchases through all three methods so COGS and ending inventory can be compared."
+   },
+   {
+    "title": "Level I CFA: Inventories Lecture 1",
+    "url": "https://www.youtube.com/watch?v=Nz_KGgrb3Lo",
+    "channel": "IFT",
+    "why": "CFA lecture linking each cost-flow method to COGS, gross profit and ending inventory on the statements."
+   },
+   {
+    "title": "Financial Accounting: LIFO FIFO and WEIGHTED AVERAGE Inventory Methods",
+    "url": "https://www.youtube.com/watch?v=j6FQxyNFM0g",
+    "channel": "Linda Williams",
+    "why": "An accounting instructor fills in the cost layers by hand so each method's COGS is easy to trace."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -70,7 +126,26 @@
   }
  },
  "l1-long-lived-assets": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level I CFA: Long Lived Assets Lecture 1",
+    "url": "https://www.youtube.com/watch?v=vLv6PS5_Ewo",
+    "channel": "IFT",
+    "why": "CFA lecture on when costs are capitalised or expensed and how each choice shifts profit and cash flow."
+   },
+   {
+    "title": "Impairment of Assets (Property, Plant and Equipment)",
+    "url": "https://www.youtube.com/watch?v=Q_s8uMwtCGw",
+    "channel": "Farhat Lectures. The # 1 CPA & Accounting Courses",
+    "why": "Works through the recoverability test and impairment loss on PP&E with numbers."
+   },
+   {
+    "title": "Level I CFA: Long Lived Assets Lecture 2",
+    "url": "https://www.youtube.com/watch?v=WE4Jka0oZcw",
+    "channel": "IFT",
+    "why": "Continues IFT's Level I lectures on long-lived assets, following the capitalised cost through later years."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -86,6 +161,18 @@
     "url": "https://www.youtube.com/watch?v=7QKvzNV1Qw8",
     "channel": "The Finance Storyteller",
     "why": "Plain-language story of why book and tax profit differ and how that creates deferred tax."
+   },
+   {
+    "title": "Deferred Tax Assets in Financial Accounting",
+    "url": "https://www.youtube.com/watch?v=KOcx8vPvjlQ",
+    "channel": "Edspira",
+    "why": "Explains when tax paid now exceeds book tax, creating an asset that reverses in later years."
+   },
+   {
+    "title": "Level I CFA: FRA Income Taxes-Lecture 1",
+    "url": "https://www.youtube.com/watch?v=cGrHX3p3fmI",
+    "channel": "IFT",
+    "why": "IFT Level I lecture on tax base versus carrying amount and when a DTA or DTL arises."
    }
   ],
   "book": {
@@ -110,6 +197,12 @@
     "url": "https://www.youtube.com/watch?v=9GOfBq5Go9U",
     "channel": "Ryan O'Connell, CFA, FRM",
     "why": "Shows why duration is a straight-line estimate and how convexity corrects it."
+   },
+   {
+    "title": "Yield-Based Bond Convexity and Portfolio Properties (2025 CFA® L l  Exam – Fixed Income – LM 12)",
+    "url": "https://www.youtube.com/watch?v=VEg8_rxtZuI",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson on convexity, the duration-plus-convexity price estimate and portfolio duration."
    }
   ],
   "book": {
@@ -134,6 +227,12 @@
     "url": "https://www.youtube.com/watch?v=Z37fgHS11Wc",
     "channel": "Bionic Turtle",
     "why": "Second worked bootstrap showing how each spot rate builds on the previous ones."
+   },
+   {
+    "title": "The Term Structure of Interest Rates Spot, Par, and Forward Curves (2025 CFA® Ll I Exam – FI 9)",
+    "url": "https://www.youtube.com/watch?v=6C48PLyxNaU",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson linking spot, par and forward curves and converting between them with exam-style numbers."
    }
   ],
   "book": {
@@ -152,6 +251,18 @@
     "channel": "Bionic Turtle",
     "length": "8:32",
     "why": "Derives the forward price from spot plus carry costs minus benefits, using no-arbitrage."
+   },
+   {
+    "title": "Basics of Derivative Pricing and Valuation (2025 Level I CFA® Exam – Derivative – Module 2)",
+    "url": "https://www.youtube.com/watch?v=0Geaej45v7w",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson on replication and no-arbitrage pricing, and why a forward price is not a forecast."
+   },
+   {
+    "title": "CFA® Level I Derivatives - Futures Pricing and Valuation (differences from forwards)",
+    "url": "https://www.youtube.com/watch?v=UShCt7v67ZE",
+    "channel": "PrepNuggets",
+    "why": "Explains how futures pricing follows the same carry logic as forwards and where daily settlement differs."
    }
   ],
   "book": {
@@ -169,6 +280,18 @@
     "url": "https://www.youtube.com/watch?v=Xc713OWFveA",
     "channel": "The Options Industry Council (OIC)",
     "why": "Industry educator explains why a call, put, stock and bond must price consistently."
+   },
+   {
+    "title": "Put-call parity | Finance & Capital Markets | Khan Academy",
+    "url": "https://www.youtube.com/watch?v=m4mrd7sHCPM",
+    "channel": "Khan Academy",
+    "why": "Draws payoff diagrams of two portfolios to show why call plus bond equals put plus stock."
+   },
+   {
+    "title": "Option Replication Using Put Call Parity - Module 9– Derivatives – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=De3KgOIxOJk",
+    "channel": "FinQuiz Pro",
+    "why": "Uses put-call parity to build synthetic calls, puts and stock, the multi-step form the exam tests."
    }
   ],
   "book": {
@@ -192,6 +315,12 @@
     "url": "https://www.youtube.com/watch?v=sQjqq0K4KQ4",
     "channel": "Farhat Lectures. The # 1 CPA & Accounting Courses",
     "why": "Works a CAPM example on the SML and explains how it differs from the CML."
+   },
+   {
+    "title": "Level I CFA PM: Portfolio Risk and Return: Part II-Lecture 2",
+    "url": "https://www.youtube.com/watch?v=C6lQwX2HO-I",
+    "channel": "IFT",
+    "why": "IFT Level I lecture from Portfolio Risk and Return Part II on beta, CAPM and the SML."
    }
   ],
   "book": {
@@ -203,7 +332,26 @@
   }
  },
  "l1-fx-cross-rates": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level 1 CFA Economics: Currency Exchange Rates-Lecture 4",
+    "url": "https://www.youtube.com/watch?v=Z6N0g9tk2oc",
+    "channel": "IFT",
+    "why": "CFA lecture on calculating cross rates and turning forward points into outright forward rates."
+   },
+   {
+    "title": "CFA® Level II Economics - Cross Exchange Rate and Triangular Arbitrage",
+    "url": "https://www.youtube.com/watch?v=jqZSIqNWtz4",
+    "channel": "PrepNuggets",
+    "why": "Shows how to chain two quotes into a cross rate and why a mismatch creates arbitrage."
+   },
+   {
+    "title": "Forward FX Points",
+    "url": "https://www.youtube.com/watch?v=d2-I1JQskmQ",
+    "channel": "Swapskills Academy",
+    "why": "A market trainer explains what forward points are and when to add or subtract them from spot."
+   }
+  ],
   "book": {
    "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
    "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
@@ -226,6 +374,12 @@
     "channel": "Let me explain",
     "length": "16:10",
     "why": "Compact tour of the Code and seven Standards, good for a first pass before scenarios."
+   },
+   {
+    "title": "CFA Level I Exam Ethics Webinar",
+    "url": "https://www.youtube.com/watch?v=Idmnkdpx0n0",
+    "channel": "Kaplan Schweser",
+    "why": "Official Schweser webinar working through how the Standards apply to exam-style scenarios."
    }
   ],
   "book": {
@@ -251,6 +405,12 @@
     "channel": "Jaime Lancaster",
     "length": "11:47",
     "why": "Shows the crossover rate where two projects swap rank, explaining conflicting NPV and IRR."
+   },
+   {
+    "title": "NPV And IRR Explained  |  BA II Plus",
+    "url": "https://www.youtube.com/watch?v=BYnIkijqWI0",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Explains NPV and IRR and computes both on the BA II Plus, the calculator used in the exam."
    }
   ],
   "book": {
@@ -275,6 +435,12 @@
     "url": "https://www.youtube.com/watch?v=8IsIM90gP0I",
     "channel": "Understand Finance with Dr. Dicle",
     "why": "Connects working capital and liquidity to the cash conversion cycle with clear reasoning."
+   },
+   {
+    "title": "Working Capital and Liquidity - Module 4 – Corporate Finance (Corporate Issuers) – CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=4hs4nbBLBBY",
+    "channel": "FinQuiz Pro",
+    "why": "Level I lesson on working capital approaches, liquidity sources and the cash conversion cycle."
    }
   ],
   "book": {
@@ -286,7 +452,26 @@
   }
  },
  "l1-leverage": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "CFA Level I Measures of Leverage Video Lecture by Mr. Arif Irfanullah",
+    "url": "https://www.youtube.com/watch?v=qxrpsq1wrII",
+    "channel": "IFT",
+    "why": "CFA lecture deriving DOL, DFL and DTL and showing how fixed costs magnify swings in profit."
+   },
+   {
+    "title": "Degree of Operating Leverage (Managerial Accounting)",
+    "url": "https://www.youtube.com/watch?v=UK3ClpsFKVA",
+    "channel": "Edspira",
+    "why": "Shows how a high fixed-cost base turns a small sales change into a large operating income change."
+   },
+   {
+    "title": "Financial Leverage Explained. CPA Exam BAR",
+    "url": "https://www.youtube.com/watch?v=2bZr7IZiS8c",
+    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting",
+    "why": "Explains how fixed interest costs magnify the effect of operating income changes on earnings per share."
+   }
+  ],
   "book": {
    "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -302,6 +487,18 @@
     "url": "https://www.youtube.com/watch?v=iUw1ahWAssQ",
     "channel": "Farhat Lectures. The # 1 CPA & Accounting Courses",
     "why": "Works leveraged return and margin call price examples, the exact CFA calculations."
+   },
+   {
+    "title": "Margin Trading & Leverage: Is It Worth the Risk? (Excel & Monte Carlo Analysis)",
+    "url": "https://www.youtube.com/watch?v=h2gA8o-8gn8",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Builds a margin position in Excel and shows how leverage magnifies gains, losses and margin calls."
+   },
+   {
+    "title": "Market Organization and Structure (2025 Level I CFA® Exam – Equity – Module 1)",
+    "url": "https://www.youtube.com/watch?v=LFJYcV5EL-w",
+    "channel": "AnalystPrep",
+    "why": "Full Level I module that includes leveraged positions, leverage ratios and the margin call price formula."
    }
   ],
   "book": {
@@ -313,7 +510,26 @@
   }
  },
  "l1-ddm-multiples": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Dividend Discount Model (Calculations for CFA® Exams)",
+    "url": "https://www.youtube.com/watch?v=-mQJ7a4U9Z8",
+    "channel": "AnalystPrep",
+    "why": "Works constant-growth and multistage dividend discount calculations in the form the exam asks for."
+   },
+   {
+    "title": "Dividend discount (Gordon growth) model",
+    "url": "https://www.youtube.com/watch?v=cN-sVL7OWcY",
+    "channel": "Bionic Turtle",
+    "why": "Derives the Gordon growth formula and shows how sensitive price is to the gap between r and g."
+   },
+   {
+    "title": "CFA Level I Equity Valuation Video Lecture by Mr. Arif Irfanullah Part 2",
+    "url": "https://www.youtube.com/watch?v=Ka29zj7kMX8",
+    "channel": "IFT",
+    "why": "Second half of IFT's Level I equity valuation lecture, moving from dividend models toward multiples."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -323,7 +539,26 @@
   }
  },
  "l1-securitization": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Asset Backed Security ABS Instrument and Market Features (2025 CFA® Level I Exam – FI – LM 18)",
+    "url": "https://www.youtube.com/watch?v=F45AkirUi68",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson on how pools are carved into tranches, credit enhancement and prepayment risk in ABS."
+   },
+   {
+    "title": "Securitization and Mortgage Backed Securities",
+    "url": "https://www.youtube.com/watch?v=14yiEZGk41s",
+    "channel": "Edspira",
+    "why": "Plain explanation of how loans are pooled, sold to a special vehicle and passed through to investors."
+   },
+   {
+    "title": "Mortgage-Backed Security (MBS) Instrument - Module 19 – FIXED INCOME–CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=q-da_tXJhfI",
+    "channel": "FinQuiz Pro",
+    "why": "Level I lesson on pass-throughs, CMO tranches and how prepayment shifts risk between tranches."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -333,7 +568,26 @@
   }
  },
  "l1-hedge-fund-fees": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Performance Calculation and Appraisal of Alternative Investments (2025 Level I CFA® Exam–Module 2)",
+    "url": "https://www.youtube.com/watch?v=45xvEigoKUc",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson that works management and incentive fees with hurdles and high-water marks into net returns."
+   },
+   {
+    "title": "Hedge Funds (2025 CFA® Level I Exam – Alternative Investments – Learning Module 6)",
+    "url": "https://www.youtube.com/watch?v=-4D6b9PEsnw",
+    "channel": "AnalystPrep",
+    "why": "Level I lesson on hedge fund structures and how hurdles and high-water marks shape investor returns."
+   },
+   {
+    "title": "Return Calculation | Alternative Investments – 16 | CFA Level 1",
+    "url": "https://www.youtube.com/watch?v=51Js9F4V8vg",
+    "channel": "Aswini Bajaj",
+    "why": "Level I lesson computing investor net returns after management and incentive fees, hurdles and high-water marks."
+   }
+  ],
   "book": {
    "title": "Alternative Investments (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -343,7 +597,26 @@
   }
  },
  "l1-two-asset-risk": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Calculating Risk and Return of a Two Asset Portfolio",
+    "url": "https://www.youtube.com/watch?v=0MJ8efrrXLA",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Works the two-asset variance formula step by step and shows how correlation lowers risk."
+   },
+   {
+    "title": "Two-asset portfolio volatility",
+    "url": "https://www.youtube.com/watch?v=FNx1_M4KnHc",
+    "channel": "Bionic Turtle",
+    "why": "Derives two-asset portfolio volatility from weights, volatilities and correlation, with intuition for each term."
+   },
+   {
+    "title": "Portfolio Risk and Return - Part I (2025 Level I CFA® Exam – PM – Module 1)",
+    "url": "https://www.youtube.com/watch?v=DLKhsZvcD-c",
+    "channel": "AnalystPrep",
+    "why": "CFA lesson on portfolio variance, covariance and how correlation below one creates diversification."
+   }
+  ],
   "book": {
    "title": "Investments: Principles of Portfolio and Equity Analysis (1st ed., 2011)",
    "author": "Michael G. McMillan, Jerald E. Pinto, Wendy L. Pirie, Gerhard Van de Venter (CFA Institute Investment Series)",
@@ -359,6 +632,18 @@
     "url": "https://www.youtube.com/watch?v=E6p_F0G4xGI",
     "channel": "Edspira",
     "why": "Worked example of booking an investor's share of earnings under significant influence."
+   },
+   {
+    "title": "📈 Equity Method for Investments Explained — CPA & CMA Exams",
+    "url": "https://www.youtube.com/watch?v=o1OrIeUSDDc",
+    "channel": "Farhat Lectures. The # 1 CPA & Accounting Courses",
+    "why": "Shows how an equity-method stake is carried, picks up its share of profit and reduces by dividends."
+   },
+   {
+    "title": "CFA® Level II FSA - Equity Method of Accounting (Investments in Associates)",
+    "url": "https://www.youtube.com/watch?v=kfA2M9q5rdI",
+    "channel": "PrepNuggets",
+    "why": "CFA Level II walk through of equity-method accounting for associates, including excess purchase price."
    }
   ],
   "book": {
@@ -370,7 +655,26 @@
   }
  },
  "l2-pensions": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "The 5 Components of Pension Expense Explained  (Defined benefit plan)",
+    "url": "https://www.youtube.com/watch?v=vkmMhoesVQA",
+    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting",
+    "why": "Breaks pension expense into service cost, interest, expected return and amortisation pieces one by one."
+   },
+   {
+    "title": "Defined Benefit Pensions | [Watch Now If You Are Sitting CFA Level 1 or 2]",
+    "url": "https://www.youtube.com/watch?v=DxKSgBuW2s0",
+    "channel": "Martin Stoynov",
+    "why": "CFA-focused walk through the obligation, plan assets and funded status that drive pension questions."
+   },
+   {
+    "title": "Accounting for Defined Benefit Pension Plans under IFRS (rev 2020)",
+    "url": "https://www.youtube.com/watch?v=g9_lA60UVBw",
+    "channel": "The Business Doctor",
+    "why": "Shows the IFRS split of pension cost between profit or loss and other comprehensive income."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -380,7 +684,26 @@
   }
  },
  "l2-fx-translation": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Temporal Method Explained | CFA Level 2 Financial Statement Analysis",
+    "url": "https://www.youtube.com/watch?v=HEYjKbGVmRg",
+    "channel": "Martin Stoynov",
+    "why": "Explains which items use historical versus current rates and why gains go to profit under remeasurement."
+   },
+   {
+    "title": "Current Rate Method: 5 Steps to Translate Financial Statements",
+    "url": "https://www.youtube.com/watch?v=96YyIe7hELo",
+    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting",
+    "why": "Translates a full set of statements step by step and shows where the translation adjustment lands."
+   },
+   {
+    "title": "Multinational Operations | CFA Level II | Financial Statement Analysis",
+    "url": "https://www.youtube.com/watch?v=CtPigkE8FaM",
+    "channel": "FinTree",
+    "why": "Level II prep lesson comparing the current rate and temporal methods and their effect on ratios."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -390,7 +713,26 @@
   }
  },
  "l2-share-pay-banks": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "How to Account for Stock Options",
+    "url": "https://www.youtube.com/watch?v=CVg_na3CF3w",
+    "channel": "Edspira",
+    "why": "Shows how option grants are measured at fair value and expensed over the vesting period."
+   },
+   {
+    "title": "Analysis of Financial Institutions (2021 Level II CFA® Exam – Reading 16)",
+    "url": "https://www.youtube.com/watch?v=yhDPodA_Fcc",
+    "channel": "AnalystPrep",
+    "why": "Level II lesson on why banks are analysed differently and how the CAMELS framework scores them."
+   },
+   {
+    "title": "Level II CFA: Share-Based Compensation Demystified",
+    "url": "https://www.youtube.com/watch?v=BotjPxBUZ88",
+    "channel": "IFT",
+    "why": "Short IFT explainer on how stock options and restricted stock are measured and expensed at Level II."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -400,7 +742,26 @@
   }
  },
  "l2-fcff-fcfe": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Session 9: FCFE and Growth Rates",
+    "url": "https://www.youtube.com/watch?v=TEm-gd6oiX8",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran shows how to measure FCFE and tie its growth to reinvestment, not to a guess."
+   },
+   {
+    "title": "CFA Level 2 Mini-Lesson: Equity, Free Cash Flow to the Firm and Free Cash Flow to Equity",
+    "url": "https://www.youtube.com/watch?v=WmgKTYaTUP4",
+    "channel": "Chalk & Board",
+    "why": "Short Level II lesson on getting from net income or EBIT to FCFF and FCFE without double counting."
+   },
+   {
+    "title": "Free Cash Flow Valuation (2025 Level II CFA® Exam – Equity–Module 3)",
+    "url": "https://www.youtube.com/watch?v=A10ZXpSEZaM",
+    "channel": "AnalystPrep",
+    "why": "Full Level II lesson on computing, forecasting and discounting FCFF and FCFE in single and multistage models."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -417,6 +778,18 @@
     "channel": "Let me explain",
     "length": "17:10",
     "why": "Values a stock with residual income and links it to justified price-to-book."
+   },
+   {
+    "title": "CFA® Level 2: Residual Income Model Masterclass with Peter Olinto",
+    "url": "https://www.youtube.com/watch?v=-p2bbB9fbBI",
+    "channel": "UWorld Finance",
+    "why": "Long Level II masterclass on residual income, clean surplus and when it beats dividend or cash-flow models."
+   },
+   {
+    "title": "Residual Income Model",
+    "url": "https://www.youtube.com/watch?v=05YjeQ1XH_o",
+    "channel": "Dr Matthew Grosse",
+    "why": "An accounting academic builds value from book value plus discounted earnings above the equity charge."
    }
   ],
   "book": {
@@ -428,7 +801,26 @@
   }
  },
  "l2-rate-tree-callable": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Binomial Interest Rate Trees Explained | CFA & FRM",
+    "url": "https://www.youtube.com/watch?v=FMxqlZu1fww",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Builds a binomial rate tree and values a bond by backward induction through each node."
+   },
+   {
+    "title": "CFA Level 2 | Fixed Income: Generating the Binomial Interest Rate Tree",
+    "url": "https://www.youtube.com/watch?v=YA4MwK2WOtU",
+    "channel": "Fabian Moa, CFA, FRM, CTP, FMVA",
+    "why": "Shows how the tree is calibrated so it prices on-the-run bonds correctly, the Level II method."
+   },
+   {
+    "title": "Level 2 Fixed Income: Valuing Bonds With Embedded Options",
+    "url": "https://www.youtube.com/watch?v=ATZIh4soPaU",
+    "channel": "Prof. Brian Gordon",
+    "why": "Values callable and putable bonds on a rate tree and backs out the embedded option's value."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -438,7 +830,26 @@
   }
  },
  "l2-credit-cds": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "FRM: Valuation of credit default swap (CDS)",
+    "url": "https://www.youtube.com/watch?v=LBFhwhNuYTs",
+    "channel": "Bionic Turtle",
+    "why": "Values a CDS by comparing the expected protection leg with the expected premium leg."
+   },
+   {
+    "title": "Credit default swaps | Finance & Capital Markets | Khan Academy",
+    "url": "https://www.youtube.com/watch?v=a1lVOO9Y080",
+    "channel": "Khan Academy",
+    "why": "Pictures a CDS as insurance on a bond: who pays the premium and who pays on default."
+   },
+   {
+    "title": "FRM: How d2 in Black-Scholes becomes PD in Merton model",
+    "url": "https://www.youtube.com/watch?v=lV0ytJYbVzc",
+    "channel": "Bionic Turtle",
+    "why": "Shows the structural model view of equity as a call on assets and how default probability follows."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -448,7 +859,26 @@
   }
  },
  "l2-valuing-forwards-swaps": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "FRM: How to value an interest rate swap",
+    "url": "https://www.youtube.com/watch?v=Y7SY5GJOtP0",
+    "channel": "Bionic Turtle",
+    "why": "Values an existing swap as the difference between a fixed-rate bond and a floating-rate bond."
+   },
+   {
+    "title": "Pricing and Valuation of Interest Rates and Other Swaps (2025 LI CFA® Exam – Derivatives – M7)",
+    "url": "https://www.youtube.com/watch?v=4BtaPfEd2Ao",
+    "channel": "AnalystPrep",
+    "why": "Shows how a swap priced at zero gains or loses value as rates move after initiation."
+   },
+   {
+    "title": "CFA Level 2 | Derivatives: Valuing Currency Swaps",
+    "url": "https://www.youtube.com/watch?v=3h4mElS48aA",
+    "channel": "Fabian Moa, CFA, FRM, CTP, FMVA",
+    "why": "Level II walk through of marking an existing currency swap to market using both currencies' discount factors."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -458,7 +888,26 @@
   }
  },
  "l2-option-valuation": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "How to interpret N(d1) and N(d2) in Black Scholes Merton (FRM T4-12)",
+    "url": "https://www.youtube.com/watch?v=spkim5Ns304",
+    "channel": "Bionic Turtle",
+    "why": "Explains what N(d1) and N(d2) mean, including N(d1) as the hedge ratio used in delta hedging."
+   },
+   {
+    "title": "Binomial Option Pricing Model Explained | CFA Level 2",
+    "url": "https://www.youtube.com/watch?v=Cm3XV7GiTTY",
+    "channel": "Martin Stoynov, CFA",
+    "why": "Level II walk through of one-period binomial pricing with risk-neutral probabilities and the hedge ratio."
+   },
+   {
+    "title": "Hedging (aka, neutralizing) option delta and gamma (FRM T4-19)",
+    "url": "https://www.youtube.com/watch?v=GCAM8UyCitE",
+    "channel": "Bionic Turtle",
+    "why": "Shows how to make a position delta- and gamma-neutral using the underlying and a second option."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -480,6 +929,12 @@
     "url": "https://www.youtube.com/watch?v=G1WX5GiFSWQ",
     "channel": "numiqo",
     "why": "Shows why correlated predictors destabilise coefficients and how VIF and tolerance flag it."
+   },
+   {
+    "title": "Serial correlation testing - the Breusch-Godfrey test",
+    "url": "https://www.youtube.com/watch?v=JN6Sblxz7v0",
+    "channel": "Ben Lambert",
+    "why": "Explains the Breusch-Godfrey test for serial correlation in regression residuals, the test Level II now uses."
    }
   ],
   "book": {
@@ -491,7 +946,26 @@
   }
  },
  "l2-parity-conditions": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Interest Rate Parity | Open Economy Macroeconomics",
+    "url": "https://www.youtube.com/watch?v=_LVPhfBBGNs",
+    "channel": "Klaus Prettner",
+    "why": "An economics professor derives interest rate parity and what it implies for expected exchange-rate moves."
+   },
+   {
+    "title": "Covered and Uncovered Interest Parity | Five Minutes with Jim | FRM Part 1 2026 Bk 3 Ch 9",
+    "url": "https://www.youtube.com/watch?v=B-9r9gjnUEQ",
+    "channel": "AnalystPrep",
+    "why": "Five-minute contrast of covered parity, an arbitrage, with uncovered parity, an expectation."
+   },
+   {
+    "title": "Lecture 34: PPP Theory, Interest Rate Parity Theory, Fischer Effect, Numericals",
+    "url": "https://www.youtube.com/watch?v=zM0j1MBK6Hk",
+    "channel": "IIT Roorkee July 2018",
+    "why": "University lecture tying PPP, interest rate parity and the Fisher effect together with worked numbers."
+   }
+  ],
   "book": {
    "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
    "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
@@ -501,7 +975,26 @@
   }
  },
  "l2-active-management": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Information ratio (FRM T1-11)",
+    "url": "https://www.youtube.com/watch?v=fZmuJ2A9TC8",
+    "channel": "Bionic Turtle",
+    "why": "Defines the information ratio as active return per unit of active risk and shows how to compute it."
+   },
+   {
+    "title": "CFA Level 3 Mini-Lesson: Information Ratio and the Fundamental Law of Active Management",
+    "url": "https://www.youtube.com/watch?v=souZZ2QlyzM",
+    "channel": "Chalk & Board",
+    "why": "Links the information ratio to skill, breadth and the transfer coefficient in the fundamental law."
+   },
+   {
+    "title": "Fundamental Law of Active Management Explained | CFA Level 2 Portfolio Management",
+    "url": "https://www.youtube.com/watch?v=vp-NnvYlnPQ",
+    "channel": "Martin Stoynov",
+    "why": "Level II walk through of expected active return from IC, breadth, TC and active risk with numbers."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 3: Equity Portfolio Management (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -511,7 +1004,26 @@
   }
  },
  "l2-ethics-vignettes": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "CFA Level 2 Vignettes: The Right Way to Approach Them",
+    "url": "https://www.youtube.com/watch?v=V1k00wPRUmQ",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "How to read a Level II vignette and its questions efficiently, which matters most in long ethics cases."
+   },
+   {
+    "title": "Intro to CFA® Curriculum: Ethical and Professional Standards",
+    "url": "https://www.youtube.com/watch?v=zrwiv4Wrlsw",
+    "channel": "Kaplan Schweser",
+    "why": "Official Schweser overview of how the Code and Standards are tested and how to reason through cases."
+   },
+   {
+    "title": "Standard I – Professionalism (2025 Level II CFA® Exam –Ethics–Learning Module 2)",
+    "url": "https://www.youtube.com/watch?v=MH0S2KvtFXY",
+    "channel": "AnalystPrep",
+    "why": "Level II lesson applying Standard I to case facts, the kind of reasoning ethics vignettes demand."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -521,7 +1033,26 @@
   }
  },
  "l2-time-series": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Times-series Analysis (2025 Level II CFA® Exam –Quantitative Methods–Module 5)",
+    "url": "https://www.youtube.com/watch?v=-SilFtkpBK8",
+    "channel": "AnalystPrep",
+    "why": "Full Level II lesson on trend and AR models, mean reversion, unit roots and seasonality."
+   },
+   {
+    "title": "Properties of an AR(1) Process with a Unit Root",
+    "url": "https://www.youtube.com/watch?v=VhhNELxDK4I",
+    "channel": "Morten Nyboe Tabor",
+    "why": "A university econometrics lecturer shows why a unit-root AR(1) has no stable mean or variance."
+   },
+   {
+    "title": "Covariance stationary processes",
+    "url": "https://www.youtube.com/watch?v=6t4rrYEZ76c",
+    "channel": "Ben Lambert",
+    "why": "Explains the three conditions for covariance stationarity that an AR model needs before it can be trusted."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -531,7 +1062,26 @@
   }
  },
  "l2-machine-learning": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Machine Learning Fundamentals: Bias and Variance",
+    "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+    "channel": "StatQuest with Josh Starmer",
+    "why": "Shows with pictures why an overfit model looks great in sample and fails out of sample."
+   },
+   {
+    "title": "Regularization Part 2: Lasso (L1) Regression",
+    "url": "https://www.youtube.com/watch?v=NGf0voTMlcs",
+    "channel": "StatQuest with Josh Starmer",
+    "why": "Explains how LASSO's penalty shrinks weak features to zero, the penalised regression CFA tests."
+   },
+   {
+    "title": "Machine Learning (2025 Level II CFA® Exam – Quantitative Methods–Module 6)",
+    "url": "https://www.youtube.com/watch?v=zj163_3LyjI",
+    "channel": "AnalystPrep",
+    "why": "Level II lesson covering supervised and unsupervised methods, overfitting and how CFA frames each algorithm."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -541,7 +1091,26 @@
   }
  },
  "l2-cost-of-capital": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Session 9: Beta Determinants and Bottom up Betas",
+    "url": "https://www.youtube.com/watch?v=gkYXsuz05Ts",
+    "channel": "Aswath Damodaran",
+    "why": "Shows how to unlever comparable betas and relever them at the target's own debt-to-equity."
+   },
+   {
+    "title": "Session 5: Equity Risk Premiums  - Country & Company",
+    "url": "https://www.youtube.com/watch?v=y7KI4W8oSYs",
+    "channel": "Aswath Damodaran",
+    "why": "Explains where a country risk premium comes from and how much of it a company should carry."
+   },
+   {
+    "title": "WACC Calculation for a Firm Undergoing a Change in Capital Structure: Unlevering and Relevering Beta",
+    "url": "https://www.youtube.com/watch?v=Uh6HRSo7nc4",
+    "channel": "Professor Ikram",
+    "why": "A finance professor unlevers beta, relevers it at a new debt level and recomputes WACC step by step."
+   }
+  ],
   "book": {
    "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -551,7 +1120,26 @@
   }
  },
  "l2-dividends-buybacks": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Analysis of Dividends and Share Repurchases (2025 Level II CFA® Exam –Corporate Issuers–Module 1)",
+    "url": "https://www.youtube.com/watch?v=hn2pw6Mx4OQ",
+    "channel": "AnalystPrep",
+    "why": "Full Level II lesson on dividend theories, payout policy and the EPS and book value effects of buybacks."
+   },
+   {
+    "title": "How Stock Repurchases Affect Earnings Per Share",
+    "url": "https://www.youtube.com/watch?v=UT360wOnvXM",
+    "channel": "Edspira",
+    "why": "Shows when a buyback raises or lowers EPS by comparing earnings yield with the funds' cost."
+   },
+   {
+    "title": "Session 23: Assessing Dividend (and Cash Return) Policy",
+    "url": "https://www.youtube.com/watch?v=juhEybZYE2M",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran compares what a firm could return (FCFE) with what it pays out in dividends and buybacks."
+   }
+  ],
   "book": {
    "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -561,7 +1149,26 @@
   }
  },
  "l2-private-company": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Private Company Valuation (2025 Level II CFA® Exam – Equity – Module 6)",
+    "url": "https://www.youtube.com/watch?v=LLxHIyf6cUs",
+    "channel": "AnalystPrep",
+    "why": "Full Level II lesson on normalising earnings, build-up discount rates and stacking DLOC and DLOM."
+   },
+   {
+    "title": "Session 21: Private Company Valuation",
+    "url": "https://www.youtube.com/watch?v=iMngMIRm_4E",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran on why private firms need adjusted risk measures and an illiquidity discount."
+   },
+   {
+    "title": "Session 22: Private Company Valuation - The Rest of the Story",
+    "url": "https://www.youtube.com/watch?v=RbHsHpLKolQ",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran finishes private valuation: how the buyer's identity, control and illiquidity change the number."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -578,6 +1185,18 @@
     "channel": "Bionic Turtle",
     "length": "13:45",
     "why": "Links contango and backwardation to carry costs, convenience yield and roll return."
+   },
+   {
+    "title": "Roll return on futures contract",
+    "url": "https://www.youtube.com/watch?v=eAWxwv3MzII",
+    "channel": "Bionic Turtle",
+    "why": "Shows how rolling a futures position earns or loses yield depending on the slope of the curve."
+   },
+   {
+    "title": "Understanding Roll Return",
+    "url": "https://www.youtube.com/watch?v=yILMRGFatB0",
+    "channel": "Research Affiliates & RAFI are now part of VettaFi",
+    "why": "A research firm's short explainer of where roll return comes from in contango and backwardation."
    }
   ],
   "book": {
@@ -602,6 +1221,12 @@
     "url": "https://www.youtube.com/watch?v=yF7tYbjWixg",
     "channel": "Mergers & Inquisitions / Breaking Into Wall Street",
     "why": "Shows how capping property income gives NAV per share, using real REIT examples."
+   },
+   {
+    "title": "Funds from Operations (FFO): REIT Analysis 101",
+    "url": "https://www.youtube.com/watch?v=Lqkibqy3GTE",
+    "channel": "Mergers & Inquisitions / Breaking Into Wall Street",
+    "why": "Shows how FFO and AFFO adjust REIT earnings and how they feed price multiples."
    }
   ],
   "book": {
@@ -613,7 +1238,26 @@
   }
  },
  "l2-backtesting": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Simulation & Backtesting | CFA Level 2 Portfolio Management",
+    "url": "https://www.youtube.com/watch?v=rrJxHaY9ODE",
+    "channel": "Martin Stoynov",
+    "why": "Level II overview of rolling-window backtests, their biases, and historical versus Monte Carlo simulation."
+   },
+   {
+    "title": "Stock Portfolio Monte Carlo Simulation In Excel",
+    "url": "https://www.youtube.com/watch?v=OFr4JPK12DE",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Builds a Monte Carlo simulation of portfolio returns so the spread of possible outcomes becomes visible."
+   },
+   {
+    "title": "6. Monte Carlo Simulation",
+    "url": "https://www.youtube.com/watch?v=OgO1gpXSUzU",
+    "channel": "MIT OpenCourseWare",
+    "why": "MIT lecture (general, not finance) on why repeated random sampling estimates outcomes and how many runs you need."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -623,7 +1267,26 @@
   }
  },
  "l2-growth-accounting": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "The Solow Residual",
+    "url": "https://www.youtube.com/watch?v=jmK8n5fA-J0",
+    "channel": "Everything Econ",
+    "why": "Shows how growth not explained by capital and labour is backed out as total factor productivity."
+   },
+   {
+    "title": "The Solow Model 4 - Productivity",
+    "url": "https://www.youtube.com/watch?v=S1xRi5JPDaM",
+    "channel": "Marginal Revolution University",
+    "why": "Explains why productivity, not capital piling up, drives long-run growth in output per worker."
+   },
+   {
+    "title": "Intro to the Solow Model of Economic Growth",
+    "url": "https://www.youtube.com/watch?v=eVAS-t83Tx0",
+    "channel": "Marginal Revolution University",
+    "why": "Introduces the production function and diminishing returns to capital behind growth accounting."
+   }
+  ],
   "book": {
    "title": "Economics for Investment Decision Makers: Micro, Macro, and International Economics (1st ed., 2013)",
    "author": "Christopher D. Piros and Jerald E. Pinto (CFA Institute Investment Series)",
@@ -907,6 +1570,12 @@
     "url": "https://www.youtube.com/watch?v=G4monqlQz6I",
     "channel": "Fabian Moa, CFA, FRM, CTP, FMVA",
     "why": "Shows how a collar-style forward conversion locks in value on a concentrated stock without selling."
+   },
+   {
+    "title": "How to Use Asset Location to Maximize After-Tax Returns",
+    "url": "https://www.youtube.com/watch?v=8cI6DV_tkiE",
+    "channel": "Retirement Researcher",
+    "why": "Shows how holding each asset in the right account type cuts tax drag and lifts after-tax returns."
    }
   ],
   "book": {
@@ -1098,6 +1767,12 @@
     "url": "https://www.youtube.com/watch?v=_2f6yOoq8nc",
     "channel": "The Association of Investment Companies (AIC)",
     "why": "Short, clear explanation of IRR for private equity and why timing of cash flows matters."
+   },
+   {
+    "title": "The Private Equity Waterfall: Make Your Carry Flow Like Downhill Rapids",
+    "url": "https://www.youtube.com/watch?v=MQhfvs39hgc",
+    "channel": "Mergers & Inquisitions / Breaking Into Wall Street",
+    "why": "Walks through a fund waterfall: return of capital, preferred return, GP catch-up and carried interest."
    }
   ],
   "book": {
@@ -1122,6 +1797,12 @@
     "url": "https://www.youtube.com/watch?v=KT1VVstb1fU",
     "channel": "Corporate Finance Institute",
     "why": "Plain introduction to how a buyout is financed with debt and where the equity return comes from."
+   },
+   {
+    "title": "Applied Portfolio Management  Private Equity | Leveraged Buyouts | Venture Capital",
+    "url": "https://www.youtube.com/watch?v=1i9YzCL0T8Q",
+    "channel": "Patrick Boyle",
+    "why": "A former hedge fund manager's class lecture on how buyouts use debt, operations and exits to make returns."
    }
   ],
   "book": {
@@ -1168,6 +1849,12 @@
     "url": "https://www.youtube.com/watch?v=FNkftjRoptM",
     "channel": "Martin Stoynov, CFA",
     "why": "Explains how leverage and long-lived contracted cash flows shape real asset returns."
+   },
+   {
+    "title": "Everything you always wanted to know about infrastructure investing but never knew who to ask",
+    "url": "https://www.youtube.com/watch?v=WhNBNTslS-4",
+    "channel": "Scientific Infra and Private Assets",
+    "why": "An EDHEC-linked research team explains what infrastructure assets are, their long cash flows and how they are valued."
    }
   ],
   "book": {
@@ -1999,7 +2686,26 @@
   }
  },
  "r1-equity-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Overview of Equity Securities - Module 4 – EQUITY – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=xQY71yCiqn8",
+    "channel": "FinQuiz Pro",
+    "why": "Covers common and preference shares, their claims on income and assets, and the risks of each."
+   },
+   {
+    "title": "Level I CFA Equity Reading Summary: Overview of Equity Securities",
+    "url": "https://www.youtube.com/watch?v=r-PFl3YUTXA",
+    "channel": "IFT",
+    "why": "A compact summary of share types, preference share features, and private versus public equity."
+   },
+   {
+    "title": "CFA Level 1: Understanding Preference Shares",
+    "url": "https://www.youtube.com/watch?v=jIUJmgZmaDM",
+    "channel": "Martin Stoynov, CFA",
+    "why": "Focuses on preference shares: cumulative, participating and convertible types and their risk versus common shares."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2016,6 +2722,18 @@
     "channel": "Let me explain",
     "length": "33:51",
     "why": "Walks through share classes, voting rights and how listing location changes shareholder power."
+   },
+   {
+    "title": "Overview of Equity Securities - Module 4 – EQUITY – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=xQY71yCiqn8",
+    "channel": "FinQuiz Pro",
+    "why": "Includes share classes, statutory and cumulative voting, and owning foreign shares through depositary receipts."
+   },
+   {
+    "title": "Level I CFA Equity Reading Summary: Overview of Equity Securities",
+    "url": "https://www.youtube.com/watch?v=r-PFl3YUTXA",
+    "channel": "IFT",
+    "why": "Short summary that includes share classes, voting rights and investing in foreign equity."
    }
   ],
   "book": {
@@ -2027,7 +2745,26 @@
   }
  },
  "r1-equity-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "CFA Level 1 Equity: Sources of Equity Returns | Class 1",
+    "url": "https://www.youtube.com/watch?v=ymMfUSIEOhY",
+    "channel": "Sanjay Saraf Educational Institute",
+    "why": "A class on the new reading: how dividends, earnings growth and valuation change combine into equity return."
+   },
+   {
+    "title": "CFA Level III (2019) Capital Market Expectations: Grinold-Kroner Model",
+    "url": "https://www.youtube.com/watch?v=VHTbXcf2CAs",
+    "channel": "Fabian Moa, CFA, FRM, CTP, FMVA",
+    "why": "Splits expected equity return into dividend yield, earnings growth and repricing, the same building blocks."
+   },
+   {
+    "title": "How to decompose a stock return into a capital gains yield and dividend yield",
+    "url": "https://www.youtube.com/watch?v=4x3ID1LzBmQ",
+    "channel": "Eric Kelley",
+    "why": "A short worked example splitting a share return into dividend yield and capital gain, the first step."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2037,7 +2774,26 @@
   }
  },
  "r1-equity-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Equity Valuation: Concepts and Basic Tools - Module 8 – EQUITY – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=yivBQJe3ttg",
+    "channel": "FinQuiz Pro",
+    "why": "Covers intrinsic value versus price and the dividend, multiples and asset-based model families."
+   },
+   {
+    "title": "CFA Level I Equity Valuation Video Lecture by Mr. Arif Irfanullah Part 1",
+    "url": "https://www.youtube.com/watch?v=wR8kj2sq0h4",
+    "channel": "IFT",
+    "why": "Lecture on intrinsic value versus market price and the main valuation model families, starting with dividends."
+   },
+   {
+    "title": "Session 1: Valuation - Themes and Overview",
+    "url": "https://www.youtube.com/watch?v=qbSfHQNUGqg",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran sets out why value differs from price and the intrinsic, relative and option-based approaches."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2047,7 +2803,26 @@
   }
  },
  "r1-equity-08": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Company Analysis Forecasting (2025 CFA® Level I Exam – Equity – Learning Module 7)",
+    "url": "https://www.youtube.com/watch?v=__uvulr_AOA",
+    "channel": "AnalystPrep",
+    "why": "Shows how to forecast revenue, costs and capital needs to build a company model for valuation."
+   },
+   {
+    "title": "Introduction to Financial Statement Modeling (2025 CFA® Level I Exam – FSA – Learning Module 12)",
+    "url": "https://www.youtube.com/watch?v=IUrehRQfQO0",
+    "channel": "AnalystPrep",
+    "why": "Explains building a forecast income statement and balance sheet step by step from stated assumptions."
+   },
+   {
+    "title": "Company Analysis - Forecasting | CFA Level 1",
+    "url": "https://www.youtube.com/watch?v=p6KNW2pRIQ4",
+    "channel": "Martin Stoynov",
+    "why": "A tutor walk-through of forecasting revenue, margins, capital spending and working capital for valuation."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2069,6 +2844,12 @@
     "url": "https://www.youtube.com/watch?v=q3-8PW72XDQ",
     "channel": "EPM",
     "why": "Applies the five forces step by step to a real industry example."
+   },
+   {
+    "title": "Industry and Competitive Analysis (2025 CFA® Level I Exam – Equity – Learning Module 6)",
+    "url": "https://www.youtube.com/watch?v=JWG8c7es5es",
+    "channel": "AnalystPrep",
+    "why": "Applies industry classification, life-cycle stage and competitive forces exactly as the reading frames them."
    }
   ],
   "book": {
@@ -2080,7 +2861,26 @@
   }
  },
  "r1-equity-10": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Company Analysis Past and Present - Module 5 – EQUITY – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=d1Gtxrx7R60",
+    "channel": "FinQuiz Pro",
+    "why": "Shows how to read a company business model, revenue drivers and past results before forecasting."
+   },
+   {
+    "title": "Company Analysis: Past and Present | CFA Level 1 Equity",
+    "url": "https://www.youtube.com/watch?v=mkjYPnbREOo",
+    "channel": "Martin Stoynov, CFA",
+    "why": "A tutor walk-through of analysing a company's business model, revenue, costs and past performance."
+   },
+   {
+    "title": "Narrative and Numbers: Light in the Darkness",
+    "url": "https://www.youtube.com/watch?v=f4skDr1Lqjc",
+    "channel": "Aswath Damodaran",
+    "why": "Damodaran shows how a story about a company past and future becomes the numbers in a valuation."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2090,17 +2890,55 @@
   }
  },
  "r1-equity-11": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "What's in an Equity Research Report?",
+    "url": "https://www.youtube.com/watch?v=qFkoHpzt61c",
+    "channel": "Mergers & Inquisitions / Breaking Into Wall Street",
+    "why": "Takes apart a real sell-side report: rating, price target, thesis, model and risks, and how to read each."
+   },
+   {
+    "title": "How To Write An Equity Research Report",
+    "url": "https://www.youtube.com/watch?v=E7Wkz5vzc1A",
+    "channel": "CFA Society Emirates",
+    "why": "A CFA society session on structuring a research report so the thesis, valuation and risks hold up."
+   },
+   {
+    "title": "How to read a stock analyst report",
+    "url": "https://www.youtube.com/watch?v=kaxcoeqIzgU",
+    "channel": "TD Direct Investing",
+    "why": "A reader-side guide to ratings, target prices and estimates, and what to question in a report."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
    "part": "Chapter 4, Equity Valuation: Applications and Processes",
-   "note": "Covers the valuation process and how to communicate results in a research report.",
+   "note": "Walks through the equity valuation process an analyst follows from understanding the business to a conclusion.",
    "url": "https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/equity-asset-valuation-978-1-119-62810-1"
   }
  },
  "r1-fi-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Fixed Income Instrument Features (2025 CFA® Level I Exam – Fixed Income – Learning Module 1)",
+    "url": "https://www.youtube.com/watch?v=MwOr0I0k8mA",
+    "channel": "AnalystPrep",
+    "why": "Goes through a bond indenture: issuer, maturity, coupon, seniority, covenants and legal structure."
+   },
+   {
+    "title": "The basics of bonds - MoneyWeek Investment Tutorials",
+    "url": "https://www.youtube.com/watch?v=AqTjNU7mQZQ",
+    "channel": "MoneyWeek",
+    "why": "A whiteboard tutorial on par value, coupon, maturity and why bond prices move against yields."
+   },
+   {
+    "title": "Fixed-Income Securities: Defining Elements",
+    "url": "https://www.youtube.com/watch?v=Xj-yAzwEPlA",
+    "channel": "UWorld Finance",
+    "why": "Covers the bond indenture, covenants, seniority and legal and tax features that define a bond."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2110,7 +2948,26 @@
   }
  },
  "r1-fi-02": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Fixed Income Cash Flows and Types - Module 2 – FIXED INCOME– CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=9qqm6LMrwbg",
+    "channel": "FinQuiz Pro",
+    "why": "Walks through bullet, amortising, floating, step-up, zero-coupon and contingency-provision cash-flow patterns."
+   },
+   {
+    "title": "CFA Level 1: Floating Rate Notes & Step-Up Bonds Explained | Fixed Income Essentials",
+    "url": "https://www.youtube.com/watch?v=0D1Jmb-0weQ",
+    "channel": "Martin Stoynov",
+    "why": "Shows how floater and step-up coupons reset, and why that changes the cash flows investors receive."
+   },
+   {
+    "title": "CFA Level I Features of Debt Securities Video Lecture by Mr. Arif Irfanullah Part 2",
+    "url": "https://www.youtube.com/watch?v=FRTv1hyTBww",
+    "channel": "IFT",
+    "why": "An older lecture on coupon structures and repayment terms that shape when and how bonds pay."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2120,7 +2977,26 @@
   }
  },
  "r1-fi-03": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Fixed Income Issuance and Trading - Module 3 – FIXED INCOME– CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=MXgD9Mtu9Es",
+    "channel": "FinQuiz Pro",
+    "why": "Covers how bonds are issued through underwriting, auctions and private placement, then traded over the counter."
+   },
+   {
+    "title": "Fixed-Income Markets: Issuance, Trading, and Funding",
+    "url": "https://www.youtube.com/watch?v=dk4TAGFfuig",
+    "channel": "UWorld Finance",
+    "why": "Explains primary bond issuance methods and how secondary bond markets trade, with who the main players are."
+   },
+   {
+    "title": "Fixed-Income Markets: Issuance, Trading and Funding (2025 Level I CFA® Exam – Fixed Income–Module 2)",
+    "url": "https://www.youtube.com/watch?v=l7RAt_PtF9g",
+    "channel": "AnalystPrep",
+    "why": "Covers bond market sectors, primary issuance methods and secondary trading, including how dealers make markets."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2130,7 +3006,26 @@
   }
  },
  "r1-fi-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Fixed-Income Markets: Issuance, Trading, and Funding",
+    "url": "https://www.youtube.com/watch?v=dk4TAGFfuig",
+    "channel": "UWorld Finance",
+    "why": "Covers how companies fund themselves: commercial paper, bank lines, corporate notes and repurchase agreements."
+   },
+   {
+    "title": "The Repo Market Explained",
+    "url": "https://www.youtube.com/watch?v=_o9AUxrUguM",
+    "channel": "Edspira",
+    "why": "A clear explanation of repurchase agreements, haircuts and repo rates as a short-term funding tool."
+   },
+   {
+    "title": "How corporate bonds work - MoneyWeek Videos",
+    "url": "https://www.youtube.com/watch?v=qGeiCyzTnTw",
+    "channel": "MoneyWeek",
+    "why": "A plain-English primer on why companies issue bonds and how coupon, maturity and credit risk fit together."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2140,7 +3035,26 @@
   }
  },
  "r1-fi-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Fixed Income Markets for Government Issuers - Module 5 – FIXED INCOME– CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=Azer2zvukok",
+    "channel": "FinQuiz Pro",
+    "why": "Explains sovereign, agency and supranational debt and how governments auction and manage their borrowing."
+   },
+   {
+    "title": "Treasury bond prices and yields | Stocks and bonds | Finance & Capital Markets | Khan Academy",
+    "url": "https://www.youtube.com/watch?v=mS7t91U9Qqg",
+    "channel": "Khan Academy",
+    "why": "Shows how government bond auctions and later trading set Treasury prices and yields."
+   },
+   {
+    "title": "Analyze This! Sovereign Debt",
+    "url": "https://www.youtube.com/watch?v=dwVx6mVDrZU",
+    "channel": "IMF",
+    "why": "An IMF primer on why and how governments borrow in bond markets, and the limits on that borrowing."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2150,7 +3064,26 @@
   }
  },
  "r1-fi-07": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Yield Spread Measures for Fixed Rate Bonds - Module 7 – FIXED INCOME– CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=1wwonPQquwQ",
+    "channel": "FinQuiz Pro",
+    "why": "Covers yield to maturity conventions, current yield, and G-spread, I-spread and Z-spread over benchmarks."
+   },
+   {
+    "title": "Yield and Yield Spread Measures for Fixed Rate Bonds (2025 CFA® Level I – Fixed Income – LM 7)",
+    "url": "https://www.youtube.com/watch?v=6WnUcWArSxE",
+    "channel": "AnalystPrep",
+    "why": "Works through periodicity conversions, street versus true yield, and benchmark spread calculations with examples."
+   },
+   {
+    "title": "CFA Level I Yield Spreads Video Lecture by Mr. Arif Irfanullah Part 1",
+    "url": "https://www.youtube.com/watch?v=_IAEealFQlc",
+    "channel": "IFT",
+    "why": "Lecture on benchmark yields and what absolute and relative yield spreads tell you about a bond."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2160,7 +3093,26 @@
   }
  },
  "r1-fi-08": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "CFA Level 1: Quoted Margin vs. Discount Margin on Floating Rate Notes (FRNs) Explained",
+    "url": "https://www.youtube.com/watch?v=7R2OQ5F5jxk",
+    "channel": "Martin Stoynov",
+    "why": "Clarifies quoted versus discount margin on floaters and how each links to the note price."
+   },
+   {
+    "title": "Level 1 Chartered Financial Analyst (CFA ®): Money Market Yields",
+    "url": "https://www.youtube.com/watch?v=0_xKlWdhM5g",
+    "channel": "Bionic Turtle",
+    "why": "Explains discount-basis and add-on money market yields and how to convert between them."
+   },
+   {
+    "title": "CFA Level 1 [2027]: Yield of Floating rate bonds [Valuation & Yield of Floating rate bonds]",
+    "url": "https://www.youtube.com/watch?v=LpL6NotsFx4",
+    "channel": "Jitendra Rathi Classes - Classes for CFA",
+    "why": "A class on valuing floaters: discounting at reference rate plus discount margin, and solving for that margin."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2170,7 +3122,26 @@
   }
  },
  "r1-fi-13": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Curve Based and Empirical fixed income Risk – Module 13 – FIXED INCOME– CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=VWSWTLd65_g",
+    "channel": "FinQuiz Pro",
+    "why": "Covers effective duration and convexity for bonds with options, key rate duration and empirical duration."
+   },
+   {
+    "title": "Fixed Income: Key rate shift technique (FRM T4-43)",
+    "url": "https://www.youtube.com/watch?v=PQrjAcQhGRQ",
+    "channel": "Bionic Turtle",
+    "why": "Shows how key rate shifts measure a bond price response to moves at single points on the curve."
+   },
+   {
+    "title": "Interest Rate Risk, Yield Curves, Duration, Convexity, and Credit Risk",
+    "url": "https://www.youtube.com/watch?v=B7GjDo1BfOw",
+    "channel": "Understand Finance with Dr. Dicle",
+    "why": "A professor connects yield curve shifts with duration and convexity, the base for curve-based risk measures."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2180,7 +3151,26 @@
   }
  },
  "r1-fi-14": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Credit Risk (2025 CFA® Level I Exam – Fixed Income – Learning Module 14)",
+    "url": "https://www.youtube.com/watch?v=xDfZ__BlTDY",
+    "channel": "AnalystPrep",
+    "why": "Covers default probability, loss severity, expected loss, ratings and the four Cs of credit."
+   },
+   {
+    "title": "Credit Risk – Module 14 – FIXED INCOME– CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=cbhJWQN62Oo",
+    "channel": "FinQuiz Pro",
+    "why": "A second pass on expected loss, credit ratings and what drives changes in credit spreads."
+   },
+   {
+    "title": "Credit Spread Explained",
+    "url": "https://www.youtube.com/watch?v=QC62JLBqcZc",
+    "channel": "Corporate Finance Institute",
+    "why": "Explains what a credit spread is, what drives it, and how it compensates investors for default risk."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2190,7 +3180,26 @@
   }
  },
  "r1-fi-15": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Credit Analysis for Government Issuers - Module 15 – FIXED INCOME– CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=c5vcO3SvuT4",
+    "channel": "FinQuiz Pro",
+    "why": "Explains how sovereign and local government credit is judged: institutions, economy, fiscal, external and monetary factors."
+   },
+   {
+    "title": "Credit Analysis for Government Issuers (2025 CFA® Ll I Exam – Fixed Income – Learning Module 15)",
+    "url": "https://www.youtube.com/watch?v=8_QT7Xn43KI",
+    "channel": "AnalystPrep",
+    "why": "A second walk-through of sovereign and sub-sovereign credit, including general obligation versus revenue bonds."
+   },
+   {
+    "title": "Analyze This! Sovereign Debt",
+    "url": "https://www.youtube.com/watch?v=dwVx6mVDrZU",
+    "channel": "IMF",
+    "why": "The IMF explains why governments borrow, what makes sovereign debt sustainable, and what happens when it is not."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2200,7 +3209,26 @@
   }
  },
  "r1-fi-16": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Credit Analysis for Corporate Issuers – Module 16 – FIXED INCOME – CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=gdEg4Z9PGZ4",
+    "channel": "FinQuiz Pro",
+    "why": "Covers the four Cs, leverage and coverage ratios, and how seniority affects recovery and notching."
+   },
+   {
+    "title": "Level I CFA Fixed Income Reading Summary: Fundamentals of Credit Analysis",
+    "url": "https://www.youtube.com/watch?v=P1lLsGQqrWg",
+    "channel": "IFT",
+    "why": "A concise summary of corporate credit analysis: the Cs of credit, key ratios, seniority and ratings."
+   },
+   {
+    "title": "Credit Analysis Fundamentals: How Banks & Lenders Assess Creditworthiness Part 5 | CFI Course",
+    "url": "https://www.youtube.com/watch?v=7Iv5WeTwMc4",
+    "channel": "Corporate Finance Institute",
+    "why": "Shows how lenders judge a borrower in practice, from cash flow capacity to collateral and covenants."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2210,7 +3238,26 @@
   }
  },
  "r1-deriv-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Derivative Instrument and Derivative Market Features (2025 LI CFA® Exam – Derivatives Module 1)",
+    "url": "https://www.youtube.com/watch?v=Kg70XKMoCz8",
+    "channel": "AnalystPrep",
+    "why": "Covers what a derivative is, underlyings, and how exchange-traded and OTC markets differ."
+   },
+   {
+    "title": "Derivative Instrument and Market Features - Module 1 – Derivatives – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=k9kQ1avOHvg",
+    "channel": "FinQuiz Pro",
+    "why": "A second pass on derivative types, underlyings, and exchange versus over-the-counter trading."
+   },
+   {
+    "title": "Chapter 1 Introduction: Options, Futures, and other Derivatives (Hull 10th)",
+    "url": "https://www.youtube.com/watch?v=g9zpK6uQ0hU",
+    "channel": "Kirby R. Cundiff, Ph.D., CFA, CFP®",
+    "why": "A professor lecture on Hull chapter 1: exchange and OTC markets, contract types and who trades them."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2220,7 +3267,26 @@
   }
  },
  "r1-deriv-02": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Forward Commitment and Contingent Claim Features And Instruments (2025 LI CFA®–Derivatives M2)",
+    "url": "https://www.youtube.com/watch?v=6DFia-h-aI8",
+    "channel": "AnalystPrep",
+    "why": "Explains forwards, futures, swaps and options side by side, and how their payoffs differ."
+   },
+   {
+    "title": "Call payoff diagram | Finance & Capital Markets | Khan Academy",
+    "url": "https://www.youtube.com/watch?v=MZQxeQYQCUg",
+    "channel": "Khan Academy",
+    "why": "Builds a call option payoff diagram step by step, showing the asymmetric payoff of a contingent claim."
+   },
+   {
+    "title": "CFA Level I Forwards Video Lecture by Mr. Arif Irfanullah part 1",
+    "url": "https://www.youtube.com/watch?v=t5lJVRuqnDk",
+    "channel": "IFT",
+    "why": "Lecture on how forward contracts work, delivery versus cash settlement, and the credit risk each side carries."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2230,7 +3296,26 @@
   }
  },
  "r1-deriv-03": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Derivative Benefits, Risks, and Issuer and Investor Uses (2025 LI CFA® Exam – Derivatives M3)",
+    "url": "https://www.youtube.com/watch?v=5Avzrkirq4g",
+    "channel": "AnalystPrep",
+    "why": "Explains why firms and investors use derivatives, the risks they add, and hedge accounting basics."
+   },
+   {
+    "title": "Derivatives - Learning Module 3 | Class 2 | CFA Level 1 Live-Focused Batch",
+    "url": "https://www.youtube.com/watch?v=7uERS_wNQMY",
+    "channel": "Sanjay Saraf Educational Institute",
+    "why": "A live class on why issuers and investors use derivatives, and the risks of leverage and counterparties."
+   },
+   {
+    "title": "Chapter 1 Introduction: Options, Futures, and other Derivatives (Hull 10th)",
+    "url": "https://www.youtube.com/watch?v=g9zpK6uQ0hU",
+    "channel": "Kirby R. Cundiff, Ph.D., CFA, CFP®",
+    "why": "Shows hedgers, speculators and arbitrageurs at work, and how leverage turns derivatives into big losses."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2246,6 +3331,18 @@
     "url": "https://www.youtube.com/watch?v=1t42z5U2uoc",
     "channel": "Khan Academy",
     "why": "Shows daily settlement, initial and maintenance margin, and margin calls with numbers."
+   },
+   {
+    "title": "CFA Level I Futures Video Lecture by Mr. Arif Irfanullah part 1",
+    "url": "https://www.youtube.com/watch?v=TTO45AAqaFU",
+    "channel": "IFT",
+    "why": "Teaches how futures differ from forwards: daily settlement, margin and how futures prices are set."
+   },
+   {
+    "title": "Pricing and Valuation of Futures Contracts – Module 6 – Derivatives & Risk Mgmt – CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=n9Gq3TYwaks",
+    "channel": "FinQuiz Pro",
+    "why": "Covers futures pricing by cost of carry, daily mark-to-market, and why futures and forward prices can differ."
    }
   ],
   "book": {
@@ -2257,7 +3354,26 @@
   }
  },
  "r1-deriv-07": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Pricing and Valuation of Swaps - Module 7 – Derivatives – CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=I5xvmxZqb10",
+    "channel": "FinQuiz Pro",
+    "why": "Shows a swap as a series of forwards, how the fixed rate is set, and valuing it later."
+   },
+   {
+    "title": "Pricing and Valuation of Interest Rates and Other Swaps (2025 LI CFA® Exam – Derivatives – M7)",
+    "url": "https://www.youtube.com/watch?v=4BtaPfEd2Ao",
+    "channel": "AnalystPrep",
+    "why": "Works numerical examples of pricing a swap at inception and marking its value as rates move."
+   },
+   {
+    "title": "CFA Level I SWAPs Video Lecture by Mr. Arif Irfanullah part 1",
+    "url": "https://www.youtube.com/watch?v=UsXpvpG52PY",
+    "channel": "IFT",
+    "why": "Lecture on swap mechanics: notional, netted payments and how interest rate swaps change exposure."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2267,7 +3383,26 @@
   }
  },
  "r1-deriv-08": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Pricing and Valuation of Options – Module 8 – Derivatives & Risk Mgmt – CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=Dp6Nl_WnNvA",
+    "channel": "FinQuiz Pro",
+    "why": "Explains option value as intrinsic plus time value and how each input moves the price."
+   },
+   {
+    "title": "Pricing and Valuation of Options (2025 Level I CFA® Exam – Derivatives – Module 8)",
+    "url": "https://www.youtube.com/watch?v=AR1hs3m4xDk",
+    "channel": "AnalystPrep",
+    "why": "Works through option value bounds, moneyness, and how underlying price, volatility, time and rates affect value."
+   },
+   {
+    "title": "CFA Level I Options Video Lecture by Mr. Arif Irfanullah part 1",
+    "url": "https://www.youtube.com/watch?v=PbRxVBTb-kQ",
+    "channel": "IFT",
+    "why": "Lecture on option terms, moneyness, intrinsic and time value, and the lower bounds on option prices."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2289,6 +3424,12 @@
     "url": "https://www.youtube.com/watch?v=ZbSDTb_CfLw",
     "channel": "Erik Loualiche",
     "why": "A finance professor derives risk-neutral pricing on a binomial tree from first principles."
+   },
+   {
+    "title": "Valuing a Derivative Using Binomial Model – Module 10 – Derivatives & Risk Mgmt – CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=xfQRmnRIZNM",
+    "channel": "FinQuiz Pro",
+    "why": "Works the one-period binomial tree: hedge ratio, risk-neutral probabilities and discounting the expected payoff."
    }
   ],
   "book": {
@@ -2300,7 +3441,26 @@
   }
  },
  "r1-alt-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Alternative Investment Features, Methods, and Structures (2025 CFA® Level I Exam – AI – LM 1)",
+    "url": "https://www.youtube.com/watch?v=q7iIl51QEG0",
+    "channel": "AnalystPrep",
+    "why": "Walks through the full reading: alternative asset features, investment methods, fund structures and fee terms."
+   },
+   {
+    "title": "Alternative Investment Features Methods Structures–Module 1-ALTERNATIVE–CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=-6DttehnLDg",
+    "channel": "FinQuiz Pro",
+    "why": "A second pass on fund, co-investment and direct routes into alternatives, and how fee waterfalls work."
+   },
+   {
+    "title": "Alternative Investments: Hedge Funds, Private Markets, Real Assets, and Illiquidity",
+    "url": "https://www.youtube.com/watch?v=cXyhGZUZjpQ",
+    "channel": "Understand Finance with Dr. Dicle",
+    "why": "A finance professor explains what makes alternatives different: illiquidity, fees, valuation and return reporting."
+   }
+  ],
   "book": {
    "title": "Alternative Investments (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2316,6 +3476,18 @@
     "url": "https://www.youtube.com/watch?v=1i9YzCL0T8Q",
     "channel": "Patrick Boyle",
     "why": "University-style lecture on how buyout and venture funds create and earn returns."
+   },
+   {
+    "title": "Investments in Private Capital Equity and Debt - Module 3- ALTERNATIVE–CFA® Level I 2027",
+    "url": "https://www.youtube.com/watch?v=_MvgPs_-o6U",
+    "channel": "FinQuiz Pro",
+    "why": "Covers buyout, venture and growth equity plus private debt types, exits and their risk-return profiles."
+   },
+   {
+    "title": "Investments in Private Capital Equity and Debt (2025 CFA® LI Exam – Alternative Inv. – LM 3)",
+    "url": "https://www.youtube.com/watch?v=toTD31LVdjI",
+    "channel": "AnalystPrep",
+    "why": "Walks through private equity stages and private debt forms, with how investors gain exposure and exit."
    }
   ],
   "book": {
@@ -2327,7 +3499,26 @@
   }
  },
  "r1-alt-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Real Estate and Infrastructure - Module 4- ALTERNATIVE–CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=RbfIjqUe9Hg",
+    "channel": "FinQuiz Pro",
+    "why": "Explains real estate and infrastructure investment forms, return drivers, and how each is valued."
+   },
+   {
+    "title": "CFA Level 1 Alternative Investments: Real Estate and Infrastructure",
+    "url": "https://www.youtube.com/watch?v=FNkftjRoptM",
+    "channel": "Martin Stoynov",
+    "why": "A tutor lesson on direct and indirect real estate, REITs, and brownfield versus greenfield infrastructure."
+   },
+   {
+    "title": "CFA Level I Real Estate Video Lecture by Mr. Arif Irfanullah",
+    "url": "https://www.youtube.com/watch?v=4VIgjCtNpPQ",
+    "channel": "IFT",
+    "why": "Lecture on real estate forms and the income, cost and comparable sales approaches to valuing property."
+   }
+  ],
   "book": {
    "title": "Alternative Investments (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2337,7 +3528,26 @@
   }
  },
  "r1-alt-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Natural Resources (2025 CFA® Level I Exam – Alternative Investments – LM 5)",
+    "url": "https://www.youtube.com/watch?v=Dq0WiGJCDR4",
+    "channel": "AnalystPrep",
+    "why": "Covers commodities, farmland and timberland: return sources, futures roll yield and their role in portfolios."
+   },
+   {
+    "title": "CFA Level I Commodities Video Lecture by Mr. Arif Irfanullah",
+    "url": "https://www.youtube.com/watch?v=29JDz8om_kE",
+    "channel": "IFT",
+    "why": "Explains commodity futures returns: spot, roll and collateral yield, contango and backwardation."
+   },
+   {
+    "title": "Contango versus normal backwardation (FRM T3-20)",
+    "url": "https://www.youtube.com/watch?v=VyxMwB3ZYBY",
+    "channel": "Bionic Turtle",
+    "why": "Separates contango from normal backwardation, the futures-curve shapes behind commodity roll returns."
+   }
+  ],
   "book": {
    "title": "Alternative Investments (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2347,7 +3557,26 @@
   }
  },
  "r1-alt-06": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Hedge Funds (2025 CFA® Level I Exam – Alternative Investments – Learning Module 6)",
+    "url": "https://www.youtube.com/watch?v=-4D6b9PEsnw",
+    "channel": "AnalystPrep",
+    "why": "Walks through hedge fund strategies, fee structures and the risks and returns investors face."
+   },
+   {
+    "title": "Hedge Funds - Module 6- ALTERNATIVE–CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=cmd7rP_fT2E",
+    "channel": "FinQuiz Pro",
+    "why": "A second pass on hedge fund strategy groups, fee calculations with hurdles and high-water marks."
+   },
+   {
+    "title": "What Exactly Are Hedge Funds (And Why Are They Always Causing Problems)?",
+    "url": "https://www.youtube.com/watch?v=QFj7gVatEeM",
+    "channel": "The Plain Bagel",
+    "why": "A plain-language look at how hedge funds are structured, use leverage and short selling, and why they fail."
+   }
+  ],
   "book": {
    "title": "Alternative Investments (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2357,7 +3586,26 @@
   }
  },
  "r1-alt-07": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "The Introduction of Digital Assets - Module 7- ALTERNATIVE–CFA® Level I 2026",
+    "url": "https://www.youtube.com/watch?v=L2YyF9BKmRE",
+    "channel": "FinQuiz Pro",
+    "why": "Explains distributed ledgers, cryptocurrencies, tokens and ways investors can hold digital assets, with their risks."
+   },
+   {
+    "title": "Introduction to Digital Assets (2025 CFA® Level I Exam – Alternative Investments – LM 7)",
+    "url": "https://www.youtube.com/watch?v=XG7UkdSJVxg",
+    "channel": "AnalystPrep",
+    "why": "A second walk-through of blockchain basics, consensus methods and the main types of digital asset."
+   },
+   {
+    "title": "1. Introduction for 15.S12 Blockchain and Money, Fall 2018",
+    "url": "https://www.youtube.com/watch?v=EH6vE97qIP4",
+    "channel": "MIT OpenCourseWare",
+    "why": "Gary Gensler MIT lecture on what blockchains do and the economic role crypto assets claim; a long lecture."
+   }
+  ],
   "book": {
    "title": "Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction (1st ed., 2016)",
    "author": "Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller, Steven Goldfeder",
@@ -2373,6 +3621,18 @@
     "url": "https://www.youtube.com/watch?v=_B_24GUWdSM",
     "channel": "YaleCourses",
     "why": "Shiller's Yale lecture on why diversification works and who manages portfolios."
+   },
+   {
+    "title": "Portfolio Management: An Overview (2025 Level I CFA® Exam – PM – Module 1)",
+    "url": "https://www.youtube.com/watch?v=ILj5hT_N3TU",
+    "channel": "AnalystPrep",
+    "why": "Covers the portfolio approach, the planning-execution-feedback process, client types and pooled investment vehicles."
+   },
+   {
+    "title": "CFA Level I Portfolio Management An Overview Video Lecture by Mr. Arif Irfanullah Part 1",
+    "url": "https://www.youtube.com/watch?v=Bj11a3jHtCY",
+    "channel": "IFT",
+    "why": "A lecture on why diversification matters and how investor needs differ across institutions and individuals."
    }
   ],
   "book": {
@@ -2390,6 +3650,18 @@
     "url": "https://www.youtube.com/watch?v=VxuDKttbjzo",
     "channel": "IFT",
     "why": "Builds an IPS piece by piece, including ability versus willingness to take risk."
+   },
+   {
+    "title": "CFA Level 1: Basics of Portfolio Planning & Construction (IPS & SAA) | Full Lecture (2026–2027)",
+    "url": "https://www.youtube.com/watch?v=UqMEgz5W0zo",
+    "channel": "FinQuiz Pro",
+    "why": "Explains writing an investment policy statement and turning it into a strategic asset allocation."
+   },
+   {
+    "title": "Level I CFA PM: Portfolio Planning and Construction-Lecture 1",
+    "url": "https://www.youtube.com/watch?v=RVOGSpgyU7A",
+    "channel": "IFT",
+    "why": "Lecture on the investment policy statement: return objectives, risk tolerance and the client constraints."
    }
   ],
   "book": {
@@ -2413,6 +3685,12 @@
     "url": "https://www.youtube.com/watch?v=chSHqogx2CI",
     "channel": "YaleCourses",
     "why": "Shiller's Yale lecture on the psychology behind investor mistakes."
+   },
+   {
+    "title": "CFA Level 1 Behavioral Finance: Behavioral Biases of Individuals | Full Lecture (2026–2027)",
+    "url": "https://www.youtube.com/watch?v=ruSR76jRrEI",
+    "channel": "FinQuiz Pro",
+    "why": "Sorts each bias into cognitive or emotional, with how it shows up in investment decisions."
    }
   ],
   "book": {
@@ -2424,7 +3702,26 @@
   }
  },
  "r1-port-06": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level I CFA PM: Risk Management An Introduction-Lecture 1",
+    "url": "https://www.youtube.com/watch?v=YXCVTH8YIsA",
+    "channel": "IFT",
+    "why": "Introduces the risk management framework, risk governance and risk tolerance as the reading defines them."
+   },
+   {
+    "title": "Introduction to Risk Management Part 1: How to Identify & Mitigate Financial Risks | CFI Course",
+    "url": "https://www.youtube.com/watch?v=pJbop8O2qDM",
+    "channel": "Corporate Finance Institute",
+    "why": "Introduces how organisations identify, measure and choose to accept, transfer or reduce financial risks."
+   },
+   {
+    "title": "Introduction to Risk Management Part 2: How to Identify & Mitigate Financial Risks | CFI Course",
+    "url": "https://www.youtube.com/watch?v=J896Qf8GxJg",
+    "channel": "Corporate Finance Institute",
+    "why": "Continues with measuring exposures and setting limits, tying risk choices to an organisation risk tolerance."
+   }
+  ],
   "book": {
    "title": "Derivatives (1st ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2434,7 +3731,26 @@
   }
  },
  "r1-ethics-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level I CFA Ethics: Ethics and Trust in the Investment Profession-Lecture 1",
+    "url": "https://www.youtube.com/watch?v=Ll4zvKXvZyA",
+    "channel": "IFT",
+    "why": "Explains why trust matters in finance, a framework for ethical decisions, and ethics versus law."
+   },
+   {
+    "title": "Ethics and Trust in the Investment Profession (2025 Level I CFA® Exam – Learning Module 1)",
+    "url": "https://www.youtube.com/watch?v=B-s295t2kxg",
+    "channel": "AnalystPrep",
+    "why": "A second pass on professions, ethical challenges and the identify-consider-act-reflect decision framework."
+   },
+   {
+    "title": "CFA Level 1 Ethics: Ethics and Trust in the Investment Profession | Full Lecture (2027)",
+    "url": "https://www.youtube.com/watch?v=LalyW-mSiU4",
+    "channel": "FinQuiz Pro",
+    "why": "A full lecture on why ethics underpins trust in finance and how to work through an ethical dilemma."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2444,7 +3760,26 @@
   }
  },
  "r1-ethics-03": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level I CFA Ethics: Guidance for I(A) and I(B)-Lecture 1",
+    "url": "https://www.youtube.com/watch?v=KG2ELHqWUyc",
+    "channel": "IFT",
+    "why": "Teaches Standards I(A) knowledge of the law and I(B) independence and objectivity, with exam-style cases."
+   },
+   {
+    "title": "Standard I – Professionalism (2025 Level I CFA® Exam – Ethics – Module 3)",
+    "url": "https://www.youtube.com/watch?v=d7iDmbv3p4w",
+    "channel": "AnalystPrep",
+    "why": "Covers all five parts of Standard I, including misrepresentation and misconduct, with worked scenarios."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for I(C) and I(D)-Lecture 3",
+    "url": "https://www.youtube.com/watch?v=0tuhKbfzDx4",
+    "channel": "IFT",
+    "why": "Continues Standard I with misrepresentation and plagiarism, then misconduct, through practice cases."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2454,7 +3789,26 @@
   }
  },
  "r1-ethics-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard II – Integrity of Capital Markets (2025 Level I CFA® Exam – Ethics – Module 3)",
+    "url": "https://www.youtube.com/watch?v=GsZV1lI1FSM",
+    "channel": "AnalystPrep",
+    "why": "Explains material nonpublic information, the mosaic theory and what counts as market manipulation."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for Standard II-Lecture 4",
+    "url": "https://www.youtube.com/watch?v=rgy4hpeY-3g",
+    "channel": "IFT",
+    "why": "Walks through Standard II(A) and II(B) guidance and recommended procedures, with short practice cases."
+   },
+   {
+    "title": "CFA Level 1 Ethics: Standard II Integrity of Capital Markets | Full Lecture (2027)",
+    "url": "https://www.youtube.com/watch?v=OzIty7x4_aI",
+    "channel": "FinQuiz Pro",
+    "why": "A full lecture on insider information and market manipulation, with how the mosaic theory protects analysts."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2464,7 +3818,26 @@
   }
  },
  "r1-ethics-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard III – Duties to Clients and Prospective Clients (2025 LI CFA® Exam – Ethics–Module 3)",
+    "url": "https://www.youtube.com/watch?v=yHKUQTTylKU",
+    "channel": "AnalystPrep",
+    "why": "Covers loyalty, fair dealing, suitability, performance presentation and confidentiality owed to clients."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for Standard III-Lecture 5",
+    "url": "https://www.youtube.com/watch?v=-JAwzhU-A0o",
+    "channel": "IFT",
+    "why": "A case-led lecture on Standard III guidance and the procedures firms use to treat clients fairly."
+   },
+   {
+    "title": "CFA Tutorial: Ethics (Violation of Standard III-C: Suitability)",
+    "url": "https://www.youtube.com/watch?v=IVlihUicZRQ",
+    "channel": "EduPristine",
+    "why": "Works a suitability case: matching advice to the client profile and the written investment policy."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2474,7 +3847,26 @@
   }
  },
  "r1-ethics-06": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard IV – Duties to Employers (2024/2025 Level I CFA® Exam – Ethics–Module 3)",
+    "url": "https://www.youtube.com/watch?v=0jsh54Uf78I",
+    "channel": "AnalystPrep",
+    "why": "Explains loyalty to employers, outside compensation, and what supervisors must do to prevent violations."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for Standard IV-Lecture 7",
+    "url": "https://www.youtube.com/watch?v=wb1rZ8esfh4",
+    "channel": "IFT",
+    "why": "Case-based lecture on Standard IV, including leaving an employer and whistleblowing limits."
+   },
+   {
+    "title": "CFA Level 1 Ethics Standard 4 (Duties to Employers) Video Lecture by Mr. Arif Irfanullah",
+    "url": "https://www.youtube.com/watch?v=C9t1VAa7my8",
+    "channel": "IFT",
+    "why": "An older full lecture on Standard IV that slows down on independent practice and leaving an employer."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2484,7 +3876,26 @@
   }
  },
  "r1-ethics-07": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard V – Investment Analysis, Recommendations, and Action (2025 Level I CFA® Exam –Module 3)",
+    "url": "https://www.youtube.com/watch?v=oqaI3Wh6UDw",
+    "channel": "AnalystPrep",
+    "why": "Covers diligence and reasonable basis, communicating with clients, and keeping records to support advice."
+   },
+   {
+    "title": "CFA Tutorial: Ethics (Violation of Standard V-B: Communication With Clients)",
+    "url": "https://www.youtube.com/watch?v=oX_G8O83ysk",
+    "channel": "EduPristine",
+    "why": "Works a case on Standard V(B): what must be told to clients and separating fact from opinion."
+   },
+   {
+    "title": "CFA Tutorial: Ethics (Violation of Standard V-C: Record Retention)",
+    "url": "https://www.youtube.com/watch?v=YrQtKJiqkYo",
+    "channel": "EduPristine",
+    "why": "A short case on Standard V(C): which records support a recommendation and who must keep them."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2494,7 +3905,26 @@
   }
  },
  "r1-ethics-08": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard VI – Conflicts of Interest (2024/2025 Level I CFA® Exam – Ethics – Module 3)",
+    "url": "https://www.youtube.com/watch?v=ed0Apg79UWs",
+    "channel": "AnalystPrep",
+    "why": "Explains disclosing conflicts, the order clients, employer and self trade in, and referral fee disclosure."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for Standard VI-Lecture 9",
+    "url": "https://www.youtube.com/watch?v=Qhp7OHZ1sh8",
+    "channel": "IFT",
+    "why": "Case-led lecture on Standard VI guidance, including blackout periods and personal trading rules."
+   },
+   {
+    "title": "CFA® Ethics: Standards, Conflicts & Client Relationships",
+    "url": "https://www.youtube.com/watch?v=MgitDMn_9WY",
+    "channel": "UWorld Finance",
+    "why": "A review session on spotting conflicts of interest and handling them through disclosure and trade priority."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2504,7 +3934,26 @@
   }
  },
  "r1-ethics-09": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Standard VII – Responsibilities as a CFA Institute Member or CFA Candidate (2025 LI CFA® Exam)",
+    "url": "https://www.youtube.com/watch?v=45Po76sJFnU",
+    "channel": "AnalystPrep",
+    "why": "Covers exam conduct, and how members and candidates may and may not refer to the CFA designation."
+   },
+   {
+    "title": "Level I CFA Ethics: Guidance for Standard VII-Lecture 10",
+    "url": "https://www.youtube.com/watch?v=z9qPCrEmDpg",
+    "channel": "IFT",
+    "why": "Works through Standard VII cases, such as sharing exam content or overstating what the charter means."
+   },
+   {
+    "title": "CFA Level I Ethics Standard 7 (Responsibilities as CFAI Member) Video by Mr. Arif Irfanullah",
+    "url": "https://www.youtube.com/watch?v=8buDkIIfOjs",
+    "channel": "IFT",
+    "why": "An older full lecture on Standard VII with extra examples on using the CFA designation correctly."
+   }
+  ],
   "book": {
    "title": "Standards of Practice Handbook (12th ed., 2024)",
    "author": "CFA Institute",
@@ -2514,7 +3963,26 @@
   }
  },
  "r2-quant-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Influential points - Cook's distance, DFFITS, DFBETAS",
+    "url": "https://www.youtube.com/watch?v=31xA3hsxW6k",
+    "channel": "Phil Chan (philchan)",
+    "why": "Shows how leverage and Cook's distance flag the few points that swing a regression line."
+   },
+   {
+    "title": "Dummy variables - an introduction",
+    "url": "https://www.youtube.com/watch?v=s7EyQwJahgw",
+    "channel": "Ben Lambert",
+    "why": "Explains how a 0/1 variable shifts the intercept and how to read its coefficient."
+   },
+   {
+    "title": "StatQuest: Logistic Regression",
+    "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+    "channel": "StatQuest with Josh Starmer",
+    "why": "Visual intuition for modelling a yes/no outcome with an S-shaped curve and log-odds."
+   }
+  ],
   "book": {
    "title": "An Introduction to Statistical Learning with Applications in Python (1st ed., 2023)",
    "author": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor",
@@ -2524,7 +3992,26 @@
   }
  },
  "r2-fsa-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Evaluating Quality of Financial Reports (2021 Level II CFA® Exam – Reading 17)",
+    "url": "https://www.youtube.com/watch?v=sgs6FXUq3s0",
+    "channel": "AnalystPrep",
+    "why": "Walks the reading end to end: the quality spectrum, the evaluation steps and the warning signs."
+   },
+   {
+    "title": "Level II Concept: Quality of Financial Reports",
+    "url": "https://www.youtube.com/watch?v=hMZTre7w2B8",
+    "channel": "IFT",
+    "why": "Short concept refresher on reporting versus earnings quality and how analysts judge both."
+   },
+   {
+    "title": "Financial Statement Fraud & The Beneish’s M -score",
+    "url": "https://www.youtube.com/watch?v=hFF16W6iJfI",
+    "channel": "Robert A. Bonavito, CPA",
+    "why": "A forensic accountant explains the Beneish M-score ratios that flag likely manipulation."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -2534,7 +4021,26 @@
   }
  },
  "r2-fsa-06": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Return on Equity (ROE) Explained via Dupont Analysis. What is ROA Leverage  Interest and Tax Burden",
+    "url": "https://www.youtube.com/watch?v=bs6wIc9fnJA",
+    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting",
+    "why": "Breaks ROE into tax burden, interest burden, margin, turnover and leverage, the case's starting point."
+   },
+   {
+    "title": "Earnings Quality",
+    "url": "https://www.youtube.com/watch?v=FaY17jAD29Y",
+    "channel": "Edspira",
+    "why": "Explains why earnings backed by cash beat accrual-heavy earnings, the logic behind the accruals check."
+   },
+   {
+    "title": "Valuation Tools Webcast #4: Capitalizing Leases",
+    "url": "https://www.youtube.com/watch?v=cxAM6p8dyS4",
+    "channel": "Aswath Damodaran",
+    "why": "Shows how to bring lease commitments onto the balance sheet and how that changes debt and returns."
+   }
+  ],
   "book": {
    "title": "International Financial Statement Analysis (4th ed., 2020)",
    "author": "Thomas R. Robinson (ed.), CFA Institute Investment Series",
@@ -2544,7 +4050,26 @@
   }
  },
  "r2-corp-02": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "ESG Integration & Financial Analysis | Course Module",
+    "url": "https://www.youtube.com/watch?v=ZZjP2Q84JqE",
+    "channel": "Corporate Finance Institute",
+    "why": "Shows how material ESG issues feed into revenue, cost, risk and valuation assumptions."
+   },
+   {
+    "title": "ESG and financial analysis, forecasts and valuation in listed equity: discussing leading practice",
+    "url": "https://www.youtube.com/watch?v=lW1l08IHE5E",
+    "channel": "PRI",
+    "why": "Practitioners explain how they actually build ESG factors into forecasts and valuation models."
+   },
+   {
+    "title": "An ESG Follow up: The Gravy Train (or circle) rolls on!",
+    "url": "https://www.youtube.com/watch?v=5H6_60Tv0i0",
+    "channel": "Aswath Damodaran",
+    "why": "A sceptical counterpoint: which ESG claims show up in value and which are just marketing."
+   }
+  ],
   "book": {
    "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2554,7 +4079,26 @@
   }
  },
  "r2-corp-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Restructuring the corporation through sell-offs, spin-offs, carve-outs and split-offs",
+    "url": "https://www.youtube.com/watch?v=J24f6hdIZNg",
+    "channel": "Melissa Schilling",
+    "why": "A business-school professor contrasts sell-offs, spin-offs, carve-outs and split-offs and why firms use each."
+   },
+   {
+    "title": "Corporate Finance Explained | Corporate Spin Offs: Why Companies Break Up to Unlock Value",
+    "url": "https://www.youtube.com/watch?v=c3vAulS7deI",
+    "channel": "Corporate Finance Institute",
+    "why": "Real spin-off cases showing where the value gain from breaking up a company comes from."
+   },
+   {
+    "title": "Session 12: Acquisition Ornaments: Synergy, control & complexity",
+    "url": "https://www.youtube.com/watch?v=QneDmX_WUyA",
+    "channel": "Aswath Damodaran",
+    "why": "How to value synergy and control in an acquisition without overpaying for them."
+   }
+  ],
   "book": {
    "title": "Corporate Finance: Economic Foundations and Financial Modeling (3rd ed., 2023)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2564,7 +4108,26 @@
   }
  },
  "r2-equity-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Equity Valuation: Applications and Processes (2025 Level II CFA® Exam –Equity– Module 1)",
+    "url": "https://www.youtube.com/watch?v=8GRytjY8r4o",
+    "channel": "AnalystPrep",
+    "why": "Covers the whole reading: value definitions, the five-step process and choosing a model."
+   },
+   {
+    "title": "Session 2: Valuation Approaches",
+    "url": "https://www.youtube.com/watch?v=vglmUsoQnrA",
+    "channel": "Aswath Damodaran",
+    "why": "Compares intrinsic, relative and option-based valuation and when each one fits a company."
+   },
+   {
+    "title": "Level II CFA: Intrinsic Value Demystified",
+    "url": "https://www.youtube.com/watch?v=Ez0m1VQAfX4",
+    "channel": "IFT",
+    "why": "Short explanation of intrinsic value, mispricing and why price and value can differ."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2574,7 +4137,26 @@
   }
  },
  "r2-equity-02": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "How to compute a stock price for 2 stage dividend growth",
+    "url": "https://www.youtube.com/watch?v=n6Kgg6e5iVw",
+    "channel": "Eric Kelley",
+    "why": "Step-by-step two-stage dividend model: discount the high-growth dividends, then a terminal Gordon value."
+   },
+   {
+    "title": "Discounted Cash Flow Analysis, Example of the H-Model",
+    "url": "https://www.youtube.com/watch?v=q9QDn157Psk",
+    "channel": "Chris Hughen",
+    "why": "A finance professor works an H-model example where high growth fades linearly to a stable rate."
+   },
+   {
+    "title": "How to split a stock price into a no growth price and the PVGO",
+    "url": "https://www.youtube.com/watch?v=wEb4wEjfTag",
+    "channel": "Eric Kelley",
+    "why": "Splits a share price into no-growth value plus PVGO, showing what the market pays for growth."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2584,7 +4166,26 @@
   }
  },
  "r2-equity-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Session 18: Relative Valuation - Analysis and Application",
+    "url": "https://www.youtube.com/watch?v=NRFWRuN-Alw",
+    "channel": "Aswath Damodaran",
+    "why": "How to pick comparables, control for growth and risk, and read a multiple properly."
+   },
+   {
+    "title": "Enterprise Value & Valuation Multiples: EV/Sales & EV/EBITDA",
+    "url": "https://www.youtube.com/watch?v=Rc7I9AybYz4",
+    "channel": "Corporate Finance Institute",
+    "why": "Builds enterprise value from equity and debt and shows why EV multiples suit leveraged firms."
+   },
+   {
+    "title": "Stocks - Dividends, Gordon Growth Model and P/E Ratio",
+    "url": "https://www.youtube.com/watch?v=B3wQuC4Eg6E",
+    "channel": "Stephen Fratini",
+    "why": "Derives a justified P/E from the Gordon growth model, linking multiples to fundamentals."
+   }
+  ],
   "book": {
    "title": "Equity Asset Valuation (4th ed., 2020)",
    "author": "Jerald E. Pinto (ed.), CFA Institute Investment Series",
@@ -2594,7 +4195,26 @@
   }
  },
  "r2-fi-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Level II CFA: Traditional Theories of the Term Structure of Interest Rates Demystified",
+    "url": "https://www.youtube.com/watch?v=cfKzEbGsc68",
+    "channel": "IFT",
+    "why": "Contrasts expectations, liquidity preference, segmented markets and preferred habitat theories of the curve."
+   },
+   {
+    "title": "Riding the Yield Curve and Rolling Down the Yield Curve Explained",
+    "url": "https://www.youtube.com/watch?v=Zkn42lfhzNI",
+    "channel": "Ryan O'Connell, CFA, FRM",
+    "why": "Shows how buying longer bonds on an upward-sloping, stable curve earns extra return as they roll down."
+   },
+   {
+    "title": "FRM: Swap rate versus spot rate",
+    "url": "https://www.youtube.com/watch?v=XU1Y3QnA7X8",
+    "channel": "Bionic Turtle",
+    "why": "Explains how the swap rate curve relates to spot rates, groundwork for swap spreads."
+   }
+  ],
   "book": {
    "title": "Fixed Income Analysis (5th ed., 2022)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2604,7 +4224,26 @@
   }
  },
  "r2-alt-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Applied Portfolio Management - Class 7 - Hedge Fund Strategies - How Hedge Funds Invest",
+    "url": "https://www.youtube.com/watch?v=ToGIX1op0bY",
+    "channel": "Patrick Boyle",
+    "why": "A former hedge fund manager's lecture on the main strategy families and where their returns come from."
+   },
+   {
+    "title": "Overview of Hedge Fund Strategies",
+    "url": "https://www.youtube.com/watch?v=q1PSvxS7Sv8",
+    "channel": "Bob Elliott",
+    "why": "An ex-Bridgewater investor groups strategies by return source and explains the risks each one carries."
+   },
+   {
+    "title": "Merger Arbitrage Hedge Fund Strategy ― How Does it Work?",
+    "url": "https://www.youtube.com/watch?v=VnQs_HhfYKI",
+    "channel": "Patrick Boyle",
+    "why": "A worked look at merger arbitrage, the classic event-driven trade, and its deal-break risk."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2614,7 +4253,26 @@
   }
  },
  "r2-port-01": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "How The Economic Machine Works by Ray Dalio",
+    "url": "https://www.youtube.com/watch?v=PHe0bXAIuk0",
+    "channel": "Principles by Ray Dalio",
+    "why": "Animated tour of credit, productivity and the short and long debt cycles that move asset prices."
+   },
+   {
+    "title": "Session 4: Equity Risk Premiums",
+    "url": "https://www.youtube.com/watch?v=U3D9a_H_Vrs",
+    "channel": "Aswath Damodaran",
+    "why": "How the equity risk premium is estimated and why it rises and falls with the economy."
+   },
+   {
+    "title": "How the Inverted Yield Curve Reliably Predicts Recessions.",
+    "url": "https://www.youtube.com/watch?v=1d2NGMKxhj4",
+    "channel": "New Money",
+    "why": "Links the slope of the yield curve to growth expectations and the business cycle."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2624,7 +4282,26 @@
   }
  },
  "r2-port-03": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Exchange-Traded Funds: Mechanics and Applications (2025 Level II CFA® Exam – PM–Module 1)",
+    "url": "https://www.youtube.com/watch?v=QyOCKuOJQJs",
+    "channel": "AnalystPrep",
+    "why": "Covers the reading in order: creation and redemption, tracking error, premiums, costs and uses."
+   },
+   {
+    "title": "What Is the Creation/Redemption Mechanism?",
+    "url": "https://www.youtube.com/watch?v=czg9bnDBcgY",
+    "channel": "ETFcom",
+    "why": "How authorised participants swap baskets for ETF shares, which keeps the price near NAV."
+   },
+   {
+    "title": "ETFs: What is Tracking Error?",
+    "url": "https://www.youtube.com/watch?v=qBWl_KCOOnE",
+    "channel": "Morningstar Europe",
+    "why": "What tracking error and tracking difference measure and what causes an ETF to lag its index."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 2: Asset Allocation (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2634,7 +4311,26 @@
   }
  },
  "r2-port-04": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Using Multifactor Models (2025 Level II CFA® Exam – PM–Module 2)",
+    "url": "https://www.youtube.com/watch?v=SGL5FhV5IUQ",
+    "channel": "AnalystPrep",
+    "why": "Covers APT, macro, fundamental and statistical factor models and their use in risk and return attribution."
+   },
+   {
+    "title": "Ses 15: Portfolio Theory III & The CAPM and APT I",
+    "url": "https://www.youtube.com/watch?v=z2oQe6B1Qa4",
+    "channel": "MIT OpenCourseWare",
+    "why": "MIT lecture moving from CAPM to arbitrage pricing theory and why several factors price risk."
+   },
+   {
+    "title": "Five Factor Investing with ETFs",
+    "url": "https://www.youtube.com/watch?v=jKWbW7Wgm0w",
+    "channel": "Ben Felix",
+    "why": "Shows fundamental factors (size, value, profitability, investment) at work in a real portfolio."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -2644,7 +4340,26 @@
   }
  },
  "r2-port-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "What is value at risk (VaR)? FRM T1-02",
+    "url": "https://www.youtube.com/watch?v=mvl32w_y38I",
+    "channel": "Bionic Turtle",
+    "why": "Defines VaR as a loss threshold at a confidence level and shows how to read one."
+   },
+   {
+    "title": "Expected Shortfall: An Introduction (FRM Part 1, Book 4, Valuation and Risk Models)",
+    "url": "https://www.youtube.com/watch?v=p_G_V2_bD7w",
+    "channel": "finRGB",
+    "why": "Explains expected shortfall as the average loss beyond VaR and why it captures tail risk better."
+   },
+   {
+    "title": "Stress testing: identifying risks and estimating losses - Til Schuermann (Oliver Wyman)",
+    "url": "https://www.youtube.com/watch?v=mcgBG8H-b1I",
+    "channel": "Florence School of Banking and Finance",
+    "why": "A risk expert's lecture on designing stress scenarios and turning them into loss estimates."
+   }
+  ],
   "book": {
    "title": "Quantitative Investment Analysis (4th ed., 2020)",
    "author": "Richard A. DeFusco, Dennis W. McLeavey, Jerald E. Pinto, David E. Runkle (CFA Institute Investment Series)",
@@ -2654,7 +4369,20 @@
   }
  },
  "r3-aa-05": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "9. Guest Lecture by David Swensen",
+    "url": "https://www.youtube.com/watch?v=AtSlRK0SZoM",
+    "channel": "YaleCourses",
+    "why": "Yale's endowment chief on how size, horizon and illiquidity shape what a big investor can hold."
+   },
+   {
+    "title": "Tax-Efficient Investing: Optimizing Asset Location with Higher-Yielding Assets",
+    "url": "https://www.youtube.com/watch?v=vsZqz0fatlo",
+    "channel": "WEALTHTRACK",
+    "why": "Explains asset location: which holdings belong in taxable versus tax-advantaged accounts and why."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
@@ -2763,6 +4491,12 @@
     "url": "https://www.youtube.com/watch?v=Z8sXHDCaMSw",
     "channel": "IFT",
     "why": "Endowment objectives, spending rules, liquidity needs and why endowments take illiquid risk."
+   },
+   {
+    "title": "The PPF's Liability-Driven Investment (LDI) strategy",
+    "url": "https://www.youtube.com/watch?v=04wE5xVk5Qg",
+    "channel": "Pension Protection Fund",
+    "why": "A real pension institution explains how it invests to match its liabilities, the core pension objective."
    }
   ],
   "book": {
@@ -2786,6 +4520,12 @@
     "url": "https://www.youtube.com/watch?v=dLZy4GUejU0",
     "channel": "DW News",
     "why": "A real sovereign wealth fund: its purpose, rules and what it holds."
+   },
+   {
+    "title": "This is how we work with risk in the fund | Risk Summit 2026 | Norges Bank Investment Management",
+    "url": "https://www.youtube.com/watch?v=JdQHbxoyJH8",
+    "channel": "Norges Bank Investment Management",
+    "why": "Norway's fund manager explains how it sets risk limits around its mandate, a live SWF case."
    }
   ],
   "book": {
@@ -2803,6 +4543,18 @@
     "url": "https://www.youtube.com/watch?v=Ta6AcKxNJOQ",
     "channel": "AnalystPrep",
     "why": "Screening, investment and operational due diligence, and fee structures for hiring managers."
+   },
+   {
+    "title": "The Myth of Outperforming Funds | Common Sense Investing with Ben Felix",
+    "url": "https://www.youtube.com/watch?v=rU4wanoRWbE",
+    "channel": "Ben Felix",
+    "why": "Evidence on why past outperformance rarely persists, a key caution when screening managers."
+   },
+   {
+    "title": "Risky Business: The Evolution of Operational Due Diligence",
+    "url": "https://www.youtube.com/watch?v=E4J0f86yxso",
+    "channel": "Deloitte US",
+    "why": "What operational due diligence checks beyond returns: controls, valuation, custody and conflicts."
    }
   ],
   "book": {
@@ -2814,7 +4566,14 @@
   }
  },
  "r3-ethics-10": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Ethical decisions in Asset Management",
+    "url": "https://www.youtube.com/watch?v=wkfHgyPfEHo",
+    "channel": "CFA Society Netherlands",
+    "why": "A CFA society session on the ethical dilemmas asset management firms face, the ground the Code covers."
+   }
+  ],
   "book": {
    "title": "Asset Manager Code",
    "author": "CFA Institute",
@@ -2830,6 +4589,18 @@
     "url": "https://www.youtube.com/watch?v=amflJjBul5k",
     "channel": "AnalystPrep",
     "why": "Active weights, active share versus active risk, and how to size positions."
+   },
+   {
+    "title": "Professor Martijn Cremers talks about Active Share",
+    "url": "https://www.youtube.com/watch?v=hDJYwi4DaTo",
+    "channel": "Touchstone Investments",
+    "why": "The professor who created active share explains what it measures and how it differs from tracking error."
+   },
+   {
+    "title": "FRM: Tracking Error",
+    "url": "https://www.youtube.com/watch?v=A1sB2ynlNrw",
+    "channel": "Bionic Turtle",
+    "why": "Calculates tracking error as the volatility of active return, the active-risk side of the reading."
    }
   ],
   "book": {
@@ -2876,6 +4647,18 @@
     "url": "https://www.youtube.com/watch?v=1i9YzCL0T8Q",
     "channel": "Patrick Boyle",
     "why": "How general partners raise and run funds and how limited partners judge them."
+   },
+   {
+    "title": "Mastering Private Equity #4 Fund Management & The LP/GP Relationship | Claudia Zeisberger",
+    "url": "https://www.youtube.com/watch?v=cis3orY86gg",
+    "channel": "Professor Claudia Zeisberger",
+    "why": "An INSEAD private equity professor on fund terms, fees and how LPs pick and monitor GPs."
+   },
+   {
+    "title": "How Do Private Equity and LBO Deals Really Work? | Claudia Zeisberger",
+    "url": "https://www.youtube.com/watch?v=Dr_F3qO-6aE",
+    "channel": "Professor Claudia Zeisberger",
+    "why": "Follows a deal from sourcing through value creation to exit, the GP side of the process."
    }
   ],
   "book": {
@@ -2922,6 +4705,18 @@
     "url": "https://www.youtube.com/watch?v=H0g2GnI9150",
     "channel": "The Rational Reminder Podcast",
     "why": "How client emotions, family dynamics and biases shape financial decisions and advice."
+   },
+   {
+    "title": "Working with the Wealthy (2025 Level III CFA® – Private Markets – Learning Module 2)",
+    "url": "https://www.youtube.com/watch?v=bqeZrPGFRvA",
+    "channel": "AnalystPrep",
+    "why": "Walks the module: client goals, family dynamics, behavioural biases and building trust with wealthy clients."
+   },
+   {
+    "title": "Prof. Meir Statman: A Wealth of Well-Being | Bonus Episode",
+    "url": "https://www.youtube.com/watch?v=A8QqKPfQFIw",
+    "channel": "The Rational Reminder Podcast",
+    "why": "A behavioural finance professor on the wants and emotions behind clients' money decisions."
    }
   ],
   "book": {
@@ -2939,6 +4734,12 @@
     "url": "https://www.youtube.com/watch?v=X19hgC0C6ZE",
     "channel": "AnalystPrep",
     "why": "Taxes, retirement, education funding and the family balance sheet, reading by reading."
+   },
+   {
+    "title": "RR #59 - Financial Economics and Annuities: Rational Planning for Retirement",
+    "url": "https://www.youtube.com/watch?v=D_748K5Wa-Y",
+    "channel": "The Rational Reminder Podcast",
+    "why": "Retirement planning through the lens of financial economics: longevity risk, annuities and spending."
    }
   ],
   "book": {
@@ -2962,6 +4763,12 @@
     "url": "https://www.youtube.com/watch?v=An054OfUE2s",
     "channel": "INDIAN INSTITUTE OF MANAGEMENT AHMEDABAD - IIMA",
     "why": "A university talk on setting portfolios around a client's separate goals."
+   },
+   {
+    "title": "How to Choose an Asset Allocation | Rational Reminder 343",
+    "url": "https://www.youtube.com/watch?v=WfI4gIP2AhI",
+    "channel": "The Rational Reminder Podcast",
+    "why": "How to turn a client's goals, horizon and risk capacity into an actual asset mix."
    }
   ],
   "book": {
@@ -2979,6 +4786,18 @@
     "url": "https://www.youtube.com/watch?v=RkT-yXj0FTs",
     "channel": "The Rational Reminder Podcast",
     "why": "Evidence on where advisers add value for clients beyond picking investments, and what that costs."
+   },
+   {
+    "title": "Steve Utkus: Investor Beliefs and Financial Advice | Rational Reminder 336",
+    "url": "https://www.youtube.com/watch?v=8TxJ-p9cXQY",
+    "channel": "The Rational Reminder Podcast",
+    "why": "A former Vanguard researcher on what clients believe and what keeps an advice relationship working."
+   },
+   {
+    "title": "How to Rebalance Your Portfolio Before 2027",
+    "url": "https://www.youtube.com/watch?v=mc815rzChgM",
+    "channel": "Morningstar, Inc.",
+    "why": "Practical rebalancing: when drift calls for action and how to do it tax-efficiently."
    }
   ],
   "book": {
@@ -2990,7 +4809,20 @@
   }
  },
  "r3-pwpw-07": {
-  "videos": [],
+  "videos": [
+   {
+    "title": "Dr. Jim Grubman: The Psychology of Wealth | Rational Reminder 282",
+    "url": "https://www.youtube.com/watch?v=V2RjL2UoW2k",
+    "channel": "The Rational Reminder Podcast",
+    "why": "A family-wealth psychologist on preparing heirs and why wealth transfers often fail across generations."
+   },
+   {
+    "title": "Knowledge Bank: Thomas Zellweger on \"family business succession\"",
+    "url": "https://www.youtube.com/watch?v=GTlCu3PEqng",
+    "channel": "HSGUniStGallen",
+    "why": "A St. Gallen professor on the options for passing a family business to the next generation."
+   }
+  ],
   "book": {
    "title": "Portfolio Management in Practice, Volume 1: Investment Management (1st ed., 2021)",
    "author": "CFA Institute (CFA Institute Investment Series)",
