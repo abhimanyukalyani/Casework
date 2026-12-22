@@ -273,5 +273,9 @@ window.CARDS = [
 { id: 'c3-37', level: 3, subject: 'private-wealth', topic: 'l3-taxes-concentrated', front: 'Taxed yearly, deferred or exempt',
   back: 'Yearly: (1 + r(1 − t))^n. Deferred: (1 + r)^n − t[(1 + r)^n − 1]. Exempt: (1 + r)^n. 8% at 30% tax: 5.6% a year if taxed yearly.' },
 { id: 'c3-38', level: 3, subject: 'portfolio', topic: 'l3-equity-strategies', front: 'Active share',
-  back: '½ × Σ |portfolio weight − benchmark weight|. Benchmark 50/50, portfolio 80/20: 30%. Low active share with active fees suggests a closet indexer.' }
+  back: '½ × Σ |portfolio weight − benchmark weight|. Benchmark 50/50, portfolio 80/20: 30%. Low active share with active fees suggests a closet indexer.' },
+{ id: 'c3-39', level: 3, subject: 'portfolio', topic: 'l3-currency-management', front: 'Choosing a strategic hedge ratio',
+  back: 'Lean towards a full hedge when currency is seen as a risk, the horizon is short and steady results matter; towards none when the horizon is long and currency diversifies. 30% foreign, currency −10%, unhedged: −3% for the fund.' },
+{ id: 'c3-40', level: 3, subject: 'portfolio', topic: 'l3-asset-allocation', front: 'Liability-relative asset allocation',
+  back: 'Measures risk against what the plan owes (surplus risk). Funded ratio = assets ÷ liabilities. Long-duration bonds hedge the liabilities; short bonds and cash look safe but are not, against them.' }
 ];

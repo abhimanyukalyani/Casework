@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 38 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 38'));
+check('level filter gives 40 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 40'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -362,6 +362,17 @@ await p.goto('http://127.0.0.1:8787/#/topic/l3-taxes-concentrated'); await p.wai
 check('taxes: 5.60% after tax a year', (await p.locator('#txRes').innerText()).includes('5.60%'));
 await p.goto('http://127.0.0.1:8787/#/topic/l3-equity-strategies'); await p.waitForTimeout(200);
 check('equity strategies: active share 25%', (await p.locator('#asRes').innerText()).includes('25%'));
+// currency, asset allocation, ethics and GIPS
+await p.goto('http://127.0.0.1:8787/#/topic/l3-currency-management'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="0"]'); await p.waitForTimeout(50);
+check('currency: −3% marked right', (await p.locator('#cfFb0').innerText()).startsWith('Yes'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-asset-allocation'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('asset allocation: 111% marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ethics-gips'); await p.waitForTimeout(200);
+for (const i of [0, 1, 3, 5]) await p.click('#spot [data-f="' + i + '"]');
+await p.click('#egCheck'); await p.waitForTimeout(50);
+check('ethics and GIPS: all four breaches flagged, 6 of 6', (await p.locator('#egOut').innerText()).startsWith('6 of 6'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

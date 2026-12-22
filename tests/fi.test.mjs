@@ -491,5 +491,10 @@ near('plan example: 8% taxed at 30% is 5.6%', L3W.accrual(0.08, 0.30, 1) - 1, 0.
 near('deferred beats taxed over 20 years', L3W.deferred(0.08, 0.30, 20) - L3W.accrual(0.08, 0.30, 20), 3.56267 - 2.97357, 1e-4);
 near('deferred over 1 year equals taxed over 1 year', L3W.deferred(0.08, 0.30, 1), L3W.accrual(0.08, 0.30, 1), 1e-12);
 near('plan example: active share 30%', L3W.activeShare([0.8, 0.2], [0.5, 0.5]), 0.3, 1e-12);
+require('../public/js/tools/l3-mandates.js');
+const L3M = globalThis.window.L3M;
+near('currency: 30% foreign, −10% move, unhedged', L3M.fxEffect(0.3, -0.1, 0), -0.03, 1e-12);
+near('currency: half hedge halves it', L3M.fxEffect(0.3, -0.1, 0.5), -0.015, 1e-12);
+near('Godavari funded ratio 90%', L3M.funded(900, 1000), 0.9, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);
