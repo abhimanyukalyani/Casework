@@ -234,6 +234,14 @@ window.QUESTIONS = [
     { text: '+441,200', tag: 'formula', why: 'This multiplies the rate gap by 3 years without discounting each payment.' }
   ],
   explain: 'Value to the fixed payer = (4.4706% − 3%) × 2.767036 × 10 million = 406,923. Pune pays 3% when a new swap would cost 4.47%.' },
+{ id: 'q-vs-4', topic: 'l2-valuing-forwards-swaps', set: 'pune',
+  stem: 'If spot rates for every maturity rose a further 0.5 percentage points tomorrow, the value of the swap to Pune Logistics would:',
+  options: [
+    { text: 'Rise, because Pune keeps paying 3% while a new swap would cost more', correct: true },
+    { text: 'Fall, because higher rates lower the value of future cash flows', tag: 'sign', why: 'Pune receives floating and pays fixed. Higher rates raise what it receives relative to what it pays.' },
+    { text: 'Stay the same, because the fixed rate is locked in', tag: 'misread', why: 'The locked-in rate is exactly why the value moves: the gap to the market swap rate widens.' }
+  ],
+  explain: 'A pay-fixed swap gains value when rates rise: the market swap rate moves further above Pune’s 3%, and that gap is worth more to Pune.' },
 /* Option valuation and hedging (Level II) */
 { id: 'q-ov-1', topic: 'l2-option-valuation', set: 'kaveri',
   stem: 'To make the short call position delta-neutral, the desk should:',
@@ -292,6 +300,14 @@ window.QUESTIONS = [
     { text: 'Switch to the dividend model, since a buyback is like a dividend', tag: 'misread', why: 'Dividends will say little while the balance sheet is being rebuilt.' }
   ],
   explain: 'FCFF does not depend on how the firm is financed, so it is the cleaner choice when leverage is changing. Discount it at the WACC, then subtract the market value of debt to reach equity.' },
+{ id: 'q-fc-4', topic: 'l2-fcff-fcfe', set: 'deccan',
+  stem: 'Deccan Foods’ free cash flow to equity per share for the year just ended is closest to:',
+  options: [
+    { text: '8.00', correct: true },
+    { text: '7.50', tag: 'formula', why: 'This takes off the full 2.00 of interest. FCFF already includes the tax shield, so remove only 2.00 × (1 − 0.25) = 1.50.' },
+    { text: '7.00', tag: 'sign', why: 'Net borrowing of 0.50 is cash raised for shareholders, so it is added, not subtracted.' }
+  ],
+  explain: 'FCFE = FCFF − interest × (1 − t) + net borrowing = 9.00 − 1.50 + 0.50 = 8.00.' },
 /* Residual income (Level II) */
 { id: 'q-ri-1', topic: 'l2-residual-income', set: 'kestrel',
   stem: 'Kestrel’s expected residual income per share next year is closest to:',
