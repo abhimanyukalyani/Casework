@@ -18,7 +18,7 @@
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   /* Exam-style practice is short items at Level I and item sets at Levels II and III */
   const fmtName = (f, level) => f === 'practice' ? (level === 1 ? 'Short items' : 'Item set') : FORMATS[f].name;
-  window.App = { esc, $, $$ };
+  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge };
 
   /* ---------- small renderers ---------- */
   function crumbs(items) {
@@ -227,7 +227,7 @@
         '<div class="field"><label for="fcLevel">Level</label><select id="fcLevel">' + opt('', 'All levels', f.level) + LEVELS.map(L => opt(L.n, L.name, f.level)).join('') + '</select></div>' +
         '<div class="field"><label for="fcSubject">Subject</label><select id="fcSubject"></select></div>' +
         '<div class="field"><label for="fcTopic">Topic</label><select id="fcTopic"></select></div>' +
-        '<div class="field"><label for="fcMode">Cards</label><select id="fcMode">' + opt('all', 'All cards', f.mode) + opt('weak', 'Still weak', f.mode) + opt('missed', 'Ever missed', f.mode) + '</select></div>' +
+        '<div class="field"><label for="fcMode">Cards</label><select id="fcMode">' + opt('all', 'All cards', f.mode) + (window.SRS ? opt('due', 'Due today', f.mode) : '') + opt('weak', 'Still weak', f.mode) + opt('missed', 'Ever missed', f.mode) + '</select></div>' +
       '</div>' +
       '<div class="fc-toggles" style="margin-bottom:16px"><button class="btn small" id="fcShuf" aria-pressed="' + fc.shuffle + '">Shuffle</button><button class="btn small" id="fcRev" aria-pressed="' + fc.reverse + '">Answer first</button><button class="btn small" id="fcRestart">Restart</button></div>' +
       '<div class="fc-meta"><span id="fcPos"></span><span id="fcScore"></span></div><div class="prog"><i id="fcBar"></i></div>' +
@@ -263,8 +263,12 @@
     const build = () => {
       const lv = +f.level || null;
       let list = CARDS.filter(c => (!lv || c.level === lv) && (!f.subject || c.subject === f.subject) && (!f.topic || c.topic === f.topic));
-      if (f.mode !== 'all') list = list.filter(c => { const e = window.Store.get('cards', c.id); return e && e.misses > 0 && (f.mode === 'missed' || window.Store.isWeak(e)); });
-      if (fc.shuffle) for (let j = list.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [list[j], list[r]] = [list[r], list[j]]; }
+      /* Due today: the spaced-repetition queue (platform/srs.js), in its own order */
+      if (f.mode === 'due' && window.SRS) list = window.SRS.queue(list).list;
+      else {
+        if (f.mode !== 'all') list = list.filter(c => { const e = window.Store.get('cards', c.id); return e && e.misses > 0 && (f.mode === 'missed' || window.Store.isWeak(e)); });
+        if (fc.shuffle) for (let j = list.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [list[j], list[r]] = [list[r], list[j]]; }
+      }
       fc.deck = list; fc.i = 0; fc.got = 0; fc.miss = 0; show();
     };
     const syncUrl = () => {
@@ -283,10 +287,10 @@
       score();
       if (!fc.deck.length) {
         $('#fcPos').textContent = 'No cards match';
-        $('#fcDoneTxt').textContent = f.mode === 'all' ? 'No cards match these filters yet.' : 'Nothing here yet. Cards you mark “Missed it” appear in this list.';
+        $('#fcDoneTxt').textContent = f.mode === 'due' ? 'Nothing due today for these filters. Cards come back here when they are due.' : f.mode === 'all' ? 'No cards match these filters yet.' : 'Nothing here yet. Cards you mark “Missed it” appear in this list.';
         return;
       }
-      if (end) { $('#fcPos').textContent = fc.deck.length + ' of ' + fc.deck.length; $('#fcDoneTxt').textContent = 'You knew ' + fc.got + ' and missed ' + fc.miss + ' of ' + fc.deck.length + '. Every miss is in the log below.'; return; }
+      if (end) { $('#fcPos').textContent = fc.deck.length + ' of ' + fc.deck.length; $('#fcDoneTxt').textContent = 'You knew ' + fc.got + ' and missed ' + fc.miss + ' of ' + fc.deck.length + '. ' + (f.mode === 'due' && window.SRS ? 'That’s everything due today. ' + window.SRS.forecast(2)[1].count + ' due tomorrow.' : 'Every miss is in the log below.'); return; }
       const c = fc.deck[fc.i], t = c.topic ? topic(c.topic) : null, e = window.Store.get('cards', c.id);
       $('#fcPos').textContent = 'Card ' + (fc.i + 1) + ' of ' + fc.deck.length;
       const q = fc.reverse ? c.back : c.front, a = fc.reverse ? c.front : c.back;
@@ -294,13 +298,14 @@
       $('#fcFrontLbl').textContent = fc.reverse ? 'What is this the answer to?' : 'Answer before you flip';
       $('#fcBackLbl').textContent = lvlName(c.level) + ' · ' + subj(c.subject).short + (t ? ' · ' + t.title : '');
       const tag = e && e.misses ? '<span class="chip ' + (window.Store.isWeak(e) ? '' : 'ready') + '">' + (window.Store.isWeak(e) ? 'Weak · missed ' + e.misses + '×' : 'Fixed') + '</span>' : '';
-      $('#fcFrontTag').innerHTML = tag; $('#fcBackTag').innerHTML = tag;
+      $('#fcFrontTag').innerHTML = tag; $('#fcBackTag').innerHTML = tag + (window.SRS ? ' <span class="chip blue srs-tag">' + esc(window.SRS.label(c.id)) + '</span>' : '');
     }
     const flip = () => { if (fc.i < fc.deck.length) $('#fcCard').classList.toggle('flip'); };
     const mark = right => {
       if (fc.i >= fc.deck.length) return;
       window.Store.record('cards', fc.deck[fc.i].id, right);
       if (right) fc.got++; else fc.miss++;
+      if (!right && f.mode === 'due') fc.deck.push(fc.deck[fc.i]); /* a missed card comes back later this session */
       fc.i++; show(); renderLog(); refreshReviewBadge();
     };
     function since(e) { return e.lastResult === 'miss' ? 'Not yet right' : (window.Store.isWeak(e) ? 'Right once' : 'Right ' + e.streak + '× in a row'); }
@@ -428,7 +433,10 @@
     keyHandler = null;
     let html, after = null, anchor = null, nav = '';
     const [a, b, c] = parts;
-    if (!a) { html = viewHome(); nav = 'home'; }
+    /* Routes added by other modules (platform/views.js) come first */
+    const ext = a && window.Routes && window.Routes[a];
+    if (ext) { const r = ext(parts, params) || {}; html = r.html; nav = r.nav || ''; if (r.after) after = () => r.after(main); }
+    else if (!a) { html = viewHome(); nav = 'home'; }
     else if (a === 'level') { html = viewLevel(+b, c); nav = 'levels'; }
     else if (a === 'subjects') { html = viewSubjects(); nav = 'subjects'; }
     else if (a === 'subject') { html = viewSubject(b); nav = 'subjects'; }
@@ -443,7 +451,7 @@
     else if (a === 'flashcards') { html = viewFlashcards(params); nav = 'flashcards'; after = () => wireFlashcards(main); }
     else if (a === 'review') { html = viewReview(); nav = 'review'; after = () => wirePractice(main); }
     else if (a === 'search') { html = viewSearch(params.q); nav = 'search'; }
-    else if (a === 'about') { html = viewAbout(); nav = 'about'; after = () => $('#resetBtn').addEventListener('click', () => { window.Store.reset(); $('#resetMsg').textContent = 'Cleared. Your review list is empty.'; refreshReviewBadge(); }); }
+    else if (a === 'about') { html = viewAbout(); nav = 'about'; after = () => $('#resetBtn').addEventListener('click', () => { window.Store.reset(); if (window.Progress) window.Progress.reset(); $('#resetMsg').textContent = 'Cleared. Your review list is empty.'; refreshReviewBadge(); }); }
     else html = notFound();
     main.innerHTML = html;
     $$('[data-nav]').forEach(l => { if (l.dataset.nav === nav) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
