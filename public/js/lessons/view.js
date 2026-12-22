@@ -143,7 +143,7 @@
       const t = b.table;
       return '<div class="ls-table" role="region" tabindex="0" aria-label="' + esc(String(t.caption || 'Table').replace(/`/g, '')) + '"><table>' + (t.caption ? '<caption>' + md(t.caption) + '</caption>' : '') +
         '<thead><tr>' + t.head.map(h => '<th scope="col">' + md(h) + '</th>').join('') + '</tr></thead><tbody>' +
-        t.rows.map(r => '<tr>' + r.map((c, i) => i ? '<td' + (String(c).length > 26 ? ' class="tx"' : '') + '>' + md(c) + '</td>' : '<th scope="row">' + md(c) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        t.rows.map(r => '<tr>' + r.map((c, i) => i ? '<td' + (String(c).length > 22 && /[a-z]{3}/.test(c) ? ' class="tx"' : '') + '>' + md(c) + '</td>' : '<th scope="row">' + md(c) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
     }
     if (b.worked) {
       const w = b.worked;

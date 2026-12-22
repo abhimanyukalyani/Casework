@@ -76,6 +76,7 @@ LESSON('r2-fi-04', {
             'Check: `1.5000 + 1.4775 + 1.4553 + 1.4335 + 1.4120 = 7.2783%`'
           ],
           answer: 'Each year’s unconditional PD shrinks a little because fewer bonds are left alive to default. Over five years there is about a 7.28% chance of default and a 92.72% chance of survival.' } },
+      { fig: { type: 'line', title: 'Fenwick: the chance of survival falls a little less each year', x: 'Years from today', y: 'Probability of survival (%)', series: [{ name: 'Survival probability', pts: [[0, 100], [1, 98.5], [2, 97.0225], [3, 95.5672], [4, 94.1337], [5, 92.7217]] }] } },
       { trap: 'Two classic slips: using h itself as the PD for every year (that ignores the chance of an earlier default and overstates later PDs), and multiplying h by `POSₜ` instead of `POSₜ₋₁`. To default in year 3 you need to have survived to the end of year 2, so use `POS₂`.' },
       { tip: 'Some texts write survival in continuous time as e^(−λt), where λ is the hazard intensity. The exam’s calculations use the discrete annual version above.' },
       { key: 'The hazard rate is the conditional yearly default probability; the year-t PD is h times the chance of surviving to the start of year t.' }
@@ -100,6 +101,7 @@ LESSON('r2-fi-04', {
       { def: ['Credit valuation adjustment (CVA)', 'The sum, over all dates, of each date’s expected loss discounted to today at the risk-free rate. It is the present value of the expected credit losses and therefore the discount a risky bond trades at relative to an otherwise identical bond with no default risk.'] },
       { formula: 'CVA = Σ_t ELₜ × DFₜ = Σ_t Exposureₜ × (1 − RR) × PDₜ × DFₜ', name: 'Credit valuation adjustment (CVA)', vars: [['ELₜ', 'expected loss at date t'], ['DFₜ', 'risk-free discount factor for date t'], ['RR', 'recovery rate'], ['PDₜ', 'probability of default in year t']], where: 'With a flat curve, `DFₜ = 1 ÷ (1 + r)^t`. With a sloping curve, use `1 ÷ (1 + S_t)^t` from the spot rates.' },
       { formula: 'Value of risky bond = VND − CVA', name: 'Value of a risky bond', vars: [['VND', 'value assuming no default: the bond’s cash flows discounted at risk-free rates'], ['CVA', 'present value of the expected losses']] },
+      { fig: { type: 'flow', title: 'How the CVA is built, one date at a time', steps: [['Exposure', 'What you are owed at that date'], ['Loss given default', '`Exposure × (1 − RR)`'], ['Expected loss', 'Multiply by the PD for that year'], ['Present value', 'Multiply by the discount factor'], ['CVA', 'Add up all the dates']] } },
       { h3: 'Step 1: the value assuming no default' },
       { p: 'With a flat 3.00% curve, Fenwick’s VND is the 4.50 coupon times the 5-year annuity factor plus the discounted face value. The annuity factor is `(1 − 1.03⁻⁵) ÷ 0.03 = 4.579707`, so the coupons are worth `4.50 × 4.579707 = 20.6087` and the face value is worth `100 ÷ 1.03⁵ = 86.2609`. `VND = 20.6087 + 86.2609 = **106.8696**`.' },
       { h3: 'Step 2: the CVA table' },
@@ -183,6 +185,7 @@ LESSON('r2-fi-04', {
       { formula: '%ΔP ≈ −ModDur × ΔSpread', name: 'Price change when the rating changes', vars: [['ModDur', 'modified duration at the end of the horizon, when the change is assumed to happen'], ['ΔSpread', 'new rating’s spread minus the current spread, as a decimal']], where: 'Add the convexity term for a better estimate: `½ × Convexity × ΔSpread²`.' },
       { formula: 'Expected %ΔP = Σ_k p_k × %ΔP_k', name: 'Expected price change from migration', vars: [['p_k', 'probability of ending the year in rating k'], ['%ΔP_k', 'price change if the bond ends in rating k']] },
       { h3: 'Worked example' },
+      { fig: { type: 'bars', title: 'Downgrades hurt far more than upgrades help: price change by new rating', unit: '%', dp: 2, items: [['AAA', 3.52], ['AA', 2.24], ['BBB', -3.52], ['BB', -13.76], ['B', -24.64], ['CCC/C', -54.08], ['Default', -60, 'assumed']] } },
       { p: 'Harrow Utilities has an A-rated 8-year bond. Over the next year the bond will become a 7-year bond with a modified duration of about 6.40. Its current spread is 1.05%. The table gives the one-year transition row for an A-rated bond and the typical spread for each rating today (spreads are assumed not to change other than through rating migration).' },
       { table: { caption: 'One-year transition probabilities for an A-rated bond, and spreads by rating', head: ['Rating after 1 year', 'Probability', 'Spread', 'Spread change', '%ΔP (−6.40 × change)', 'Probability × %ΔP'], rows: [
         ['AAA', '0.05%', '0.50%', '−0.55%', '+3.52%', '+0.0018%'],
@@ -223,6 +226,7 @@ LESSON('r2-fi-04', {
         ['70', '0', '30', '70'],
         ['40', '0', '60', '40']
       ] } },
+      { fig: { type: 'line', title: 'Who gets what at maturity, for debt with a face value of 100', x: 'Value of the firm’s assets at T', y: 'Payoff', series: [{ name: 'Equity', pts: [[0, 0], [100, 0], [160, 60]] }, { name: 'Debt', pts: [[0, 0], [100, 100], [160, 100]] }], xTicks: [0, 40, 80, 100, 120, 160], note: 'Equity has the shape of a long call with strike 100. Debt rises with the assets, then stops at 100.' } },
       { p: 'Today, before T, the same logic holds in value terms:' },
       { formula: 'Equity today = value of a call on A with strike K', name: 'Equity value today', where: 'This is why equity holders like volatility: like any option holder, they gain from the upside and are protected on the downside.' },
       { formula: 'Debt today = K × e^(−rT) − value of a put on A with strike K', name: 'Debt value today', vars: [['K × e^(−rT)', 'value of the same promise if it were risk-free'], ['r', 'risk-free rate, continuously compounded']], where: 'The put is the value of the default risk.' },
@@ -286,6 +290,7 @@ LESSON('r2-fi-04', {
         ['3', '3.40%', '0.904048', '3.4196%']
       ] } },
       { p: 'The discount factors are bootstrapped from the par bonds: `DF₁ = 1 ÷ 1.025 = 0.975610`; `DF₂ = (100 − 3 × 0.975610) ÷ 103 = 0.942458`; `DF₃ = (100 − 3.40 × (0.975610 + 0.942458)) ÷ 103.40 = 0.904048`.' },
+      { fig: { type: 'tree', title: 'The calibrated one-year rates as a tree', times: ['Date 0', 'Date 1', 'Date 2'], levels: [['2.5000%'], ['3.1681%', '3.8695%'], ['3.4479%', '4.2113%', '5.1437%']] } },
       { table: { caption: 'Calibrated one-year rates (`σ = 10%`)', head: ['Date 0', 'Date 1', 'Date 2'], rows: [
         ['', '', '5.1437%'],
         ['', '3.8695%', ''],
@@ -391,6 +396,7 @@ LESSON('r2-fi-04', {
         ['5 years', '0.90%', '6.60%'],
         ['10 years', '1.30%', '5.80%']
       ] } },
+      { fig: { type: 'line', title: 'A strong issuer’s credit curve usually rises; a distressed issuer’s is inverted', x: 'Maturity (years)', y: 'Credit spread (%)', yMin: 0, series: [{ name: 'Distressed high yield', pts: [[1, 9], [3, 7.5], [5, 6.6], [10, 5.8]] }, { name: 'Strong investment grade', pts: [[1, 0.4], [3, 0.65], [5, 0.9], [10, 1.3]] }] } },
       { p: '**Upward sloping for investment grade.** A strong company is very unlikely to default next year, but over ten years a lot can change: industries decline, management changes, leverage creeps up. So the hazard rate is expected to rise over time from a low starting point, and the investor also wants more compensation for the greater uncertainty of distant years. Longer bonds pay wider spreads.' },
       { p: '**Flat or inverted for distressed high yield.** For a company in trouble, the danger is now: the next year or two decide whether it survives. If it gets through that period, it is likely to be in better shape, so the conditional hazard rate for later years is lower. There is also a price effect: in distress, bonds of all maturities trade at prices near the expected recovery value, because in default they all become the same claim. A short bond priced near, say, 60 but promising 100 in a year has an enormous yield; a long bond at the same price has a smaller annualised yield because the same price gap is spread over more years. Both effects push short spreads above long spreads.' },
       { h3: 'How to read a credit curve' },

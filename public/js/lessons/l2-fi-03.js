@@ -106,6 +106,7 @@ LESSON('r2-fi-03', {
         ['', '1L: 3.5995%', ''],
         ['', '', '2LL: 3.5286%']
       ] } },
+      { fig: { type: 'tree', title: 'The chapter’s tree of 1-year rates, with node names', times: ['Year 0', 'Year 1', 'Year 2'], levels: [[['3.0000%', 'node 0']], [['3.5995%', 'node 1L'], ['4.8588%', 'node 1U']], [['3.5286%', 'node 2LL'], ['4.7631%', 'node 2UL'], ['6.4295%', 'node 2UU']]] } },
       { worked: { title: 'Worked example: checking the tree is calibrated', setup: 'Two checks: the spacing of rates, and the price of the 2-year par bond (coupon 3.60).',
         steps: [
           'Spacing: `4.8588 ÷ 3.5995 = 1.3499`, and `e^(2 × 0.15) = e^0.3 = 1.3499`. The same ratio links 2UL to 2LL and 2UU to 2UL.',
@@ -145,6 +146,7 @@ LESSON('r2-fi-03', {
           'Root: `0.5 × (98.6736 + 4.5) + 0.5 × (100 + 4.5) = 103.8368`, then `103.8368 ÷ 1.03 = **100.8124**`.'
         ],
         answer: 'The callable bond is worth 100.8124. The call option is worth `101.3954 − 100.8124 = 0.5830` to the issuer.' } },
+      { fig: { type: 'tree', title: 'Callable bond values, with the nodes where the issuer calls marked', times: ['Year 0', 'Year 1', 'Year 2'], levels: [[['100.8124', 'today']], [['100.0000', '1L: called', 1], ['98.6736', '1U']], [['100.0000', '2LL: called', 1], ['99.7489', '2UL'], ['98.1871', '2UU']]], note: 'The call bites where rates are low: the issuer never lets the bond be worth more than 100 on a call date.' } },
       { table: { caption: 'Straight and callable values at every node', head: ['Node', 'Rate', 'Straight', 'Callable'], rows: [
         ['2UU', '6.4295%', '98.1871', '98.1871'],
         ['2UL', '4.7631%', '99.7489', '99.7489'],
@@ -171,6 +173,7 @@ LESSON('r2-fi-03', {
           'Root: `0.5 × (101.3221 + 4.5) + 0.5 × (100 + 4.5) = 105.16105`, then `105.16105 ÷ 1.03 = **102.0981**`.'
         ],
         answer: 'The putable bond is worth 102.0981. The put option is worth `102.0981 − 101.3954 = 0.7027` to the investor.' } },
+      { fig: { type: 'tree', title: 'Putable bond values, with the nodes where the investor puts marked', times: ['Year 0', 'Year 1', 'Year 2'], levels: [[['102.0981', 'today']], [['101.3221', '1L'], ['100.0000', '1U: put', 1]], [['100.9383', '2LL'], ['100.0000', '2UL: put', 1], ['100.0000', '2UU: put', 1]]], note: 'The put works in the opposite part of the tree from the call: where rates are high.' } },
       { p: 'The mirror image of the callable case: the put pays off in the high-rate states, where the bond would otherwise sit below par. The investor is guaranteed at least 100 at every put date, so the bond’s value has a floor.' },
       { h3: 'An extendible bond on the same tree' },
       { p: 'Take a 2-year 4.50% bond that the investor may extend for one more year at the same coupon. From the building blocks, it equals a 3-year 4.50% bond putable only at year 2.' },
@@ -196,6 +199,7 @@ LESSON('r2-fi-03', {
         ['20%', '3.1452% / 4.6920% / 6.9997%', '100.6122', '0.7832', '102.2826', '0.8872'],
         ['25%', '2.7917% / 4.6027% / 7.5886%', '100.4153', '0.9801', '102.4595', '1.0641']
       ] } },
+      { fig: { type: 'line', title: 'More volatility: the callable bond loses value, the putable bond gains it', x: 'Assumed volatility σ (%)', y: 'Value per 100', series: [{ name: 'Putable', pts: [[5, 101.7379], [10, 101.9065], [15, 102.0981], [20, 102.2826], [25, 102.4595]] }, { name: 'Callable', pts: [[5, 101.2202], [10, 101.0154], [15, 100.8124], [20, 100.6122], [25, 100.4153]] }, { name: 'Straight', pts: [[5, 101.3954], [25, 101.3954]], dash: true }], note: 'The gap between each line and the straight bond is the value of the option.' } },
       { p: 'The straight bond is worth 101.40 at every volatility, as promised in the tree section. Each option value is the straight value 101.3954 minus the callable value, or the putable value minus 101.3954. Read the columns:' },
       { list: [
         'Higher volatility raises the call’s value. The investor is short the call, so the **callable bond’s value falls** as volatility rises (101.2202 at 5% down to 100.4153 at 25%).',
@@ -214,6 +218,7 @@ LESSON('r2-fi-03', {
         ['3.00% / 3.60% / 4.00% (base)', '101.3954', '100.8124', '102.0981'],
         ['5.50% / 6.00% / 6.50% (high)', '94.6712', '94.6712', '99.0521']
       ] } },
+      { fig: { type: 'line', title: 'The callable bond’s upside is capped, the putable bond’s downside is cushioned', x: '3-year par rate (%)', y: 'Value per 100', series: [{ name: 'Putable', pts: [[2.5, 105.7931], [4, 102.0981], [6.5, 99.0521]] }, { name: 'Callable', pts: [[2.5, 102.9557], [4, 100.8124], [6.5, 94.6712]] }, { name: 'Straight', pts: [[2.5, 105.7489], [4, 101.3954], [6.5, 94.6712]], dash: true }], note: 'Low rates are on the left. The callable bond meets the straight bond when rates are high, the putable bond when rates are low.' } },
       { p: 'At low rates the straight bond rises to 105.7489, but the callable bond rises only to 102.9557: the issuer will almost certainly call, so the investor cannot gain much above the call price. This is **price compression**: as rates fall, the callable bond’s price presses up against the call price and its price-yield curve bends over. That bending is **negative convexity**, which we measure later. At high rates the call is worthless (callable = straight = 94.6712), but the putable bond holds near 99.0521 because the investor can put at 100.' },
       { h3: 'The shape of the curve' },
       { p: 'The shape matters because it sets the forward rates, and the tree’s future rates are built around those forwards. An upward-sloping curve means forward rates above today’s short rate, so the tree expects rates to drift up. A downward-sloping (inverted) curve means forwards below today’s short rate, so the tree expects rates to drift down.' },
@@ -305,6 +310,7 @@ LESSON('r2-fi-03', {
       ] } },
       { h3: 'Comparing the three' },
       { p: 'Both option bonds have shorter effective durations than the straight bond, for opposite reasons.' },
+      { fig: { type: 'line', title: 'Effective duration shrinks where the option is likely to be used', x: '3-year par rate (%)', y: 'Effective duration', series: [{ name: 'Straight', pts: [[2.5, 2.82], [4, 2.78], [6.5, 2.71]], dash: true }, { name: 'Callable', pts: [[2.5, 0.99], [4, 1.98], [6.5, 2.71]] }, { name: 'Putable', pts: [[2.5, 2.61], [4, 1.55], [6.5, 0.95]] }], yMin: 0 } },
       { list: [
         '**Callable ≤ straight.** When rates fall the straight bond keeps rising, but the callable is held back by the call price, so its price gains less. Its expected life is also shorter, because it may be called. At very low rates, where a call is almost certain, the callable behaves like a bond maturing on the call date.',
         '**Putable ≤ straight.** When rates rise the straight bond keeps falling, but the putable is held up by the put price, so its price falls less. At high rates, where a put is almost certain, the putable behaves like a bond maturing on the put date.'
@@ -437,6 +443,7 @@ LESSON('r2-fi-03', {
           'Premium over straight value = `1,080 ÷ 870 − 1 = 24.14%`.'
         ],
         answer: 'Buying the convertible is like buying the shares at 43.20 instead of 36, a 20% premium; in exchange, the bond should not fall much below its straight value of 870 even if the shares collapse (barring a credit problem). Today’s price sits 24.14% above that floor; put the other way, the price would have to fall by `1,080 − 870 = 210`, or 19.44% of 1,080, to reach it.' } },
+      { fig: { type: 'line', title: 'The minimum value of this convertible is the higher of the two lines', x: 'Share price', y: 'Value of the convertible', series: [{ name: 'Conversion value', pts: [[10, 250], [20, 500], [30, 750], [36, 900], [50, 1250]] }, { name: 'Straight value', pts: [[10, 870], [50, 870]], dash: true }], marks: [{ x: 36, y: 1080, label: 'Market price 1,080' }], xTicks: [10, 20, 30, 40, 50], note: 'At a share price of 36 the conversion value, 900, is just above the straight value, 870. The market pays 180 more than that for the option.' } },
       { h3: 'Interpreting the premium: payback and breakeven' },
       { p: 'Why pay 20% over the share price? Two reasons: the bond pays more income than the shares, and the bond has a floor. The **premium payback period** (breakeven time) measures the first reason: how many years of extra income it takes to earn back the premium.' },
       { formula: 'Payback period = Market conversion premium per share ÷ Favourable income difference per share', name: 'Premium payback period', where: 'Favourable income difference per share: `(coupon − conversion ratio × dividend per share) ÷ conversion ratio`.' },

@@ -20,7 +20,7 @@
     return out;
   }
   const dp = ticks => { const s = Math.abs(ticks[1] - ticks[0]); return s >= 1 && s % 1 === 0 ? 0 : s >= 0.1 && Math.abs(s * 10 % 1) < 1e-9 ? 1 : 2; };
-  const textW = (s, px) => String(s).length * px * 0.56;
+  const textW = (s, px) => String(s).length * px * 0.62;
 
   function line(f, W) {
     const pts = f.series.flatMap(s => s.pts), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]).concat((f.marks || []).map(m => m.y));
@@ -29,7 +29,7 @@
     const xt = f.xTicks || (Array.from(new Set(xs)).length <= 8 ? Array.from(new Set(xs)).sort((a, b) => a - b) : nice(x0, x1, W < 480 ? 4 : 6).filter(v => v >= x0 && v <= x1));
     const direct = f.series.length > 1 && W >= 520;
     const H = Math.round(Math.min(360, Math.max(230, W * 0.5))), L = 46, B = 44, Tp = 14;
-    const Rr = direct ? Math.min(W * 0.3, Math.max(...f.series.map(s => textW(s.name, 13))) + 18) : 16;
+    const Rr = direct ? Math.min(W * 0.36, Math.max(...f.series.map(s => textW(s.name, 13))) + 18) : 16;
     const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - Rr), Y = v => H - B - (v - ylo) / (yhi - ylo) * (H - B - Tp);
     const d = dp(yt), dx = xt.every(v => Number.isInteger(v)) ? 0 : 2;
     let s = yt.map(v => '<line class="fg-grid" x1="' + L + '" x2="' + r1(W - Rr) + '" y1="' + r1(Y(v)) + '" y2="' + r1(Y(v)) + '"/><text class="fg-t" x="' + (L - 8) + '" y="' + r1(Y(v) + 4) + '" text-anchor="end">' + v.toFixed(d).replace('-', '−') + '</text>').join('');
@@ -61,7 +61,7 @@
   }
 
   function timeline(f, W) {
-    const n = f.to - f.from, L = 34, R = 34, X = t => L + (t - f.from) / (n || 1) * (W - L - R);
+    const n = f.to - f.from, L = 50, R = 50, X = t => L + (t - f.from) / (n || 1) * (W - L - R);
     const up = f.flows.some(x => !/^[−-]/.test(x[1])), dn = f.flows.some(x => /^[−-]/.test(x[1]));
     const mid = up ? 92 : 26, H = mid + (dn ? 96 : 34);
     let s = '<line class="fg-base" x1="' + (L - 14) + '" x2="' + (W - R + 14) + '" y1="' + mid + '" y2="' + mid + '"/>';

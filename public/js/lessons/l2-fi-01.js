@@ -53,6 +53,7 @@ LESSON('r2-fi-01', {
       { trap: 'The second number in `f(A, B−A)` is the length of the loan, not the end date. `f(2,3)` ends at year 5, not year 3. Read it as "start, length".' },
       { h3: 'The no-arbitrage idea' },
       { p: 'Suppose you have 1 to invest for B years. Route 1: buy a B-year zero and earn `S_B` every year. Route 2: buy an A-year zero, and at the same time lock in the forward rate `f(A, B−A)` for the remaining B−A years. Both routes are risk-free and both start and end on the same dates, so they must grow 1 into the same amount. If not, you would borrow on the cheap route and lend on the expensive one for a free profit.' },
+      { fig: { type: 'sides', title: 'Two routes from today to year B must cost the same', left: ['Route 1: one long loan', ['Buy a B-year zero today', 'Earn `S_B` every year until year B']], right: ['Route 2: two loans joined up', ['Buy an A-year zero and earn `S_A` until year A', 'Lend again from year A to year B at `f(A, B−A)`, locked in today']] } },
       { formula: '(1 + S_B)^B = (1 + S_A)^A × (1 + f(A, B−A))^(B−A)', name: 'The forward rate model', vars: [['S_A', 'spot rate to the earlier date, year A'], ['S_B', 'spot rate to the later date, year B'], ['f(A, B−A)', 'rate agreed today for a loan from year A to year B']], where: 'Rearranged for the forward rate: `f(A, B−A) = [(1 + S_B)^B ÷ (1 + S_A)^A]^(1/(B−A)) − 1`. In discount factor form: `(1 + f(A, B−A))^(B−A) = DF_A ÷ DF_B`.' },
       { worked: { title: 'Worked example: one-year forward rates from the running curve', setup: 'Find `f(1,1)`, the 1-year rate one year forward, and `f(2,1)`, the 1-year rate two years forward.',
         steps: [
@@ -157,6 +158,7 @@ LESSON('r2-fi-01', {
         ['4', '3.70%', '4.6052%', '3.6681%'],
         ['5', '3.90%', '4.7039%', '3.8576%']
       ] } },
+      { fig: { type: 'line', title: 'On a rising curve, forwards sit on top, spots below them and par rates lowest', x: 'Maturity (years)', y: 'Rate (%)', series: [{ name: 'One-year forward', pts: [[1, 2.5], [2, 3.5024], [3, 4.2047], [4, 4.6052], [5, 4.7039]] }, { name: 'Spot', pts: [[1, 2.5], [2, 3], [3, 3.4], [4, 3.7], [5, 3.9]] }, { name: 'Par', pts: [[1, 2.5], [2, 2.9926], [3, 3.381], [4, 3.6681], [5, 3.8576]], dash: true }], note: 'Each forward rate is drawn at the end of the year it covers.' } },
       { p: 'On an upward-sloping curve the ordering is always: forward above spot above par (for maturities beyond the first). The par rate is a coupon-weighted blend of spot rates up to maturity, so it is pulled down by the cheaper early years. The forward rate is the marginal rate for the last slice, so it is above the average. On a downward-sloping curve the order flips: forward below spot below par. On a flat curve all three coincide.' },
       { tip: 'Remember "marginal, average, coupon-weighted average": forward is the marginal cost of extending a loan by one year, spot is the average, par is an average weighted towards early cash flows.' },
       { h3: 'What the slope signals' },
@@ -168,6 +170,7 @@ LESSON('r2-fi-01', {
       { p: 'In real markets we rarely see zero-coupon yields directly for every maturity. What we see are coupon bonds, usually trading near par. **Bootstrapping** recovers the spot curve from the par curve one maturity at a time, using spot rates already found to strip out the earlier coupons.' },
       { eg: 'It is like working out the weight of each item in a stack of shopping bags. You weigh one bag (the 1-year bond, which has only one cash flow). Then you weigh two bags together and subtract the first to find the second. Each step uses the answer from the step before.' },
       { p: 'The logic at each step: a par bond with N years to maturity prices at 100. Its coupons in years 1 to N−1 can be valued with the spot rates already found. Whatever is left of the 100 must be the present value of the final payment (coupon plus 100), and that pins down the N-year spot rate.' },
+      { fig: { type: 'flow', title: 'One round of bootstrapping', steps: [['Take the next par bond', 'Its price is 100'], ['Value its early coupons', 'Use the spot rates you already have'], ['Subtract them from 100', 'What is left is the value of the last payment'], ['Solve for the new spot rate', 'Then move on to the next maturity']] } },
       { formula: '100 = p_N × DF₁ + p_N × DF₂ + ... + p_N × DF_(N−1) + (100 + p_N) × DF_N', name: 'The bootstrapping equation', vars: [['p_N', 'par rate for maturity N, in percent of face value'], ['DF₁ ... DF_(N−1)', 'discount factors already found in earlier steps'], ['DF_N', 'the only unknown']], where: 'Once you have `DF_N`, the spot rate follows: `S_N = (1 ÷ DF_N)^(1/N) − 1`.' },
       { table: { caption: 'Observed par curve for the running market (annual coupons)', head: ['Maturity', 'Par rate'], rows: [['1', '2.5000%'], ['2', '2.9926%'], ['3', '3.3810%'], ['4', '3.6681%']] } },
       { worked: { title: 'Worked example: bootstrapping years 1 to 3', setup: 'Use the par curve above to recover the spot rates.',
@@ -229,6 +232,7 @@ LESSON('r2-fi-01', {
           'Annualised = `(90.4562 ÷ 82.5890)^(1/2) − 1 = **4.6545%**`'
         ],
         answer: 'Riding the curve earns 4.6545% a year against 3.00% from the matching-maturity bond, a pickup of about 1.65 percentage points a year, as long as the curve holds still.' } },
+      { fig: { type: 'bars', title: 'Annual return over the two years if the curve holds still', unit: '%', items: [['Ride: buy the 5-year zero, sell at year 2', 4.6545], ['Match: buy the 2-year zero, hold it', 3]], dp: 4, note: 'The gap is the reward for sliding down a rising curve. It disappears if rates rise along the forward path.' } },
       { worked: { title: 'Worked example: what if the curve follows the forwards instead?', setup: 'Now assume that in two years the 3-year spot rate equals today’s forward rate `f(2,3) = 4.5044%`.',
         steps: [
           'Sale price at year 2 = `100 ÷ (1 + f(2,3))³ = 87.6187` (exactly the forward price we found earlier)',
@@ -308,6 +312,7 @@ LESSON('r2-fi-01', {
           'Sum = `4.8203 + 4.6026 + 91.6747 = 101.0976`, the market price to rounding'
         ],
         answer: 'The Z-spread (122.77 bp) is close to, but not equal to, the G-spread (121.90 bp). They would match only on a flat curve.' } },
+      { fig: { type: 'bars', title: 'The same corporate bond, three spreads', unit: 'bp', items: [['I-spread', 90, 'over the 3-year swap rate'], ['G-spread', 121.9, 'over the 3-year government yield'], ['Z-spread', 122.77, 'over every government spot rate']], note: 'The spread you quote depends on the benchmark you measure from.' } },
       { trap: 'Do not mix benchmarks. An I-spread is over swaps, a G-spread is over government yields, and a Z-spread is over a whole spot curve (government or swap, which you must state). For a bond with embedded options you need the option-adjusted spread, which is covered in the chapter on bonds with embedded options.' },
       { key: 'Swap spread = swap rate − government yield; I-spread = bond yield − swap rate; G-spread = bond yield − government yield; Z-spread is a constant spread over every spot rate.' }
     ] },
