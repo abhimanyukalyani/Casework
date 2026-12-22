@@ -14,7 +14,12 @@
   const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
   const A = () => window.App;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  /* plain-text maths written in the lessons (S_T, (1 + S_T)^T, e^(−rT)) shown as real subscripts and superscripts */
+  const maths = h => h
+    .replace(/([A-Za-zσ])_([A-Za-z0-9]{1,6})(?![A-Za-z0-9])/g, '$1<sub>$2</sub>')
+    .replace(/\^\(([^()]{1,24})\)/g, '<sup>$1</sup>')
+    .replace(/\^([−\-]?[A-Za-z0-9.]{1,6})/g, '<sup>$1</sup>');
+  const md = s => maths(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
   const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
   const R = () => window.READINGS || [];
   const reading = id => R().find(r => r.id === id);

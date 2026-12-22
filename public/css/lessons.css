@@ -105,3 +105,12 @@
 .ls-pointer li { margin: 4px 0; }
 
 @media print { .ls-side, .ls-progress, .ls-sec-end, .ls-practise, .ls-pn, .ls-switch { display: none !important; } .ls-grid { display: block; } }
+/* maths written as S_T or x^2 in the lessons */
+.ls-sec sub, .ls-sec sup, .ls-f sub, .ls-f sup, .ls-table sub, .ls-table sup { font-size: .72em; line-height: 0; }
+/* phones: bigger targets at the end of each section, and a hint that wide tables scroll */
+@media (max-width: 699px) {
+  .ls-sec-end { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ls-sec-end .btn, .ls-sec-end a.small { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .ls-sec-end a.small { padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-decoration: none; font-size: 15px; text-align: center; }
+  .ls-table { background: linear-gradient(to left, var(--cream-2), transparent 24px) right / 24px 100% no-repeat, var(--paper); }
+}
