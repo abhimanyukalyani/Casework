@@ -221,6 +221,14 @@ Q['q-r1-deriv-10-1'] = round(q3, 2)
 Q['q-r1-deriv-10-2'] = round(q3 * 10 / 1.04, 2)
 Q['q-r1-deriv-10-3'] = round(10 / 18, 2)
 
+# r1-alt-03, 04
+Q['q-r1-alt-03-3'] = 250 / 100
+S['r1-alt-04#1'] = 80 * 0.95
+S['r1-alt-04#2'] = 80 * 0.95 - 26
+S['r1-alt-04#3'] = round(50 / 0.08)
+S['r1-alt-04#4'] = round(50 / 0.075, 2)
+Q['q-r1-alt-04-1'] = round(120 / 0.06)
+
 #@@NEXT
 
 print(json.dumps({'questions': Q, 'steps': S, 'qualitative': QUAL}))
