@@ -124,5 +124,64 @@ window.QUESTIONS = [
     { text: 'Still fully covered, because its duration matches', tag: 'formula', why: 'Duration matching only protects against parallel shifts. A twist moves the two ends differently.' },
     { text: 'Unaffected, because the 7-year yield didn’t move', tag: 'misread', why: 'The barbell holds no 7-year bond. Its 12-year bond loses more than its 3-year bond gains.' }
   ],
-  explain: 'The bullet would be exactly covered, since it sits at the pivot. The barbell’s spread of cash flows around the horizon is what exposes it, which is why the third condition is to keep convexity as low as possible.' }
+  explain: 'The bullet would be exactly covered, since it sits at the pivot. The barbell’s spread of cash flows around the horizon is what exposes it, which is why the third condition is to keep convexity as low as possible.' },
+/* Yield curve strategies (Level III item set) */
+{ id: 'q-yc-1', topic: 'l3-yield-curve-strategies', set: 'meridian',
+  stem: 'If the curve doesn’t change over the year, the bullet’s one-year return is closest to:',
+  options: [
+    { text: '6.02%', correct: true },
+    { text: '4.00%', tag: 'formula', why: 'That is the 5-year yield. It ignores the gain as the bond rolls down to the 4-year point at 3.5%.' },
+    { text: '3.50%', tag: 'misread', why: 'That is the 4-year yield the bond is repriced at, not its return.' }
+  ],
+  explain: 'Buy at 100 ÷ 1.04⁵ = 82.19. A year later it is a 4-year zero at 3.5%: 100 ÷ 1.035⁴ = 87.14. Return 87.14 ÷ 82.19 − 1 = 6.02%.' },
+{ id: 'q-yc-2', topic: 'l3-yield-curve-strategies', set: 'meridian',
+  stem: 'What share of the barbell goes into the 2-year bond?',
+  options: [
+    { text: '62.5%', correct: true },
+    { text: '37.5%', tag: 'sign', why: 'That is the 10-year weight. The short bond needs more weight to bring duration down to 5.' },
+    { text: '50.0%', tag: 'formula', why: 'An even split gives a duration of 6 years, not 5.' }
+  ],
+  explain: 'Solve w × 2 + (1 − w) × 10 = 5: w = 5 ÷ 8 = 62.5% in the 2-year bond.' },
+{ id: 'q-yc-3', topic: 'l3-yield-curve-strategies', set: 'meridian',
+  stem: 'Over the year the curve flattens by 50 bp around the 5-year point, with no change in level. Compared with an unchanged curve, which is most accurate?',
+  options: [
+    { text: 'The barbell gains on the bullet', correct: true },
+    { text: 'The bullet gains on the barbell', tag: 'sign', why: 'Flattening lowers long yields, which helps the barbell’s 10-year bond most.' },
+    { text: 'Neither gains, because their durations match', tag: 'formula', why: 'Matched duration protects against parallel moves only, not a change in slope.' }
+  ],
+  explain: 'The bullet’s return falls from 6.02% to 5.62% while the barbell’s rises from 4.09% to 5.23%. The bullet still earns more, but the gap shrinks from 1.93 to 0.39 points.' },
+{ id: 'q-yc-4', topic: 'l3-yield-curve-strategies', set: 'meridian',
+  stem: 'The manager expects a large parallel move but doesn’t know which way. Which position suits that view better, relative to its unchanged-curve return?',
+  options: [
+    { text: 'The barbell, because it has more convexity', correct: true },
+    { text: 'The bullet, because it has more convexity', tag: 'formula', why: 'Spreading cash flows away from the duration point raises convexity, so the barbell has more.' },
+    { text: 'Neither, because both have a duration of 5', tag: 'misread', why: 'Duration sets the first-order effect; convexity decides who does better in a big move.' }
+  ],
+  explain: 'For a 1-point rise the barbell loses 3.88 points against the bullet’s 4.00, and for a 1-point fall it gains 4.21 against 4.20. Its convexity is about 41 against the bullet’s 28.' },
+
+/* Credit strategies (Level III item set) */
+{ id: 'q-cr-1', topic: 'l3-credit-strategies', set: 'halden',
+  stem: 'Spreads widen by 0.40 percentage points straight away. The sleeve’s price change from the spread move alone is closest to:',
+  options: [
+    { text: '−1.6%', correct: true },
+    { text: '−2.0%', tag: 'input', why: 'That uses a spread duration of 5. Halden’s sleeve has a spread duration of 4.' },
+    { text: '+1.6%', tag: 'sign', why: 'Wider spreads mean higher yields, so prices fall.' }
+  ],
+  explain: '−4 × 0.40% = −1.6%.' },
+{ id: 'q-cr-2', topic: 'l3-credit-strategies', set: 'halden',
+  stem: 'Over the year spreads widen by 0.30 percentage points. The sleeve’s excess return over government bonds is closest to:',
+  options: [
+    { text: '0.7%', correct: true },
+    { text: '1.3%', tag: 'formula', why: 'This leaves out the expected credit loss of 1% × 60% = 0.6%.' },
+    { text: '2.5%', tag: 'misread', why: 'That is the spread alone, before the widening and the losses.' }
+  ],
+  explain: '2.50% carry − 4 × 0.30% from widening − 1% × 60% expected loss = 2.50 − 1.20 − 0.60 = 0.70%.' },
+{ id: 'q-cr-3', topic: 'l3-credit-strategies', set: 'halden',
+  stem: 'Ignoring defaults, how far can spreads widen over the year before the sleeve earns nothing over government bonds?',
+  options: [
+    { text: 'About 0.63 percentage points', correct: true },
+    { text: 'About 2.50 percentage points', tag: 'formula', why: 'Each point of widening costs 4 points of price, so divide the spread by the spread duration.' },
+    { text: 'About 10.0 percentage points', tag: 'sign', why: 'This multiplies by the spread duration instead of dividing.' }
+  ],
+  explain: 'Breakeven widening = spread ÷ spread duration = 2.50% ÷ 4 = 0.625 percentage points.' }
 ];

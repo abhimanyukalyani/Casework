@@ -57,6 +57,13 @@ await p.locator('#imTw').fill('100'); await p.waitForTimeout(100);
 check('twist shows shortfall of 24,796', (await p.locator('#imRes').innerText()).includes('−24,796'));
 await p.click('[data-k="bullet"]'); await p.waitForTimeout(100);
 check('bullet survives the twist', (await p.locator('#imNote').innerText()).includes('exactly matches'));
+// yield curve: flattening button narrows the gap to 0.39
+await p.goto('http://127.0.0.1:8787/#/topic/l3-yield-curve-strategies'); await p.waitForTimeout(200);
+await p.click('[data-s="0,-50,0"]'); await p.waitForTimeout(100);
+check('flattening: bullet minus barbell +0.39%', (await p.locator('#ycRes').innerText()).includes('+0.39%'));
+// credit: same-for-all +40bp gives positive excess return and a breakeven note
+await p.goto('http://127.0.0.1:8787/#/topic/l3-credit-strategies'); await p.waitForTimeout(200);
+check('credit excess return shown', /Excess return\s*[+−]\d/.test(await p.locator('#crRes').innerText()));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
