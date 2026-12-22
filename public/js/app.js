@@ -458,7 +458,37 @@
   }
 
   /* ---------- Flashcards ---------- */
-  const fc = { deck: [], i: 0, got: 0, miss: 0, shuffle: true, reverse: false, filters: { level: '', subject: '', topic: '', mode: 'all' } };
+  const fc = { deck: [], i: 0, got: 0, miss: 0, missed: [], shuffle: true, reverse: false, filters: { level: '', subject: '', topic: '', mode: 'all' } };
+  /* Flashcards opens on a choice of decks, not on card 1 of 200: due today, still weak, a level, or a subject */
+  function cardKnown(c) {
+    if (window.SRS) return window.SRS.state(c.id).box >= 2;
+    const e = window.Store.get('cards', c.id); return !!e && e.streak >= 2;
+  }
+  function viewFcPicker() {
+    document.title = 'Flashcards · ' + SITE;
+    const due = window.SRS ? window.SRS.queue(CARDS).list.length : 0;
+    const weak = CARDS.filter(c => window.Store.isWeak(window.Store.get('cards', c.id))).length;
+    const seen = CARDS.filter(c => window.Store.get('cards', c.id)).length;
+    const deck = (href, title, n, note, tone) => '<div class="stack"><a class="fc-deck' + (tone ? ' ' + tone : '') + '" href="' + href + '"' + (n === 0 ? ' aria-disabled="true"' : '') + '><span class="n">' + n.toLocaleString() + '</span><span class="t">' + esc(title) + '</span><span class="small muted">' + esc(note) + '</span></a></div>';
+    const bar = list => { const k = list.filter(cardKnown).length; return '<span class="pbar" aria-hidden="true"><i style="width:' + (list.length ? Math.round(k / list.length * 100) : 0) + '%"></i></span><span class="small muted">' + k + ' of ' + list.length + ' known</span>'; };
+    const subs = SUBJECTS.filter(sb => CARDS.some(c => c.subject === sb.id));
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Flashcards']]) +
+      '<header class="page-head"><h1>Flashcards</h1><p class="lede">' + CARDS.length + ' original cards. Pick a deck: say your answer before you flip, then mark it honestly.</p></header>' +
+      '<section aria-labelledby="fcStartH"><h2 id="fcStartH" class="h3">Study now</h2><div class="fc-decks">' +
+        (window.SRS ? deck('#/flashcards?mode=due', 'Due today', due, due ? 'Spaced repetition picks these, new cards included' : 'Nothing due. New cards come tomorrow', due ? 'hl' : '') : '') +
+        deck('#/flashcards?mode=weak', 'Still weak', weak, weak ? 'Missed and not yet right twice in a row' : 'Cards you miss land here') +
+        deck('#/flashcards?mode=all', 'Every card, shuffled', CARDS.length, seen ? seen + ' seen so far' : 'A mixed run across all levels') +
+      '</div></section>' +
+      '<section class="section" aria-labelledby="fcLvH"><h2 id="fcLvH" class="h3">By level</h2><div class="fc-levels">' +
+        LEVELS.map(L => { const list = CARDS.filter(c => c.level === L.n); return '<div class="stack"><a class="fc-lv" href="#/flashcards?level=' + L.n + '"><span class="t">' + esc(L.name) + '</span><span class="small muted">' + plural(list.length, 'card') + '</span>' + bar(list) + '</a></div>'; }).join('') +
+      '</div></section>' +
+      '<section class="section" aria-labelledby="fcSubH"><h2 id="fcSubH" class="h3">By subject</h2><div class="subj-cards">' +
+        subs.map(sb => { const list = CARDS.filter(c => c.subject === sb.id); return '<div class="stack"><a class="subj-card" href="#/flashcards?subject=' + sb.id + '"><span class="ic">' + icon(sb.id) + '</span><span class="nm">' + esc(sb.name) + '</span><span class="meta"><span>' + plural(list.length, 'card') + '</span><span>' + [1, 2, 3].filter(l => list.some(c => c.level === l)).map(l => ROMAN[l]).join(' · ') + '</span></span>' + bar(list) + '</a></div>'; }).join('') +
+      '</div></section>' +
+      (seen ? '<p class="section"><a href="#/flashcards?mode=missed">Every card you’ve missed, with the log</a></p>' : '') +
+      '<p class="small muted section">Topic decks are on each topic page. Keys while studying: Space flips, K knew it, M missed it.</p></div>';
+  }
+
   function viewFlashcards(params) {
     document.title = 'Flashcards · ' + SITE;
     const f = fc.filters;
@@ -466,7 +496,7 @@
     if (f.topic && topic(f.topic)) { f.level = String(topic(f.topic).level); f.subject = topic(f.topic).subject; }
     const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Flashcards']]) +
-      '<header class="page-head"><h1>Flashcards</h1><p class="lede">' + CARDS.length + ' original cards across the three levels. Say your answer before you flip, then mark it honestly. A card stays weak until you get it right twice in a row.</p></header>' +
+      '<header class="page-head"><h1>Flashcards</h1><p class="lede"><a href="#/flashcards">← All decks</a> · Say your answer before you flip, then mark it honestly. A card stays weak until you get it right twice in a row.</p></header>' +
       '<div class="fc-bar" role="group" aria-label="Choose cards">' +
         '<div class="field"><label for="fcLevel">Level</label><select id="fcLevel">' + opt('', 'All levels', f.level) + LEVELS.map(L => opt(L.n, L.name, f.level)).join('') + '</select></div>' +
         '<div class="field"><label for="fcSubject">Subject</label><select id="fcSubject"></select></div>' +
@@ -480,7 +510,7 @@
         '<div class="face back" aria-hidden="true"><div class="top"><span id="fcBackLbl"></span><span id="fcBackTag"></span></div><div class="txt" id="fcBack"></div></div>' +
         '<span class="sr" id="fcSay" aria-live="polite"></span>' +
       '</div></div>' +
-      '<div class="panel done-box" id="fcDone" hidden><h2>Deck finished</h2><p id="fcDoneTxt"></p><div class="btn-row" style="justify-content:center"><button class="btn" id="fcAgain">Go again</button><button class="btn primary" id="fcWeak">Drill the weak cards</button></div></div>' +
+      '<div class="panel done-box" id="fcDone" hidden><h2>Deck finished</h2><p class="fc-pct" id="fcPct" hidden></p><p id="fcDoneTxt"></p><div class="btn-row" style="justify-content:center"><button class="btn primary" id="fcRound">Go over the ones I missed</button><button class="btn" id="fcAgain">Go again</button><button class="btn" id="fcWeak">Drill the weak cards</button><a class="btn" href="#/flashcards">Choose another deck</a></div></div>' +
       '<div class="fc-ans" id="fcAns"><button class="btn miss" id="fcMiss">Missed it (M)</button><button class="btn flipb" id="fcFlip">Flip (Space)</button><button class="btn got" id="fcGot">Knew it (K)</button></div>' +
       '<p class="kbd">Keys: Space flips, K = knew it, M = missed it, ← → move between cards.</p>' +
       '<section class="section"><h2>Missed-card log</h2><p class="sub" id="fcLogSum"></p>' +
@@ -514,11 +544,12 @@
         if (f.mode !== 'all') list = list.filter(c => { const e = window.Store.get('cards', c.id); return e && e.misses > 0 && (f.mode === 'missed' || window.Store.isWeak(e)); });
         if (fc.shuffle) for (let j = list.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [list[j], list[r]] = [list[r], list[j]]; }
       }
-      fc.deck = list; fc.i = 0; fc.got = 0; fc.miss = 0; show();
+      fc.deck = list; fc.i = 0; fc.got = 0; fc.miss = 0; fc.missed = []; show();
     };
     const syncUrl = () => {
       const p = []; ['level', 'subject', 'topic', 'mode'].forEach(k => { if (f[k] && !(k === 'mode' && f[k] === 'all')) p.push(k + '=' + encodeURIComponent(f[k])); });
-      try { history.replaceState(null, '', '#/flashcards' + (p.length ? '?' + p.join('&') : '')); } catch (e) { /* sandboxed preview */ }
+      if (!p.length) p.push('mode=all');
+      try { history.replaceState(null, '', '#/flashcards' + '?' + p.join('&')); } catch (e) { /* sandboxed preview */ }
     };
     const score = () => {
       const all = Object.values(window.Store.all('cards')).filter(e => e.misses > 0);
@@ -538,6 +569,9 @@
         $('#fcDoneTxt').textContent = f.mode === 'due' ? 'Nothing due today for these filters. Cards come back here when they are due.' : f.mode === 'all' ? 'No cards match these filters yet.' : 'Nothing here yet. Cards you mark “Missed it” appear in this list.';
         return;
       }
+      const pct = $('#fcPct'), rb = $('#fcRound');
+      pct.hidden = !end || !(fc.got + fc.miss); rb.hidden = !end || !fc.missed.length;
+      if (end) { const tot = fc.got + fc.miss; if (tot) pct.textContent = Math.round(fc.got / tot * 100) + '% known this round'; rb.textContent = 'Go over the ' + plural(fc.missed.length, 'card') + ' I missed'; }
       if (end) { $('#fcPos').textContent = fc.deck.length + ' of ' + fc.deck.length; $('#fcDoneTxt').textContent = 'You knew ' + fc.got + ' and missed ' + fc.miss + ' of ' + fc.deck.length + '. ' + (f.mode === 'due' && window.SRS ? 'That’s everything due today. ' + window.SRS.forecast(2)[1].count + ' due tomorrow.' : 'Every miss is in the log below.'); return; }
       const c = fc.deck[fc.i], t = c.topic ? topic(c.topic) : null, e = window.Store.get('cards', c.id);
       $('#fcPos').textContent = 'Card ' + (fc.i + 1) + ' of ' + fc.deck.length;
@@ -557,7 +591,7 @@
     const mark = right => {
       if (fc.i >= fc.deck.length) return;
       window.Store.record('cards', fc.deck[fc.i].id, right);
-      if (right) fc.got++; else fc.miss++;
+      if (right) fc.got++; else { fc.miss++; if (!fc.missed.includes(fc.deck[fc.i])) fc.missed.push(fc.deck[fc.i]); }
       if (!right && f.mode === 'due') fc.deck.push(fc.deck[fc.i]); /* a missed card comes back later this session */
       fc.i++; show(); renderLog(); refreshReviewBadge();
     };
@@ -582,6 +616,7 @@
     $('#fcShuf').addEventListener('click', e => { fc.shuffle = !fc.shuffle; e.currentTarget.setAttribute('aria-pressed', fc.shuffle); build(); });
     $('#fcRev').addEventListener('click', e => { fc.reverse = !fc.reverse; e.currentTarget.setAttribute('aria-pressed', fc.reverse); show(); });
     $('#fcRestart').addEventListener('click', build); $('#fcAgain').addEventListener('click', build);
+    $('#fcRound').addEventListener('click', () => { const again = fc.missed.slice(); fc.deck = again; fc.i = 0; fc.got = 0; fc.miss = 0; fc.missed = []; show(); });
     $('#fcWeak').addEventListener('click', () => { f.mode = 'weak'; $('#fcMode').value = 'weak'; syncUrl(); build(); });
     $('#fcCard').addEventListener('click', flip);
     $('#fcFlip').addEventListener('click', flip);
@@ -819,7 +854,7 @@
         wireTopicExtras(main, b);
       };
     }
-    else if (a === 'flashcards') { html = viewFlashcards(params); nav = 'flashcards'; after = () => wireFlashcards(main); }
+    else if (a === 'flashcards') { const any = ['level', 'subject', 'topic', 'mode'].some(k => params[k]); html = any ? viewFlashcards(params) : viewFcPicker(); nav = 'flashcards'; if (any) after = () => wireFlashcards(main); }
     else if (a === 'review') { html = viewReview(params); nav = 'review'; after = () => wireReview(main); }
     else if (a === 'search') { html = viewSearch(params.q); nav = 'search'; }
     else if (a === 'about') { html = viewAbout(); nav = 'about'; }
