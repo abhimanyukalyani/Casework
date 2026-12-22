@@ -39,6 +39,21 @@ questions and cards go to the review list.
 - Its own data lives under the `casework-platform-v1` localStorage key; the Store's key is unchanged.
 - `node tests/platform.test.mjs` checks the logic; `node tests/platform-flow.mjs` clicks through it in a browser.
 
+## Question bank and mocks (`public/js/qbank/`)
+- **QBank** (`#/qbank`): build a quiz by level, subjects, topic, difficulty and status (new, missed and not fixed, flagged),
+  in tutor mode (answer after each) or exam mode (answers at the end), optionally timed at exam pace. Levels II and III
+  work in cases (item sets, and essays at Level III) or single questions.
+- **Mocks**: Level I sessions of 90 questions in 2 h 15 min weighted by the 2027 outline; Level II sessions of 11 item sets in
+  2 h 12 min; Level III sessions of item sets plus essay sets, self-marked against a model answer and marking guide.
+- **Results** (`#/qbank/results/<id>`): score, by subject, topics to go back over, every question with your answer, the mistake
+  it most likely was, the working and a link to its topic page. Every answer is recorded in the Store, so misses join the review list.
+- `pool.js` builds the pool from topic-page questions, hand-written questions (`hand-*.js`) and templates (`gen-*.js`):
+  fixed wording with inputs from a seeded generator, the answer and each wrong option computed by code. Sessions and flags
+  live under the `casework-qbank-v1` localStorage key.
+- `node tests/qbank-run-checks.mjs` checks every question's shape and compares every template answer with a separately
+  written calculation in `tests/checks/`. `node tests/qbank-flow.mjs` clicks through quizzes, mocks, results and review
+  on a phone-sized screen and checks the pages at 320, 390, 768 and 1280 px.
+
 ## Commands
 - `node tests/fi.test.mjs` checks the maths.
 - `python3 -m http.server 8787 --directory public` serves the site locally.
