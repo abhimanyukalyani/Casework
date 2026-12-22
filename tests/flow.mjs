@@ -1,0 +1,52 @@
+// Clicks through the main flows and checks the results. Run with the local server on 8787.
+import { createRequire } from 'node:module';
+const require = createRequire('/opt/node-tools/node_modules/');
+const { chromium } = require('playwright-core');
+const b = await chromium.launch({ executablePath: '/opt/chs/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--proxy-server=' + (process.env.HTTPS_PROXY || ''), '--proxy-bypass-list=127.0.0.1;localhost'] });
+const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) errs.push(name); };
+await p.goto('http://127.0.0.1:8787/#/topic/l1-bond-duration', { waitUntil: 'networkidle' });
+// answer q-bd-1 wrongly: find a wrong option (not the +2.65% one)
+const wrong = p.locator('[data-q="q-bd-1"] .opt', { hasNotText: '+2.65%' }).first();
+await wrong.click();
+check('wrong answer shows mistake tag', (await p.locator('[data-q="q-bd-1"] .fb').innerText()).length > 20);
+check('right option highlighted', await p.locator('[data-q="q-bd-1"] .opt.right').count() === 1);
+await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
+check('review lists the missed question', await p.locator('[data-q="q-bd-1"]').count() === 1);
+check('review badge shows count', (await p.locator('.mobile-panel [data-review-count]').innerText()).includes('1'));
+await p.locator('[data-q="q-bd-1"] .opt', { hasText: '+2.65%' }).click();
+await p.goto('http://127.0.0.1:8787/#/topic/l1-bond-duration'); await p.waitForTimeout(200);
+await p.locator('[data-q="q-bd-1"] .opt', { hasText: '+2.65%' }).click();
+await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
+check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
+// flashcards
+await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
+check('level filter gives 20 cards', (await p.locator('#fcPos').innerText()).includes('of 20'));
+await p.keyboard.press('Space'); await p.waitForTimeout(100);
+check('space flips', await p.locator('#fcCard.flip').count() === 1);
+await p.keyboard.press('m'); await p.waitForTimeout(100);
+check('miss goes to log', (await p.locator('#logT tbody tr').count()) === 1 && (await p.locator('#logT .weak').count()) === 1);
+await p.selectOption('#fcMode', 'weak'); await p.waitForTimeout(100);
+check('weak mode has 1 card', (await p.locator('#fcPos').innerText()).includes('of 1'));
+// curve builder check
+await p.goto('http://127.0.0.1:8787/#/topic/l1-spot-forward-par'); await p.waitForTimeout(200);
+await p.fill('#z2', '3.015'); await p.click('[data-check="2"]'); await p.waitForTimeout(100);
+check('correct z2 unlocks step 3', await p.locator('#z3').count() === 1);
+await p.fill('#z3', '4'); await p.click('[data-check="3"]');
+check('par-yield mistake explained', (await p.locator('#fb3').innerText()).includes('par yield'));
+// tree
+await p.goto('http://127.0.0.1:8787/#/topic/l2-rate-tree-callable'); await p.waitForTimeout(200);
+await p.fill('#rtGuess', '100'); await p.click('#rtCheck'); await p.waitForTimeout(100);
+check('typing a node value advances', (await p.locator('#rtExplain').innerText()).includes('Year 2'));
+await p.click('#rtAll');
+check('fill the rest shows call value', (await p.locator('#rtTry').innerText()).includes('1.0485'));
+await p.fill('#rcMkt', '101.00'); await p.waitForTimeout(100);
+const oas = await p.locator('#rcRes').innerText();
+check('OAS computed', /Option-adjusted spread\s*[\d.]+ bp/.test(oas));
+console.log(oas.match(/Option-adjusted spread\s*([\d.\-]+) bp/));
+// search
+await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
+check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
+await b.close();
+console.log(errs.length ? 'ERRORS: ' + errs.join(' | ') : 'All flows pass.');

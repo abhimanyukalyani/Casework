@@ -1,0 +1,45 @@
+// Screenshot QA: every key route at 320, 390, 768 and 1280 px. Flags sideways overflow and console errors.
+// Usage: node tests/qa.mjs http://127.0.0.1:8787/ outdir
+import { createRequire } from 'node:module';
+const require = createRequire('/opt/node-tools/node_modules/');
+const { chromium } = require('playwright-core');
+const base = process.argv[2] || 'http://127.0.0.1:8787/';
+const out = process.argv[3] || '/tmp/qa';
+const only = process.argv[4] ? process.argv[4].split(',') : null;
+const routes = [
+  ['home', '#/'], ['level1', '#/level/1'], ['level2-fi', '#/level/2/fixed-income'], ['subject-fi', '#/subject/fixed-income'],
+  ['topic-bond', '#/topic/l1-bond-duration'], ['topic-curve', '#/topic/l1-spot-forward-par'], ['topic-tree', '#/topic/l2-rate-tree-callable'],
+  ['topic-planned', '#/topic/l3-ips'], ['flashcards', '#/flashcards'], ['review', '#/review'], ['search', '#/search?q=duration'], ['about', '#/about']
+].filter(r => !only || only.includes(r[0]));
+const widths = [320, 390, 768, 1280];
+const fs = await import('node:fs'); fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ executablePath: '/opt/chs/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--proxy-server=' + (process.env.HTTPS_PROXY || ''), '--proxy-bypass-list=127.0.0.1;localhost'] });
+const problems = [];
+for (const w of widths) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  page.on('console', m => { if (m.type() === 'error') problems.push(`[${w}] console: ${m.text()}`); });
+  page.on('pageerror', e => problems.push(`[${w}] pageerror: ${e.message}`));
+  for (const [name, hash] of routes) {
+    await page.goto(base + hash, { waitUntil: 'networkidle' }).catch(() => page.goto(base + hash));
+    await page.evaluate(() => document.fonts && document.fonts.ready);
+    await page.waitForTimeout(250);
+    const o = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth, bad = [];
+      document.querySelectorAll('main *, header *, footer *').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width && (r.right > vw + 0.5 || r.left < -0.5)) {
+          let p = el.parentElement, clipped = false;
+          while (p) { const cs = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX) && p !== document.body && p !== document.documentElement) { clipped = true; break; } p = p.parentElement; }
+          if (!clipped) bad.push((el.className || el.tagName) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
+        }
+      });
+      return { sw: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 6) };
+    });
+    if (o.sw > o.vw || o.bad.length) problems.push(`[${w}] ${name}: scrollWidth ${o.sw} > ${o.vw}; ${o.bad.join(' | ')}`);
+    await page.screenshot({ path: `${out}/${name}-${w}.png`, fullPage: true });
+  }
+  await ctx.close();
+}
+await browser.close();
+console.log(problems.length ? problems.join('\n') : 'No overflow or console errors.');
