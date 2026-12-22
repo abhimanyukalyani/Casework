@@ -86,7 +86,7 @@ window.TOPICS = [
   struggle: 'Conflicting rankings and when IRR misleads.',
   method: 'Project screen where cash flows and the discount rate move and both measures update.',
   example: 'Cost 100, then 60 a year for 2 years, 10% rate: NPV about 4.13, IRR about 13.07%.',
-  path: ['calculator', 'case'] },
+  path: ['calculator', 'case'], built: true },
 { id: 'l1-working-capital', level: 1, subject: 'corporate', title: 'Working capital and the cash conversion cycle', added: 'suited',
   struggle: 'Which days add and which subtract.',
   method: 'Shop cash-cycle simulator: change stock days, customer credit and supplier credit.',

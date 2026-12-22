@@ -249,6 +249,14 @@ await p.goto('http://127.0.0.1:8787/#/topic/l1-leverage'); await p.waitForTimeou
 check('leverage: own plant DTL 2.67, profit +26.7%', (await p.locator('#lvRes').innerText()).includes('2.67') && (await p.locator('#lvRes').innerText()).includes('+26.7%'));
 await p.click('[data-p="buy"]'); await p.waitForTimeout(100);
 check('leverage: buy in DOL 1.00', (await p.locator('#lvRes').innerText()).includes('1.00'));
+// NPV and IRR: at 10% the measures disagree; at 12% they agree on A
+await p.goto('http://127.0.0.1:8787/#/topic/l1-npv-irr'); await p.waitForTimeout(200);
+check('npv: plan example NPV 4.13, IRR 13.07%', (await p.locator('#nvRes').innerText()).includes('4.13') && (await p.locator('#nvRes').innerText()).includes('13.07%'));
+check('npv: rankings conflict at 10%', (await p.locator('#nvNote').innerText()).startsWith('The measures disagree'));
+await p.locator('#nvR').evaluate(e => { e.value = 12; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('npv: both pick A at 12%', (await p.locator('#nvNote').innerText()).startsWith('Both measures pick Project A'));
+await p.fill('#case #sc0', '62.96'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+check('npv case: discounting year 2 once is caught', (await p.locator('#case #sc0Fb').innerText()).includes('1.08²'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

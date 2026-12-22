@@ -67,6 +67,10 @@ window.CARDS = [
   back: 'Contribution ÷ operating profit, or % change in operating profit ÷ % change in sales. DOL 2: sales up 10% lifts operating profit 20%.' },
 { id: 'c1-32', level: 1, subject: 'corporate', topic: 'l1-leverage', front: 'Financial and total leverage',
   back: 'DFL = operating profit ÷ (operating profit − interest). DTL = DOL × DFL: the % change in net income for a 1% change in sales.' },
+{ id: 'c1-33', level: 1, subject: 'corporate', topic: 'l1-npv-irr', front: 'NPV and IRR rank two projects differently. Which wins?',
+  back: 'NPV, when the projects exclude each other. It measures value added at the real cost of capital; IRR assumes reinvestment at the IRR itself.' },
+{ id: 'c1-34', level: 1, subject: 'corporate', topic: 'l1-npv-irr', front: 'Why do NPV and IRR rankings conflict?',
+  back: 'Different timing or size of cash flows. Later cash makes NPV fall faster as the rate rises, so the NPV profiles cross at the crossover rate.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },
