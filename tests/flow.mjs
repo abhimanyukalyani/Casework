@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 20 cards', (await p.locator('#fcPos').innerText()).includes('of 20'));
+check('level filter gives 22 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 22'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -317,6 +317,11 @@ check('hypothesis: skilled managers missed are Type II errors', (await p.locator
 await p.goto('http://127.0.0.1:8787/#/topic/l1-ethics'); await p.waitForTimeout(200);
 for (const k of [0, 1, 1, 1]) { await p.click('#branching [data-k="' + k + '"]'); await p.waitForTimeout(50); await p.click('#e1Next'); await p.waitForTimeout(50); }
 check('l1 ethics: all right choices score 4 of 4', (await p.locator('#branching').innerText()).includes('4 of 4'));
+// option strategies: collar max loss 10; straddle two breakevens
+await p.goto('http://127.0.0.1:8787/#/topic/l3-option-strategies'); await p.waitForTimeout(200);
+check('options: collar max loss 10', (await p.locator('#osRes').innerText()).includes('Maximum loss\n10'));
+await p.click('[data-st="straddle"]'); await p.waitForTimeout(100);
+check('options: straddle breakevens 89 and 111', (await p.locator('#osRes').innerText()).includes('89 and 111'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

@@ -1173,5 +1173,29 @@ window.QUESTIONS = [
     { text: 'May trade once all the firm’s clients have traded', tag: 'misread', why: 'Fair dealing among clients does not make it acceptable to act on material nonpublic information at all.' },
     { text: 'May trade small amounts that would not move the price', tag: 'formula', why: 'The standard bars acting on the information at any size.' }
   ],
-  explain: 'Standard II(A): material nonpublic information may not be used, however it was learned and whatever the size of the trade.' }
+  explain: 'Standard II(A): material nonpublic information may not be used, however it was learned and whatever the size of the trade.' },
+{ id: 'q-os-1', topic: 'l3-option-strategies',
+  stem: 'An investor owns a share bought at 100, buys a 90 put for 3 and sells a 110 call for 3. At expiry, the most she can lose per share is closest to:',
+  options: [
+    { text: '10', correct: true },
+    { text: '13', tag: 'formula', why: 'This adds the put premium, but the call premium received pays for it: the collar costs nothing.' },
+    { text: '0', tag: 'misread', why: 'The put protects her only below 90. Between 100 and 90 she bears the fall.' }
+  ],
+  explain: 'Net premium is zero, and the put lets her sell at 90: the worst case is 100 − 90 = 10.' },
+{ id: 'q-os-2', topic: 'l3-option-strategies',
+  stem: 'An investor owns a share bought at 100 and sells a 110 call for 3. The breakeven share price at expiry is closest to:',
+  options: [
+    { text: '97', correct: true },
+    { text: '103', tag: 'sign', why: 'The premium is received, not paid, so it lowers the breakeven.' },
+    { text: '107', tag: 'input', why: 'This works from the strike. The breakeven is the stock’s cost less the premium received.' }
+  ],
+  explain: 'Breakeven = 100 − 3 = 97. Gains are capped at 110 − 100 + 3 = 13.' },
+{ id: 'q-os-3', topic: 'l3-option-strategies',
+  stem: 'A long straddle buys a 100 call and a 100 put for a total of 11. At expiry it makes a profit when the share price is:',
+  options: [
+    { text: 'Below 89 or above 111', correct: true },
+    { text: 'Between 89 and 111', tag: 'sign', why: 'That range is where it loses: the move is too small to recover the 11 paid. That would describe a short straddle’s profit zone.' },
+    { text: 'Above 111 only', tag: 'misread', why: 'The put pays off on a fall too: below 89 the put’s value exceeds the 11 paid.' }
+  ],
+  explain: 'Breakevens are 100 − 11 = 89 and 100 + 11 = 111. A straddle bets on a large move in either direction.' }
 ];

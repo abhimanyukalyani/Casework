@@ -237,5 +237,9 @@ window.CARDS = [
 { id: 'c3-19', level: 3, subject: 'private-markets', topic: 'l3-private-debt', front: 'Firm worth 300, senior claims 200, junior claims 200. Recoveries?',
   back: 'Senior is paid first and recovers 100%. The remaining 100 goes to junior: 50% recovery.' },
 { id: 'c3-20', level: 3, subject: 'ethics', topic: 'l3-ethics-gips', front: 'Can a firm leave a discretionary, fee-paying account out of every composite?',
-  back: 'No. Under GIPS, all actual, fee-paying, discretionary portfolios must be in at least one composite.' }
+  back: 'No. Under GIPS, all actual, fee-paying, discretionary portfolios must be in at least one composite.' },
+{ id: 'c3-21', level: 3, subject: 'derivatives', topic: 'l3-option-strategies', front: 'Covered call vs protective put',
+  back: 'Covered call: own the stock, sell a call. Income now, gains capped. Protective put: own the stock, buy a put. Losses floored, at the cost of the premium.' },
+{ id: 'c3-22', level: 3, subject: 'derivatives', topic: 'l3-option-strategies', front: 'Collar',
+  back: 'Own the stock, buy a put below and sell a call above. With equal premiums it costs nothing: stock bought at 100 with a 90 put and 110 call is fenced between 90 and 110.' }
 ];

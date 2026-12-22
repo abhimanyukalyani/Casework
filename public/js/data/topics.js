@@ -305,7 +305,7 @@ window.TOPICS = [
   struggle: 'Many strategies with similar names; payoffs at expiry.',
   method: 'Strategy builder that draws the payoff of each combination.',
   example: 'Own a stock at 100, buy a 90 put for 3 and sell a 110 call for 3: zero-cost collar between 90 and 110.',
-  path: ['builder', 'practice'], lab: true },
+  path: ['builder', 'practice'], lab: true, built: true },
 { id: 'l3-equity-strategies', level: 3, subject: 'portfolio', pathway: 'Portfolio management pathway', title: 'Index-based and active equity strategies', added: 'suited',
   struggle: 'Active share, risk budgets and factor tilts.',
   method: 'Portfolio editor that compares holdings with a benchmark.',
