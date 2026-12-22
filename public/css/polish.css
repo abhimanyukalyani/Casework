@@ -462,3 +462,24 @@ details.every-topic > summary { cursor: pointer; font: 600 18px var(--serif); co
 .rd-walk-end { margin: 10px 0 0 !important; font-weight: 500; }
 .rd-place { margin-top: 14px; padding: 12px 14px; background: var(--blue-50); border-radius: 12px; }
 .rd-place ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+
+/* ---------- Flashcards: choose a deck first ---------- */
+.fc-decks, .fc-levels { display: grid; gap: 12px; }
+@media (min-width: 700px) { .fc-decks, .fc-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fc-deck, .fc-lv { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.fc-deck .n { font: 600 34px/1 var(--serif); color: var(--navy); font-variant-numeric: tabular-nums; }
+.fc-deck .t, .fc-lv .t { font-weight: 600; font-size: 17px; }
+.fc-deck.hl { background: var(--blue-50); border-color: var(--blue-300); }
+.fc-deck[aria-disabled="true"] { opacity: .7; }
+.fc-deck:hover, .fc-lv:hover, .fc-deck:focus-visible, .fc-lv:focus-visible { border-color: var(--blue-300); }
+.fc-lv .pbar, .subj-card .pbar { display: block; height: 6px; border-radius: 3px; background: var(--cream-2); overflow: hidden; margin-top: 6px; }
+.fc-lv .pbar i, .subj-card .pbar i { display: block; height: 100%; background: var(--blue-600, #2f6fb0); border-radius: 3px; }
+.fc-pct { font: 600 28px/1.1 var(--serif); color: var(--navy); margin: 4px 0; }
+@media (max-width: 699px) {
+  .fc-decks, .fc-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fc-deck, .fc-lv { padding: 12px 10px; border-radius: 12px; }
+  .fc-deck .n { font-size: 26px; }
+  .fc-deck .t, .fc-lv .t { font-size: 14px; line-height: 1.25; }
+  .fc-deck .small { display: none; }
+  .fc-lv .small { font-size: 12px; }
+}
