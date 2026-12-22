@@ -191,6 +191,13 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-dividends-buybacks'); await p.wai
 check('buyback EPS 2.125', (await p.locator('#bbRes').innerText()).includes('2.125'));
 await p.locator('#bbP').fill('70'); await p.waitForTimeout(50);
 check('buyback at 70: EPS falls', (await p.locator('#bbNote').innerText()).startsWith('EPS falls'));
+// real estate: case through to FFO, then cap rate 8% gives NAV 19.75
+await p.goto('http://127.0.0.1:8787/#/topic/l2-real-estate'); await p.waitForTimeout(200);
+await p.fill('#sc0', '9'); await p.click('[data-check="0"]');
+check('real estate: vacancy slip explained', (await p.locator('#sc0Fb').innerText()).includes('empty space'));
+for (const [i, v] of [[0, '8.55'], [1, '6'], [2, '80'], [3, '21.83'], [4, '2.25']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(40); }
+await p.locator('#reC').fill('8'); await p.waitForTimeout(50);
+check('real estate: NAV 19.75 at 8%', (await p.locator('#reRes').innerText()).includes('19.75'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

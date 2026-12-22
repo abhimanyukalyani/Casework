@@ -228,7 +228,7 @@ window.TOPICS = [
   struggle: 'Cap rates, NAV and funds from operations.',
   method: 'Property and REIT valuation case with direct capitalisation.',
   example: 'Net operating income 6 at a 7.5% cap rate: property value 80.',
-  path: ['case', 'practice'] },
+  path: ['case', 'practice'], built: true },
 { id: 'l2-backtesting', level: 2, subject: 'portfolio', title: 'Backtesting and simulation', added: 'suited',
   struggle: 'Survivorship and look-ahead bias are hard to see in results.',
   method: 'Backtest workbench where each bias can be switched on and off.',

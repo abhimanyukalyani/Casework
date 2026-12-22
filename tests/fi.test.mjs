@@ -239,5 +239,15 @@ near('buyback break-even price', b1.breakeven, 53.3333, 0.0001);
 near('Krishna EPS', b2.eps, 2.125, 1e-12);
 near('Krishna BVPS', b2.bv, 31.25, 1e-12);
 near('Krishna break-even price', b2.breakeven, 33.3333, 0.0001);
+
+require('../public/js/tools/real-estate.js');
+const RE = globalThis.window.RE, rw = RE.warehouse(RE.W), rr = RE.reit(RE.R);
+near('warehouse EGI', rw.egi, 8.55, 1e-9);
+near('warehouse NOI', rw.noi, 6.0, 1e-9);
+near('warehouse value (plan example)', rw.value, 80, 1e-9);
+near('REIT NAV per unit', rr.navps, 21.8333, 0.0001);
+near('REIT FFO per unit', rr.ffops, 2.25, 1e-12);
+near('REIT AFFO per unit', rr.affops, 2.0, 1e-12);
+near('REIT NAV at 8%', RE.reit(Object.assign({}, RE.R, { cap: 0.08 })).navps, 19.75, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

@@ -687,5 +687,38 @@ window.QUESTIONS = [
     { text: '30.00', tag: 'input', why: 'That is book value per share, which decides the effect on book value, not on EPS.' },
     { text: '25.00', tag: 'misread', why: 'That is today’s price, at which EPS rises.' }
   ],
-  explain: 'EPS is unchanged when the earnings yield equals the after-tax cost of debt: 2.00 ÷ price = 6%, so price = 33.33.' }
+  explain: 'EPS is unchanged when the earnings yield equals the after-tax cost of debt: 2.00 ÷ price = 6%, so price = 33.33.' },
+/* Real estate and REITs (Level II) */
+{ id: 'q-re-1', topic: 'l2-real-estate', set: 'reit',
+  stem: 'Deccan Logistics REIT’s net asset value per unit is closest to:',
+  options: [
+    { text: '21.83', correct: true },
+    { text: '34.33', tag: 'formula', why: 'This leaves out the 250 of debt. Unitholders own what is left after lenders.' },
+    { text: '33.33', tag: 'misread', why: 'That is the value of the properties per unit, before cash and debt.' }
+  ],
+  explain: 'Properties: 50 ÷ 0.075 = 666.67. NAV = 666.67 + 20 − 250 = 436.67, or 21.83 per unit.' },
+{ id: 'q-re-2', topic: 'l2-real-estate', set: 'reit',
+  stem: 'The REIT’s funds from operations per unit is closest to:',
+  options: [
+    { text: '2.25', correct: true },
+    { text: '2.40', tag: 'formula', why: 'The 3 gain on the sale is not part of recurring operations, so take it out.' },
+    { text: '1.50', tag: 'misread', why: 'That is net income per unit. FFO adds back depreciation.' }
+  ],
+  explain: 'FFO = 30 + 18 − 3 = 45, or 2.25 per unit.' },
+{ id: 'q-re-3', topic: 'l2-real-estate', set: 'reit',
+  stem: 'Its adjusted funds from operations (AFFO) per unit is closest to:',
+  options: [
+    { text: '2.00', correct: true },
+    { text: '2.25', tag: 'misread', why: 'That is FFO. AFFO also takes off the recurring capital spending needed to keep the buildings lettable.' },
+    { text: '2.50', tag: 'sign', why: 'Recurring capital spending uses cash, so subtract it.' }
+  ],
+  explain: 'AFFO = FFO 45 − recurring capital spending 5 = 40, or 2.00 per unit.' },
+{ id: 'q-re-4', topic: 'l2-real-estate', set: 'reit',
+  stem: 'If market cap rates for warehouses rose from 7.5% to 8.0%, the REIT’s NAV per unit would be closest to:',
+  options: [
+    { text: '19.75', correct: true },
+    { text: '24.21', tag: 'sign', why: 'A higher cap rate means a lower price for the same income, so values fall. 24.21 is the result for 7.0%.' },
+    { text: '21.83', tag: 'misread', why: 'NAV is based on current market values, so a change in cap rates changes it.' }
+  ],
+  explain: 'Properties: 50 ÷ 0.08 = 625. NAV = 625 + 20 − 250 = 395, or 19.75 per unit, down about 9.5% while the properties fell about 6.3%.' }
 ];
