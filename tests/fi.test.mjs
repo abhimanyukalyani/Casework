@@ -462,5 +462,7 @@ near('Kabini delay 80', tc2.delay, 80, 1e-9);
 near('Kabini missed trade 120', tc2.opp, 120, 1e-9);
 near('Kabini shortfall 328', tc2.total, 328, 1e-9);
 near('Kabini paper − actual', tc2.paper - tc2.actual, 328, 1e-9);
+require('../public/js/tools/ips.js');
+near('plan example: compounded required return 9.2%', globalThis.window.IPS.reqReturn(0.04, 0.05), 0.092, 1e-12);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

@@ -22,7 +22,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 28 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 28'));
+check('level filter gives 30 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 30'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -336,6 +336,12 @@ check('behavioural: anchoring is marked not quite', (await p.locator('#cfFb0').i
 await p.fill('#written textarea', 'Loss aversion, an emotional bias. Adapt, since his wealth is high.'); await p.click('#written .btn'); await p.waitForTimeout(50);
 await p.locator('#written [data-pt]').first().check(); await p.locator('#written [data-pt]').nth(1).check(); await p.waitForTimeout(50);
 check('behavioural: written answer shows model and marks', (await p.locator('#written').innerText()).includes('Model answer') && (await p.locator('#written').innerText()).includes('2 of 5 points'));
+// IPS and constructed response
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ips'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('ips: above-average risk is marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-constructed-response'); await p.waitForTimeout(200);
+check('constructed response: two written prompts', (await p.locator('#written textarea').count()) === 2);
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

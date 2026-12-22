@@ -253,5 +253,9 @@ window.CARDS = [
 { id: 'c3-27', level: 3, subject: 'portfolio', topic: 'l3-behavioural', front: 'Emotional vs cognitive biases',
   back: 'Emotional (loss aversion, overconfidence, self-control, status quo, endowment, regret aversion): hard to correct, often adapted to. Cognitive (anchoring, mental accounting, framing, confirmation and others): usually moderated with information.' },
 { id: 'c3-28', level: 3, subject: 'portfolio', topic: 'l3-behavioural', front: 'Adapt or moderate?',
-  back: 'Lean to adapting when the bias is emotional and the client’s wealth is high relative to needs. Lean to moderating when it is cognitive or wealth is tight.' }
+  back: 'Lean to adapting when the bias is emotional and the client’s wealth is high relative to needs. Lean to moderating when it is cognitive or wealth is tight.' },
+{ id: 'c3-29', level: 3, subject: 'private-wealth', topic: 'l3-ips', front: 'Required return when spending and inflation both matter',
+  back: '(1 + spending rate) × (1 + inflation) − 1. Spend 4% with 5% inflation: 9.2% (about 9% if added).' },
+{ id: 'c3-30', level: 3, subject: 'private-wealth', topic: 'l3-ips', front: 'Ability vs willingness to take risk',
+  back: 'Ability: what the client can afford (horizon, income, wealth, needs). Willingness: what they can stomach. When they conflict, the policy usually follows the lower, with education.' }
 ];
