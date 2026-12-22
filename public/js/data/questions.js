@@ -621,5 +621,38 @@ window.QUESTIONS = [
     { text: '0.84', tag: 'formula', why: 'Sharpe and information ratios combine as squares: √(0.35² + 0.49²), not 0.35 + 0.49.' },
     { text: '0.49', tag: 'misread', why: 'That is the manager’s information ratio alone. The fund also earns the benchmark’s Sharpe ratio.' }
   ],
-  explain: '√(0.35² + 0.49²) = √0.3655 = 0.60.' }
+  explain: '√(0.35² + 0.49²) = √0.3655 = 0.60.' },
+/* Private company valuation (Level II) */
+{ id: 'q-pc-1', topic: 'l2-private-company', set: 'malnad',
+  stem: 'The discount for lack of control implied by the 25% control premium is closest to:',
+  options: [
+    { text: '20%', correct: true },
+    { text: '25%', tag: 'formula', why: 'A premium is measured on the minority value, a discount on the control value: 1 − 1 ÷ 1.25.' },
+    { text: '80%', tag: 'misread', why: 'That is what remains after the discount, not the discount.' }
+  ],
+  explain: 'DLOC = 1 − 1 ÷ (1 + 0.25) = 20%.' },
+{ id: 'q-pc-2', topic: 'l2-private-company', set: 'malnad',
+  stem: 'The total discount from the control and marketability discounts is closest to:',
+  options: [
+    { text: '40%', correct: true },
+    { text: '45%', tag: 'formula', why: 'Discounts multiply: the marketability discount applies to a value already reduced for control.' },
+    { text: '5%', tag: 'input', why: 'This multiplies the discounts themselves. Multiply what remains: 0.80 × 0.75.' }
+  ],
+  explain: '1 − (1 − 0.20) × (1 − 0.25) = 1 − 0.60 = 40%.' },
+{ id: 'q-pc-3', topic: 'l2-private-company', set: 'malnad',
+  stem: 'The value of the 10% stake, in crore rupees, is closest to:',
+  options: [
+    { text: '8.40', correct: true },
+    { text: '7.70', tag: 'formula', why: 'This applies a 45% total discount. The discounts combine to 40%.' },
+    { text: '14.00', tag: 'misread', why: 'That is 10% of the control value, before any discounts.' }
+  ],
+  explain: 'Normalised income 12.0 + 1.2 + 0.8 = 14.0. Control value 14.0 ÷ (14% − 4%) = 140. Ten per cent is 14.0, less 40% = 8.40.' },
+{ id: 'q-pc-4', topic: 'l2-private-company', set: 'malnad',
+  stem: 'Because the analyst added back the founder’s above-market pay, the 140 value is best described as:',
+  options: [
+    { text: 'A value on a control basis, so a minority stake needs a discount for lack of control', correct: true },
+    { text: 'A minority value, so no control discount is needed', tag: 'sign', why: 'Only a controlling owner could cut the founder’s pay. Adding it back gives a control value.' },
+    { text: 'A liquidation value of the company’s assets', tag: 'misread', why: 'It capitalises earnings from running the business, so it is a going-concern value.' }
+  ],
+  explain: 'Normalising for things only a controlling owner could change produces a control value. A 10% holder cannot change the founder’s pay, so a control discount applies.' }
 ];

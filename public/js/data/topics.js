@@ -218,7 +218,7 @@ window.TOPICS = [
   struggle: 'Stacking discounts for lack of control and marketability.',
   method: 'Discount stack tool applied to a small-firm case.',
   example: 'Control discount 20% and marketability discount 25%: combined discount of 40%.',
-  path: ['case', 'practice'] },
+  path: ['case', 'practice'], built: true },
 { id: 'l2-commodities', level: 2, subject: 'alternatives', title: 'Commodities and roll yield', added: 'suited',
   struggle: 'Contango, backwardation and what drives futures returns.',
   method: 'Futures curve roller that tracks each return component.',

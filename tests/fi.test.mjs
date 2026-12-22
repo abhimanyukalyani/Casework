@@ -222,5 +222,13 @@ near('Manager Q IR', AM.ir(0.03, 600, 0.5), 0.3674, 0.0001);
 near('Manager Q active return', AM.ir(0.03, 600, 0.5) * 0.05, 0.018371, 0.000001);
 near('optimal active risk, P', AM.optRisk(AM.ir(0.09, 30, 1), 0.35, 0.16), 0.22535, 0.00001);
 near('max Sharpe with P', AM.maxSharpe(AM.ir(0.09, 30, 1), 0.35), 0.6046, 0.0001);
+
+require('../public/js/tools/private-company.js');
+const PCV = globalThis.window.PCV, pv = PCV.value(PCV.M);
+near('Malnad normalised income', pv.norm, 14, 1e-9);
+near('Malnad control value', pv.ctrl, 140, 1e-9);
+near('DLOC from a 25% premium', pv.dloc, 0.2, 1e-12);
+near('combined discount (plan example)', pv.total, 0.4, 1e-12);
+near('Malnad 10% stake', pv.stakeVal, 8.4, 1e-9);
 console.log(fails ? fails + ' FAILED' : 'All checks pass.');
 process.exit(fails ? 1 : 0);

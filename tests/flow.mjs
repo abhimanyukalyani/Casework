@@ -179,6 +179,13 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-active-management'); await p.wait
 check('am: IR 1.00', (await p.locator('#amRes').innerText()).includes('1.00'));
 await p.click('[data-pr="0.03,500,0.5"]'); await p.waitForTimeout(50);
 check('am: long-only quant IR 0.34', (await p.locator('#amRes').innerText()).includes('0.34') && (await p.locator('#amNote').innerText()).includes('Constraints'));
+// private company: additive-discount slip explained, stack shows 8.40
+await p.goto('http://127.0.0.1:8787/#/topic/l2-private-company'); await p.waitForTimeout(200);
+for (const [i, v] of [[0, '14'], [1, '140'], [2, '20']]) { await p.fill('#sc' + i, v); await p.click('[data-check="' + i + '"]'); await p.waitForTimeout(40); }
+await p.fill('#sc3', '45'); await p.click('[data-check="3"]');
+check('private: adding discounts explained', (await p.locator('#sc3Fb').innerText()).includes('multiply'));
+await p.fill('#sc3', '40%'); await p.click('[data-check="3"]'); await p.fill('#sc4', '8.40'); await p.click('[data-check="4"]'); await p.waitForTimeout(50);
+check('private: stack ends at 8.40', (await p.locator('#pcStack').innerText()).includes('8.40'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
