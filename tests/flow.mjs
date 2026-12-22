@@ -244,6 +244,11 @@ check('hedge fund fees: hard hurdle 115.40', (await p.locator('#hfRes').innerTex
 for (const [i, v] of [[0, '3.6'], [1, '176.4'], [2, '4.3']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
 await p.fill('#case #sc3', '6.86'); await p.click('#case [data-check="3"]'); await p.waitForTimeout(50);
 check('hedge fund fees: ignoring the high-water mark is caught', (await p.locator('#case #sc3Fb').innerText()).includes('high-water mark'));
+// leverage: own plant DTL 2.67, buy in DOL 1.00
+await p.goto('http://127.0.0.1:8787/#/topic/l1-leverage'); await p.waitForTimeout(200);
+check('leverage: own plant DTL 2.67, profit +26.7%', (await p.locator('#lvRes').innerText()).includes('2.67') && (await p.locator('#lvRes').innerText()).includes('+26.7%'));
+await p.click('[data-p="buy"]'); await p.waitForTimeout(100);
+check('leverage: buy in DOL 1.00', (await p.locator('#lvRes').innerText()).includes('1.00'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

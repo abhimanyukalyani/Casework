@@ -63,6 +63,10 @@ window.CARDS = [
   back: 'Soft: once the gain clears the hurdle, the incentive fee applies to the whole gain. Hard: the fee applies only to the gain above the hurdle.' },
 { id: 'c1-30', level: 1, subject: 'alternatives', topic: 'l1-hedge-fund-fees', front: 'What does a high-water mark do?',
   back: 'No incentive fee until the investor’s holding is back above its previous peak, so the fund is not paid twice for making up the same loss.' },
+{ id: 'c1-31', level: 1, subject: 'corporate', topic: 'l1-leverage', front: 'Degree of operating leverage (DOL)',
+  back: 'Contribution ÷ operating profit, or % change in operating profit ÷ % change in sales. DOL 2: sales up 10% lifts operating profit 20%.' },
+{ id: 'c1-32', level: 1, subject: 'corporate', topic: 'l1-leverage', front: 'Financial and total leverage',
+  back: 'DFL = operating profit ÷ (operating profit − interest). DTL = DOL × DFL: the % change in net income for a 1% change in sales.' },
 /* ---------- Level II ---------- */
 { id: 'c2-01', level: 2, subject: 'fsa', topic: 'l2-intercorporate', front: 'Typical ownership ranges for the accounting methods',
   back: 'Under about 20%: financial asset. About 20% to 50% (significant influence): equity method. Over 50% (control): consolidation.' },

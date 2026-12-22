@@ -933,5 +933,29 @@ window.QUESTIONS = [
     { text: 'Portfolio risk only falls below the weighted average when correlation is negative', tag: 'misread', why: 'Any correlation under +1 brings some benefit. Even at a correlation of 0.3, risk falls below the weighted average.' },
     { text: 'A lower correlation raises the portfolio’s expected return', tag: 'formula', why: 'Expected return is the weighted average of the two returns, whatever the correlation. Correlation changes only risk.' }
   ],
-  explain: 'The cross term 2w₁w₂ρσ₁σ₂ shrinks as correlation falls, so risk drops below the weighted average for any correlation under +1. Expected return does not depend on correlation.' }
+  explain: 'The cross term 2w₁w₂ρσ₁σ₂ shrinks as correlation falls, so risk drops below the weighted average for any correlation under +1. Expected return does not depend on correlation.' },
+{ id: 'q-lv-1', topic: 'l1-leverage',
+  stem: 'A company has sales of ₹500,000, variable costs of ₹300,000 and fixed operating costs of ₹120,000. Its degree of operating leverage is closest to:',
+  options: [
+    { text: '2.5', correct: true },
+    { text: '0.4', tag: 'formula', why: 'This turns the ratio upside down. DOL is contribution ÷ operating profit: 200,000 ÷ 80,000.' },
+    { text: '1.67', tag: 'input', why: 'This is sales ÷ variable costs. Use contribution (sales − variable costs) over operating profit.' }
+  ],
+  explain: 'Contribution = 500,000 − 300,000 = 200,000. Operating profit = 200,000 − 120,000 = 80,000. DOL = 200,000 ÷ 80,000 = 2.5.' },
+{ id: 'q-lv-2', topic: 'l1-leverage',
+  stem: 'The same company pays ₹30,000 of interest. If sales rise 5%, its profit after interest rises by closest to:',
+  options: [
+    { text: '20%', correct: true },
+    { text: '12.5%', tag: 'formula', why: 'This uses operating leverage alone, 2.5 × 5%. Interest is a fixed cost too, so multiply by financial leverage as well.' },
+    { text: '8%', tag: 'formula', why: 'This uses financial leverage alone, 1.6 × 5%. Operating leverage magnifies the change first.' }
+  ],
+  explain: 'DFL = 80,000 ÷ (80,000 − 30,000) = 1.6. DTL = 2.5 × 1.6 = 4.0. A 5% rise in sales lifts profit after interest by 4.0 × 5% = 20%.' },
+{ id: 'q-lv-3', topic: 'l1-leverage',
+  stem: 'Which change is most likely to raise a company’s degree of operating leverage?',
+  options: [
+    { text: 'Replacing hourly contract labour with a salaried workforce', correct: true },
+    { text: 'Borrowing to buy back shares', tag: 'misread', why: 'Borrowing adds interest, which raises financial leverage, not operating leverage.' },
+    { text: 'Moving from a fixed rent to a rent based on a share of sales', tag: 'sign', why: 'This turns a fixed cost into a variable one, which lowers operating leverage.' }
+  ],
+  explain: 'Operating leverage comes from fixed operating costs. Salaries are fixed whatever the sales, while hourly contract labour scales with output, so the switch raises DOL.' }
 ];

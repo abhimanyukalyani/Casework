@@ -96,7 +96,7 @@ window.TOPICS = [
   struggle: 'Seeing how fixed costs magnify profit swings.',
   method: 'Cost-structure slider that shows profit at different sales levels.',
   example: 'Degree of operating leverage 2: sales up 10% lifts operating income about 20%.',
-  path: ['calculator', 'practice'] },
+  path: ['calculator', 'practice'], built: true },
 { id: 'l1-margin', level: 1, subject: 'equity', title: 'Buying on margin and margin calls', added: 'suited',
   struggle: 'Leverage maths and the margin call price.',
   method: 'Margin account simulator with a falling share price.',
