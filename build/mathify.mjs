@@ -19,7 +19,7 @@ for (const f of process.argv.slice(2).filter(a => !a.startsWith('--'))) {
     const walk = (v, k) => {
       if (typeof v === 'string') { if (!['formula', 'h', 'id', 'tex', 'name', 'why', 'h3'].includes(k)) todo.push(v); }
       else if (Array.isArray(v)) v.forEach(x => walk(x, k));
-      else if (v && typeof v === 'object') for (const [kk, x] of Object.entries(v)) if (kk !== 'fig') walk(x, kk);
+      else if (v && typeof v === 'object') for (const [kk, x] of Object.entries(v)) { if (kk === 'vars') x.forEach(y => walk(y[1], kk)); else if (kk !== 'fig') walk(x, kk); } /* symbols on a formula card are maths already */
     };
     walk(L.sections); walk(L.recap); walk(L.outcomes); (L.glossary || []).forEach(g => walk(g));
   } });
