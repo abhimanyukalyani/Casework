@@ -1,4 +1,4 @@
-/* Site-wide search across topics, flashcards and practice questions.
+/* Site-wide search across lessons (chapters and their sections), practice topics, flashcards and questions.
    Ranked: a word in a title or card front counts most; whole words beat word starts; every word you type has to match.
    Knows common exam shorthand (FCFF, WACC, YTM, OAS, CDS, IPS...). Also drives the live suggestions under the header search box. */
 (function (root) {
@@ -19,7 +19,7 @@
   const STOP = new Set(['the', 'a', 'an', 'of', 'and', 'or', 'to', 'in', 'on', 'for', 'is', 'how', 'what', 'vs', 'v']);
   let D = null, INDEX = null;
   function init(deps) { D = deps; INDEX = null; return api; }
-  function deps() { return D || { TOPICS: root.TOPICS, CARDS: root.CARDS, QUESTIONS: root.QUESTIONS, SUBJECTS: root.SUBJECTS, CONTENT: root.TOPIC_CONTENT }; }
+  function deps() { return D || { TOPICS: root.TOPICS, CARDS: root.CARDS, QUESTIONS: root.QUESTIONS, SUBJECTS: root.SUBJECTS, CONTENT: root.TOPIC_CONTENT, READINGS: root.READINGS, LESSON_INDEX: root.LESSON_INDEX }; }
 
   const norm = s => String(s == null ? '' : s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/[^a-z0-9%.]+/g, ' ').replace(/\s\.|\.\s|\.$/g, ' ').trim();
   const words = s => norm(s).split(' ').filter(Boolean);
@@ -28,6 +28,14 @@
     const { TOPICS, CARDS, QUESTIONS, SUBJECTS } = deps();
     const subj = id => (SUBJECTS.find(s => s.id === id) || {});
     const docs = [];
+    /* lessons: a chapter by its title and gist, and each of its sections by its heading */
+    const IX = deps().LESSON_INDEX || {};
+    (deps().READINGS || []).forEach(r => {
+      const L = IX[r.id]; if (!L) return;
+      const base = { kind: 'lesson', level: r.level, subject: r.subject, ch: r.id };
+      docs.push(Object.assign({}, base, { id: r.id, whole: true, title: r.title, sub: 'Chapter ' + r.n + ' of ' + r.areaName + ', ' + L.sections.length + ' sections. ' + r.gist, head: words(r.title), body: words(r.gist + ' ' + r.areaName) }));
+      L.sections.forEach(x => docs.push(Object.assign({}, base, { id: r.id + '/' + x[0], sid: x[0], title: x[1], sub: 'In chapter ' + r.n + ', ' + r.title, head: words(x[1]), body: words(r.title + ' ' + r.areaName) })));
+    });
     TOPICS.forEach(t => {
       const S = subj(t.subject);
       docs.push({ kind: 'topic', id: t.id, level: t.level, subject: t.subject, title: t.title, sub: t.struggle,
@@ -84,7 +92,7 @@
     if (!INDEX) build();
     const P = parse(q);
     const level = opts.level || P.level;
-    if (!P.terms.length) return { terms: [], level, results: [], counts: { topic: 0, card: 0, question: 0 } };
+    if (!P.terms.length) return { terms: [], level, results: [], counts: { lesson: 0, topic: 0, card: 0, question: 0 } };
     const res = [];
     INDEX.forEach(d => {
       if (level && d.level !== level) return;
@@ -99,11 +107,11 @@
       }
       if (!total) return;
       if (P.terms.length > 1) total += phraseScore(d, P.terms.join(' '));
-      total *= d.kind === 'topic' ? 1.6 : (d.kind === 'card' ? 1 : 0.9);
+      total *= d.kind === 'lesson' ? (d.whole ? 1.7 : 1.5) : d.kind === 'topic' ? 1.6 : (d.kind === 'card' ? 1 : 0.9);
       res.push({ d, score: total });
     });
     res.sort((a, b) => b.score - a.score || (a.d.level || 0) - (b.d.level || 0));
-    const counts = { topic: 0, card: 0, question: 0 };
+    const counts = { lesson: 0, topic: 0, card: 0, question: 0 };
     res.forEach(r => counts[r.d.kind]++);
     return { terms: P.terms, level, results: opts.limit ? res.slice(0, opts.limit) : res, counts };
   }
@@ -128,6 +136,7 @@
     return (start ? '…' : '') + s.slice(start, start + len).trim() + (start + len < s.length ? '…' : '');
   }
   function href(d) {
+    if (d.kind === 'lesson') return '#/lesson/' + d.ch + (d.sid ? '?s=' + encodeURIComponent(d.sid) : '');
     if (d.kind === 'topic') return '#/topic/' + d.id;
     if (d.kind === 'card') return '#/flashcards?' + (d.topic ? 'topic=' + d.topic : 'level=' + d.level);
     return '#/topic/' + d.topic + '/practice';

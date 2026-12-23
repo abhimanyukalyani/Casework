@@ -35,7 +35,7 @@ LESSON('r1-quant-05', {
       { p: 'The mean is the balance point of the data. A **deviation** is the distance of an observation from the mean, with its sign. Deviations above the mean and deviations below it always cancel, so **the deviations from the mean add up to zero**. For Alder they are 2, 3, −2, 1, 2, −1, 3, −10, 2 and 0, and `2 + 3 − 2 + 1 + 2 − 1 + 3 − 10 + 2 + 0 = 0`.' },
       { eg: 'Picture a seesaw with ten equal weights placed at the ten returns. It balances only if the pivot sits at 1%. The single weight far out at −9% needs several weights on the other side to hold it up.' },
       { p: 'The mean has two strengths: it uses every observation, and it is easy to work with in later formulas. Its weakness is the other side of the same coin. Because it uses every observation at full size, one extreme value can drag it a long way. Take out month 8 and Alder’s nine other returns add up to 19, so their mean is `19 ÷ 9 = 2.11%`. One bad month out of ten halves the average.' },
-      { p: 'This is the arithmetic mean, the right average for describing a typical single month. If you want the constant rate that turns your starting money into your ending money, you need the geometric mean, taught in Learning Module 1. It is never above the arithmetic mean, and the section on variance below shows what drives the gap.' },
+      { p: 'This is the arithmetic mean, the right average for describing a typical single month. If you want the constant rate that turns your starting money into your ending money, you need the geometric mean, taught in chapter 1. It is never above the arithmetic mean, and the section on variance below shows what drives the gap.' },
       { tip: 'Check your deviations by adding them. If they do not sum to zero (apart from rounding), the mean or one of the subtractions is wrong, and everything built on them will be too.' },
       { key: 'The mean is the balance point of the data: it uses every observation, its deviations add up to zero, and one extreme value can pull it a long way.' }
     ] },
@@ -245,7 +245,7 @@ LESSON('r1-quant-05', {
         '**Multiplying scales it.** Double every return and the mean and the standard deviation both double, while the variance goes up four times.',
         '**It treats up and down alike.** A month 5 points above the mean adds as much as a month 5 points below. The section on semi-deviation deals with that.'
       ] },
-      { p: 'Variance also explains the gap between the arithmetic and geometric means from Learning Module 1: the geometric mean is roughly the arithmetic mean minus half the variance, all in decimals. For Alder that is `0.01 − 0.00151111 ÷ 2 = 0.009244`, or 0.924%, very close to the exact compound rate of 0.929% a month. More dispersion means slower growth of actual wealth for the same average return.' },
+      { p: 'Variance also explains the gap between the arithmetic and geometric means from chapter 1: the geometric mean is roughly the arithmetic mean minus half the variance, all in decimals. For Alder that is `0.01 − 0.00151111 ÷ 2 = 0.009244`, or 0.924%, very close to the exact compound rate of 0.929% a month. More dispersion means slower growth of actual wealth for the same average return.' },
       { key: 'Sample variance is the sum of squared deviations divided by n − 1, standard deviation is its square root in the original units, and n − 1 corrects for using the sample’s own mean.' }
     ] },
 

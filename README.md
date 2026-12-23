@@ -1,6 +1,6 @@
 # Casework (working name)
 
-A free site where CFA Program candidates learn hard topics at Levels I, II and III by applying them.
+A free site where CFA Program candidates read the curriculum chapter by chapter in full lessons, then practise it, at Levels I, II and III.
 Cream white primary, light blue secondary. Not endorsed by CFA Institute; all content is original.
 
 ## How it's built
@@ -32,12 +32,15 @@ questions and cards go to the review list.
 - **Spaced repetition** (`srs.js`): Leitner boxes worked out from each card's Knew it / Missed it history in the Store.
   Intervals 1, 3, 7, 14, 30, 60 days; a miss comes back in the same session; intervals shrink so every card returns before the exam date.
   Flashcards get a "Due today" mode with a daily new-card allowance.
-- **Study plan** (`#/plan`, `planner.js`): level, pathway, exam date and weekly hours give a week-by-week schedule. Areas are weighted by the
+- **What it remembers** (`progress.js`): lesson sections read (`casework-lessons-v1`), topic-page and question bank answers, and flashcards all count
+  toward a topic. Each chapter belongs to one topic at its level (`Progress.chapters`), so its reading is counted once. Reading alone never makes a topic solid.
+- **Study plan** (`#/plan`, `planner.js`): level, pathway, exam date and weekly hours give a week-by-week schedule. A topic's hours are its lessons'
+  minutes still to read plus its practice; each day lists the sections to open next. Reading is counted from the sections marked read, practice in `plan.credit`. Areas are weighted by the
   midpoints of CFA Institute's 2027 topic weight ranges and raised for topics you miss; the last weeks are kept for revision; exports an .ics calendar file.
-- **Search** (`#/search`, `search.js`): ranked search across topics, flashcards and practice questions, with exam shorthand (FCFF, WACC, OAS...),
+- **Search** (`#/search`, `search.js`): ranked search across lessons (chapters and section headings), practice pages, flashcards and questions, with exam shorthand (FCFF, WACC, OAS...),
   "level 2" style filters, and live suggestions under the header search box ("/" focuses it).
 - Its own data lives under the `casework-platform-v1` localStorage key; the Store's key is unchanged.
-- `node tests/platform.test.mjs` checks the logic, including the daily schedule, skipped days, credit for long topics and the repeating calendar block; `node tests/platform-flow.mjs` clicks through it in a browser.
+- `node tests/platform.test.mjs` checks the logic, including the daily schedule, skipped days, credit for long topics and the repeating calendar block; `node tests/platform-flow.mjs` clicks through it in a browser. `node tests/learner-dom.mjs` (needs jsdom, not a browser) uses the site as a learner does: all 111 chapters, the plan, a day of study, progress saved by older versions, quizzes, search.
 
 ## Question bank and mocks (`public/js/qbank/`)
 - **QBank** (`#/qbank`): build a quiz by level, subjects, topic, difficulty and status (new, missed and not fixed, flagged),
@@ -47,6 +50,7 @@ questions and cards go to the review list.
   2 h 12 min; Level III sessions of item sets plus essay sets, self-marked against a model answer and marking guide.
 - **Results** (`#/qbank/results/<id>`): score, by subject, topics to go back over, every question with your answer, the mistake
   it most likely was, the working and a link to its topic page. Every answer is recorded in the Store, so misses join the review list.
+- A quiz or mock never holds two variants of one template (`QB.sameKey`), and the page shows how many *different* questions there are (`QB.counts`).
 - `pool.js` builds the pool from topic-page questions, hand-written questions (`hand-*.js`) and templates (`gen-*.js`):
   fixed wording with inputs from a seeded generator, the answer and each wrong option computed by code. Sessions and flags
   live under the `casework-qbank-v1` localStorage key.

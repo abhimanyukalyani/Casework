@@ -69,9 +69,10 @@
     for (let j = idx.length - 1; j > 0; j--) { h = (h * 1103515245 + 12345) >>> 0; const r = (h >>> 16) % (j + 1); [idx[j], idx[r]] = [idx[r], idx[j]]; }
     return idx;
   }
-  const topicLink = (tid, label) => {
-    const t = topic(tid);
-    return t ? '<a class="qb-topic-link" href="#/topic/' + t.id + '">' + esc(label || ('Practise “' + t.title + '” on its page')) + ' →</a>' : '';
+  /* where to go after a question: the lesson that teaches it, then its practice page */
+  const topicLink = (tid, label, q) => {
+    const t = topic(tid), A = window.App, rd = q && A && A.lessonLink ? A.lessonLink(tid, q.stem + ' ' + q.explain) : '';
+    return t ? (rd ? rd + ' · ' : '') + '<a class="qb-topic-link" href="#/topic/' + t.id + '">' + esc(label || ('Practise “' + t.title + '” on its page')) + ' →</a>' : '';
   };
   const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -80,6 +81,14 @@
   const freshFirst = (list, seenFn) => shuffle(list.filter(x => !seenFn(x))).concat(shuffle(list.filter(seenFn)));
 
   /* ---------- choosing questions ---------- */
+  /* One quiz never asks the same thing twice with new numbers: at most one variant of each template, and one case
+     from each case template. The pool's numbers still change from quiz to quiz. */
+  const sameKey = x => x.qids ? (x.fam || x.id) : window.QB.sameKey(x);
+  function different(list, taken) {
+    const got = taken || new Set(), out = [];
+    list.forEach(x => { const k = sameKey(x); if (!got.has(k)) { got.add(k); out.push(x); } });
+    return out;
+  }
   function setSeen(s) { return s.qids.some(id => seen(QB().qIndex.get(id))) || (load().crDone || {})[s.id]; }
   function setWeak(s) { return s.qids.some(id => isWeak(QB().qIndex.get(id))); }
   function setFlagged(s) { return s.qids.some(id => load().flags[id]) || !!load().flags[s.id]; }
@@ -88,14 +97,14 @@
     const okS = x => (!f.subjects.length || f.subjects.includes(x.subject)) && (!f.topic || x.topic === f.topic) && (!f.diff || x.difficulty === +f.diff);
     if (lv === 1 || f.kind === 'single') {
       let qs = P.questions.filter(q => q.level === lv && !q.set && okS(q));
-      if (f.status === 'new') qs = qs.filter(q => !seen(q));
+      if (f.status === 'new') { const met = new Set(P.questions.filter(seen).map(sameKey)); qs = qs.filter(q => !met.has(sameKey(q))); }
       if (f.status === 'missed') qs = qs.filter(isWeak);
       if (f.status === 'flagged') qs = qs.filter(flagged);
       return { unit: 'question', list: qs };
     }
     let sets = P.sets.filter(s => s.level === lv && okS(s) && (f.kind === 'both' || !f.kind || s.kind === f.kind || (f.kind === 'item' && s.kind === 'item')));
     if (lv === 2) sets = sets.filter(s => s.kind === 'item');
-    if (f.status === 'new') sets = sets.filter(s => !setSeen(s));
+    if (f.status === 'new') { const met = new Set(P.sets.filter(setSeen).map(sameKey)); sets = sets.filter(s => !met.has(sameKey(s))); }
     if (f.status === 'missed') sets = sets.filter(setWeak);
     if (f.status === 'flagged') sets = sets.filter(setFlagged);
     return { unit: 'set', list: sets };
@@ -117,7 +126,9 @@
   function startQuiz(f) {
     const m = match(f), lv = +f.level;
     if (!m.list.length) return null;
-    const pick = freshFirst(m.list, m.unit === 'set' ? setSeen : seen).slice(0, +f.count);
+    /* a template you have answered with any numbers counts as seen, so questions you haven't met come first */
+    const met = new Set(m.list.filter(m.unit === 'set' ? setSeen : seen).map(sameKey));
+    const pick = different(freshFirst(m.list, x => met.has(sameKey(x)))).slice(0, +f.count);
     const items = m.unit === 'set' ? itemsForSets(pick) : pick.map(q => ({ q: q.id }));
     const nQ = items.length;
     const per = EXAM[lv].secPerQ;
@@ -133,27 +144,26 @@
     raw.slice().sort((a, b) => b.rem - a.rem).forEach(r => { if (left > 0) { r.n++; left--; } });
     const out = {}; raw.forEach(r => { out[r.k] = r.n; }); return out;
   }
-  function mockL1(sessionIdx, used) {
+  function mockL1(sessionIdx, used, asked) {
     const P = QB(), w = EXAM[1].sessions[sessionIdx], want = allocate(EXAM[1].sessionQ, w);
     let picked = [], short = 0;
     Object.keys(want).forEach(sid => {
       const pool = freshFirst(P.questions.filter(q => q.level === 1 && !q.set && q.subject === sid && !used.has(q.id)), seen);
-      /* at most 4 variants of any one template, so a mock covers many skills */
-      const perFam = {}, got = [];
-      for (const q of pool) { if (got.length >= want[sid]) break; const k = q.fam || q.id; if ((perFam[k] || 0) >= 4) continue; perFam[k] = (perFam[k] || 0) + 1; got.push(q); }
-      /* a subject with few templates may need more variants of each before borrowing from other subjects */
-      for (const q of pool) { if (got.length >= want[sid]) break; if (!got.includes(q)) got.push(q); }
+      /* one variant of each template, so a mock never asks the same thing twice */
+      const got = different(pool, asked).slice(0, want[sid]);
+      pool.forEach(q => { if (!got.includes(q)) asked.delete(sameKey(q)); });
+      got.forEach(q => asked.add(sameKey(q)));
       short += want[sid] - got.length;
       got.forEach(q => used.add(q.id)); picked = picked.concat(got);
     });
     if (short > 0) { /* fill from the session's other subjects rather than leave gaps */
-      const extra = freshFirst(P.questions.filter(q => q.level === 1 && !q.set && w[q.subject] && !used.has(q.id)), seen).slice(0, short);
-      extra.forEach(q => used.add(q.id)); picked = picked.concat(extra);
+      const extra = different(freshFirst(P.questions.filter(q => q.level === 1 && !q.set && w[q.subject] && !asked.has(sameKey(q))), seen)).slice(0, short);
+      extra.forEach(q => { used.add(q.id); asked.add(sameKey(q)); }); picked = picked.concat(extra);
     }
     return { items: shuffle(picked).map(q => ({ q: q.id })), short };
   }
-  function pickSets(level, n, weights, used, kindWanted) {
-    const P = QB(), fams = new Set(), out = [];
+  function pickSets(level, n, weights, used, kindWanted, fams) {
+    const P = QB(), out = [];
     const ok = s => s.level === level && !used.has(s.id) && (!kindWanted || s.kind === kindWanted) && !(s.fam && fams.has(s.fam));
     const take = s => { out.push(s); used.add(s.id); if (s.fam) fams.add(s.fam); };
     if (weights) {
@@ -161,17 +171,19 @@
       Object.keys(want).forEach(sid => freshFirst(P.sets.filter(s => s.subject === sid), setSeen).forEach(s => { if (want[sid] > 0 && ok(s)) { take(s); want[sid]--; } }));
     }
     freshFirst(P.sets, setSeen).forEach(s => { if (out.length < n && ok(s)) take(s); });
+    /* only when every different case is used: a case again with new numbers beats a short mock */
+    freshFirst(P.sets.filter(s => s.level === level && (!kindWanted || s.kind === kindWanted)), setSeen).forEach(s => { if (out.length < n && !used.has(s.id)) { out.push(s); used.add(s.id); } });
     return shuffle(out);
   }
   function startMock(level, which) {
-    const used = new Set(), sessions = which === 'full' ? [0, 1] : [which === 's2' ? 1 : 0];
+    const used = new Set(), asked = new Set(), fams = new Set(), sessions = which === 'full' ? [0, 1] : [which === 's2' ? 1 : 0];
     let items = [], short = 0, sets = 0;
     sessions.forEach(si => {
-      if (level === 1) { const r = mockL1(si, used); items = items.concat(r.items); short += r.short; }
-      else if (level === 2) { const s = pickSets(2, 11, EXAM[2].weights, used, 'item'); sets += s.length; items = items.concat(itemsForSets(s)); }
+      if (level === 1) { const r = mockL1(si, used, asked); items = items.concat(r.items); short += r.short; }
+      else if (level === 2) { const s = pickSets(2, 11, EXAM[2].weights, used, 'item', fams); sets += s.length; items = items.concat(itemsForSets(s)); }
       else {
         const nItem = si === 0 ? 6 : 5, nEss = 11 - nItem;
-        const s = pickSets(3, nItem, EXAM[3].weights, used, 'item').concat(pickSets(3, nEss, EXAM[3].weights, used, 'essay'));
+        const s = pickSets(3, nItem, EXAM[3].weights, used, 'item', fams).concat(pickSets(3, nEss, EXAM[3].weights, used, 'essay', fams));
         sets += s.length; items = items.concat(itemsForSets(s));
       }
     });
@@ -213,14 +225,13 @@
     if (params.status) F.status = params.status;
     if (params.topic && topic(params.topic)) { F.topic = params.topic; F.level = topic(params.topic).level; F.subjects = [topic(params.topic).subject]; }
     document.title = 'Question bank · Casework';
-    const lvCount = l => P.questions.filter(q => q.level === l).length;
-    const setCount = l => P.sets.filter(s => s.level === l).length;
+    const C = window.QB.counts(), lvCount = l => C.level[l], setCount = l => C.setLevel[l];
     const unfinished = Object.values(m.sessions).filter(s => !s.done).sort((a, b) => b.created - a.created);
     const doneList = Object.values(m.sessions).filter(s => s.done).sort((a, b) => b.finished - a.finished).slice(0, 8);
     return '<div class="wrap qb">' +
       '<ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Home</a></li><li><span aria-current="page">Question bank</span></li></ol>' +
       '<header class="qb-head"><h1>Question bank</h1>' +
-        '<p class="qb-lede">' + plural(P.questions.length, 'original question') + ' and ' + plural(P.sets.length, 'case') + '. Build a quiz in a few taps, or sit a timed mock. Every miss links back to the topic page and joins your review list.</p>' +
+        '<p class="qb-lede">' + plural(C.all, 'different question') + ', ' + plural(C.sets, 'case') + ' among them. The number questions come back with fresh numbers in later quizzes, never twice in one. Every miss links to the lesson and joins your review list.</p>' +
         '<div class="qb-stats">' + [1, 2, 3].map(l => '<div><b>' + lvCount(l).toLocaleString('en-US') + '</b><span>Level ' + ROMAN[l] + (l > 1 ? ' · ' + setCount(l) + ' cases' : ' questions') + '</span></div>').join('') + '</div>' +
       '</header>' +
       (unfinished.length ? '<section class="qb-resume panel blue"><p class="eyebrow">Carry on' + (unfinished.length > 3 ? ' · <a href="#/qbank/history">all ' + unfinished.length + '</a>' : '') + '</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
@@ -244,14 +255,14 @@
       F.subjects = F.subjects.filter(s => subs.some(x => x.id === s));
       const topics = (window.TOPICS || []).filter(t => t.level === lv && (!F.subjects.length || F.subjects.includes(t.subject)) && P.questions.some(q => q.topic === t.id));
       if (F.topic && !topics.some(t => t.id === F.topic)) F.topic = '';
-      const m = match(F), unitW = m.unit === 'set' ? 'case' : 'question';
+      const m = match(F), unitW = m.unit === 'set' ? 'case' : 'question', nDiff = different(m.list).length;
       const counts = m.unit === 'question' ? [10, 20, 30, 60, 90] : [1, 2, 3, 5, 11];
       if (!counts.includes(+F.count)) F.count = counts[1];
       /* data-qbk/data-qbv, not data-count: the motion layer animates any [data-count] as a number */
       const seg = (name, val, opts) => '<div class="qb-seg" role="radiogroup" aria-label="' + esc(name) + '">' + opts.map(o => '<button type="button" role="radio" data-qbk="' + val + '" data-qbv="' + o[0] + '" aria-checked="' + (String(F[val]) === String(o[0])) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
       $('#qbBuilder', root).innerHTML =
         '<div class="qb-field"><span class="qb-lbl">Subjects <span class="muted">' + (F.subjects.length ? F.subjects.length + ' picked' : 'all') + '</span></span><div class="qb-chips qb-subjs">' +
-          subs.map(s => { const n = P.questions.filter(q => q.level === lv && q.subject === s.id).length; return '<button type="button" class="qb-chip qb-subj" data-sub="' + s.id + '" aria-pressed="' + F.subjects.includes(s.id) + '">' + (window.SubjIcon ? window.SubjIcon(s.id) : '') + '<span class="t">' + esc(s.short) + '</span><span class="c">' + n.toLocaleString() + ' questions</span></button>'; }).join('') + '</div>' +
+          subs.map(s => { const n = different(P.questions.filter(q => q.level === lv && q.subject === s.id)).length; return '<button type="button" class="qb-chip qb-subj" data-sub="' + s.id + '" aria-pressed="' + F.subjects.includes(s.id) + '">' + (window.SubjIcon ? window.SubjIcon(s.id) : '') + '<span class="t">' + esc(s.short) + '</span><span class="c">' + n.toLocaleString() + ' questions</span></button>'; }).join('') + '</div>' +
           (F.subjects.length ? '<button type="button" class="qb-clear" id="qbSubClear">Clear subjects</button>' : '') + '</div>' +
         '<div class="qb-row2"><div class="field"><label for="qbTopic">Topic</label><select id="qbTopic"><option value="">All topics</option>' + topics.map(t => '<option value="' + t.id + '"' + (F.topic === t.id ? ' selected' : '') + '>' + esc(t.title) + '</option>').join('') + '</select></div>' +
         '<div class="field"><label for="qbStatus">Questions</label><select id="qbStatus">' + [['all', 'All, new ones first'], ['new', 'Only ones I haven’t tried'], ['missed', 'Missed and not yet fixed'], ['flagged', 'Flagged']].map(o => '<option value="' + o[0] + '"' + (F.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div></div>' +
@@ -261,8 +272,9 @@
         '<div class="qb-field"><span class="qb-lbl">How many ' + unitW + 's</span>' + seg('How many', 'count', counts.map(c => [c, String(c)])) + '</div>' +
         '<div class="qb-field"><span class="qb-lbl">Mode</span>' + seg('Mode', 'mode', [['tutor', 'Tutor: answer after each'], ['exam', 'Exam: answers at the end']]) + '</div>' +
         '<label class="qb-switch"><input type="checkbox" id="qbTimed"' + (F.timed ? ' checked' : '') + '><span>Timed at exam pace (' + (lv === 1 ? '90 seconds a question' : '3 minutes a question, 12 a case') + ')</span></label>' +
-        '<div class="qb-go"><p class="qb-match" aria-live="polite"><b>' + m.list.length.toLocaleString('en-US') + '</b> ' + unitW + (m.list.length === 1 ? '' : 's') + ' match' + (m.list.length === 1 ? 'es' : '') + '</p>' +
-        '<button class="btn primary" id="qbStart"' + (m.list.length ? '' : ' disabled') + '>Start ' + Math.min(+F.count, m.list.length) + ' ' + unitW + (Math.min(+F.count, m.list.length) === 1 ? '' : 's') + '</button></div>' +
+        '<div class="qb-go"><p class="qb-match" aria-live="polite"><b>' + nDiff.toLocaleString('en-US') + '</b> different ' + unitW + (nDiff === 1 ? '' : 's') + ' match' + (nDiff === 1 ? 'es' : '') + '</p>' +
+        '<button class="btn primary" id="qbStart"' + (nDiff ? '' : ' disabled') + '>Start ' + Math.min(+F.count, nDiff) + ' ' + unitW + (Math.min(+F.count, nDiff) === 1 ? '' : 's') + '</button></div>' +
+        (nDiff && nDiff < +F.count ? '<p class="small muted">Only ' + nDiff + ' different ' + (nDiff === 1 ? unitW + ' matches' : unitW + 's match') + ' these filters, so the quiz has ' + nDiff + ' and nothing repeats.</p>' : '') +
         (!m.list.length && F.status !== 'all' ? '<p class="small muted">Nothing matches that filter yet. Try “All, new ones first”.</p>' : '');
       const clr = $('#qbSubClear', root); if (clr) clr.addEventListener('click', () => { F.subjects = []; F.topic = ''; savePrefs(); builder(); });
       $$('[data-sub]', root).forEach(b => b.addEventListener('click', () => { const s = b.dataset.sub; F.subjects = F.subjects.includes(s) ? F.subjects.filter(x => x !== s) : F.subjects.concat(s); F.topic = ''; savePrefs(); builder(); }));
@@ -453,7 +465,7 @@
     const o = q.options[k];
     return (o.correct ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + '</div>'
       : '<div class="callout bad"><span class="tag">' + esc(MISTAKES()[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>') +
-      (q.topic ? '<p class="small" style="margin-top:8px">' + topicLink(q.topic, o.correct ? null : 'See it worked on the topic page') + '</p>' : '') +
+      (q.topic ? '<p class="small" style="margin-top:8px">' + (o.correct ? topicLink(q.topic) : topicLink(q.topic, 'Practise it on its page', q)) + '</p>' : '') +
       (o.correct ? '' : '<button type="button" class="btn small ask-why" data-ask-why="bank" data-qid="' + esc(q.id) + '" data-pick="' + k + '">Ask AI to explain my mistake</button>');
   }
   function essayMarking(s, key, c) {
@@ -519,7 +531,7 @@
     const wrongWhy = a != null && !ok ? '<div class="callout bad small"><span class="tag">' + esc(MISTAKES()[q.options[a].tag] || 'Not quite') + '</span><br>' + esc(q.options[a].why || '') + '</div>' : a == null ? '<div class="callout bad small">Not answered.</div>' : '';
     return '<li class="qb-ri" data-miss="' + (ok ? 0 : 1) + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span class="tx">' + esc(q.stem) + '</span></summary>' +
       '<div class="qb-ri-body">' + (set ? '<details class="qb-case"><summary>Case · ' + esc(set.title || '') + '</summary><div class="qb-case-body">' + vignetteHtml(set) + '</div></details>' : '') +
-      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (q.topic ? '<p class="small">' + topicLink(q.topic) + '</p>' : '') + '</div></details></li>';
+      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
   }
   function wireResults(root) {
     const id = location.hash.split('/')[3], s = load().sessions[id]; if (!s) return;

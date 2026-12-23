@@ -62,9 +62,11 @@
     document.title = 'Today · Casework';
     const now = Date.now();
     const O = P.overview(now), st = P.streak(now);
+    const plan = P.data().plan, lvl = P.studyLevel();
+    /* cards you have seen come back whatever their level; new ones come from the level you are studying */
     const Q = SRS.queue(window.CARDS, now, { preferTopics: triedMap(O) });
     const dueN = Q.list.length;
-    const plan = P.data().plan;
+    const S = lvl ? O.levels[lvl - 1] : O.all, LT = P.lessonTotals(lvl);
     const weak = P.weakAreas(now, 4, plan && +plan.level);
     const weakQ = window.QUESTIONS.filter(q => window.Store.isWeak(window.Store.get('qs', q.id))).length;
     const fc = SRS.forecast(7, now), maxF = Math.max(1, ...fc.map(x => x.count));
@@ -73,13 +75,13 @@
     h += '<div class="pf-tiles">' +
       tile('Cards due', dueN, Q.learning + ' learning · ' + Q.review + ' review · ' + Q.fresh + ' new', dueN ? 'hl' : '') +
       tile('Streak', plural(st.current, 'day'), st.current && !st.today ? 'Study today to keep it' : 'Best ' + plural(st.best, 'day'), st.current && !st.today ? 'warn' : '') +
-      tile('Accuracy', pct(O.all.acc), O.all.answers ? plural(O.all.answers, 'answer') + ' so far' : 'Answer a question to start') +
-      tile('Topics tried', O.all.tried + '<small>/' + O.all.topics + '</small>', O.all.solid + ' solid · ' + O.all.needs + ' need work') +
+      tile('Sections read', LT.read + '<small>/' + LT.sections.toLocaleString('en-US') + '</small>', (lvl ? 'Level ' + ROMAN[lvl] + ' · ' : '') + plural(LT.finished, 'chapter') + ' finished') +
+      tile('Accuracy', pct(S.acc), S.answers ? plural(S.answers, 'answer') + (lvl ? ' at Level ' + ROMAN[lvl] : ' so far') : 'Answer a question to start') +
     '</div>';
     h += '<div class="pf-grid">';
     /* due cards */
     h += '<div class="stack pf-stack"><section class="pf-card"><div class="pf-card-h"><h2>Flashcards due</h2><span class="pf-count">' + dueN + '</span></div>' +
-      (dueN ? '<p class="pf-p">' + [Q.learning ? Q.learning + ' you missed' : '', Q.review ? Q.review + ' to review' : '', Q.fresh ? Q.fresh + ' new' : ''].filter(Boolean).join(', ') + '. About ' + Math.max(1, Math.round(dueN * 0.4)) + ' minutes.</p>' +
+      (dueN ? '<p class="pf-p">' + (Q.fresh && lvl ? 'New cards come from Level ' + ROMAN[lvl] + '. ' : '') + [Q.learning ? Q.learning + ' you missed' : '', Q.review ? Q.review + ' to review' : '', Q.fresh ? Q.fresh + ' new' : ''].filter(Boolean).join(', ') + '. About ' + Math.max(1, Math.round(dueN * 0.4)) + ' minutes.</p>' +
         '<a class="btn primary pf-wide" href="#/flashcards?mode=due">Review ' + plural(dueN, 'card') + '</a>'
         : '<p class="pf-p">Nothing due. ' + (Q.freshLeft ? 'You have had today’s ' + Q.allowance + ' new cards, or set more below.' : 'You have seen every card.') + '</p><a class="btn pf-wide" href="#/flashcards">Browse all cards</a>') +
       '<div class="pf-fore" aria-label="Cards due over the next 7 days">' + fc.map((x, i) => '<div class="f"><span class="n">' + x.count + '</span><i style="height:' + Math.round(x.count / maxF * 100) + '%"></i><span class="d">' + new Date(x.day).toLocaleDateString(undefined, { weekday: 'narrow' }) + '</span></div>').join('') + '</div>' +
@@ -91,10 +93,11 @@
         : '<p class="pf-p">' + (O.all.answers ? 'Nothing weak right now. Keep going with your plan.' : 'Your weakest topics show here once you answer some practice questions or mark some cards.') + '</p>') +
       '</section>';
     /* keep going */
-    const recent = Object.values(O.topics).filter(s => s.tried && s.status !== 'solid').sort((a, b) => b.last - a.last).slice(0, 3);
+    const co = A().carryOn && A().carryOn();
+    const recent = Object.values(O.topics).filter(s => s.pLast && s.status !== 'solid').sort((a, b) => b.pLast - a.pLast).slice(0, co ? 2 : 3);
     h += '<section class="pf-card"><div class="pf-card-h"><h2>Pick up where you left off</h2></div>' +
-      (recent.length ? '<ul class="pf-list">' + recent.map(s => { const t = topic(s.id); return '<li><a class="pf-item" href="#/topic/' + t.id + '"><span class="t">' + esc(t.title) + '</span><span class="m">' + ROMAN[t.level] + ' · ' + statusText(s) + '</span></a></li>'; }).join('') + '</ul>'
-        : '<p class="pf-p">Topics you start show here. A good first one: <a href="#/topic/l1-bond-duration">bond duration</a>, <a href="#/topic/l2-fcff-fcfe">FCFF and FCFE</a> or <a href="#/topic/l3-ips">the IPS case file</a>.</p>') +
+      (co || recent.length ? '<ul class="pf-list">' + (co ? '<li><a class="pf-item" href="' + co.href + '"><span class="t">' + esc(co.text) + '</span><span class="m">Lesson · ' + esc(co.sub) + '</span></a></li>' : '') + recent.map(s => { const t = topic(s.id); return '<li><a class="pf-item" href="#/topic/' + t.id + '"><span class="t">' + esc(t.title) + '</span><span class="m">' + ROMAN[t.level] + ' · ' + statusText(s) + '</span></a></li>'; }).join('') + '</ul>'
+        : '<p class="pf-p">Chapters and topics you start show here. <a href="#/learn">Pick a chapter</a> to begin.</p>') +
       '</section>';
     h += '</div></div>';
     return { html: h, nav: 'study', after: root => {
@@ -105,26 +108,37 @@
   function triedMap(O) { const m = {}; Object.values(O.topics).forEach(s => { if (s.tried) m[s.id] = 1; }); return m; }
   function statusText(s) {
     const bits = [];
-    if (s.qTotal) bits.push(s.qAnswered + '/' + s.qTotal + ' questions' + (s.answers ? ' · ' + pct(s.acc) : ''));
+    if (s.lTotal) bits.push(s.lRead + '/' + s.lTotal + ' sections read');
+    if (s.qTotal || s.bAnswered) bits.push((s.qAnswered + s.bAnswered) + (s.bAnswered || !s.qTotal ? '' : '/' + s.qTotal) + ' questions' + (s.answers ? ' · ' + pct(s.acc) : ''));
     if (s.cTotal) bits.push(s.cKnown + '/' + s.cTotal + ' cards known');
     if (!bits.length) bits.push(s.used ? 'opened and used' : 'not started');
     return bits.join(' · ');
   }
-  function weekCard(plan, now) {
-    if (!plan) return '<div class="pf-card-h"><h2>This week</h2></div><p class="pf-p">Set your exam date and weekly hours, and this site lays out its topics week by week, heaviest and weakest first.</p><a class="btn blue pf-wide" href="#/plan">Make my study plan</a>';
-    const res = PL.build(plan, now);
-    if (!res.ok) return '<div class="pf-card-h"><h2>This week</h2></div><p class="pf-p">' + esc(res.error) + '</p><a class="btn pf-wide" href="#/plan">Update my plan</a>';
-    const w = res.weeks[0];
-    const done = Object.keys(P.data().done).filter(id => P.data().done[id] >= w.start && topic(id));
-    return '<div class="pf-card-h"><h2>This week</h2><a class="pf-link" href="#/plan">Full plan</a></div>' +
-      '<p class="pf-p">' + range(w.start, w.end) + ' · ' + fmtH(w.used) + ' planned' + (w.revision ? ' · revision week' : '') + '</p>' +
-      (w.items.length ? '<ul class="pf-list">' + w.items.map(it => planRow(it)).join('') + '</ul>' : '<p class="pf-p">Nothing planned this week.</p>') +
-      (done.length ? '<p class="pf-note">Done this week: ' + done.map(id => esc(topic(id).title)).join(', ') + '</p>' : '');
+  /* What one planned slice asks for: the chapter sections to read, then the practice */
+  const inChapter = (id, sid) => '#/lesson/' + id + (sid ? '?s=' + encodeURIComponent(sid) : '');
+  function planTask(it) {
+    const t = topic(it.id), read = it.kind === 'learn' && it.read || [], chs = it.kind === 'learn' ? P.chapters(it.id) : [];
+    if (!read.length || read.every(x => x.at)) {        /* nothing left to read: its practice */
+      const taught = chs.some(c => c.taught);
+      return { title: t.title, href: '#/topic/' + t.id, what: it.kind === 'learn' && taught ? 'Practise' : '', read: [] };
+    }
+    const ids = read.map(x => x.ch).filter((x, i, l) => l.indexOf(x) === i), ch = ids.map(x => chs.find(c => c.id === x));
+    const next = read.find(x => !x.at) || read[0], c0 = ch[0];
+    const whole = ch.length === 1 && read.length === c0.sections.length;
+    const what = (whole ? 'Read the chapter, ' + plural(read.length, 'section') : 'Read ' + plural(read.length, 'section')) + (it.practice >= 0.2 ? ', then practise' : '');
+    return { title: ch.map(c => c.title).join(', then '), href: inChapter(next.ch, next.id), what, read };
   }
+  /* the chapter a slice is about, read or not */
+  const pieceName = it => { const x = (it.read || [])[0], c = x && P.chapters(it.id).find(y => y.id === x.ch); return c ? c.title : topic(it.id).title; };
   function planRow(it) {
-    const t = topic(it.id), on = !!P.data().done[it.id];
-    return '<li class="pf-plan' + (on ? ' done' : '') + '"><input type="checkbox" data-done="' + it.id + '" id="pd-' + it.id + '-' + Math.random().toString(36).slice(2, 7) + '"' + (on ? ' checked' : '') + ' aria-label="Mark ' + esc(t.title) + ' done">' +
-      '<a href="#/topic/' + t.id + '"><span class="t">' + esc(t.title) + '</span><span class="m">' + (it.kind === 'revise' ? '<b class="rv">Revise</b> · ' : '') + esc(it.area) + (it.part ? ' · part ' + it.part : '') + (it.daypart ? ' · day ' + it.daypart : '') + (it.status === 'needs-work' ? ' · <b class="wk">weak</b>' : '') + '<span class="hm"> · ' + fmtH(it.hours) + '</span>' + '</span></a>' +
+    const t = topic(it.id), on = !!P.data().done[it.id], k = planTask(it);
+    const got = k.read.filter(x => x.at).length;
+    /* a slice that is only reading fills itself in from the lesson; the box is for a topic's last slice, or one with no lesson here */
+    const box = k.read.length && !(it.practice >= 0.2)
+      ? '<span class="ss-ic pf-rd" aria-hidden="true">▤</span>'
+      : '<input type="checkbox" data-done="' + it.id + '" id="pd-' + it.id + '-' + Math.random().toString(36).slice(2, 7) + '"' + (on ? ' checked' : '') + ' aria-label="Mark ' + esc(t.title) + ' done">';
+    return '<li class="pf-plan' + (on ? ' done' : '') + '">' + box +
+      '<a href="' + k.href + '"><span class="t">' + esc(k.title) + '</span><span class="m">' + (it.kind === 'revise' ? '<b class="rv">Revise</b> · ' : '') + (k.what ? '<b class="wt">' + k.what + '</b> · ' : '') + (got ? got + ' done · ' : '') + esc(it.area) + (it.status === 'needs-work' ? ' · <b class="wk">weak</b>' : '') + '<span class="hm"> · ' + fmtH(it.hours) + '</span>' + '</span></a>' +
       '<span class="h">' + fmtH(it.hours) + '</span></li>';
   }
   function wirePlanTicks(root) {
@@ -139,52 +153,75 @@
 
   /* ================= The self-running plan: today's session ================= */
   /* The plan keeps itself up to date from what you do:
-     - a topic you practise today counts toward today's share of it (long topics run over several sessions);
-     - when its last share is done, it is ticked for you (untick it and it stays unticked until you practise it again);
+     - each section you mark read counts by itself, whichever day it was planned for;
+     - practising a topic on its page or in the question bank counts today's share of its practice;
+     - when a topic's last section and last practice share are done, it is ticked for you (untick it and it stays
+       unticked until you work on it again);
      - anything you skip simply moves to the next study days, because the plan is rebuilt from today every time. */
   function sessionModel(now) {
     const plan = P.data().plan;
     if (!plan) return null;
-    let res = PL.build(plan, now);
+    const res = PL.build(plan, now);
     if (!res.ok) return { plan, res, error: res.error };
     const today = P.dayStart(now), todayKey = P.dayKey(now);
     const doneMap = P.data().done;
-    const practisedToday = id => P.topicStats(id, now).last >= today;
-    let days = PL.schedule(res, plan, () => false);
-    const ticked = [];
+    const st = id => P.topicStats(id, now);
+    const mins = a => a.reduce((x, y) => x + y.min, 0) / 60;
+    const readToday = id => [].concat(...P.chapters(id).map(c => c.sections)).filter(x => x.at >= today);
+    const unticked = id => { const un = plan.untick && plan.untick[id]; const s = st(id); return un && un >= Math.max(s.pLast, s.lLast); };
+    const first = PL.schedule(res, plan)[0];
+    const list = first && first.study ? first.items : [];
+    const ticked = [], doneHours = {}, rows = [], finished = [];
     let changed = false;
-    (days[0] && days[0].study ? days[0].items : []).forEach(it => {
-      if (it.kind !== 'learn' || doneMap[it.id] || !practisedToday(it.id)) return;
-      const un = plan.untick && plan.untick[it.id];
-      if (un && un >= P.topicStats(it.id, now).last) return;
-      plan.credit = plan.credit || {};
-      const c = plan.credit[it.id] = plan.credit[it.id] || {};
-      if (c[todayKey] !== it.hours) { c[todayKey] = it.hours; changed = true; }
-      const before = Object.keys(c).filter(k => k < todayKey).reduce((a, k) => a + (+c[k] || 0), 0);
-      const full = PL.topicHours(topic(it.id));
-      if (before + it.hours >= full - 0.25) { P.setDone(it.id, true, P.topicStats(it.id, now).last); ticked.push(it.id); }
+    const spend = (k, h) => { doneHours[k] = (doneHours[k] || 0) + h; };
+    list.forEach(it => {
+      const s = st(it.id), practised = s.pLast >= today;
+      if (it.kind === 'revise') {
+        spend('revise:' + it.id, it.hours);
+        if (practised || s.lLast >= today) finished.push({ it, how: 'revised' }); else rows.push(it);
+        return;
+      }
+      const left = (it.read || []).filter(x => !x.at), un = unticked(it.id);
+      if (it.practice > 0 && practised && !un) {
+        plan.credit = plan.credit || {};
+        const c = plan.credit[it.id] = plan.credit[it.id] || {}, h = Math.round(it.practice * 100) / 100;
+        if (c[todayKey] !== h) { c[todayKey] = h; changed = true; }
+      }
+      spend('learn:' + it.id, it.hours);
+      const practiceDone = !(it.practice > 0) || (practised && !un);
+      if (doneMap[it.id]) finished.push({ it, how: 'done' });
+      else if (!left.length && practiceDone) finished.push({ it, how: 'share' });
+      else rows.push(Object.assign({}, it, { hours: PL_r25(mins(left) + (practiceDone ? 0 : it.practice)), practice: practiceDone ? 0 : it.practice }));
+    });
+    /* a topic is finished when every section is read and its practice is covered */
+    Object.keys(res.work).forEach(id => {
+      const c = res.work[id], cr = (plan.credit && plan.credit[id]) || {}, s = st(id);
+      if (doneMap[id] || c.done || unticked(id) || Math.max(s.pLast, s.lLast) < today) return;
+      const practice = Object.keys(cr).reduce((a, k) => a + (+cr[k] || 0), 0);
+      if (c.work.unread.every(x => x.at) && practice >= c.work.practice - 0.25 && s.pLast) { P.setDone(id, true, Math.max(s.pLast, s.lLast)); ticked.push(id); const f = finished.find(x => x.it.id === id); if (f) f.how = 'done'; else { const i = rows.findIndex(r => r.id === id); if (i >= 0) finished.push({ it: rows.splice(i, 1)[0], how: 'done' }); } }
     });
     if (changed) P.save();
-    if (ticked.length) res = PL.build(plan, now);
-    /* today's finished work: whole topics ticked today, shares of long topics, and revision */
-    const credited = Object.keys(plan.credit || {}).filter(id => plan.credit[id][todayKey] && !(doneMap[id] >= today));
-    const doneToday = Object.keys(doneMap).filter(id => doneMap[id] >= today && topic(id));
-    const revisedToday = res.weeks[0] ? res.weeks[0].items.filter(it => it.kind === 'revise' && practisedToday(it.id)).map(it => it.id) : [];
-    const usedToday = credited.reduce((a, id) => a + plan.credit[id][todayKey], 0) +
-      doneToday.reduce((a, id) => a + ((plan.credit && plan.credit[id] && plan.credit[id][todayKey]) || 0), 0);
-    /* a long topic shared today stays planned for later days, minus today's share */
-    days = PL.schedule(res, plan, it => it.kind === 'revise' ? practisedToday(it.id) : !!doneMap[it.id], usedToday);
-    if (days[0]) days[0].items = days[0].items.filter(it => !(it.kind === 'learn' && credited.includes(it.id)));
+    /* read ahead of today's list: those sections come off the later days */
+    const ahead = [];
+    Object.keys(res.work).forEach(id => {
+      const mine = list.filter(it => it.id === id && it.kind === 'learn'), planned = [].concat(...mine.map(it => it.read || [])).map(x => x.ch + x.id);
+      const extra = readToday(id).filter(x => !planned.includes(x.ch + x.id));
+      if (extra.length) { ahead.push({ id, n: extra.length, ch: extra[0].ch }); spend('learn:' + id, mins(extra)); }
+      if (doneMap[id]) spend('learn:' + id, 1e6);
+    });
+    const days = PL.schedule(res, plan, doneHours, rows);
     /* what moved since the last visit */
     let moved = 0, movedFrom = null;
     const last = plan.lastToday;
     if (last && last.key < todayKey && Array.isArray(last.ids)) {
-      moved = last.ids.filter(id => !doneMap[id] && !(plan.credit && plan.credit[id] && plan.credit[id][last.key])).length;
+      const readOn = id => P.chapters(id).some(c => c.sections.some(x => x.at && P.dayKey(x.at) === last.key));
+      moved = last.ids.filter(id => topic(id) && !doneMap[id] && !(plan.credit && plan.credit[id] && plan.credit[id][last.key]) && !readOn(id)).length;
       movedFrom = last.t || null;
     }
     const nextStudy = days.find(d => d.t > today && d.study && d.items.length);
-    return { plan, res, days, today: days[0], todayKey, doneToday, credited, revisedToday, ticked, moved, movedFrom, nextStudy };
+    return { plan, res, days, today: days[0], todayKey, finished, ahead, ticked, moved, movedFrom, nextStudy };
   }
+  const PL_r25 = x => Math.max(0.25, Math.round(x * 4) / 4);
   function rememberToday(m) {
     const plan = P.data().plan; if (!plan || !m || !m.today) return;
     if (plan.lastToday && plan.lastToday.key === m.todayKey) return;
@@ -205,13 +242,14 @@
     rememberToday(m);
     const d = m.today, skipped = d && d.skipped, studyDay = d && (d.study || d.skipped);
     const rows = (d && d.study ? d.items : []).map(it => planRow(it, true)).join('');
-    const doneRows = m.doneToday.map(id => doneRow(id, 'Done today')).join('') +
-      m.credited.map(id => doneRow(id, 'Today’s share done · ' + fmtH(m.plan.credit[id][m.todayKey]) + '. The rest stays planned', true)).join('') +
-      m.revisedToday.filter(id => !m.doneToday.includes(id)).map(id => doneRow(id, 'Revised today', true)).join('');
+    const doneRows = m.finished.map(f => f.how === 'done' ? doneRow(f.it.id, 'Done today')
+      : f.how === 'revised' ? doneRow(f.it.id, 'Revised today', true)
+      : doneRow(f.it.id, 'Today’s share done · ' + fmtH(f.it.hours) + '. The rest stays planned', true, pieceName(f.it))).join('') +
+      m.ahead.map(a => doneRow(a.id, 'Read today · ' + plural(a.n, 'section') + ', off your later days', true, (P.chapters(a.id).find(c => c.id === a.ch) || {}).title)).join('');
     const mins = (d && d.study ? d.hours * 60 : 0) + (dueN ? cardsMin : 0) + Math.min(5, weakQ) * 2;
     let note = '';
     if (m.ticked.length) note += '<p class="pf-note ss-note">Ticked for you because you practised ' + (m.ticked.length === 1 ? esc(topic(m.ticked[0]).title) : plural(m.ticked.length, 'topic')) + '. Untick it if it isn’t finished.</p>';
-    else if (m.credited.length) note += '<p class="pf-note ss-note">You practised ' + esc(topic(m.credited[0]).title) + ' today, so today’s share of it counts as done.</p>';
+    else if (m.finished.some(f => f.how === 'share')) { const f = m.finished.find(x => x.how === 'share'); note += '<p class="pf-note ss-note">You worked on ' + esc(pieceName(f.it)) + ' today, so today’s share of it counts as done.</p>'; }
     if (m.moved) note += '<p class="pf-note ss-note">' + plural(m.moved, 'topic') + ' from ' + (m.movedFrom ? dLong(m.movedFrom) : 'your last session') + ' moved into the coming days. The plan has reshuffled.</p>';
     let body;
     if (skipped) body = '<p class="pf-p">You took today off. Its topics are spread over your next study days.</p>';
@@ -228,9 +266,9 @@
         (skipped ? '<button type="button" class="btn small" data-unskip="' + m.todayKey + '">Undo, I can study today</button>' : '') +
         '<a class="btn small" href="#/plan">Whole plan and calendar</a></div></section>';
   }
-  function doneRow(id, label, noBox) {
+  function doneRow(id, label, noBox, title) {
     const t = topic(id); if (!t) return '';
-    return '<li class="pf-plan done">' + (noBox ? '<span class="ss-ic ok" aria-hidden="true">✓</span>' : '<input type="checkbox" checked data-done="' + id + '" aria-label="Untick ' + esc(t.title) + '">') + '<a href="#/topic/' + id + '"><span class="t">' + esc(t.title) + '</span><span class="m">' + label + '</span></a><span class="h">' + (noBox ? '' : '✓') + '</span></li>';
+    return '<li class="pf-plan done">' + (noBox ? '<span class="ss-ic ok" aria-hidden="true">✓</span>' : '<input type="checkbox" checked data-done="' + id + '" aria-label="Untick ' + esc(t.title) + '">') + '<a href="#/topic/' + id + '"><span class="t">' + esc(title || t.title) + '</span><span class="m">' + label + '</span></a><span class="h">' + (noBox ? '' : '✓') + '</span></li>';
   }
   function weekStrip(days, now) {
     const today = P.dayStart(now);
@@ -279,11 +317,11 @@
     document.title = 'Progress · Casework';
     const now = Date.now();
     const O = P.overview(now), st = P.streak(now), boxes = SRS.boxes(now), mk = P.mistakes();
-    const qAns = O.all.qAnswered, cards = window.CARDS.length;
+    const qAns = O.all.qAnswered + O.all.bAnswered, cards = window.CARDS.length, LT = P.lessonTotals();
     let h = head('progress', 'Saved in this browser' + examLine(), 'Progress', null);
     h += '<div class="pf-tiles six">' +
-      tile('Topics tried', O.all.tried + '<small>/' + O.all.topics + '</small>', O.all.solid + ' solid') +
-      tile('Questions', qAns + '<small>/' + O.all.qTotal + '</small>', plural(O.all.answers, 'answer')) +
+      tile('Sections read', LT.read + '<small>/' + LT.sections.toLocaleString('en-US') + '</small>', plural(LT.finished, 'chapter') + ' finished · ' + LT.started + ' started') +
+      tile('Questions', qAns, plural(O.all.answers, 'answer') + ' · ' + O.all.bAnswered + ' in the question bank') +
       tile('Accuracy', pct(O.all.acc), O.all.hits + ' right · ' + O.all.misses + ' missed') +
       tile('Cards known', O.all.cKnown + '<small>/' + cards + '</small>', (cards - boxes.unseen) + ' seen') +
       tile('Streak', plural(st.current, 'day'), 'Best ' + st.best + ' · ' + plural(st.activeDays, 'day') + ' active') +
@@ -292,7 +330,7 @@
     h += '<p class="pf-legend"><span><i class="ok"></i>Solid</span><span><i class="mid"></i>Started</span><span><i class="bad"></i>Needs work</span><span><i class="none"></i>Not started</span></p>';
     h += '<div class="pf-levels">' + O.levels.map(L => '<section class="pf-card pf-level"><div class="pf-card-h"><h2>Level ' + ROMAN[L.n] + '</h2><a class="pf-link" href="#/level/' + L.n + '">Topics</a></div>' +
       statusBar(L) +
-      '<p class="pf-meta tnum">' + L.tried + '/' + L.topics + ' tried · ' + L.solid + ' solid · ' + pct(L.acc) + ' right · ' + L.cKnown + '/' + L.cTotal + ' cards</p>' +
+      '<p class="pf-meta tnum">' + (L.lTotal ? L.lRead + '/' + L.lTotal.toLocaleString('en-US') + ' sections read · ' : '') + L.tried + '/' + L.topics + ' topics started · ' + L.solid + ' solid · ' + pct(L.acc) + ' right · ' + L.cKnown + '/' + L.cTotal + ' cards</p>' +
       '<div class="pf-subs">' + L.subjects.map(S => subjRow(S, L.n)).join('') + '</div></section>').join('') + '</div>';
     /* weak areas + mistakes */
     const weak = P.weakAreas(now, 6);
@@ -311,7 +349,7 @@
       '</div><p class="pf-note">A card moves one box up each time you know it when it is due, and back to Learning when you miss it. Labels show how long until it comes back.</p></section>';
     h += '</div>';
     /* move progress */
-    h += '<section class="pf-card pf-move"><div class="pf-card-h"><h2>Move your progress</h2></div><p class="pf-p">There is no sign-in, so progress stays in this browser. Download it as a file and load it on your other device.</p>' +
+    h += '<section class="pf-card pf-move"><div class="pf-card-h"><h2>Move your progress</h2></div><p class="pf-p">There is no sign-in, so progress stays in this browser. Download it as a file and load it on your other device. The file holds the lesson sections you have read, your answers, flashcards, plan, quizzes and notes.</p>' +
       '<div class="btn-row"><button class="btn small" id="pfExport">Download progress</button><label class="btn small" for="pfImport">Load a progress file</label><input type="file" id="pfImport" accept="application/json,.json" class="sr"></div><p class="pf-note" id="pfMoveMsg" aria-live="polite"></p></section>';
     h += '</div>';
     return { html: h, nav: 'study', after: root => {
@@ -355,19 +393,19 @@
     document.title = 'Study plan · Casework';
     const now = Date.now();
     const saved = P.data().plan || {};
-    const s = { level: saved.level || '', exam: saved.exam || '', hours: saved.hours || 5, pathway: saved.pathway || '', days: Array.isArray(saved.days) && saved.days.length ? saved.days.slice() : [0, 1, 2, 3, 4, 5, 6], time: saved.time || '19:00' };
+    const s = { level: saved.level || '', exam: saved.exam || '', hours: saved.hours || 10, pathway: saved.pathway || '', days: Array.isArray(saved.days) && saved.days.length ? saved.days.slice() : [0, 1, 2, 3, 4, 5, 6], time: saved.time || '19:00' };
     const minDate = P.dayKey(P.addDays(now, 1));
-    let h = head('plan', 'Set it once', 'Study plan', 'Covers the hard topics on this site, not your whole course. You set it up once; after that it rebuilds itself from what you do, so there is nothing to keep up to date.');
+    let h = head('plan', 'Set it once', 'Study plan', 'Every chapter here with its practice, in exam-weight order. Set it up once. After that it rebuilds itself from what you read and answer.');
     h += '<section class="pf-card pf-form"><form id="planForm" novalidate>' +
       '<div class="pf-f"><span class="lbl" id="lvlLbl">Level</span><div class="seg" role="group" aria-labelledby="lvlLbl">' + [1, 2, 3].map(n => '<button type="button" data-level="' + n + '" aria-pressed="' + (+s.level === n) + '">Level ' + ROMAN[n] + '</button>').join('') + '</div></div>' +
       '<div class="pf-f" id="pathF"' + (+s.level === 3 ? '' : ' hidden') + '><span class="lbl" id="pwLbl">Pathway</span><div class="seg" role="group" aria-labelledby="pwLbl">' + Object.keys(PL.PATHWAYS).map(k => '<button type="button" data-path="' + k + '" aria-pressed="' + (s.pathway === k) + '">' + PL.PATHWAYS[k] + '</button>').join('') + '</div></div>' +
       '<div class="pf-f2"><div class="pf-f"><label class="lbl" for="pfExam">Exam date</label><input class="inp" type="date" id="pfExam" min="' + minDate + '" value="' + esc(s.exam) + '"></div>' +
-      '<div class="pf-f"><label class="lbl" for="pfHours">Hours a week on this site</label><input class="inp" type="number" id="pfHours" min="1" max="60" step="0.5" inputmode="decimal" value="' + esc(s.hours) + '"></div></div>' +
-      '<div class="pf-quick" aria-label="Quick hours">' + [3, 5, 8, 12].map(n => '<button type="button" class="chip" data-hours="' + n + '">' + n + ' h</button>').join('') + '</div>' +
+      '<div class="pf-f"><label class="lbl" for="pfHours">Hours a week</label><input class="inp" type="number" id="pfHours" min="1" max="60" step="0.5" inputmode="decimal" value="' + esc(s.hours) + '"></div></div>' +
+      '<div class="pf-quick" aria-label="Quick hours">' + [5, 8, 10, 15, 20].map(n => '<button type="button" class="chip" data-hours="' + n + '">' + n + ' h</button>').join('') + '</div>' +
       '<div class="pf-f pf-wide-f"><span class="lbl" id="dayLbl">Days you study</span><div class="seg pf-days" role="group" aria-labelledby="dayLbl">' + PL.DOW.map((d, i) => '<button type="button" data-dow="' + i + '" aria-pressed="' + s.days.includes(i) + '">' + d + '</button>').join('') + '</div></div>' +
       '<div class="pf-f"><label class="lbl" for="pfTime">Usual start time</label><input class="inp" type="time" id="pfTime" value="' + esc(s.time) + '" step="900"></div>' +
       '<p class="pf-note" id="pfBlock"></p>' +
-      '<p class="pf-note">Most candidates study 15 to 20 hours a week in all. Give this site the share you’ll use for hard topics.</p>' +
+      '<p class="pf-note">Lesson times are estimates at a steady reading pace. If you study from other material too, enter only the hours you’ll spend here.</p>' +
       '<p class="pf-err" id="planErr" aria-live="polite"></p></form></section>';
     h += '<div id="planOut" aria-live="polite"></div></div>';
     return { html: h, nav: 'study', after: root => wirePlan(root, s) };
@@ -391,6 +429,7 @@
       const todayUrl = location.origin + location.pathname + '#/today';
       const ic = $('#planIcs', out); if (ic) ic.addEventListener('click', () => download(new Blob([PL.icsBlocks(P.data().plan, Date.now(), todayUrl)], { type: 'text/calendar' }), 'cfa-study-block.ics'));
       const gl = $('#planGoogle', out); if (gl) gl.href = PL.googleLink(P.data().plan, Date.now(), todayUrl);
+      const ft = $('[data-fit]', out); if (ft) ft.addEventListener('click', () => { $('#pfHours', root).value = ft.dataset.fit; draw(); });
       const pr = $('#planPrint', out); if (pr) pr.addEventListener('click', () => { $$('.pf-week details', out).forEach(d => { d.open = true; }); window.print(); });
       const oa = $('#planOpenAll', out); if (oa) oa.addEventListener('click', () => { const all = $$('.pf-week details', out), open = all.some(d => !d.open); all.forEach(d => { d.open = open; }); oa.textContent = open ? 'Close later weeks' : 'Open all weeks'; if (!open) all.slice(0, 3).forEach(d => { d.open = true; }); });
     };
@@ -426,17 +465,18 @@
     if (td) { const b = $('[data-day="' + td.key + '"]', out); if (b) b.click(); }
   }
   function emptyPlan() {
-    return '<section class="pf-card pf-empty"><h2>What you’ll get</h2><ul class="pf-ticks"><li>Each week’s topics with hours, heaviest exam weight and weakest first</li><li>A revision block before the exam</li><li>A Today page that lists just today’s few tasks and reshuffles itself when you skip a day or finish early</li><li>A month calendar of every study day</li><li>One repeating block for Google Calendar, Apple or Outlook that never needs editing</li></ul></section>';
+    return '<section class="pf-card pf-empty"><h2>What you’ll get</h2><ul class="pf-ticks"><li>Each week’s chapters and practice with hours, heaviest exam weight and weakest first</li><li>A revision block before the exam</li><li>A Today page that opens the next section to read and reshuffles itself when you skip a day or finish early</li><li>A month calendar of every study day</li><li>One repeating block for Google Calendar, Apple or Outlook that never needs editing</li></ul></section>';
   }
   function planHtml(res, m, set) {
     const S = res.summary;
     let h = '<div class="pf-tiles">' +
       tile('Exam', dShort(S.exam), plural(S.days, 'day') + ' · ' + plural(S.weeks, 'week')) +
-      tile('Hours needed', fmtH(S.need), S.todo + ' of ' + S.topics + ' topics to learn') +
+      tile('Hours needed', fmtH(S.need), S.readHours >= 0.25 ? fmtH(S.readHours) + ' reading ' + plural(S.chaptersLeft, 'chapter') + ' · ' + fmtH(S.practiceHours) + ' practice' : S.todo + ' of ' + S.topics + ' topics to learn') +
       tile('Hours you have', fmtH(S.learnCap), S.hours + ' h a week' + (S.reserveWeeks ? ' · ' + plural(S.reserveWeeks, 'week') + ' kept for revision' : ''), res.dropped.length ? 'warn' : '') +
       tile('First pass done', S.scheduled ? dShort(res.firstPassEnd) : '–', S.revisionFrom ? 'Revision from ' + dShort(S.revisionFrom) : 'Then revise', 'hl') +
     '</div>';
-    h += res.warnings.map(w => '<p class="callout info pf-warn">' + esc(w) + '</p>').join('');
+    h += res.warnings.map((w, i) => '<p class="callout info pf-warn">' + esc(w) + (i === 0 && res.dropped.length && S.fitHours <= 60 ? ' <button type="button" class="btn small" data-fit="' + S.fitHours + '">Plan ' + S.fitHours + ' hours a week</button>' : '') + '</p>').join('');
+    if (S.taught < S.chapters) h += '<p class="callout info pf-warn">' + (S.taught ? S.taught + ' of ' + S.chapters + ' chapters at this level have a full lesson here so far. For the others' : 'The full lessons for this level aren’t written yet. For now') + ' the plan counts practice only, so leave time to read those chapters elsewhere.</p>';
     if (!res.dropped.length && S.todo && S.fitHours + 1 < S.hours) h += '<p class="callout info pf-warn">About ' + S.fitHours + ' hours a week would cover every topic once before your revision weeks. At ' + S.hours + ' hours, the spare weeks go to revising your heaviest and weakest topics.</p>';
     h += '<section class="pf-card pf-cal" aria-labelledby="calH"><div class="pf-card-h"><h2 id="calH">Put it in your calendar once</h2></div>' +
       '<p class="pf-p">Your calendar gets one repeating ' + fmtH(PL.blockLength(set) / 60) + ' block at ' + esc(set.time) + ' on ' + (set.days.length === 7 ? 'every day' : set.days.slice().sort().map(i => PL.DOW[i]).join(', ')) + ' until the exam, plus the exam day. What to do in each block is on your Today page, which updates itself, so the calendar never needs editing.</p>' +
@@ -458,7 +498,7 @@
   }
 
   /* ================= Search ================= */
-  const KIND = { topic: 'Topic', card: 'Flashcard', question: 'Question' };
+  const KIND = { lesson: 'Lesson', topic: 'Practice', card: 'Flashcard', question: 'Question' };
   const POPULAR = ['duration', 'WACC', 'goodwill', 'put-call parity', 'residual income', 'GIPS', 'regression', 'immunisation', 'deferred tax', 'CDS'];
   function viewSearch(parts, params) {
     document.title = 'Search · Casework';
@@ -466,7 +506,7 @@
     let h = '<div class="wrap pf">' + crumbs([['Home', '#/'], ['Search']]) +
       '<header class="pf-head"><div class="pf-title"><h1>Search</h1></div></header>' +
       '<form class="pf-search" role="search" id="sxForm"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '<input type="search" name="q" id="sxQ" autocomplete="off" aria-label="Search topics, flashcards and questions" placeholder="Try duration, WACC or level 2 goodwill" value="' + esc(q) + '"></form>' +
+      '<input type="search" name="q" id="sxQ" autocomplete="off" aria-label="Search lessons, practice, flashcards and questions" placeholder="Try duration, WACC or level 2 goodwill" value="' + esc(q) + '"></form>' +
       '<div class="pf-filters"><div class="pf-chipset" role="group" aria-label="Show" id="sxKind"></div><div class="seg pf-lvseg" role="group" aria-label="Level" id="sxLevel">' +
       [0, 1, 2, 3].map(n => '<button type="button" data-lv="' + n + '" aria-pressed="' + (level === n) + '">' + (n ? ROMAN[n] : 'All') + '</button>').join('') + '</div></div>' +
       '<div id="sxOut" aria-live="polite"></div></div>';
@@ -477,16 +517,16 @@
         const all = SX.search(st.q, { level: st.level || null });
         const list = all.results.filter(r => !st.kind || r.d.kind === st.kind);
         const n = all.results.length;
-        $('#sxKind', root).innerHTML = [['', 'All', n], ['topic', 'Topics', all.counts.topic], ['card', 'Flashcards', all.counts.card], ['question', 'Questions', all.counts.question]]
+        $('#sxKind', root).innerHTML = [['', 'All', n], ['lesson', 'Lessons', all.counts.lesson], ['topic', 'Practice', all.counts.topic], ['card', 'Flashcards', all.counts.card], ['question', 'Questions', all.counts.question]]
           .map(([k, l, c]) => '<button type="button" class="chip' + (st.kind === k ? ' on' : '') + '" data-kind="' + k + '" aria-pressed="' + (st.kind === k) + '">' + l + (all.terms.length ? ' <b class="tnum">' + c + '</b>' : '') + '</button>').join('');
         $$('[data-kind]', root).forEach(b => b.addEventListener('click', () => { st.kind = b.dataset.kind; st.shown = 30; sync(); draw(); }));
         if (!all.terms.length) {
-          $('#sxOut', root).innerHTML = '<p class="pf-p">Search every topic, flashcard and practice question. Shorthand works too: FCFF, YTM, OAS, IPS.</p><div class="pf-chipset">' + POPULAR.map(p => '<button type="button" class="chip" data-pop="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>';
+          $('#sxOut', root).innerHTML = '<p class="pf-p">Search every lesson, practice page, flashcard and question. Shorthand works too: FCFF, YTM, OAS, IPS.</p><div class="pf-chipset">' + POPULAR.map(p => '<button type="button" class="chip" data-pop="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>';
           $$('[data-pop]', root).forEach(b => b.addEventListener('click', () => { input.value = st.q = b.dataset.pop; sync(); draw(); }));
           return;
         }
         if (!list.length) {
-          $('#sxOut', root).innerHTML = '<p class="empty-note">Nothing matches “' + esc(st.q) + '”' + (st.level ? ' at Level ' + ROMAN[st.level] : '') + (st.kind ? ' in ' + esc(KIND[st.kind].toLowerCase()) + 's' : '') + '. Try fewer words' + (st.level || st.kind ? ' or clear the filters' : '') + '.</p>';
+          $('#sxOut', root).innerHTML = '<p class="empty-note">Nothing matches “' + esc(st.q) + '”' + (st.level ? ' at Level ' + ROMAN[st.level] : '') + (st.kind ? ' in ' + (st.kind === 'topic' ? 'practice' : esc(KIND[st.kind].toLowerCase()) + 's') : '') + '. Try fewer words' + (st.level || st.kind ? ' or clear the filters' : '') + '.</p>';
           return;
         }
         $('#sxOut', root).innerHTML = '<p class="pf-meta">' + plural(list.length, 'result') + (all.level && !st.level ? ' at Level ' + ROMAN[all.level] : '') + '</p><ul class="sx-list">' + list.slice(0, st.shown).map(r => resultRow(r.d, all.terms)).join('') + '</ul>' +

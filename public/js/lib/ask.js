@@ -28,28 +28,47 @@
     const h = location.hash.replace(/^#\/?/, '');
     const [path] = h.split('?');
     const parts = path.split('/');
-    const ctx = { site: 'Casework (CFA Program practice site)' };
+    const ctx = { site: 'Casework (CFA Program lessons and practice)' };
     if (parts[0] === 'topic' && parts[1]) {
       const t = (window.TOPICS || []).find(x => x.id === parts[1]);
       if (t) {
         const s = (window.SUBJECTS || []).find(x => x.id === t.subject);
         Object.assign(ctx, { page: 'topic', topic: t.title, level: LV[t.level], subject: s ? s.name : t.subject, whyItIsHard: t.struggle });
       }
+    } else if ((parts[0] === 'lesson' || parts[0] === 'practice') && lessonAt(parts)) {
+      Object.assign(ctx, lessonAt(parts));
     } else if (parts[0]) ctx.page = parts[0];
     else ctx.page = 'home';
     if (S.extra) ctx.question = S.extra;
     return ctx;
   }
+  /* The chapter open on screen, and in a lesson the section with the start of its text */
+  function lessonAt(parts) {
+    const id = parts[0] === 'lesson' ? parts[1] : parts[3], r = (window.READINGS || []).find(x => x.id === id);
+    if (!r) return null;
+    const out = { page: parts[0], chapter: r.title, level: LV[r.level], subject: r.areaName };
+    const I = (window.LESSON_INDEX || {})[id], sid = (location.hash.match(/[?&]s=([^&]+)/) || [])[1];
+    if (parts[0] !== 'lesson' || !I || !sid) return out;
+    const sec = I.sections.find(x => x[0] === decodeURIComponent(sid)), L = (window.LESSONS || {})[id];
+    if (!sec) return Object.assign(out, sid === 'recap' ? { section: 'Recap' } : {});
+    out.section = sec[1];
+    const S0 = L && L.sections.find(x => x.id === sec[0]);
+    if (S0) out.sectionText = S0.blocks.map(b => b.p || b.key || (b.formula ? (b.name ? b.name + ': ' : '') + b.formula : '') || (b.def ? b.def.join(': ') : '')).filter(Boolean).join(' ').replace(/[`*]/g, '').slice(0, 900);
+    return out;
+  }
   function contextLabel() {
     const c = pageContext();
     if (c.question) return 'The question you just answered';
     if (c.page === 'topic') return c.topic + ' · ' + c.level;
+    if (c.chapter) return (c.section ? c.section + ' · ' : '') + c.chapter + ' · ' + c.level;
     return '';
   }
   function starters() {
     const c = pageContext();
     if (c.question) return ['Why is my answer wrong?', 'Show me the working step by step', 'Give me a similar question to try'];
     if (c.page === 'topic') return ['Explain ' + c.topic + ' simply, with an everyday example', 'Why do candidates get this wrong?', 'Walk me through a short worked example'];
+    if (c.section && c.section !== 'Recap') return ['Explain this section simply, with an everyday example', 'Walk me through a short worked example of this', 'How is this tested in the exam?'];
+    if (c.chapter) return ['What are the main ideas in this chapter?', 'What do candidates get wrong in this chapter?', 'Give me a question on this chapter to try'];
     if (c.page === 'qbank') return ['How should I pace a Level I session?', 'How do I read a Level II item set faster?'];
     if (c.page === 'plan' || c.page === 'today') return ['How should I split my week between new topics and revision?'];
     return ['What is the difference between Macaulay and modified duration?', 'Explain FCFF and FCFE with a simple example', 'How do I structure a Level III written answer?'];
@@ -246,7 +265,7 @@
     let q;
     try { q = AP.cleanQuestion(text); } catch (e) { return; }
     const history = S.msgs.filter(m => !m.error).map(m => ({ role: m.role, content: m.content }));
-    const context = S.noctx ? { site: 'Casework (CFA Program practice site)' } : pageContext();
+    const context = S.noctx ? { site: 'Casework (CFA Program lessons and practice)' } : pageContext();
     const box = $('#askQ', panel); if (box) box.value = '';
     S.msgs.push({ role: 'user', content: q }); S.busy = true; saveChat(); draw();
     try {

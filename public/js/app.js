@@ -18,7 +18,7 @@
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   /* Exam-style practice is short items at Level I and item sets at Levels II and III */
   const fmtName = (f, level) => f === 'practice' ? (level === 1 ? 'Short items' : 'Item set') : FORMATS[f].name;
-  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge };
+  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge, carryOn: () => carryOn(), lessonsFor: t => lessonsFor(t), lessonLink: (id, text) => lessonLink(id, text) };
 
   /* ---------- small renderers ---------- */
   function crumbs(items) {
@@ -100,23 +100,28 @@
 
   /* ---------- views ---------- */
   function viewHome() {
-    document.title = SITE + ': learn hard CFA® Program topics by applying them';
+    document.title = SITE + ': learn the CFA® Program curriculum, then practise it';
     const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
-    const cardsAt = n => CARDS.filter(c => c.level === n).length;
+    const IX = window.LESSON_INDEX || {}, chaps = n => (window.READINGS || []).filter(r => !n || r.level === n), full = n => chaps(n).filter(r => IX[r.id]).length;
+    const LT = window.Progress ? window.Progress.lessonTotals() : { read: 0 }, plan = window.Progress && window.Progress.data().plan;
+    const nq = window.QB && window.QB.counts ? window.QB.counts().all : QUESTIONS.length;
+    const co = carryOn();
     return '<section class="intro" aria-labelledby="introH"><div class="intro-in">' +
         '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
         '<h1 id="introH">Learn the CFA curriculum chapter by chapter, then practise it.</h1>' +
         '<p class="intro-sub">Full lessons with every step worked, then questions, tools and flashcards to practise. Free, no sign-up.</p>' +
-        '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>' +
+        (co ? '<div class="intro-btns"><a class="btn primary" href="' + co.href + '">' + co.btn + ' <span class="arrow-go" aria-hidden="true">→</span></a>' + (plan ? '<a class="btn" href="#/today">Today’s plan</a>' : '<a class="btn" href="#/learn">All chapters</a>') + '</div>' +
+              '<p class="intro-carry">' + esc(co.text) + ' · ' + esc(co.sub) + (LT.read ? ' · ' + plural(LT.read, 'section') + ' read so far' : '') + '</p>'
+            : '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>') +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
       '<div class="wrap home">' +
       '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
         '<h2 class="hero-h">Move the inputs. Build the model. Make the call.</h2>' +
-        '<p class="lede">Each topic is taught the way that suits it, and every miss comes back until you get it right twice.</p>' +
+        '<p class="lede">Read a chapter, then use it. The practice suits the topic, and every miss comes back until you get it right twice.</p>' +
         '<div class="btn-row"><button class="btn primary" type="button" data-scroll="levels">Pick your level <span class="arrow-go" aria-hidden="true">→</span></button><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
         '<ul class="stat-strip" aria-label="What is here">' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + TOPICS.length + '">' + TOPICS.length + '</b><span>hard topics, all interactive</span></li>' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + QUESTIONS.length + '">' + QUESTIONS.length + '</b><span>exam-style questions</span></li>' +
+          '<li class="stat-tile"><b class="tnum" data-count="' + full() + '">' + full() + '</b><span>of ' + chaps().length + ' chapters taught in full so far</span></li>' +
+          '<li class="stat-tile"><b class="tnum" data-count="' + nq + '">' + nq + '</b><span>different exam-style questions</span></li>' +
           '<li class="stat-tile"><b class="tnum" data-count="' + CARDS.length + '">' + CARDS.length + '</b><span>flashcards</span></li>' +
           '<li class="stat-tile"><b>Free</b><span>no sign-up, nothing to install</span></li>' +
         '</ul>' +
@@ -136,20 +141,20 @@
       '</div></section>' +
 
       '<section class="section how" aria-labelledby="howH"><h2 id="howH" class="sr">How it works</h2><ol class="how-steps">' +
-        '<li class="how-step"><span class="n" aria-hidden="true">1</span><div><h3>Pick a hard topic</h3><p>Every topic is one that candidates find hard, with the reason it trips people up.</p></div></li>' +
-        '<li class="how-step"><span class="n" aria-hidden="true">2</span><div><h3>Do it, don’t read it</h3><p>Calculators, step-by-step builders, client cases and written answers, chosen to suit the topic.</p></div></li>' +
+        '<li class="how-step"><span class="n" aria-hidden="true">1</span><div><h3>Read the chapter</h3><p>One idea at a time in plain words, then the formal version, then an example with every step worked.</p></div></li>' +
+        '<li class="how-step"><span class="n" aria-hidden="true">2</span><div><h3>Practise it</h3><p>Exam-style questions for every chapter, with calculators, builders, cases and written answers where they suit the topic.</p></div></li>' +
         '<li class="how-step"><span class="n" aria-hidden="true">3</span><div><h3>Mistakes come back</h3><p>Every miss is tagged with what went wrong and waits on your review list until you get it right twice.</p></div></li>' +
       '</ol></section>' +
 
-      '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Each level has its own kind of hard. Pick yours, then a subject.</p><div class="level-cards">' +
+      '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Pick yours, then a subject, and start at its first chapter.</p><div class="level-cards">' +
         LEVELS.map(L => {
-          const all = byLS(L.n);
-          return '<div class="stack"><a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
-            '<span class="meta"><span>' + plural(all.length, 'topic') + '</span><span>' + plural(cardsAt(L.n), 'flashcard') + '</span></span></a></div>';
+          const n = full(L.n), rd = window.Progress ? window.Progress.lessonTotals(L.n).read : 0;
+          return '<div class="stack"><a class="level-card" href="#/learn/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
+            '<span class="meta"><span>' + plural(chaps(L.n).length, 'chapter') + '</span><span>' + (n ? n + ' taught in full' : 'Full lessons coming') + '</span>' + (rd ? '<span>' + plural(rd, 'section') + ' read</span>' : '') + '</span></a></div>';
         }).join('') +
       '</div></section>' +
 
-      '<section class="section"><h2>Good places to start</h2><p class="sub">One topic from each level that shows how the site teaches.</p><ul class="picks">' +
+      '<section class="section"><h2>Try some practice first</h2><p class="sub">One practice page from each level, to see how it works.</p><ul class="picks">' +
         picks.map(t => '<li><a class="pick" href="#/topic/' + t.id + '"><span class="chips"><span class="chip blue">' + lvlName(t.level) + '</span><span class="chip">' + esc(subj(t.subject).short) + '</span></span>' +
           '<span class="t">' + esc(t.title) + '</span><span class="d">' + esc(t.struggle) + '</span>' +
           '<span class="fmt">' + (t.path || []).map(f => esc(fmtName(f, t.level))).join(' → ') + '</span></a></li>').join('') +
@@ -160,9 +165,9 @@
       '</section>' +
 
       '<section class="section split">' +
-        '<div class="panel blue"><h3>No fixed lesson plan</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each topic picks its own path from these formats.</p><div class="chips">' +
+        '<div class="panel blue"><h3>Practice that suits the topic</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each practice page picks from these formats.</p><div class="chips">' +
           Object.keys(FORMATS).map(k => '<span class="chip">' + esc(FORMATS[k].name) + '</span>').join('') + '</div></div>' +
-        '<div class="panel"><h3>Your progress stays with you</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. Progress is saved in this browser, with no sign-in.</p><div class="btn-row"><a class="btn small" href="#/review">Open your review list</a><a class="btn small" href="#/privacy">How progress is stored</a></div></div>' +
+        '<div class="panel"><h3>Your progress stays with you</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. The chapters you have read are saved in this browser too, with no sign-in.</p><div class="btn-row"><a class="btn small" href="#/review">Open your review list</a><a class="btn small" href="#/privacy">How progress is stored</a></div></div>' +
       '</section></div>';
   }
   function wireHome(root) {
@@ -199,7 +204,7 @@
       return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name, '#/level/' + n], [S.name]]) +
         '<header class="page-head"><h1>' + esc(S.name) + ' at ' + L.name + '</h1><p class="lede">' + plural(list.length, 'topic') + '. ' +
         (other.length ? 'Also at ' + other.map(x => '<a href="#/level/' + x + '/' + sid + '">' + lvlName(x) + '</a>').join(' and ') + '.' : '') + '</p>' + subjectStrip(n, sid) + otherLv + '</header>' +
-        '<section class="section" style="margin-top:20px">' + (list.length ? topicList(list) : '<p class="empty-note">This subject has no hard topics listed at ' + L.name + ' yet. <a href="#/subject/' + sid + '">See it at every level</a>.</p>') + '</section></div>';
+        '<section class="section" style="margin-top:20px">' + (list.length ? topicList(list) : '<p class="empty-note">This subject has no practice topics listed at ' + L.name + ' yet. <a href="#/subject/' + sid + '">See it at every level</a>.</p>') + '</section></div>';
     }
     document.title = L.name + ' · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Levels', '#/levels'], [L.name]]) +
@@ -221,7 +226,7 @@
       '<p class="lede">The same ideas get harder at each level. Start at your level, or drop back one to rebuild the basics.</p>' +
       '<nav class="subj-strip" aria-label="Other subjects">' + SUBJECTS.map(s => '<a href="#/subject/' + s.id + '" aria-current="' + (s.id === sid) + '">' + icon(s.id) + esc(s.short) + '</a>').join('') + '</nav></header>' +
       '<div class="cols3 section" style="margin-top:20px">' + [1, 2, 3].map(l => '<section><h3><a href="#/level/' + l + '/' + sid + '" style="text-decoration:none;color:inherit">' + lvlName(l) + '</a></h3>' +
-        (byLS(l, sid).length ? topicList(byLS(l, sid)) : '<p class="empty-note">No hard topics listed at this level.</p>') + '</section>').join('') + '</div></div>';
+        (byLS(l, sid).length ? topicList(byLS(l, sid)) : '<p class="empty-note">No practice topics listed at this level.</p>') + '</section>').join('') + '</div></div>';
   }
 
   /* ---------- Settings: study preferences, your data, Ask AI ---------- */
@@ -243,7 +248,7 @@
         '<div class="set-row"><span>Study plan</span><span>' + (plan ? 'Level ' + ROMAN[plan.level] + ' · exam ' + new Date(PL_parse(plan.exam)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + plan.hours + ' h a week · <a href="#/plan">Change</a>' : 'Not set up · <a href="#/plan">Set it up</a>') + '</span></div>' +
       '</section>' +
       '<section class="panel set" aria-labelledby="setDataH"><h2 id="setDataH">Your data</h2>' +
-        '<ul class="set-list"><li><b>' + n(store.qs) + '</b> questions answered on topic pages</li><li><b>' + n(store.cards) + '</b> flashcards seen</li><li><b>' + n(qb.sessions) + '</b> question bank sessions and <b>' + n(qb.flags) + '</b> flags</li><li><b>' + n(notes) + '</b> topics with notes</li></ul>' +
+        '<ul class="set-list"><li><b>' + (P ? P.lessonTotals().read : 0) + '</b> lesson sections read</li><li><b>' + n(store.qs) + '</b> questions answered</li><li><b>' + n(store.cards) + '</b> flashcards seen</li><li><b>' + n(qb.sessions) + '</b> question bank sessions and <b>' + n(qb.flags) + '</b> flags</li><li><b>' + n(notes) + '</b> topics with notes</li></ul>' +
         '<div class="btn-row"><button type="button" class="btn small" id="setExport">Download everything</button><label class="btn small" for="setImport">Load a file</label><input type="file" id="setImport" accept="application/json,.json" class="sr"></div>' +
         '<p class="small muted">Use the file to move your progress to another device. It never includes Ask AI keys.</p>' +
         '<button type="button" class="btn small danger-btn" id="setWipe">Delete everything in this browser</button>' +
@@ -272,7 +277,7 @@
     });
     const wipe = $('#setWipe', root);
     wipe.addEventListener('click', () => {
-      if (wipe.dataset.confirm !== '1') { wipe.dataset.confirm = '1'; wipe.textContent = 'Tap again to delete everything'; msg.textContent = 'This removes your answers, cards, plan, quiz sessions, notes and saved keys from this browser. It can’t be undone, so download a copy first if you may want it.'; return; }
+      if (wipe.dataset.confirm !== '1') { wipe.dataset.confirm = '1'; wipe.textContent = 'Tap again to delete everything'; msg.textContent = 'This removes the lesson sections you have read, your answers, cards, plan, quiz sessions, notes and saved keys from this browser. It can’t be undone, so download a copy first if you may want it.'; return; }
       try { Object.keys(localStorage).filter(k => /^casework-/.test(k)).forEach(k => localStorage.removeItem(k)); Object.keys(sessionStorage).filter(k => /^casework-/.test(k)).forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
       msg.textContent = 'Deleted. Reloading…'; setTimeout(() => { location.hash = '#/'; location.reload(); }, 400);
     });
@@ -315,6 +320,57 @@
   }
 
   /* Topic page */
+  /* ---------- links between practice pages and the full lessons ---------- */
+  /* chapters taught in full that cover a topic, in curriculum order */
+  function lessonsFor(t) {
+    const IX = window.LESSON_INDEX || {};
+    return (window.READINGS || []).filter(r => IX[r.id] && ((r.page === 'own' && r.id === t.id) || (r.covers || []).includes(t.id)));
+  }
+  /* After a miss: the chapter that teaches it. A topic can span chapters, so pick the one whose title and headings
+     share the most words with the question. */
+  function lessonLink(id, text) {
+    const t = topic(id), list = t ? lessonsFor(t) : []; if (!list.length) return '';
+    const W = s => new Set((String(s || '').toLowerCase().match(/[a-z]{4,}/g) || []));
+    const q = W(text), fit = r => { const w = W(r.title + ' ' + window.LESSON_INDEX[r.id].sections.map(s => s[1]).join(' ')); let n = 0; q.forEach(x => { if (w.has(x)) n++; }); return n / Math.sqrt(w.size); };
+    const r = list.length > 1 && q.size ? list.slice().sort((a, b) => fit(b) - fit(a))[0] : list[0];
+    return '<a href="#/lesson/' + r.id + '">Read the lesson: ' + esc(r.title) + '</a>';
+  }
+  /* the next chapter at the same level that is taught in full */
+  function nextChapterAfter(r) {
+    const IX = window.LESSON_INDEX || {}, R = window.READINGS || [], i = R.findIndex(x => x.id === r.id);
+    return R.slice(i + 1).find(x => x.level === r.level && IX[x.id]) || null;
+  }
+  const httpsOk = u => /^https:\/\//.test(u || '');
+  /* one small Watch button: the first video, nothing else */
+  function watchPill(id, what) {
+    const R = (window.RESOURCES || {})[id], v = R && (R.videos || []).find(x => x && httpsOk(x.url));
+    return v ? '<a class="watch-pill" href="' + esc(v.url) + '" target="_blank" rel="noopener" aria-label="Watch a video on ' + esc(what || 'this topic') + ', opens YouTube"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z"/></svg>Watch</a>' : '';
+  }
+  /* everything else to watch or read, folded into one quiet line */
+  function moreToWatch(id) {
+    const R = (window.RESOURCES || {})[id]; if (!R) return '';
+    const items = [].concat(R.videos || [], R.articles || []).filter(x => x && httpsOk(x.url));
+    if (!items.length) return '';
+    return '<details class="more-links"><summary>More to watch and read</summary><ul>' + items.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || 'Link') + '<span class="sr-only"> (opens in a new tab)</span></a></li>').join('') + '</ul></details>';
+  }
+  /* where a returning reader left off in the lessons */
+  function carryOn() {
+    const LP = window.LessonProgress, IX = window.LESSON_INDEX || {};
+    const last = LP && LP.last && LP.last(); if (!last || !IX[last.id]) return null;
+    const r = (window.READINGS || []).find(x => x.id === last.id); if (!r) return null;
+    const secs = IX[last.id].sections, i = secs.findIndex(s => s[0] === last.sid);
+    const read = LP.read(r.id), un = secs.map((s, k) => k).filter(k => !read[secs[k][0]]);
+    if (un.length) {
+      const k = un.find(x => x > i); const n = k === undefined ? un[0] : k;     /* the next unread section, or one skipped earlier */
+      return { href: '#/lesson/' + r.id + '?s=' + secs[n][0], text: r.title, sub: 'Section ' + (n + 1) + ' of ' + secs.length, btn: 'Carry on reading' };
+    }
+    /* chapter read: its practice next, then the next chapter */
+    const P = window.Progress, hs = window.ReadingHomes ? window.ReadingHomes(r) : [], at = Math.max(...secs.map(s => +read[s[0]] || 0));
+    if (P && hs.length && hs.every(h => P.topicStats(h.id).pLast < at)) return { href: '#/practice/' + r.level + '/' + r.area + '/' + r.id, text: r.title, sub: 'Chapter read. Practise it next', btn: 'Practise it' };
+    const nx = nextChapterAfter(r);
+    return nx ? { href: '#/lesson/' + nx.id, text: nx.title, sub: 'Next chapter', btn: 'Start the next chapter' } : { href: '#/learn/' + r.level, text: r.title, sub: 'Chapter finished', btn: 'Pick a chapter' };
+  }
+
   function viewTopic(id) {
     const t = topic(id);
     if (!t) return notFound();
@@ -322,7 +378,9 @@
     document.title = t.title + ' · ' + lvlName(t.level) + ' · ' + SITE;
     const siblings = byLS(null, t.subject).filter(x => x.level !== t.level);
     const cards = CARDS.filter(c => c.topic === id);
-    const path = t.path;
+    /* a topic whose chapter is taught in full: this page is the practice; the lesson is linked, not repeated as a step */
+    const taught = C.titles && C.titles.explain === 'Read the full lesson first' ? lessonsFor(t) : [];
+    const path = taught.length ? t.path.filter(f => f !== 'explain') : t.path;
     let body = '';
     if (t.built) {
       body = path.map((f, i) => {
@@ -356,9 +414,19 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], [lvlName(t.level), '#/level/' + t.level], [S.short, '#/level/' + t.level + '/' + t.subject], [t.title]]) +
       '<header class="topic-head"><div class="chips"><a class="chip blue" href="#/level/' + t.level + '" style="text-decoration:none">' + lvlName(t.level) + '</a><a class="chip" href="#/subject/' + t.subject + '" style="text-decoration:none">' + esc(S.name) + '</a>' +
       (t.pathway ? '<span class="chip">' + esc(t.pathway) + '</span>' : '') + (t.added ? '<span class="chip plain">' + (t.added === 'hard' ? 'Added for 2027: a reported-hard area' : 'Added for 2027: suits hands-on practice') + '</span>' : '') + '</div>' +
-      '<h1>' + esc(t.title) + '</h1><p class="why"><b>Why it’s hard:</b> ' + esc(t.struggle) + '</p>' +
+      (taught.length ? '<div class="tp-title"><h1>' + esc(t.title) + '</h1>' + watchPill(id, t.title) + '</div>' +
+        '<p class="tp-taught">Practice for ' + taught.map(r => '<a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a>').join(' and ') + '. New to it? Read the chapter first.</p>'
+        : '<h1>' + esc(t.title) + '</h1>') +
+      '<p class="why"><b>Why it’s hard:</b> ' + esc(t.struggle) + '</p>' +
       (t.built ? '<nav class="path-inline mobile-path" aria-label="Your path for this topic">' + path.map((f, i) => (i ? '<span class="arrow" aria-hidden="true">→</span>' : '') + '<a class="chip blue" href="#/topic/' + id + '/' + f + '">' + (i + 1) + '. ' + esc(fmtName(f, t.level)) + '</a>').join('') + '</nav>' : '') + '</header>' +
-      '<div class="topic-grid"><div class="topic-main">' + body + prevNext(t) + '</div>' + aside + '</div></div>';
+      '<div class="topic-grid"><div class="topic-main">' + body + (taught.length ? moreToWatch(id) + chapterNext(taught) : prevNext(t)) + '</div>' + aside + '</div></div>';
+  }
+  /* after practising a chapter: on to the next chapter, or back to the one just practised */
+  function chapterNext(taught) {
+    const last = taught[taught.length - 1], nx = nextChapterAfter(last);
+    return '<nav class="tp-pns" aria-label="Where to go next">' +
+      '<a class="tp-pn prev" href="#/lesson/' + last.id + '"><span class="small muted">← Back to the chapter</span><span class="t">' + esc(last.title) + '</span></a>' +
+      (nx ? '<a class="tp-pn next" href="#/lesson/' + nx.id + '"><span class="small muted">Next chapter →</span><span class="t">' + esc(nx.title) + (nx.area !== last.area ? ' <span class="small muted">(' + esc(nx.areaName) + ')</span>' : '') + '</span></a>' : '<span></span>') + '</nav>';
   }
   /* the topics either side of this one at the same level, in the site's order */
   function prevNext(t) {
@@ -382,12 +450,14 @@
     const P = window.Progress; if (!P) return '';
     const st = P.topicStats(id), t = topic(id);
     const label = P.STATUS[st.status], tone = { 'not-started': 'plain', started: 'blue', 'needs-work': 'bad', solid: 'ready' }[st.status];
-    const bank = window.QB && window.QB.built ? window.QB.build().questions.filter(q => q.topic === id).length : null;
+    const bank = window.QB && window.QB.built ? new Set(window.QB.build().questions.filter(q => q.topic === id).map(window.QB.sameKey)).size : null;
     const lines = [];
-    if (st.qTotal) lines.push(st.qAnswered + ' of ' + st.qTotal + ' page questions answered' + (st.answers ? ' · ' + Math.round(st.acc * 100) + '% right' : ''));
+    if (st.lTotal) lines.push(st.lRead + ' of ' + st.lTotal + ' lesson sections read');
+    if (st.qTotal) lines.push(st.qAnswered + ' of ' + st.qTotal + ' page questions answered' + (st.answers && !st.bAnswered ? ' · ' + Math.round(st.acc * 100) + '% right' : ''));
+    if (st.bAnswered) lines.push(st.bAnswered + ' answered in the question bank · ' + Math.round(st.acc * 100) + '% right overall');
     if (st.cTotal) lines.push(st.cKnown + ' of ' + st.cTotal + ' flashcards known');
     if (st.weak) lines.push('<a href="#/review?level=' + t.level + '&subject=' + t.subject + '">' + plural(st.weak, 'item') + ' on your review list</a>');
-    if (st.last) lines.push('Last practised ' + new Date(st.last).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
+    if (st.pLast) lines.push('Last practised ' + new Date(st.pLast).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
     return '<div class="tp-ph"><h2 id="tpProgH">Your progress</h2><span class="chip ' + tone + '">' + esc(label) + '</span></div>' +
       (lines.length ? '<ul class="tp-lines">' + lines.map(l => '<li>' + l + '</li>').join('') + '</ul>' : '<p class="small muted" style="margin:6px 0 0">Nothing yet. Work through the path, then the questions; your progress shows here.</p>') +
       '<div class="tp-acts"><a class="btn small" href="#/qbank?topic=' + id + '" id="tpBank">Practise in the question bank' + (bank ? ' (' + bank.toLocaleString() + ')' : '') + '</a>' +
@@ -449,7 +519,7 @@
         $('.fb', box).innerHTML = o.correct
           ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + (window.Store.isWeak(e) ? '<br><span class="small">Get it right once more to clear it from your review list.</span>' : '') + '</div>'
           : '<div class="callout bad"><span class="tag">' + esc(MISTAKES[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>' +
-            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.</p>' +
+            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.' + (rd => rd ? ' ' + rd + '.' : '')(lessonLink(q.topic, q.stem + ' ' + q.explain)) + '</p>' +
             '<button type="button" class="btn small ask-why" data-ask-why="topic" data-qid="' + q.id + '" data-pick="' + btn.dataset.k + '">Ask AI to explain my mistake</button>';
         refreshReviewBadge();
         box.dispatchEvent(new CustomEvent('casework:answered', { bubbles: true, detail: { id: q.id, correct: !!o.correct } }));
@@ -475,7 +545,7 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Flashcards']]) +
       '<header class="page-head"><h1>Flashcards</h1><p class="lede">' + CARDS.length + ' original cards. Pick a deck: say your answer before you flip, then mark it honestly.</p></header>' +
       '<section aria-labelledby="fcStartH"><h2 id="fcStartH" class="h3">Study now</h2><div class="fc-decks">' +
-        (window.SRS ? deck('#/flashcards?mode=due', 'Due today', due, due ? 'Spaced repetition picks these, new cards included' : 'Nothing due. New cards come tomorrow', due ? 'hl' : '') : '') +
+        (window.SRS ? deck('#/flashcards?mode=due', 'Due today', due, due ? (window.Progress && window.Progress.studyLevel() ? 'Spaced repetition picks these, with new Level ' + ROMAN[window.Progress.studyLevel()] + ' cards' : 'Spaced repetition picks these, new cards included') : 'Nothing due. New cards come tomorrow', due ? 'hl' : '') : '') +
         deck('#/flashcards?mode=weak', 'Still weak', weak, weak ? 'Missed and not yet right twice in a row' : 'Cards you miss land here') +
         deck('#/flashcards?mode=all', 'Every card, shuffled', CARDS.length, seen ? seen + ' seen so far' : 'A mixed run across all levels') +
       '</div></section>' +
@@ -702,9 +772,9 @@
         (f.what !== 'cards' ? '<div class="rv-row"><span class="rv-lbl">Mistake</span><div class="pf-chipset">' + chip('Any', { why: '' }, !f.why) + Object.keys(MISTAKES).map(k => chip(esc(MISTAKES[k]) + (tagCount[k] ? ' <b>' + tagCount[k] + '</b>' : ''), { why: k }, f.why === k)).join('') + '</div></div>' : '') +
         (anyFilter ? '<p class="small" style="margin:8px 0 0"><a href="#/review">Clear all filters</a></p>' : '') +
       '</section>' +
-      (topicRows.length ? '<section class="section"><h2>By topic</h2><p class="sub">Where your misses sit, most first. Open a topic to relearn it, or retry its questions here.</p><ul class="rv-topics">' + topicRows.slice(0, 12).map(id => { const t = topic(id), r = byT[id];
+      (topicRows.length ? '<section class="section"><h2>By topic</h2><p class="sub">Where your misses sit, most first. Read the lesson again, or practise it.</p><ul class="rv-topics">' + topicRows.slice(0, 12).map(id => { const t = topic(id), r = byT[id];
         return '<li><div><a href="#/topic/' + id + '">' + esc(t.title) + '</a><span class="small muted"> ' + lvlName(t.level) + ' · ' + [r.q ? plural(r.q, 'topic question') : '', r.b ? plural(r.b, 'bank question') : '', r.c ? plural(r.c, 'weak card') : ''].filter(Boolean).join(' · ') + '</span></div>' +
-          '<div class="btn-row">' + (r.b && QBk ? '<a class="btn small" href="#/qbank?topic=' + id + '&status=missed">Retry bank misses</a>' : '') + (r.c ? '<a class="btn small" href="#/flashcards?topic=' + id + '&mode=weak">Drill cards</a>' : '') + '<a class="btn small" href="#/topic/' + id + '">Open topic</a></div></li>'; }).join('') +
+          '<div class="btn-row">' + (r.b && QBk ? '<a class="btn small" href="#/qbank?topic=' + id + '&status=missed">Retry bank misses</a>' : '') + (r.c ? '<a class="btn small" href="#/flashcards?topic=' + id + '&mode=weak">Drill cards</a>' : '') + (lessonsFor(t).length ? '<a class="btn small" href="#/lesson/' + lessonsFor(t)[0].id + '">Read the lesson</a>' : '') + '<a class="btn small" href="#/topic/' + id + '">Practise it</a></div></li>'; }).join('') +
         (topicRows.length > 12 ? '<li class="small muted">And ' + plural(topicRows.length - 12, 'more topic') + '. Narrow by level or subject to see them.</li>' : '') + '</ul></section>' : '') +
       (show('cards') ? '<section class="section"><h2>Flashcards</h2><div class="btn-row">' +
         '<a class="btn' + (dueC.length ? ' primary' : '') + '" href="#/flashcards?mode=due' + lvQ + '">' + (dueC.length ? 'Review ' + plural(dueC.length, 'due card') : 'No cards due') + '</a>' +
@@ -717,7 +787,7 @@
       (show('topic') ? '<section class="section"><h2>Retry topic questions here</h2>' + (topicQ.length
         ? '<p class="sub">Answer each one again. Two right answers in a row clears it.</p>' +
           '<div class="pf-chipset" style="margin-bottom:12px" aria-label="How many at once">' + chip('All ' + topicQ.length, { n: '' }, !f.n) + (topicQ.length > 5 ? chip('5 at a time', { n: '5' }, f.n === 5) : '') + (topicQ.length > 10 ? chip('10 at a time', { n: '10' }, f.n === 10) : '') + '</div>' +
-          shownQ.map(q => { const t = topic(q.topic), V = q.set && CONTENT[t.id] && CONTENT[t.id].vignette; return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + '</p>' +
+          shownQ.map(q => { const t = topic(q.topic), V = q.set && CONTENT[t.id] && CONTENT[t.id].vignette; const rd = lessonLink(t.id, q.stem + ' ' + q.explain); return '<p class="small muted" style="margin:14px 0 6px"><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a> · ' + lvlName(t.level) + (rd ? ' · ' + rd : '') + '</p>' +
             (V ? '<details class="vignette" style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show the case this question uses</summary><div style="margin-top:10px">' + V + '</div></details>' : '') + renderQ(q); }).join('')
         : '<p class="empty-note">Nothing to retry ' + (anyFilter ? 'for these filters. <a href="#/review">Clear them</a> to see everything.' : 'yet. Every topic page ends in exam-style questions; a miss there lands here.') + '</p>') + '</section>' : '') +
     '</div>';
@@ -755,10 +825,10 @@
   function viewAbout() {
     document.title = 'About · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['About']]) +
-      '<header class="page-head"><h1>About ' + SITE + '</h1><p class="lede">A free place for CFA® Program candidates to learn the hardest topics by applying them, built by a candidate who wanted to practise the way the exam tests.</p>' + pageNav('about') + '</header>' +
+      '<header class="page-head"><h1>About ' + SITE + '</h1><p class="lede">A free place to learn the CFA® Program curriculum chapter by chapter and practise it the way the exam tests, built by a candidate.</p>' + pageNav('about') + '</header>' +
       '<div class="page-body">' +
-        '<section class="split"><div class="panel"><h2 class="h3">Who it’s for</h2><p class="small">Candidates at Levels I, II and III who know the formulas but don’t yet trust them under time pressure. Each topic starts with why it is hard, then gets you doing it.</p></div>' +
-          '<div class="panel"><h2 class="h3">How it teaches</h2><p class="small">Each topic uses the formats that suit it: calculators, step-by-step builders, client cases, branching ethics scenarios and written Level III answers. Flashcards and the review list run across the whole site.</p></div></section>' +
+        '<section class="split"><div class="panel"><h2 class="h3">Who it’s for</h2><p class="small">Candidates at Levels I, II and III, whether you are starting a chapter for the first time or know the formulas and don’t yet trust them under time pressure.</p></div>' +
+          '<div class="panel"><h2 class="h3">How it teaches</h2><p class="small">Each chapter has a full lesson: plain words, then the formal version, then worked examples. Its practice uses what suits it: calculators, builders, client cases, ethics scenarios or written answers. ' + (() => { const IX = window.LESSON_INDEX || {}, R = window.READINGS || []; return R.filter(r => IX[r.id]).length + ' of ' + R.length; })() + ' chapters are taught in full so far.</p></div></section>' +
         '<section class="split"><div class="panel"><h2 class="h3">How the numbers are checked</h2><p class="small">The numbers behind the calculators, worked answers and questions are checked by automated tests before they go up. If something still looks wrong, check it against your official curriculum, which is always the final word.</p></div>' +
           '<div class="panel"><h2 class="h3">Written from scratch</h2><p class="small">All cases, cards and questions are original. None is copied from the official curriculum, its Learning Outcome Statements or any question bank. Topic names describe what candidates study so you can find your place.</p></div></section>' +
         '<section class="panel blue"><h2 class="h3">The fine print</h2><p class="small">' + esc(DISCLAIMER) + ' Read the <a href="#/disclaimer">full disclaimer</a> and how <a href="#/privacy">your progress is stored</a>.</p></section>' +
@@ -781,12 +851,12 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Privacy']]) +
       '<header class="page-head"><h1>Privacy</h1><p class="lede">Your progress stays in your own browser. There is no account, no sign-in, no tracking and no advertising. Only Ask AI sends anything, and only when you use it.</p>' + pageNav('privacy') + '</header>' +
       '<div class="page-body prose">' +
-        '<section><h2 class="h3">What is saved, and where</h2><p>Everything you do here is saved in your browser’s local storage on this device: the questions and flashcards you answered and when, your study plan and the days you studied, your question bank sessions and flags, and any notes you write on topic pages. It is never sent to us. To move it to another device, download it from <a href="#/settings">Settings</a> and load the file there.</p></section>' +
-        '<section><h2 class="h3">Ask AI</h2><p>Ask AI is the only part of the site that sends anything. When you ask a question, your question, the last few messages of the chat and the topic you are on (and, when you ask about a mistake, that question and your answer) go to the model you picked. With the free model that is Cloudflare Workers AI, through this site; the site counts how many questions each visitor asks today using a scrambled (hashed) form of the IP address, kept for two days, and keeps no questions. With your own key, the question goes straight from your browser to that company under its own privacy terms. Your key stays in this browser: only for this tab unless you tick Remember, and you can forget it in <a href="#/settings">Settings</a>. The chat itself is kept only until you close the tab.</p></section>' +
+        '<section><h2 class="h3">What is saved, and where</h2><p>Everything you do here is saved in your browser’s local storage on this device: the lesson sections you have read and when, the questions and flashcards you answered and when, your study plan and the days you studied, your question bank sessions and flags, and any notes you write on topic pages. It is never sent to us. To move it to another device, download it from <a href="#/settings">Settings</a> and load the file there.</p></section>' +
+        '<section><h2 class="h3">Ask AI</h2><p>Ask AI is the only part of the site that sends anything. When you ask a question, your question, the last few messages of the chat and the topic or lesson section you are on (and, when you ask about a mistake, that question and your answer) go to the model you picked. With the free model that is Cloudflare Workers AI, through this site; the site counts how many questions each visitor asks today using a scrambled (hashed) form of the IP address, kept for two days, and keeps no questions. With your own key, the question goes straight from your browser to that company under its own privacy terms. Your key stays in this browser: only for this tab unless you tick Remember, and you can forget it in <a href="#/settings">Settings</a>. The chat itself is kept only until you close the tab.</p></section>' +
         '<section><h2 class="h3">What is not collected</h2><p>No name, email address or account. No cookies, analytics, tracking pixels or adverts. Fonts are served from this site, so loading a page does not contact a font service.</p></section>' +
         '<section><h2 class="h3">The web host</h2><p>Like any website, the service that delivers these pages may keep short-lived technical logs, such as your IP address, browser and the page requested, to keep the site secure and running. The site itself adds nothing to them.</p></section>' +
-        '<section class="panel"><h2 class="h3">Clear your progress</h2><p>This removes your answered questions, flashcards, plan and study days from this browser. It cannot be undone. To remove notes, quiz sessions and saved keys too, use <a href="#/settings">Settings</a>.</p><button class="btn small" id="resetBtn" type="button">Clear my progress in this browser</button><p class="small muted" id="resetMsg" role="status" style="margin-top:8px"></p></section>' +
-        '<p class="small muted">Last updated 22 December 2026.</p>' +
+        '<section class="panel"><h2 class="h3">Clear your progress</h2><p>This removes the lesson sections you have read, your answered questions, flashcards, plan and study days from this browser. It cannot be undone. To remove notes, quiz sessions and saved keys too, use <a href="#/settings">Settings</a>.</p><button class="btn small" id="resetBtn" type="button">Clear my progress in this browser</button><p class="small muted" id="resetMsg" role="status" style="margin-top:8px"></p></section>' +
+        '<p class="small muted">Last updated 23 December 2026.</p>' +
       '</div></div>';
   }
 
@@ -809,12 +879,12 @@
   }
   let current = '';
   const DESC = {
-    home: 'Free, hands-on practice for CFA® Program candidates at Levels I, II and III: calculators, step-by-step builders, cases, flashcards and a review list for every miss.',
-    levels: 'Hard topics at each level of the CFA® Program, each taught by doing: calculators, builders, cases and item sets.',
-    subjects: 'Browse hard CFA® Program topics by subject, with every level of the same idea side by side.',
+    home: 'Learn the CFA® Program curriculum free, chapter by chapter, with every step worked. Then practise with questions, tools, cases and flashcards at Levels I, II and III.',
+    levels: 'Practice for each level of the CFA® Program: calculators, builders, cases and item sets.',
+    subjects: 'Browse CFA® Program practice by subject, with every level of the same idea side by side.',
     flashcards: 'Original flashcards for CFA® Program candidates. Say your answer, flip, and missed cards come back until you get them right twice.',
     review: 'Your review list: every question and flashcard you missed, until you get it right twice in a row.',
-    search: 'Search every topic and flashcard.',
+    search: 'Search every lesson, practice topic, flashcard and question.',
     about: 'Who built this site, who it is for and how it teaches.',
     disclaimer: 'This site is an independent study aid and is not endorsed by CFA Institute.',
     privacy: 'Your progress stays in your own browser. No account, no tracking.'
@@ -834,7 +904,13 @@
     keyHandler = null;
     let html, after = null, anchor = null, nav = '', desc = '';
     const [a, b, c] = parts;
-    const wireReset = () => $('#resetBtn').addEventListener('click', () => { window.Store.reset(); if (window.Progress) window.Progress.reset(); $('#resetMsg').textContent = 'Cleared. Your review list is empty.'; refreshReviewBadge(); });
+    const wireReset = () => $('#resetBtn').addEventListener('click', e => {
+      const b = e.currentTarget;
+      if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Tap again to clear my progress'; $('#resetMsg').textContent = 'This can’t be undone. To keep a copy, download it from Settings first.'; return; }
+      window.Store.reset(); if (window.LessonProgress) window.LessonProgress.reset(); if (window.Progress) window.Progress.reset();
+      b.dataset.confirm = ''; b.textContent = 'Clear my progress in this browser';
+      $('#resetMsg').textContent = 'Cleared. Your lessons, plan and review list start again.'; refreshReviewBadge();
+    });
     /* Routes added by other modules (platform/views.js) come first */
     const ext = a && window.Routes && window.Routes[a];
     if (ext) { const r = ext(parts, params) || {}; html = r.html; nav = r.nav || ''; if (r.after) after = () => r.after(main); }

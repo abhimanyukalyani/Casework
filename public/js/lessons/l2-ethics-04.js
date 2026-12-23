@@ -24,7 +24,7 @@ LESSON('r2-ethics-04', {
       { fig: { type: 'flow', title: 'A five-step method for any client question', steps: [['1. Find the client', 'Who is the money being managed for?'], ['2. Isolate the action', 'What exactly did the named person do or leave undone?'], ['3. Match the duty', 'Which of the five parts does that action touch?'], ['4. Test it', 'What did the duty ask for, and what happened instead?'], ['5. Fix it', 'What should they have done, and what policy prevents a repeat?']] } },
       { p: 'We use this method in every worked case below. Most are set at **Tarnhill Asset Management**, an invented firm that runs private client accounts, a few pension mandates and two small funds.' },
       { trap: 'A good outcome is not a defence. A trade that made the client money can still break the duty of loyalty, and a trade that lost money can be perfectly proper. The Standards judge the process and the motive, using what was known at the time, never the result alone.' },
-      { tip: 'Two duties can be broken by one act. Giving a hot new issue to your own account is unfair to clients (III(B)), disloyal (III(A)), and also breaks the rule on trading priority in Standard VI, which Learning Module 7 teaches. If a question names one Standard, judge that one only.' },
+      { tip: 'Two duties can be broken by one act. Giving a hot new issue to your own account is unfair to clients (III(B)), disloyal (III(A)), and also breaks the rule on trading priority in Standard VI, which chapter 7, on conflicts of interest, teaches. If a question names one Standard, judge that one only.' },
       { key: 'Find the real client, isolate the action, match it to one of the five duties, test it against what the duty asks, then name the fix.' }
     ] },
 
@@ -443,7 +443,7 @@ LESSON('r2-ethics-04', {
         answer: 'A reader shown only the gross line would expect about $193,000 more than a fee-paying client would have. That is why gross or net must be stated.' } },
       { h3: 'Simulated results and earlier firms' },
       { p: 'A **simulated** or back-tested record shows what a model would have earned in the past. Nobody actually earned it, and the model was usually built by someone who already knew what happened. You may show it if it is clearly labelled as simulated, kept separate from real results, and accompanied by the main assumptions, such as trading costs and fees.' },
-      { p: 'A manager who moves firms may want to show what they earned before. This is allowed only if the presentation says where the record comes from, what part the person played and what was achieved there. The records needed to support it belong to the old employer, so permission is needed to take or use them. Learning Module 5 covers that side.' },
+      { p: 'A manager who moves firms may want to show what they earned before. This is allowed only if the presentation says where the record comes from, what part the person played and what was achieved there. The records needed to support it belong to the old employer, so permission is needed to take or use them. Chapter 5, on duties to employers, covers that side.' },
       { h3: 'Short presentations' },
       { p: 'A one-page advert cannot carry every detail. It may be brief if it says that it is limited, and if fuller information is available and given on request. Brevity is never an excuse for a false impression.' },
       { list: [

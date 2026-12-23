@@ -87,7 +87,7 @@ LESSON('r1-deriv-07', {
         answer: 'A dollar at the end of year 3 is worth about 87.5 cents today. One dollar at the end of each of the three years is worth about $2.77 today.' } },
       { tip: 'On the BA II Plus, `DF₃` is 1.0454, then the power key, 3, equals, then the 1/x key. Store each factor in a memory (STO 1, STO 2, STO 3) so that you never retype a rounded figure.' },
       { h3: 'Implied forward rates' },
-      { p: 'The same three rates also contain a rate for lending in year 2 alone, and another for year 3 alone. You met these as **implied forward rates** in the forwards chapter (Learning Module 5). Lending for two years must earn the same as lending for one year and fixing the second year today. If it did not, there would be a free profit.' },
+      { p: 'The same three rates also contain a rate for lending in year 2 alone, and another for year 3 alone. You met these as **implied forward rates** in chapter 5, on forward contracts. Lending for two years must earn the same as lending for one year and fixing the second year today. If it did not, there would be a free profit.' },
       { formula: '1 + f_i = DF_(i−1) ÷ DF_i', name: 'Implied one-year forward rate', vars: [['f_i', 'rate fixed today for lending during year i'], ['DF_(i−1)', 'discount factor for the start of that year'], ['DF_i', 'discount factor for the end of that year']], where: 'For year 1 the start is today, and the discount factor for today is 1.' },
       { worked: { title: 'Worked example: three one-year rates', setup: 'Use the discount factors just found. Keep them unrounded in the calculator: the six-decimal figures shown here can move the last digit of the answer by one.',
         steps: [
@@ -249,7 +249,7 @@ LESSON('r1-deriv-07', {
           'Value a year earlier: `42,235.1 ÷ 1.055878 = **40,000**`'
         ],
         answer: 'Try any other rate and you still get 40,000, because the same number multiplies and then divides.' } },
-      { p: 'Now step back a year. At that date the note will be worth 40,000 plus interest at the new MRR one year later, so the same argument gives 40,000 again. Step back to today and it still holds. A floating-rate note that pays MRR is worth **par on the day its rate is reset**. This assumes no credit concerns, as the floating-rate chapter in Fixed Income (Learning Module 8) explains.' },
+      { p: 'Now step back a year. At that date the note will be worth 40,000 plus interest at the new MRR one year later, so the same argument gives 40,000 again. Step back to today and it still holds. A floating-rate note that pays MRR is worth **par on the day its rate is reset**. This assumes no credit concerns, as the floating-rate chapter in Fixed Income (chapter 8 there) explains.' },
       { h3: 'So the fixed bond must be worth par too' },
       { p: 'The swap is worth zero at the start. The floating note is worth 40,000. Therefore the fixed-rate bond must be worth 40,000 as well. The swap rate is the coupon that makes a fixed-rate bond trade at par, which is why it is called a **par** rate.' },
       { worked: { title: 'Worked example: check that a 4.50% bond is worth par', setup: 'A three-year bond with a face value of 40,000 and a 4.50% yearly coupon. Amounts in $ thousands.',
@@ -426,7 +426,7 @@ LESSON('r1-deriv-07', {
         answer: 'The fund’s income is now fixed at 5.30%, whatever MRR does. It gives up the extra income it would have had if rates rose.' } },
       { h3: 'What happens to interest rate risk' },
       { p: 'There is a second effect. A floating-rate note barely changes in price when rates move, because its interest soon adjusts. A fixed-rate bond changes a lot. By receiving fixed, the fund has taken on the behaviour of a fixed-rate bond.' },
-      { p: '**Modified duration** measures this. It is the approximate percentage fall in a bond’s value when its yield rises by 1 percentage point (Fixed Income, Learning Module 11). From the two-bond picture, a receive-fixed swap has the duration of the fixed bond it "owns" minus the duration of the floating note it "owes".' },
+      { p: '**Modified duration** measures this. It is the approximate percentage fall in a bond’s value when its yield rises by 1 percentage point (taught in Fixed Income, chapter 11). From the two-bond picture, a receive-fixed swap has the duration of the fixed bond it "owns" minus the duration of the floating note it "owes".' },
       { formula: 'Duration of receive-fixed swap = Duration of fixed bond − Duration of floating note', name: 'Swap duration', where: 'A pay-fixed swap has the same duration with a minus sign.' },
       { worked: { title: 'Worked example: the swap’s duration and a fall in rates', setup: 'The fixed leg is a three-year 4.50% bond at par, with a modified duration of 2.749. The floating leg resets in one year, with a modified duration of `1 ÷ 1.029 = 0.972`. All rates then fall by 0.50%. Amounts in $ thousands.',
         steps: [

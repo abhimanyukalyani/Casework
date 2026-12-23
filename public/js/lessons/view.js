@@ -56,8 +56,10 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['Learn']]) +
       '<header class="page-head">' + sectionSwitch('learn') + '<h1>Learn the curriculum, chapter by chapter</h1>' +
       '<p class="lede">Each chapter is taught in full: every idea in plain words first, then the formal version, then a worked example with every step shown. No questions get in the way. When you finish a chapter, its practice is one tap away.</p></header>' +
-      levelCards('learn', (l, list, ready) => ready ? ready + ' of ' + list.length + ' chapters taught in full so far' : 'Full lessons coming; short explainers for now') + '</div>';
+      (co => co ? '<p><a class="btn primary" href="' + co.href + '">' + esc(co.btn) + ': ' + esc(co.text) + ' <span class="arrow-go" aria-hidden="true">→</span></a></p>' : '')(A().carryOn && A().carryOn()) +
+      levelCards('learn', (l, list, ready) => readNote(l) + (ready ? ready + ' of ' + list.length + ' chapters taught in full so far' : 'Full lessons coming; short explainers for now')) + '</div>';
   }
+  const readNote = l => { const t = window.Progress && window.Progress.lessonTotals(l); return t && t.read ? plural(t.read, 'section') + ' read. ' : ''; };
   function learnLevel(l) {
     if (!areas(l).length) return null;
     document.title = 'Level ' + ROMAN[l] + ' · Learn · Casework';
@@ -66,9 +68,9 @@
       '<p class="lede">Read a subject from its first chapter to its last, in the curriculum’s order.</p>' + levelTabs('learn', l) + '</header>' +
       '<div class="subj-cards rd-areas">' + areas(l).map(([aid, name]) => {
         const list = inArea(l, aid), ready = list.filter(r => INDEX[r.id]);
-        const read = ready.reduce((a, r) => a + LP.share(r.id), 0);
+        const read = ready.reduce((a, r) => a + LP.share(r.id), 0), secs = ready.reduce((a, r) => a + INDEX[r.id].sections.filter(s => LP.read(r.id)[s[0]]).length, 0);
         return '<div class="stack"><a class="subj-card" href="#/learn/' + l + '/' + aid + '">' + icon(list[0].subject) + '<span class="nm">' + esc(name) + '</span>' +
-          '<span class="meta"><span>' + plural(list.length, 'chapter') + '</span><span>' + (ready.length ? ready.length + ' taught in full' : 'Lessons coming') + '</span></span>' +
+          '<span class="meta"><span>' + plural(list.length, 'chapter') + '</span><span>' + (ready.length ? ready.length + ' taught in full' : 'Lessons coming') + '</span>' + (secs ? '<span>' + plural(secs, 'section') + ' read</span>' : '') + '</span>' +
           bar(read, list.length, Math.round(read) + ' of ' + list.length + ' chapters read') + '</a></div>';
       }).join('') + '</div></div>';
   }
