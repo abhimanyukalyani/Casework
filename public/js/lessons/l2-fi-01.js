@@ -2,6 +2,8 @@
    Original teaching text written for this site. */
 LESSON('r2-fi-01', {
   minutes: 95,
+  /* one color per idea, in symbols and drawings: 1 blue spot rates, 2 orange forward rates, 3 green prices */
+  ink: { 'S': 1, 'f(': 2, 'P(': 3, 'F(': 3, 'DF': 3 },
   why: 'Every bond, swap and interest rate derivative is priced off a curve of interest rates, so this chapter is the engine room of Level II fixed income. You learn how spot, forward and par rates fit together, how to turn one into another, what the shape of the curve says about the economy and about expected returns, and how to measure and manage exposure to changes in that shape. The next chapters (binomial trees, embedded options, credit models) all assume you can do this fluently.',
   before: ['r1-fi-09', 'r1-fi-10', 'r1-fi-13'],
   outcomes: [
@@ -62,51 +64,65 @@ LESSON('r2-fi-01', {
 
     { id: 'forward-rates', h: 'Forward rates and the forward rate model', q: 'What rate does today’s curve set for a loan that starts later?',
       link: 'Spot rates cover loans that start today. Join two of them and a hidden third rate appears: the rate for a loan that starts in the future.',
+      open: { type: 'flow', title: 'From spot rates to a forward rate to a bond price', quiet: true, steps: [
+        { t: 'Spot rates', d: 'Loans that start today', tone: 1, big: '3.00% and 3.90%', after: 'for 2 years and for 5 years', pic: { w: 260, h: 140, draw: [
+          ['line', 12, 118, 246, 118, 0], ['path', [[26, 97], [76, 72], [126, 52], [176, 37], [226, 27]], 1], ['dot', 26, 97, 1, 4], ['dot', 76, 72, 1, 7], ['dot', 126, 52, 1, 4], ['dot', 176, 37, 1, 4], ['dot', 226, 27, 1, 7],
+          ['text', 76, 54, '3.00%', { size: 15, bold: true }], ['text', 220, 15, '3.90%', { size: 15, bold: true }], ['text', 26, 136, '1', { size: 14, soft: true }], ['text', 76, 136, '2', { size: 14, soft: true }], ['text', 126, 136, '3', { size: 14, soft: true }], ['text', 176, 136, '4', { size: 14, soft: true }], ['text', 226, 136, '5', { size: 14, soft: true }]] } },
+        { t: 'Forward rate', d: 'A loan that starts later', tone: 2, big: '4.50%', after: 'a year, from year 2 to year 5', pic: { w: 260, h: 140, draw: [
+          ['line', 20, 84, 240, 84, 0], ['line', 108, 84, 240, 84, 2, 7], ['path', [[108, 74], [130, 42], [174, 30], [218, 42], [240, 74]], 2, { curve: true, arrow: true }], ['dot', 20, 84, 0, 4], ['dot', 64, 84, 0, 4], ['dot', 108, 84, 2, 7], ['dot', 152, 84, 2, 4], ['dot', 196, 84, 2, 4], ['dot', 240, 84, 2, 7],
+          ['text', 174, 64, '3 years', { size: 15, bold: true }], ['text', 22, 114, 'now', { size: 14, soft: true }], ['text', 64, 114, '1', { size: 14, soft: true }], ['text', 108, 114, '2', { size: 14, soft: true }], ['text', 152, 114, '3', { size: 14, soft: true }], ['text', 196, 114, '4', { size: 14, soft: true }], ['text', 240, 114, '5', { size: 14, soft: true }]] } },
+        { t: 'Bond price', d: 'A bond you buy later', tone: 3, big: '87.62', after: 'in year 2, for 100 in year 5', pic: { w: 260, h: 140, draw: [
+          ['line', 40, 104, 220, 104, 0], ['box', 24, 39, 48, 65, 'pay', 3], ['box', 188, 30, 48, 74, '100', 3], ['arrow', 86, 66, 176, 66, 3], ['text', 48, 128, 'year 2', { size: 14, soft: true }], ['text', 212, 128, 'year 5', { size: 14, soft: true }]] } }
+      ], joins: ['divide out the first 2 years', 'discount 100 at that rate'] },
       los: [0, 1], blocks: [
       { h3: 'A rate agreed today for later' },
-      { p: 'A **forward rate** is an interest rate agreed today for a loan that starts at a future date. If you agree now to lend for one year starting in year 2, the rate locked in is a forward rate. Forward rates are not guesses pulled from the air: they are fully determined by today’s spot curve, because two routes to the same future date must cost the same.' },
-      { def: ['`f(A, B−A)`', 'The forward rate for a loan that starts at year A and lasts B−A years, so it ends at year B. `f(2,3)` is a 3-year rate starting in 2 years. Market slang writes the same thing as "2y3y". `f(0, T)` is simply the spot rate `S_T`.'] },
-      { trap: 'The second number in `f(A, B−A)` is the length of the loan, not the end date. `f(2,3)` ends at year 5, not year 3. Read it as "start, length".' },
-      { h3: 'The no-arbitrage idea' },
-      { p: 'Suppose you have 1 to invest for B years. Route 1: buy a B-year zero and earn `S_B` every year. Route 2: buy an A-year zero, and at the same time lock in the forward rate `f(A, B−A)` for the remaining B−A years. Both routes are risk-free and both start and end on the same dates, so they must grow 1 into the same amount. If not, you would borrow on the cheap route and lend on the expensive one for a free profit.' },
-      { fig: { type: 'sides', title: 'Two routes from today to year B must cost the same', left: ['Route 1: one long loan', ['Buy a B-year zero today', 'Earn `S_B` every year until year B']], right: ['Route 2: two loans joined up', ['Buy an A-year zero and earn `S_A` until year A', 'Lend again from year A to year B at `f(A, B−A)`, locked in today']] } },
-      { formula: '(1 + S_B)^B = (1 + S_A)^A × (1 + f(A, B−A))^(B−A)', name: 'The forward rate model', vars: [['S_A', 'spot rate to the earlier date, year A'], ['S_B', 'spot rate to the later date, year B'], ['f(A, B−A)', 'rate agreed today for a loan from year A to year B']], where: 'Rearranged for the forward rate: `f(A, B−A) = [(1 + S_B)^B ÷ (1 + S_A)^A]^(1/(B−A)) − 1`. In discount factor form: `(1 + f(A, B−A))^(B−A) = DF_A ÷ DF_B`.' },
-      { worked: { title: 'Worked example: one-year forward rates from the running curve', setup: 'Find `f(1,1)`, the 1-year rate one year forward, and `f(2,1)`, the 1-year rate two years forward.',
-        steps: [
-          '`f(1,1)`: `(1 + S₂)² ÷ (1 + S₁) = 1.060900 ÷ 1.025 = 1.035024`, so `f(1,1) = **3.5024%**`',
-          '`f(2,1)`: `(1 + S₃)³ ÷ (1 + S₂)² = 1.105507 ÷ 1.060900 = 1.042047`, so `f(2,1) = **4.2047%**`',
-          'Cross-check with discount factors: `DF₁ ÷ DF₂ = 0.975610 ÷ 0.942596 = 1.035024`, the same answer'
-        ],
-        answer: 'Lending for year 2 alone is priced at 3.5024% and lending for year 3 alone at 4.2047%.' } },
-      { worked: { title: 'Worked example: a multi-year forward rate, `f(2,3)`', setup: 'Find the 3-year rate starting in 2 years, the rate that bridges year 2 to year 5.',
-        steps: [
-          '`(1 + S₅)⁵ = 1.210815` and `(1 + S₂)² = 1.060900`',
-          'Divide: `1.210815 ÷ 1.060900 = 1.141309` (this is the growth over the three years from year 2 to year 5)',
-          'Take the cube root, because the loan lasts 3 years: `1.141309^(1/3) = 1.045044`',
-          '`f(2,3) = **4.5044%**` per year'
-        ],
-        answer: 'A 2y3y loan is priced today at 4.5044% a year.' } },
-      { h3: 'Going the other way: spot rates from forward rates' },
-      { p: 'Because a long spot rate is just the result of chaining shorter loans together, any spot rate is a geometric average of the one-period forward rates up to its maturity.' },
-      { formula: '(1 + S_T)^T = (1 + S₁) × (1 + f(1,1)) × (1 + f(2,1)) × ... × (1 + f(T−1,1))', name: 'A spot rate is a chain of forward rates', vars: [['S_T', 'T-year spot rate'], ['f(1,1)', 'one-year rate starting in 1 year'], ['f(T−1,1)', 'one-year rate for the final year']], where: 'Each factor is one year of growth at the rate locked in for that year.' },
-      { worked: { title: 'Worked example: rebuilding the 3-year spot rate from forwards', setup: 'Use `S₁ = 2.50%`, `f(1,1) = 3.5024%` and `f(2,1) = 4.2047%`.',
-        steps: [
-          'Multiply the growth factors: `1.025 × 1.035024 × 1.042047 = 1.105507`',
-          'Take the cube root and subtract 1: `1.105507^(1/3) − 1 = 3.40%`'
-        ],
-        answer: 'We are back to `S₃ = 3.40%`, which confirms the arithmetic both ways.' } },
-      { table: { caption: 'One-year forward rates implied by the running curve', head: ['Year of the loan', 'Forward rate', 'Spot rate to that year end'], rows: [
-        ['Year 1, `f(0,1)`', '2.5000%', '2.50%'],
-        ['Year 2, `f(1,1)`', '3.5024%', '3.00%'],
-        ['Year 3, `f(2,1)`', '4.2047%', '3.40%'],
-        ['Year 4, `f(3,1)`', '4.6052%', '3.70%'],
-        ['Year 5, `f(4,1)`', '4.7039%', '3.90%']
-      ] } },
-      { h3: 'Forwards above spots means an upward-sloping curve' },
-      { p: 'Look at the table. Each one-year forward rate is above the spot rate for the same end date. That is not a coincidence. The spot rate is an average of the forwards up to that point. If the next forward is above the current average, it pulls the average up, so the next spot rate is higher. Forward rates above spot rates go hand in hand with a rising spot curve. When the spot curve is flat, forwards equal spots; when it slopes down, forwards sit below spots.' },
-      { eg: 'It is like a running average of exam marks. If your next mark is above your average so far, your average rises. The forward rate is the next mark; the spot rate is the average.' },
-      { tip: 'For a quick sense check on the exam, `f(A, B−A)` must lie beyond `S_B` in the direction the curve is moving: above `S_B` on a rising curve, below it on a falling one. If your forward lands between `S_A` and `S_B` on a rising curve, you have made an error.' },
-      { key: 'Forward rates are pinned down by spot rates through `(1 + S_B)^B = (1 + S_A)^A × (1 + f(A, B−A))^(B−A)`; a rising spot curve means forwards sit above spots.' }
+      { p: 'A **forward rate** is an interest rate agreed today for a loan that starts at a future date. If you agree now to lend for one year starting in year 2, the rate you lock in is a forward rate.' },
+      { p: 'We write it `f(A, B−A)`: the loan starts at year A and lasts B−A years, so it ends at year B. Market slang for `f(2,3)` is "2y3y". And `f(0, T)` is simply the spot rate `S_T`.' },
+      { p: 'Exam questions play on the second number. It is the length of the loan, not the end date, so `f(2,3)` ends at year 5, not year 3. Read it as "start, length".' },
+      { fig: { type: 'sketch', title: 'f(2,3): the loan starts in year 2 and lasts 3 years', quiet: true, w: 500, h: 262, draw: [
+        ['text', 160, 64, 'f(', { size: 46 }], ['text', 196, 64, '2', { size: 46, tone: 1, bold: true }], ['text', 219, 64, ',', { size: 46 }], ['text', 250, 64, '3', { size: 46, tone: 2, bold: true }], ['text', 274, 64, ')', { size: 46 }],
+        ['path', [[196, 80], [196, 178]], 1, { arrow: true }], ['path', [[250, 80], [250, 104], [328, 104], [328, 178]], 2, { arrow: true }],
+        ['text', 184, 134, 'starts in year 2', { at: 'end', bold: true, size: 17 }], ['text', 342, 134, 'lasts 3 years', { at: 'start', bold: true, size: 17 }],
+        ['line', 34, 196, 454, 196, 0, 4], ['line', 202, 196, 454, 196, 2, 9], ['dot', 34, 196, 0, 5], ['dot', 118, 196, 0, 5], ['dot', 202, 196, 2, 9], ['dot', 286, 196, 2, 5], ['dot', 370, 196, 2, 5], ['dot', 454, 196, 2, 9],
+        ['text', 34, 228, 'today', { soft: true }], ['text', 118, 228, '1', { soft: true }], ['text', 202, 228, '2', { soft: true }], ['text', 286, 228, '3', { soft: true }], ['text', 370, 228, '4', { soft: true }], ['text', 454, 228, '5', { soft: true }], ['text', 454, 252, 'ends here', { bold: true }]] } },
+      { h3: 'Two routes to the same date must cost the same' },
+      { fig: { type: 'sketch', title: 'Two routes from 1 today to 1.2108 in year 5', quiet: true, w: 520, h: 322, draw: [
+        ['path', [[46, 134], [46, 62], [470, 62], [470, 133]], 1, { arrow: true }], ['path', [[46, 194], [46, 266], [170, 266]], 1, { arrow: true }], ['path', [[258, 266], [470, 266], [470, 196]], 2, { arrow: true }],
+        ['text', 258, 24, 'Route 1: one long loan', { bold: true, size: 17 }], ['text', 258, 48, '5 years at 3.90%'], ['text', 258, 158, 'Same start, same end,', { soft: true }], ['text', 258, 180, 'so the same growth', { soft: true }],
+        ['text', 108, 234, '2 years'], ['text', 108, 254, 'at 3.00%'], ['text', 358, 234, '3 years at'], ['text', 358, 254, 'the forward rate', { bold: true, tone: 2 }], ['text', 258, 316, 'Route 2: two loans joined up', { bold: true, size: 17 }],
+        ['box', 4, 135, 84, 58, ['1', 'today']], ['box', 428, 135, 84, 58, ['1.2108', 'year 5']], ['box', 172, 237, 84, 58, ['1.0609', 'year 2']]] } },
+      { p: 'Forward rates are not guesses. Today’s spot curve fixes them completely. Suppose you have 1 to invest for B years.' },
+      { p: '**Route 1:** buy a B-year zero and earn `S_B` every year.' },
+      { p: '**Route 2:** buy an A-year zero, and at the same time lock in the forward rate `f(A, B−A)` for the remaining B−A years.' },
+      { p: 'Both routes are risk-free, and both start and end on the same dates, so they must grow 1 into the same amount. If they did not, you would borrow on the cheap route and lend on the expensive one for a free profit.' },
+      { formula: '(1 + S_B)^B = (1 + S_A)^A × (1 + f(A, B−A))^(B−A)', name: 'The forward rate model', say: 'The long loan grows your money exactly as much as the two shorter loans joined up.',
+        tex: '\\underbrace{(1+S_{B})^{B}}_{\\text{one loan to year }B}\\;=\\;\\underbrace{(1+S_{A})^{A}}_{\\text{a loan to year }A}\\;\\times\\;\\underbrace{\\left(1+f(A,\\,B-A)\\right)^{B-A}}_{\\text{the loan that starts at year }A}',
+        forms: [['Solve it for the forward rate: divide the growth, then take the root for the length of the loan.', 'f(A, B−A) = [(1 + S_B)^B ÷ (1 + S_A)^A]^(1/(B−A)) − 1'], ['Or use discount factors: the earlier one divided by the later one gives the growth in between.', '(1 + f(A, B−A))^(B−A) = DF_A ÷ DF_B']] },
+      { worked: { title: 'Worked example: three forward rates from our curve', setup: 'Our spot rates are 2.50%, 3.00%, 3.40%, 3.70% and 3.90% for years 1 to 5. Three steps give each answer.',
+        grid: { head: ['Find', 'Divide the growth', 'Take the root for its length', 'Subtract 1'], rows: [
+          ['`f(1,1)`, year 1 to year 2', '`(1 + S₂)² ÷ (1 + S₁) = 1.060900 ÷ 1.025000 = 1.035024`', 'One year, so none needed', '**3.5024%**'],
+          ['`f(2,1)`, year 2 to year 3', '`(1 + S₃)³ ÷ (1 + S₂)² = 1.105507 ÷ 1.060900 = 1.042047`', 'One year, so none needed', '**4.2047%**'],
+          ['`f(2,3)`, year 2 to year 5', '`(1 + S₅)⁵ ÷ (1 + S₂)² = 1.210815 ÷ 1.060900 = 1.141309`', '`1.141309^(1/3) = 1.045044`', '**4.5044%**']] },
+        answer: 'So lending for year 2 alone is priced at 3.5024%, lending for year 3 alone at 4.2047%, and a three-year loan that starts in year 2 at 4.5044% a year. Check the first with discount factors: `DF₁ ÷ DF₂ = 0.975610 ÷ 0.942596 = 1.035024`, the same growth.' } },
+      { h3: 'Going the other way: a spot rate is a chain of forwards' },
+      { p: 'A long spot rate is what you get when you join short loans end to end. So any spot rate is the geometric average of the one-year forward rates up to its maturity. Here is the 3-year spot rate rebuilt from the forwards you just found.' },
+      { fig: { type: 'chain', title: 'The 3-year spot rate, rebuilt one year at a time', quiet: true, start: ['1', 'today'], hops: [
+        { by: 'grow at 2.5000%, `S₁`', to: ['1.025000', 'end of year 1'], tone: 1 }, { by: 'grow at 3.5024%, `f(1,1)`', to: ['1.060900', 'end of year 2'], tone: 2 }, { by: 'grow at 4.2047%, `f(2,1)`', to: ['1.105507', 'end of year 3'], tone: 2 }, { by: 'cube root, minus 1', to: ['3.40%', 'the 3-year spot rate'], tone: 1 }] } },
+      { formula: '(1 + S_T)^T = (1 + S₁) × (1 + f(1,1)) × (1 + f(2,1)) × ... × (1 + f(T−1,1))', bare: true, where: 'Each bracket is one year of growth at the rate locked in for that year.' },
+      { h3: 'Forwards above spots means a rising curve' },
+      { table: { caption: 'Forward rates in our market', head: ['Year of the loan', 'Forward rate', 'Spot rate to that year end'], rows: [
+        ['Year 1, `f(0,1)`', '2.5000%', '2.50%'], ['Year 2, `f(1,1)`', '3.5024%', '3.00%'], ['Year 3, `f(2,1)`', '4.2047%', '3.40%'], ['Year 4, `f(3,1)`', '4.6052%', '3.70%'], ['Year 5, `f(4,1)`', '4.7039%', '3.90%']] } },
+      { fig: { type: 'sketch', title: 'Each year’s forward rate pulls the spot rate up', w: 520, h: 316, draw: [
+        ['line', 50, 286, 500, 286, 0, 1], ['line', 50, 198, 500, 198, 0, 1], ['line', 50, 110, 500, 110, 0, 1], ['line', 50, 22, 500, 22, 0, 1], ['text', 40, 291, '2%', { at: 'end', size: 14, soft: true }], ['text', 40, 203, '3%', { at: 'end', size: 14, soft: true }], ['text', 40, 115, '4%', { at: 'end', size: 14, soft: true }], ['text', 40, 27, '5%', { at: 'end', size: 14, soft: true }],
+        ['line', 54, 242, 136, 242, 2, 7], ['line', 144, 153.8, 226, 153.8, 2, 7], ['line', 234, 92, 316, 92, 2, 7], ['line', 324, 56.7, 406, 56.7, 2, 7], ['line', 414, 48.1, 496, 48.1, 2, 7],
+        ['path', [[140, 242], [230, 198], [320, 162.8], [410, 136.4], [500, 118.8]], 1], ['dot', 140, 242, 1], ['dot', 230, 198, 1], ['dot', 320, 162.8, 1], ['dot', 410, 136.4, 1], ['dot', 500, 118.8, 1],
+        ['text', 58, 58, 'The forward rate for each year', { at: 'start', bold: true, tone: 2 }], ['text', 498, 232, 'The spot rate: the average so far', { at: 'end', bold: true, tone: 1 }],
+        ['text', 95, 308, 'year 1', { size: 14, soft: true }], ['text', 185, 308, 'year 2', { size: 14, soft: true }], ['text', 275, 308, 'year 3', { size: 14, soft: true }], ['text', 365, 308, 'year 4', { size: 14, soft: true }], ['text', 455, 308, 'year 5', { size: 14, soft: true }]] } },
+      { p: 'From year 2 on, each forward rate sits above the spot rate for the same year end. That is no coincidence. The spot rate is an average of the forwards so far. If the next forward is above that average, it pulls the average up, and the next spot rate is higher.' },
+      { p: 'Think of a running average of exam marks. If your next mark beats your average so far, the average rises. The forward rate is the next mark, and the spot rate is the average.' },
+      { p: 'So forward rates above spot rates go hand in hand with a rising spot curve. When the spot curve is flat, forwards equal spots. When it slopes down, forwards sit below spots.' },
+      { p: 'That gives you a quick check in the exam. `f(A, B−A)` must lie beyond `S_B` in the direction the curve is moving: above it on a rising curve, below it on a falling one. If your forward lands between `S_A` and `S_B`, look for a slip.' },
+      { key: 'Two spot rates pin down the forward rate between them. When the curve rises, forwards sit above spots and pull them up.' }
     ] },
 
     { id: 'forward-pricing', h: 'The forward pricing model: forward prices of zero-coupon bonds', q: 'What price can you fix today for a bond you will receive later?',
