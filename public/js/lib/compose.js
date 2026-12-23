@@ -39,6 +39,9 @@
   /* ---------- cards ---------- */
   const eq = (f, tex) => '<div class="d-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + (tex && root.MathText ? '<div>' + root.MathText.render(root.MathText.tint ? root.MathText.tint(tex) : tex, 'display') + '</div>' : f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('')) + '</div>';
   const lead = s => s ? '<p class="d-lead' + (len(s) > 230 ? ' d-long' : '') + '">' + md(s) + '</p>' : '';
+  /* an equation on the page's own ground: for small formulas on a page that already has its cards */
+  const bare = b => '<div class="d-bare">' + (b.name ? '<h3>' + md(b.name) + '</h3>' : '') + (b.say ? '<p class="d-lead">' + md(b.say) + '</p>' : '') + eq(b.formula, b.tex) +
+    (b.vars && b.vars.length ? '<p class="d-where">' + b.vars.map(([k, d]) => sym(k) + ' is ' + md(d).replace(/^(The|An?) /, m => m.toLowerCase())).join('; ') + '.</p>' : '') + (b.where ? '<p class="d-where">' + md(b.where) + '</p>' : '') + '</div>';
   function oneFormula(b, h) {
     return '<section class="d-formula">' + (b.name ? '<' + h + (h === 'h2' ? ' class="d-h"' : '') + '>' + md(b.name) + '</' + h + '>' : '') + lead(b.say) + eq(b.formula, b.tex) +
       (b.vars && b.vars.length ? '<dl class="d-vars">' + b.vars.map(([k, d]) => '<div><dt>' + sym(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl>' : '') +
@@ -74,9 +77,19 @@
     const blocks = S.blocks.slice(), out = []; let key = null, flip = false;
     if (blocks.length && blocks[blocks.length - 1].key) key = blocks.pop();
     if (S.open) out.push('<section class="d-sky">' + draw(S.open) + '</section>');
+    /* how many cards this page would have; past three, the smaller formulas sit on the page itself */
+    let cards = 0, prev = ''; blocks.forEach(b => { const k = b.formula ? 'f' : b.worked ? 'w' : ''; if (k && k !== prev) cards++; prev = k; });
+    const lead1 = blocks.find(b => b.formula), small = b => b.formula && (b.bare || (b.bare !== false && cards > 3 && b !== lead1 && (b.vars || []).length < 3 && !b.forms && len(b.formula) < 70));
     const groups = [];
     blocks.forEach(b => { if (b.h3) groups.push({ h: b.h3.replace(/^\d+\.\s+/, ''), xs: [] }); else { if (!groups.length) groups.push({ h: '', xs: [] }); groups[groups.length - 1].xs.push(b); } });
+    /* short steps that are only words, one after another, stand two to a row */
+    const brief = g => g.h && g.xs.length && g.xs.every(isWords) && g.xs.reduce((a, b) => a + size(b), 0) < 560;
+    for (let n = 0; n < groups.length; n++) {
+      let z = n; while (z < groups.length && brief(groups[z])) z++;
+      if (z - n > 1) { groups.splice(n, z - n, { grid: groups.slice(n, z) }); }
+    }
     groups.forEach(g => {
+      if (g.grid) { out.push('<section class="d-full"><div class="d-steps2' + (g.grid.length % 3 === 0 && g.grid.every(x => x.xs.reduce((a, b) => a + size(b), 0) < 330) ? ' three' : '') + '">' + g.grid.map(x => '<div class="d-text"><h2 class="d-h d-h3">' + md(x.h) + '</h2>' + x.xs.map(words).join('') + '</div>').join('') + '</div></section>'); return; }
       /* a step that is only a card is named by the card */
       let h = g.xs.length && g.xs.every(b => b.formula || b.worked) ? '' : g.h, first = true;
       const H = () => { const x = h ? '<h2 class="d-h">' + md(h) + '</h2>' : ''; h = ''; return x; };
@@ -85,8 +98,17 @@
       const alone = xs => { /* words with no drawing */
         const n = xs.reduce((a, b) => a + size(b), 0);
         if (h && n < 460) return row('d-idea d-top-align', '<div>' + H() + '</div><div class="d-text">' + text(xs) + '</div>');
-        if (!h && n < 260 && xs.length === 1 && !xs[0].list) return row('d-full', '<div class="d-say">' + text(xs) + '</div>');
+        if (!h && xs.length === 1 && !xs[0].list) return row('d-full', '<div class="d-say' + (n > 300 ? ' d-left' : '') + '">' + text(xs) + '</div>');
+        if (h && xs.length === 1 && !xs[0].list) return row('d-idea d-top-align', '<div>' + H() + '</div><div class="d-text">' + text(xs) + '</div>');
         if (xs.length === 1 && xs[0].list && xs[0].list.length < 4 && n < 420) return row('d-full', H() + '<div class="d-text">' + text(xs) + '</div>');
+        /* a list runs in two columns of its own; what follows it (a warning, a tip) is centred under it */
+        const at = xs.findIndex(b => b.list && b.list.length > 3 && size(b) > 420);
+        if (at >= 0) {
+          const pre = xs.slice(0, at), post = xs.slice(at + 1);
+          if (pre.length) alone(pre);
+          row('d-full', H() + words(xs[at]).replace('class="d-list"', 'class="d-list d-wide"'));
+          if (post.length) alone(post); return;
+        }
         row('d-full', H() + '<div class="d-cols">' + text(xs) + '</div>');
       };
       const pair = (xs, v) => { row('d-idea' + (flip ? ' d-flip' : ''), '<div class="d-text">' + H() + text(xs) + '</div>' + visual(v)); flip = !flip; };
@@ -116,7 +138,7 @@
           let T = [];
           for (let k = 0; k < run.length; k++) {
             if (isWords(run[k])) { T.push(run[k]); continue; }
-            if (run[k + 1] && isSide(run[k + 1]) && !(T.length && run[k + 2] && isSide(run[k + 2]))) { if (T.length) alone(T); T = []; row('d-idea', H() + visual(run[k]) + visual(run[++k])); }
+            if (run[k + 1] && isSide(run[k + 1]) && !(T.length && run[k + 2] && isSide(run[k + 2]))) { if (T.length) alone(T); T = []; if (h) row('d-full', H().replace('class="d-h"', 'class="d-h d-c"')); row('d-idea', visual(run[k]) + visual(run[++k])); }
             else if (T.length) { pair(T, run[k]); T = []; }
             else if (run[k + 1]) { const nx = []; while (run[k + 1] && isWords(run[k + 1]) && nx.reduce((a, x) => a + size(x), 0) < 700) nx.push(run[++k]); pair(nx, run[k - nx.length]); }
             else row('d-full', H() + '<div class="d-solo">' + visual(run[k]).replace('class="d-fig', 'class="d-small d-fig') + '</div>');
@@ -124,9 +146,10 @@
           if (T.length) alone(T);
           continue;
         }
+        if (small(b)) { row('d-full', H().replace('class="d-h"', 'class="d-h d-c"') + bare(b)); i++; continue; }
         const kind = b.formula ? 'formula' : b.worked ? 'worked' : '';
         if (kind) {
-          const run = [b]; while (xs[i + 1] && xs[i + 1][kind]) run.push(xs[++i]);
+          const run = [b]; while (xs[i + 1] && xs[i + 1][kind] && !small(xs[i + 1])) run.push(xs[++i]);
           i++;
           if (h) row('d-full', H().replace('class="d-h"', 'class="d-h d-c"') + (kind === 'formula' ? formula(run) : worked(run.map(x => x.worked))));
           else row('d-full', kind === 'formula' ? formula(run) : worked(run.map(x => x.worked)));
