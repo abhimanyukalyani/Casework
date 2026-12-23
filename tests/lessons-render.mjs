@@ -49,7 +49,8 @@ for (const id of Object.keys(LESSONS)) {
   L.sections.forEach((s, i) => {
     const h = page('lesson', ['lesson', id], { s: s.id }), where = id + ' ' + s.id;
     ok(h.includes('class="ls-next" href="#/lesson/' + id + '?s=' + (i + 1 < N ? L.sections[i + 1].id : 'recap') + '"'), where + ' has a Next section button');
-    ok((h.match(/aria-current="page"/g) || []).length === 1, where + ' is marked in the contents');
+    ok((h.match(/<li class="[^"]*here"><a [^>]*aria-current="page"/g) || []).length === 1, where + ' is marked in the contents');
+    ok((h.match(/class="d-switch"/g) || []).length === 3 && h.includes('href="#/try/' + id + '/' + s.id + '"'), where + ' leads to its questions');
     ok(!/katex-error|`|\*\*|&lt;b/.test(h), where + ' typesets every formula');
     ok((h.match(/class="(d-formula|d-bare)"/g) || []).length === s.blocks.filter(b => b.formula).length, where + ' shows every formula');
     const gone = s.blocks.filter(b => b.fig || b.table).length + (s.open ? 1 : 0), drawn = (h.match(/<figure class="(d-small )?d-fig/g) || []).length + (h.match(/<table class="d-table/g) || []).length - s.blocks.filter(b => b.worked && b.worked.grid).length;

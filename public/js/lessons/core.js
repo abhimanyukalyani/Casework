@@ -25,9 +25,9 @@
   };
   /* one video for a section, by chapter and section id: js/data/section-videos.js, fetched once with the first chapter */
   let vids;
-  const videos = () => vids = vids || (window.SECTION_VIDEOS ? Promise.resolve() : new Promise(ok => {
+  const videos = () => vids = vids || Promise.all([window.Turn ? window.Turn.ready() : 0, window.SECTION_VIDEOS ? 0 : new Promise(ok => {
     const s = document.createElement('script'); s.src = 'js/data/section-videos.js'; s.onload = s.onerror = () => ok(); document.head.appendChild(s);
-  }));
+  })]);
 
   const KEY = 'casework-lessons-v1';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
