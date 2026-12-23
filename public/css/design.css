@@ -17,14 +17,27 @@
 .d-h3 { font-size: clamp(21px, 2.3cqi, 25px) !important; margin-bottom: 10px; }
 .d-soft { color: var(--d-soft); } .d-c { text-align: center; }
 
+/* ---------- where each colour goes (the Today page's colours, 24 Dec 2026) ----------
+   cream      the base of every page: header, menus, titles, reading, tables
+   pale blue  the one area that matters most (.d-sky, .d-keep). A lesson has it twice, screens apart: the chart that opens the
+              page, and the sentence to keep with the way on. Never behind a title alone, long reading, tables or lists
+   navy       the one main action on a page (.d-go), nothing else
+   mid blue   what is selected (.d-pick with aria-pressed, aria-current or aria-expanded="true"), and links
+   white      choices that are not selected (.d-pick), and cards */
+.d-go { display: inline-flex; width: max-content; max-width: 100%; align-items: center; justify-content: center; min-height: 56px; padding: 12px 38px; border: 0; border-radius: 99px; background: var(--d-navy); color: #fff; font: 600 18px/1.25 var(--sans); text-align: center; text-decoration: none; cursor: pointer; }
+.d-go:hover { background: #0f2438; color: #fff; }
+.d-pick { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 18px; border: 1.5px solid transparent; border-radius: 99px; background: #fff; color: var(--d-navy); font: 600 15px/1.25 var(--sans); text-align: center; text-decoration: none; cursor: pointer; }
+.d-pick:hover { border-color: var(--d-rule); color: var(--d-navy); }
+.d-pick[aria-pressed='true'], .d-pick[aria-current]:not([aria-current='false']), .d-pick[aria-expanded='true'] { background: var(--d-1d); color: #fff; }
+.d-pick.on-cream { border-color: var(--d-rule); } .d-pick.on-cream:hover { background: var(--d-sky); }
+
 /* title, with one small Watch button beside it */
 .d-top { padding-top: 52px; padding-bottom: 46px; }
 .d-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
 .d-page h1 { flex: 1 1 auto; font-size: clamp(33px, 5cqi, 56px); line-height: 1.08; letter-spacing: -.018em; font-weight: 500; }
 .d-lede { font-size: clamp(19px, 2cqi, 21px); line-height: 1.5; color: var(--d-soft); max-width: 44em; margin-top: 16px !important; }
-.d-watch { display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--d-sky); color: var(--d-navy); font: 600 15px var(--sans); text-decoration: none; cursor: pointer; }
-.d-watch:hover { background: #d3e6f6; color: var(--d-navy); } .d-watch svg { width: 12px; height: 14px; flex: none; }
-.d-player { padding-bottom: 40px; } .d-player iframe { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: var(--d-navy); }
+.d-watch { flex: none; } .d-watch svg { width: 12px; height: 14px; flex: none; } .d-watch path { fill: currentColor; }
+.d-player { padding-bottom: 46px; } .d-player iframe { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: var(--d-navy); }
 
 /* full-bleed light blue: the opening flow chart, and the closing sentence */
 .d-sky { background: var(--d-sky); padding-top: 50px; padding-bottom: 54px; }
@@ -128,7 +141,7 @@
 }
 .d-branches > li:only-child::before { display: none; }
 /* numbers joined by what happens to them */
-.d-chain { display: grid; justify-items: center; text-align: center; font-size: 15px; line-height: 1.4; color: var(--d-soft); } .d-chain b { display: block; font: 500 clamp(22px, 2.6cqi, 28px)/1.2 var(--serif); color: var(--d-navy); white-space: nowrap; }
+.d-chain { display: grid; justify-items: stretch; text-align: center; font-size: 15px; line-height: 1.4; color: var(--d-soft); } .d-chain b { display: block; font: 500 clamp(22px, 2.6cqi, 28px)/1.2 var(--serif); color: var(--d-navy); white-space: nowrap; }
 .d-chain .d-hop { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0; color: var(--d-1d); } .d-chain .last b { font-size: clamp(28px, 3.3cqi, 36px); color: var(--d-1d); }
 .d-hop.t2 { color: var(--d-2d) !important; } .d-hop.t2 i { background: #dc8d56; } .d-hop.t2 i::after { border-color: #dc8d56; } .d-hop.t3 { color: var(--d-3d) !important; } .d-hop.t3 i { background: #6fb394; } .d-hop.t3 i::after { border-color: #6fb394; }
 @container d-page (min-width: 820px) {

@@ -168,7 +168,7 @@
   const PLAY = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg>';
   const okId = v => v && /^[\w-]{11}$/.test(v.id || '');
   const ytUrl = v => 'https://www.youtube.com/watch?v=' + v.id + (v.start ? '&t=' + (+v.start) + 's' : '');
-  const watch = v => okId(v) ? '<a class="d-watch" href="' + esc(ytUrl(v)) + '" target="_blank" rel="noopener" data-watch="' + v.id + '" data-start="' + (+v.start || 0) + '"' + (v.embed === false ? ' data-link' : '') + ' aria-label="' + esc('Watch a video on this section: ' + (v.title || '')) + '" title="' + esc(v.title || '') + '">' + PLAY + 'Watch</a>' : '';
+  const watch = v => okId(v) ? '<a class="d-watch d-pick on-cream" href="' + esc(ytUrl(v)) + '" target="_blank" rel="noopener" data-watch="' + v.id + '" data-start="' + (+v.start || 0) + '"' + (v.embed === false ? ' data-link' : '') + ' aria-label="' + esc('Watch a video on this section: ' + (v.title || '')) + '" title="' + esc(v.title || '') + '">' + PLAY + 'Watch</a>' : '';
   const short = t => { let s = String(t || '').replace(/\s*[([](?:20\d\d|CFA|FRM|SOA|Level|LI|L\d)[^)\]]*[)\]]/gi, '').replace(/\s*[|–—].*$/, '').replace(/^(?:CFA®?|FRM|Level [I1-3]+|L[I1-3]+|CFA Level [I1-3]+)[^:]{0,24}:\s*/i, '').trim(); if (s.length < 6) s = String(t); return s.length > 58 ? s.slice(0, 56).replace(/[\s,;:]+\S*$/, '') + '…' : s; };
   function more(id) {
     const R = (root.RESOURCES || {})[id]; if (!R) return '';
