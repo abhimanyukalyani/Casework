@@ -84,7 +84,7 @@ LESSON('r1-fsa-03', {
         '**Cash and cash equivalents**: money in the bank, plus very short, very safe investments with about three months or less to run when bought, such as treasury bills. Shown at amortised cost or fair value, which are nearly the same for such short items.',
         '**Marketable securities**: shares and bonds that trade in a market and can be sold quickly. How they are measured depends on their class, which the financial instrument sections explain.',
         '**Trade receivables**: what customers owe for goods and services already delivered. Shown at **net realisable value**, the amount the company expects to collect.',
-        '**Inventories**: goods for sale, and the materials to make them. IFRS shows them at the lower of cost and net realisable value. Chapter r1-fsa-06 covers them in full.',
+        '**Inventories**: goods for sale, and the materials to make them. IFRS shows them at the lower of cost and net realisable value. Chapter 6, Analysis of Inventories, covers them in full.',
         '**Other current assets**: small items such as prepaid expenses. If Larkmere pays a year’s insurance in advance, the unused months are an asset.'
       ] },
       { p: 'Look closer at receivables, because the net figure hides an estimate. Some customers will never pay. Accounting does not wait for them to fail. The company estimates the loss now and records it in an **allowance for doubtful accounts** (IFRS calls it a loss allowance for expected credit losses). The allowance is a **contra asset**: an account that is subtracted from an asset.' },
@@ -111,7 +111,7 @@ LESSON('r1-fsa-03', {
       ] },
       { eg: 'You pay a gym for a full year in January. The gym has your cash, but it owes you twelve months of access. On its balance sheet that is a liability. Each month it delivers a month of access, the liability shrinks and revenue appears.' },
       { p: 'Deferred revenue is therefore an unusual liability. It is settled by doing the work, not by paying cash, and a growing balance is often good news because it is future revenue already paid for. When you judge whether a company can pay its bills, remember that part of current liabilities will never need cash.' },
-      { p: 'Below the current assets sits **property, plant and equipment** (PP&E): buildings, machines and other physical items used for more than one year. Under the cost model it is shown at cost minus accumulated depreciation and any impairment. IFRS also allows a revaluation model, and lets **investment property** (held to earn rent or to rise in value) be carried at cost or at fair value. Chapter r1-fsa-07 teaches all of that.' },
+      { p: 'Below the current assets sits **property, plant and equipment** (PP&E): buildings, machines and other physical items used for more than one year. Under the cost model it is shown at cost minus accumulated depreciation and any impairment. IFRS also allows a revaluation model, and lets **investment property** (held to earn rent or to rise in value) be carried at cost or at fair value. Chapter 7, Analysis of Long-Term Assets, teaches all of that.' },
       { key: 'Receivables are shown net of expected bad debts, inventories at the lower of cost and net realisable value, and deferred revenue is settled with work, not cash.' }
     ] },
 
@@ -166,7 +166,7 @@ LESSON('r1-fsa-03', {
           'Carrying amount at the end of 20X3: `10 − 2 = 8`'
         ],
         answer: 'Each year $2 million moves from the balance sheet to the income statement. **Carrying amount** is the figure at which an item stands on the balance sheet; book value means the same.' } },
-      { p: 'Finite-lived intangibles are tested for impairment only when something suggests a loss of value, such as a rival technology. An **impairment** is a write-down of an asset whose carrying amount can no longer be recovered. The loss lowers assets, profit and equity. Chapter r1-fsa-07 works through those tests step by step for PP&E and intangibles.' },
+      { p: 'Finite-lived intangibles are tested for impairment only when something suggests a loss of value, such as a rival technology. An **impairment** is a write-down of an asset whose carrying amount can no longer be recovered. The loss lowers assets, profit and equity. Chapter 7, Analysis of Long-Term Assets, works through those tests step by step for PP&E and intangibles.' },
       { h3: 'Cost model or revaluation model' },
       { p: 'After the first day, both standards allow the **cost model**: cost minus accumulated amortisation and impairment. IFRS also allows a **revaluation model**, which carries the asset at fair value, but for intangibles only if an active market for that asset exists. Active markets for patents or brands are very rare, so the choice is seldom used. US GAAP allows only the cost model.' },
       { table: { caption: 'Intangible assets after recognition', head: ['', 'Finite life', 'Indefinite life'], rows: [
@@ -388,7 +388,7 @@ LESSON('r1-fsa-03', {
 
     { id: 'non-current-liabilities', h: 'Non-current liabilities: long borrowings, deferred tax and others', los: [3], blocks: [
       { p: 'Next month’s electricity bill and a home loan with twenty years to run are both debts, but they worry you in different ways. The first is about having cash now. The second is about your whole financial position for years. Non-current liabilities are the second kind.' },
-      { p: 'Larkmere has three: long-term borrowings of $260 million, deferred tax liabilities of $30 million and long-term provisions of $30 million, together $320 million. Other common ones are lease liabilities, pension obligations and deferred revenue to be earned after more than a year. Chapter r1-fsa-08 covers leases and pensions.' },
+      { p: 'Larkmere has three: long-term borrowings of $260 million, deferred tax liabilities of $30 million and long-term provisions of $30 million, together $320 million. Other common ones are lease liabilities, pension obligations and deferred revenue to be earned after more than a year. Chapter 8, Topics in Long-Term Liabilities and Equity, covers leases and pensions.' },
       { h3: 'Long-term borrowings' },
       { p: 'Loans and bonds are recorded at the cash received at the start, less the direct costs of issuing them. After that they are carried at amortised cost. If a bond is issued at face value, that is easy: the carrying amount equals face value until it is repaid. If its coupon is below the market rate, investors pay less than face value, and the gap has to be worked off over its life.' },
       { worked: { title: 'Worked example: a bond issued at a discount', setup: 'Part of Larkmere’s borrowing is a 3-year bond with a face value of $100 million and a 4% annual coupon, issued when the market rate was 5%. Ignore issue costs. Find the proceeds and the amounts for each year.',
@@ -411,7 +411,7 @@ LESSON('r1-fsa-03', {
       { p: 'As time passes, the part of a loan due within the next twelve months moves up to current liabilities as the current portion. That is part of the 60 on Larkmere’s balance sheet. The move changes no cash and no total debt, yet it lowers the current ratio.' },
       { p: 'Long-term debt can also become current overnight. A **covenant** is a promise in the loan contract, such as keeping debt below a set level. If the company has broken one by the balance sheet date and the lender can demand its money back, the whole loan is normally shown as current. Under IFRS, a lender’s forgiveness that arrives after the balance sheet date comes too late to change this. US GAAP can accept one that arrives before the accounts are issued, if it lasts for more than a year.' },
       { h3: 'Deferred tax liabilities' },
-      { p: 'A **deferred tax liability** is income tax that will be payable in future years because, so far, taxable profit has been smaller than the profit in the accounts, for a reason that will reverse. Suppose a machine is depreciated by 20 in the accounts but by 30 in the tax return, at a 25% tax rate. Tax paid now is lower by `(30 − 20) × 0.25 = 2.5`, and that 2.5 is the deferred tax liability. Chapter r1-fsa-09 teaches the topic in full.' },
+      { p: 'A **deferred tax liability** is income tax that will be payable in future years because, so far, taxable profit has been smaller than the profit in the accounts, for a reason that will reverse. Suppose a machine is depreciated by 20 in the accounts but by 30 in the tax return, at a 25% tax rate. Tax paid now is lower by `(30 − 20) × 0.25 = 2.5`, and that 2.5 is the deferred tax liability. Chapter 9, Analysis of Income Taxes, teaches the topic in full.' },
       { p: 'Deferred tax is always shown as non-current, under both standards. A growing company that keeps buying machines may put off the reversal for a very long time, so some analysts treat a liability that is not expected to reverse as closer to equity than to debt.' },
       { h3: 'Provisions' },
       { p: 'A **provision** is a liability whose amount or timing is uncertain, such as product warranties or cleaning up a site. Under IFRS it is recorded when a past event has created an obligation, payment is more likely than not, and the amount can be estimated reliably. If payment is only possible, it is described in the notes as a **contingent liability** and does not appear on the balance sheet at all.' },
@@ -536,7 +536,7 @@ LESSON('r1-fsa-03', {
       { formula: 'Debt-to-equity = Total debt ÷ Total equity', name: 'Debt-to-equity ratio' },
       { p: 'The next two use total assets. The total debt ratio says what share of the assets was paid for by lenders. Financial leverage says how many dollars of assets sit on each dollar of equity.' },
       { formula: 'Total debt ratio = Total debt ÷ Total assets', name: 'Total debt ratio', where: 'Also called debt-to-assets.' },
-      { formula: 'Financial leverage = Total assets ÷ Total equity', name: 'Financial leverage ratio', where: 'Here with year-end figures. Chapter r1-fsa-11 also uses averages for the year, as part of the DuPont analysis.' },
+      { formula: 'Financial leverage = Total assets ÷ Total equity', name: 'Financial leverage ratio', where: 'Here with year-end figures. Chapter 11, Financial Analysis Techniques, also uses averages for the year, as part of the DuPont analysis.' },
       { worked: { title: 'Worked example: Larkmere’s solvency', setup: 'Equity was $400 million in 20X1 and $430 million in 20X2. Total assets were $800 million and $1,000 million.',
         steps: [
           'Long-term debt-to-equity: 20X1 `180 ÷ 400 = 0.45`; 20X2 `260 ÷ 430 = **0.60**`',
@@ -596,7 +596,7 @@ LESSON('r1-fsa-03', {
           'Current ratio: goodwill is non-current, so it stays at 1.52. Cash does not change either'
         ],
         answer: 'Not one dollar left the company, yet every solvency ratio got worse. If a loan covenant capped debt-to-equity at 0.80, this accounting entry alone would break it.' } },
-      { p: 'So use the balance sheet with its companions. The income statement says how profitable the assets are. The cash flow statement, taught next in r1-fsa-04 and r1-fsa-05, says whether profit turns into cash. The notes say how every number was measured. And a trend over several years says more than any single date.' },
+      { p: 'So use the balance sheet with its companions. The income statement says how profitable the assets are. The cash flow statement, taught next in chapters 4 and 5, says whether profit turns into cash. The notes say how every number was measured. And a trend over several years says more than any single date.' },
       { tip: 'For any exam question about an accounting choice, ask in this order: what happens to assets, what happens to liabilities, and so what happens to equity? Then put the new numbers into the ratio. You need no memorised list.' },
       { key: 'Book value is not market value: know how each line was measured and what is missing before trusting a ratio.' }
     ] }

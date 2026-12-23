@@ -65,7 +65,7 @@ await p.click('[data-level="2"]'); await p.waitForTimeout(100);
 for (const d of [1, 3, 4, 6]) await p.click('[data-dow="' + d + '"]');   /* back to every day */
 await p.waitForTimeout(150);
 await go(p, '#/today');
-check('Today opens on today’s session with planned topics', (await p.locator('.ss h2').innerText()).includes('Today’s session') && await p.locator('.ss .pf-plan input[data-done]').count() > 0);
+check('Today opens on today’s session with planned topics', (await p.locator('.ss h2').innerText()).includes('Today’s session') && await p.locator('.ss .pf-plan:not(.ss-row):not(.done) a[href^="#/lesson/"]').count() > 0);
 check('Today shows the next 7 days', await p.locator('.ss-strip li').count() === 7);
 const todayTopics = await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts();
 await p.click('[data-skip]'); await p.waitForTimeout(300);
@@ -74,25 +74,23 @@ await p.click('[data-unskip]'); await p.waitForTimeout(300);
 check('undo skip brings today back', JSON.stringify(await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts()) === JSON.stringify(todayTopics));
 
 /* the plan keeps itself up to date from what you do */
-const planned = await p.locator('.ss .pf-plan:not(.done) input[data-done]').first().getAttribute('data-done');
-await p.evaluate(id => window.Progress.markUsed(id), planned);
+/* (tests/learner-dom.mjs checks the plan's memory in full, without a browser) */
+const planned = await p.evaluate(() => { const pl = window.Progress.data().plan; return window.Planner.schedule(window.Planner.build(pl, Date.now()), pl)[0].items[0].id; });
+const readAll = id => p.evaluate(x => window.Progress.chapters(x).forEach(c => c.sections.forEach(s => window.LessonProgress.set(c.id, s.id, true))), id);
+await readAll(planned);
+await p.evaluate(id => { const pl = window.Progress.data().plan; pl.credit = { [id]: { '2000-01-01': 99 } }; window.Progress.save(); window.Progress.markUsed(id, Date.now() + 5); }, planned);
 await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
-check('practising part of a long topic counts today’s share', (await p.locator('.ss').innerText()).includes('today’s share') && await p.locator('.ss .pf-plan:not(.done) input[data-done="' + planned + '"]').count() === 0);
-check('the rest of that topic stays planned for later days', (await p.locator('.ss-strip').innerText()).length > 0 && await p.evaluate(id => { const s = window.Planner.build(window.Progress.data().plan, Date.now()); return s.weeks.some(w => w.items.some(it => it.id === id)); }, planned));
-/* earlier sessions covered all but the last half hour, so today's practice finishes it */
-await p.evaluate(id => { const pl = window.Progress.data().plan; pl.credit = { [id]: { '2000-01-01': window.Planner.topicHours(window.TOPICS.find(t => t.id === id)) - 0.5 } }; window.Progress.save(); }, planned);
-await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
-check('finishing a topic’s last share ticks it for you', (await p.locator('.ss').innerText()).includes('Ticked for you') && await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 1);
+check('reading a topic’s last section with its practice covered ticks it for you', (await p.locator('.ss').innerText()).includes('Ticked for you') && await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 1);
 await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').uncheck(); await p.waitForTimeout(100);
 await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
-check('unticking sticks until you practise it again', await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 0 && !(await p.locator('.ss').innerText()).includes('Ticked for you'));
+check('unticking sticks until you work on it again', await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 0 && !(await p.locator('.ss').innerText()).includes('Ticked for you'));
 check('exam countdown in the header line', (await p.locator('.pf-head .eyebrow').innerText()).includes('exam in'));
 
 /* topic use and progress */
 await go(p, '#/topic/l1-bond-duration');
 const wrong = p.locator('[data-q="q-bd-1"] .opt', { hasNotText: '+2.65%' }).first(); await wrong.click();
 await go(p, '#/progress');
-check('progress counts the answer', (await p.locator('.pf-tile').nth(1).innerText()).includes('1/'));
+check('progress counts the answer', (await p.locator('.pf-tile').nth(1).innerText()).includes('1 answer'));
 check('weakest topics lists bond duration', (await p.locator('.pf-list.num').innerText()).includes('Bond pricing'));
 check('mistake bars show', await p.locator('.pf-hbars .hb').count() === 4);
 await p.locator('.pf-level').first().locator('.pf-sub', { hasText: 'Fixed income' }).locator('summary').click();
@@ -106,7 +104,7 @@ const exPath = await ex.path();
 await go(p, '#/search?q=wacc');
 check('search page finds WACC across kinds', (await p.locator('.sx-row').count()) >= 3);
 await p.click('[data-kind="topic"]'); await p.waitForTimeout(100);
-check('topic filter keeps only topics', (await p.locator('.sx-row').allInnerTexts()).every(t => t.startsWith('TOPIC') || t.startsWith('Topic')));
+check('practice filter keeps only practice pages', (await p.locator('.sx-row').allInnerTexts()).every(t => /^practice/i.test(t)));
 await p.fill('#sxQ', 'level 3 currency'); await p.waitForTimeout(300);
 check('typing updates results live and the level words filter', (await p.locator('.sx-row').allInnerTexts()).every(t => /LEVEL III|Level III/.test(t)) && p.url().includes('q=level'));
 await p.fill('#sxQ', 'qqzzxx'); await p.waitForTimeout(300);
@@ -117,7 +115,7 @@ const ctx2 = await b.newContext({ viewport: { width: 390, height: 860 } });
 const p2 = await ctx2.newPage(); p2.on('pageerror', e => errs.push('pageerror2 ' + e.message));
 await go(p2, '#/progress');
 await p2.setInputFiles('#pfImport', exPath); await p2.waitForTimeout(1200);
-check('loading the file brings the progress across', (await p2.locator('.pf-tile').nth(1).innerText()).includes('1/'));
+check('loading the file brings the progress across', (await p2.locator('.pf-tile').nth(1).innerText()).includes('1 answer'));
 await ctx2.close();
 await ctx.close();
 

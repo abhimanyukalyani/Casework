@@ -55,16 +55,20 @@
   }
 
   /* Today's queue from a list of cards (already filtered by level, subject, topic):
-     missed cards first, then other due cards (oldest due first), then new cards up to today's allowance. */
+     missed cards first, then other due cards (oldest due first), then new cards up to today's allowance.
+     New cards come from the level being studied (the plan's, or the last lesson's) when the list has any of them;
+     cards already seen come back whatever their level. */
   function queue(cards, now, opts) {
     now = now || Date.now(); opts = opts || {};
     const eod = endOfDay(now), sod = dayStart(now);
     const learning = [], due = [], fresh = [];
+    const P = deps().Progress, lvl = P && P.studyLevel ? P.studyLevel() : null;
+    const newLevel = lvl && cards.some(c => c.level === lvl) ? lvl : null;
     let newToday = 0;
     deps().CARDS.forEach(c => { const s = state(c.id, now); if (s.seen && s.first >= sod) newToday++; });
     cards.forEach(c => {
       const s = state(c.id, now);
-      if (!s.seen) fresh.push(c);
+      if (!s.seen) { if (!newLevel || c.level === newLevel) fresh.push(c); }
       else if (s.box === 0) learning.push({ c, s });
       else if (s.due <= eod) due.push({ c, s });
     });
