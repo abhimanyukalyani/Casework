@@ -515,16 +515,19 @@
         const o = q.options[+btn.dataset.k];
         $$('.opt', box).forEach(b => { b.disabled = true; if (q.options[+b.dataset.k].correct) b.classList.add('right'); });
         if (!o.correct) btn.classList.add('wrong');
-        const e = window.Store.record('qs', q.id, !!o.correct, o.tag);
+        const TM = window.Timing, secs = TM ? TM.answered(q.id) : 0;
+        const e = window.Store.record('qs', q.id, !!o.correct, o.tag, secs);
         $('.fb', box).innerHTML = o.correct
           ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + (window.Store.isWeak(e) ? '<br><span class="small">Get it right once more to clear it from your review list.</span>' : '') + '</div>'
           : '<div class="callout bad"><span class="tag">' + esc(MISTAKES[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>' +
             '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.' + (rd => rd ? ' ' + rd + '.' : '')(lessonLink(q.topic, q.stem + ' ' + q.explain)) + '</p>' +
             '<button type="button" class="btn small ask-why" data-ask-why="topic" data-qid="' + q.id + '" data-pick="' + btn.dataset.k + '">Ask AI to explain my mistake</button>';
+        if (TM && !q.set) $('.fb', box).insertAdjacentHTML('beforeend', TM.answerLine(secs, TM.paceOf((topic(q.topic) || {}).level)));
         refreshReviewBadge();
         box.dispatchEvent(new CustomEvent('casework:answered', { bubbles: true, detail: { id: q.id, correct: !!o.correct } }));
       }));
     });
+    if (window.Timing) window.Timing.watch(root);
   }
 
   /* ---------- Flashcards ---------- */

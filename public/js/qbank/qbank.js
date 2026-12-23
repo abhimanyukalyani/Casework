@@ -317,7 +317,8 @@
       const weakT = Object.keys(p.byT).filter(t => p.byT[t].a >= 3).sort((a, b) => p.byT[a].r / p.byT[a].a - p.byT[b].r / p.byT[b].a).slice(0, 5);
       $('#qbPerf', root).innerHTML = '<div class="qb-perf-top"><div><b>' + pct(p.right, p.att) + '%</b><span>right first time and since</span></div><div><b>' + p.att.toLocaleString('en-US') + '</b><span>answers at Level ' + ROMAN[F.level] + '</span></div></div>' +
         '<div class="qb-bars">' + subs.map(s => { const a = p.by[s], v = pct(a.r, a.a); return '<div class="qb-bar"><span class="l">' + esc(subj(s).short) + '</span><span class="track"><i style="width:' + v + '%" class="' + (v >= 70 ? 'ok' : v >= 55 ? 'mid' : 'low') + '"></i></span><span class="v">' + v + '%<small> of ' + a.a + '</small></span></div>'; }).join('') + '</div>' +
-        (weakT.length ? '<h3 style="margin-top:18px">Weakest topics</h3><ul class="qb-weak">' + weakT.map(t => { const a = p.byT[t], T = topic(t); return '<li><div><b>' + esc(T ? T.title : t) + '</b><span class="muted small"> ' + pct(a.r, a.a) + '% of ' + a.a + (a.weak ? ' · ' + a.weak + ' still missed' : '') + '</span></div><div class="btn-row"><a class="btn small" href="#/topic/' + t + '">Open the topic</a><a class="btn small blue" href="#/qbank?topic=' + t + '&status=' + (a.weak ? 'missed' : 'all') + '">Drill it</a></div></li>'; }).join('') + '</ul>' : '');
+        (weakT.length ? '<h3 style="margin-top:18px">Weakest topics</h3><ul class="qb-weak">' + weakT.map(t => { const a = p.byT[t], T = topic(t); return '<li><div><b>' + esc(T ? T.title : t) + '</b><span class="muted small"> ' + pct(a.r, a.a) + '% of ' + a.a + (a.weak ? ' · ' + a.weak + ' still missed' : '') + '</span></div><div class="btn-row"><a class="btn small" href="#/topic/' + t + '">Open the topic</a><a class="btn small blue" href="#/qbank?topic=' + t + '&status=' + (a.weak ? 'missed' : 'all') + '">Drill it</a></div></li>'; }).join('') + '</ul>' : '') +
+        window.Timing.overallHtml(F.level, QB().questions, window.Store);
     }
     $$('.qb-lv', root).forEach(b => b.addEventListener('click', () => {
       F.level = +b.dataset.lv; F.subjects = []; F.topic = ''; F.kind = 'both'; savePrefs();
@@ -355,7 +356,10 @@
     document.body.classList.add('qb-focus');
     let started = Date.now();
     const elapsed = () => s.elapsed + (Date.now() - started) / 1000;
-    const persist = () => { s.elapsed = elapsed(); started = Date.now(); save(); };
+    /* seconds on each question (timing.js): the clock moves with the question on screen */
+    const TM = window.Timing; s.times = s.times || {};
+    const watch = TM.clock((k, x) => { s.times[k] = +((s.times[k] || 0) + x).toFixed(1); });
+    const persist = () => { watch.tick(); s.elapsed = elapsed(); started = Date.now(); save(); };
     const mcItems = s.items.filter(i => i.q);
     function clock() {
       const c = $('#qbClock'); if (!c) { stopTick(); return; }
@@ -367,7 +371,7 @@
     }
     stopTick(); tick = setInterval(() => { clock(); if (Math.round(elapsed()) % 10 === 0) persist(); }, 1000);
     document.addEventListener('visibilitychange', persist, { once: true });
-    window.addEventListener('hashchange', () => { if (s && !s.done) persist(); }, { once: true });
+    window.addEventListener('hashchange', () => { watch.stop(); if (s && !s.done) persist(); }, { once: true });
 
     function itemQ(it) { return it.q ? P.qIndex.get(it.q) : null; }
     function show() {
@@ -393,7 +397,7 @@
             let cls = picked ? ' picked' : '';
             if (isTutorShown) cls += o.correct ? ' right' : picked ? ' wrong' : '';
             return '<button type="button" class="qb-opt' + cls + '" data-k="' + k + '"' + (isTutorShown ? ' disabled' : '') + ' aria-pressed="' + picked + '"><span class="l">' + LETTERS[pos] + '</span><span class="t">' + esc(o.text) + '</span></button>';
-          }).join('') + '</div><div class="qb-fb" aria-live="polite">' + (isTutorShown ? feedback(q, ans) : '') + '</div></div>';
+          }).join('') + '</div><div class="qb-fb" aria-live="polite">' + (isTutorShown ? feedback(q, ans) + (q.set ? '' : TM.answerLine(s.times[q.id], TM.paceOf(q.level))) : '') + '</div></div>';
       } else {
         const c = set.cr[it.i], txt = s.cr[flagId] || '', rev = s.mode === 'tutor' && s.revealed[flagId];
         h += '<div class="qb-q qb-essay"><p class="qb-stem">' + esc(c.prompt) + ' <span class="muted small">(' + c.points + ' points)</span></p>' +
@@ -401,6 +405,7 @@
           (s.mode === 'tutor' ? (rev ? essayMarking(s, flagId, c) : '<button class="btn" id="qbReveal">Show the model answer and mark yours</button>') : '<p class="small muted">The model answer and marking guide appear with your results.</p>') + '</div>';
       }
       $('#qbStage').innerHTML = h;
+      watch.on(isTutorShown || (!q && s.mode === 'tutor' && s.revealed[flagId]) ? null : flagId);   /* reading the answer is not answering time */
       /* remember only what the reader chose (a click fires before the panel changes state) */
       const det = $('.qb-case'); if (det) $('summary', det).addEventListener('click', () => { s.caseOpen = !det.open; save(); });
       $$('.qb-opt').forEach(b => b.addEventListener('click', () => pick(q, +b.dataset.k)));
@@ -411,10 +416,10 @@
       window.scrollTo(0, 0);
     }
     function pick(q, k) {
-      s.answers[q.id] = k;
+      s.answers[q.id] = k; watch.tick();
       if (s.mode === 'tutor') {
         const o = q.options[k];
-        window.Store.record('qs', storeId(q), !!o.correct, o.tag);
+        window.Store.record('qs', storeId(q), !!o.correct, o.tag, s.times[q.id]);
         s.recorded = s.recorded || {}; s.recorded[q.id] = true;
       }
       persist(); show();
@@ -445,13 +450,13 @@
       if (window.confirm(msg)) finish(false);
     }
     function finish(timeUp) {
-      persist(); stopTick();
+      persist(); watch.stop(); stopTick();
       s.recorded = s.recorded || {};
       let right = 0;
       mcItems.forEach(it => {
         const q = P.qIndex.get(it.q), a = s.answers[it.q];
         const ok = a != null && q.options[a].correct; if (ok) right++;
-        if (!s.recorded[q.id] && a != null) { window.Store.record('qs', storeId(q), !!ok, q.options[a].tag); s.recorded[q.id] = true; }
+        if (!s.recorded[q.id] && a != null) { window.Store.record('qs', storeId(q), !!ok, q.options[a].tag, s.times[q.id]); s.recorded[q.id] = true; }
         else if (!s.recorded[q.id] && a == null && s.kind === 'mock') { window.Store.record('qs', storeId(q), false, null); s.recorded[q.id] = true; }
       });
       s.score = { right, total: mcItems.length, pct: pct(right, mcItems.length) };
@@ -496,7 +501,7 @@
       const B = by[q.subject] = by[q.subject] || { r: 0, n: 0 }; B.n++; if (ok) B.r++;
       if (q.topic) { const T = byT[q.topic] = byT[q.topic] || { r: 0, n: 0 }; T.n++; if (ok) T.r++; }
     });
-    const essays = s.items.filter(i => i.cr);
+    const essays = s.items.filter(i => i.cr), TR = window.Timing.session(s, P);
     const crPts = essays.reduce((a, i) => a + P.sIndex.get(i.cr).cr[i.i].points, 0);
     const crGot = essays.reduce((a, i) => { const c = P.sIndex.get(i.cr).cr[i.i], mk = s.crMarks['cr:' + i.cr + ':' + i.i] || []; return a + c.guide.reduce((x, g, k) => x + (mk[k] ? g.pts : 0), 0); }, 0);
     const missed = mc.filter(({ q }) => { const a = s.answers[q.id]; return a == null || !q.options[a].correct; });
@@ -514,22 +519,23 @@
         '<section class="panel"><h2>By subject</h2><div class="qb-bars">' + Object.keys(by).sort((a, b) => by[a].r / by[a].n - by[b].r / by[b].n).map(k => { const v = pct(by[k].r, by[k].n); return '<div class="qb-bar"><span class="l">' + esc(subj(k).short) + '</span><span class="track"><i style="width:' + v + '%" class="' + (v >= 70 ? 'ok' : v >= 55 ? 'mid' : 'low') + '"></i></span><span class="v">' + by[k].r + '/' + by[k].n + '</span></div>'; }).join('') + '</div></section>' +
         '<section class="panel"><h2>Go back over</h2>' + (weakT.length ? '<ul class="qb-weak">' + weakT.map(t => '<li><div><b>' + esc(topic(t).title) + '</b><span class="muted small"> ' + byT[t].r + ' of ' + byT[t].n + ' right</span></div><a class="btn small" href="#/topic/' + t + '">Open the topic</a></li>').join('') + '</ul>' : '<p class="empty-note">Nothing missed. Try a harder filter or a full mock.</p>') + '</section>' +
       '</div>' +
+      window.Timing.resultsHtml(s, P) +
       '<section class="section"><h2>Every question</h2><p class="sub">Tap a question to see your answer, the right one and the working. Misses are on your <a href="#/review">review list</a> until you get them right twice in a row.</p>' +
-      '<div class="qb-filter btn-row"><button class="btn small" data-show="all" aria-pressed="true">All</button><button class="btn small" data-show="miss" aria-pressed="false">Missed only</button></div>' +
-      '<ol class="qb-review" id="qbReview">' + s.items.map((it, k) => reviewItem(s, it, k)).join('') + '</ol></section></div>';
+      '<div class="qb-filter btn-row"><button class="btn small" data-show="all" aria-pressed="true">All</button><button class="btn small" data-show="miss" aria-pressed="false">Missed only</button>' + (TR && TR.slow ? '<button class="btn small" data-show="slow" aria-pressed="false">Past exam pace</button>' : '') + '</div>' +
+      '<ol class="qb-review" id="qbReview">' + s.items.map((it, k) => reviewItem(s, it, k, TR)).join('') + '</ol></section></div>';
   }
-  function reviewItem(s, it, k) {
-    const P = QB();
+  function reviewItem(s, it, k, TR) {
+    const P = QB(), slow = TR && TR.rows[k].slow ? 1 : 0, took = window.Timing.rowTag(TR, k);
     if (it.cr) {
       const set = P.sIndex.get(it.cr), c = set.cr[it.i], key = 'cr:' + it.cr + ':' + it.i;
-      return '<li class="qb-ri essay" data-miss="0"><details><summary><span class="n">' + (k + 1) + '</span><span class="st">✎</span><span class="tx">' + esc(c.prompt) + '</span></summary>' +
+      return '<li class="qb-ri essay" data-miss="0" data-slow="' + slow + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st">✎</span><span class="tx">' + esc(c.prompt) + '</span>' + took + '</summary>' +
         '<div class="qb-ri-body"><details class="qb-case"><summary>Case · ' + esc(set.title || '') + '</summary><div class="qb-case-body">' + vignetteHtml(set) + '</div></details>' +
         '<p class="eyebrow">Your answer</p><div class="qb-yours">' + (esc(s.cr[key] || '') || '<span class="muted">No answer written.</span>').replace(/\n/g, '<br>') + '</div>' + essayMarking(s, key, c) + (set.topic ? '<p class="small">' + topicLink(set.topic) + '</p>' : '') + '</div></details></li>';
     }
     const q = P.qIndex.get(it.q), a = s.answers[q.id], ok = a != null && q.options[a].correct, set = it.set ? P.sIndex.get(it.set) : null;
     const opts = order(q).map((kk, pos) => { const o = q.options[kk]; return '<li class="' + (o.correct ? 'right' : a === kk ? 'wrong' : '') + '"><span class="l">' + LETTERS[pos] + '</span>' + esc(o.text) + (o.correct ? ' <b>✓</b>' : a === kk ? ' <b>your answer</b>' : '') + '</li>'; }).join('');
     const wrongWhy = a != null && !ok ? '<div class="callout bad small"><span class="tag">' + esc(MISTAKES()[q.options[a].tag] || 'Not quite') + '</span><br>' + esc(q.options[a].why || '') + '</div>' : a == null ? '<div class="callout bad small">Not answered.</div>' : '';
-    return '<li class="qb-ri" data-miss="' + (ok ? 0 : 1) + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span class="tx">' + esc(q.stem) + '</span></summary>' +
+    return '<li class="qb-ri" data-miss="' + (ok ? 0 : 1) + '" data-slow="' + slow + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span class="tx">' + esc(q.stem) + '</span>' + took + '</summary>' +
       '<div class="qb-ri-body">' + (set ? '<details class="qb-case"><summary>Case · ' + esc(set.title || '') + '</summary><div class="qb-case-body">' + vignetteHtml(set) + '</div></details>' : '') +
       '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
   }
@@ -539,7 +545,7 @@
     wireMarks(s, root);
     $$('[data-show]', root).forEach(b => b.addEventListener('click', () => {
       $$('[data-show]', root).forEach(x => x.setAttribute('aria-pressed', x === b));
-      $$('.qb-ri', root).forEach(li => { li.hidden = b.dataset.show === 'miss' && li.dataset.miss !== '1'; });
+      $$('.qb-ri', root).forEach(li => { li.hidden = b.dataset.show !== 'all' && li.dataset[b.dataset.show] !== '1'; });
     }));
     const r = $('#qbRetry', root);
     if (r) r.addEventListener('click', () => {

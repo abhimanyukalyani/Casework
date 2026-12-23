@@ -1,0 +1,25 @@
+/* Time per question, the printable formula sheets and the essay marker.
+   Cream base; blue marks the one thing to look at; colours come from css/today.css (--td-*). */
+
+/* ---------- time against the exam's pace ---------- */
+.tm h2 { font-weight: 500; }
+.tm-sum { font-size: 17px; margin: 6px 0 16px; color: var(--td-soft); }
+.tm-sum b { color: var(--td-navy); font-weight: 600; }
+.tm-bars { list-style: none; margin: 0; padding: 0; display: grid; }
+.tm-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 0; font-size: 15px; }
+.tm-bars .l { color: var(--td-ink); line-height: 1.35; } .tm-bars .l a { color: var(--td-navy); font-weight: 600; }
+.tm-bars .v { font-weight: 600; color: var(--td-navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm-bars .v small { font-weight: 400; font-size: 14px; color: var(--td-soft); }
+.tm-bars .track { grid-column: 1 / -1; position: relative; height: 10px; border-radius: 99px; background: var(--td-sky); }
+.tm-bars .track i, .tm-bars .track b { position: absolute; top: 0; bottom: 0; left: 0; background: var(--td-arrow); border-radius: 99px; }
+.tm-bars .slow .track i { border-radius: 99px 0 0 99px; } .tm-bars .track b { background: #dc8d56; border-radius: 0 99px 99px 0; }
+.tm-bars .track::after { content: ''; position: absolute; left: var(--pace); top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--td-navy); }
+.tm-bars .slow .v { color: var(--td-2d); }
+.tm-key { font-size: 14px; color: var(--td-soft); margin: 8px 0 0; } .tm-key i { display: inline-block; width: 2px; height: 14px; background: var(--td-navy); margin-right: 8px; vertical-align: -2px; }
+.tm-more > summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--td-soft); font-size: 15px; text-decoration: underline; text-decoration-color: var(--td-rule); text-underline-offset: 4px; }
+.tm-line { font-size: 14px; color: var(--td-soft); margin: 10px 0 0; font-variant-numeric: tabular-nums; } .tm-line.slow { color: var(--td-2d); }
+.tm-t { font-size: 14px; color: var(--td-soft); font-variant-numeric: tabular-nums; white-space: nowrap; } .tm-t.slow { color: var(--td-2d); font-weight: 600; }
+.qb-ri summary:has(.tm-t) { grid-template-columns: 28px 22px minmax(0, 1fr) auto; }
+.tm-all { margin-top: 22px; }
+@media (min-width: 860px) { .tm-bars li { grid-template-columns: minmax(200px, 26%) minmax(0, 1fr) 130px; } .tm-bars .track { grid-column: auto; order: 0; } .tm-bars .v { text-align: right; } }
+@media (max-width: 560px) { .qb-ri summary:has(.tm-t) { grid-template-columns: 28px 22px minmax(0, 1fr); } .qb-ri .tm-t { grid-column: 3; } }
