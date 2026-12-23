@@ -101,7 +101,6 @@
   /* ---------- views ---------- */
   function viewHome() {
     document.title = SITE + ': learn the CFA® Program curriculum, then practise it';
-    const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
     const IX = window.LESSON_INDEX || {}, chaps = n => (window.READINGS || []).filter(r => !n || r.level === n), full = n => chaps(n).filter(r => IX[r.id]).length;
     const LT = window.Progress ? window.Progress.lessonTotals() : { read: 0 }, plan = window.Progress && window.Progress.data().plan;
     const nq = window.QB && window.QB.counts ? window.QB.counts().all : QUESTIONS.length;
@@ -114,20 +113,20 @@
               '<p class="intro-carry">' + esc(co.text) + ' · ' + esc(co.sub) + (LT.read ? ' · ' + plural(LT.read, 'section') + ' read so far' : '') + '</p>'
             : '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>') +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
-      '<div class="wrap home">' +
-      '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
-        '<h2 class="hero-h">Move the inputs. Build the model. Make the call.</h2>' +
-        '<p class="lede">Read a chapter, then use it. The practice suits the topic, and every miss comes back until you get it right twice.</p>' +
-        '<div class="btn-row"><button class="btn primary" type="button" data-scroll="levels">Pick your level <span class="arrow-go" aria-hidden="true">→</span></button><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
-        '<ul class="stat-strip" aria-label="What is here">' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + full() + '">' + full() + '</b><span>of ' + chaps().length + ' chapters taught in full so far</span></li>' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + nq + '">' + nq + '</b><span>different exam-style questions</span></li>' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + CARDS.length + '">' + CARDS.length + '</b><span>flashcards</span></li>' +
-          '<li class="stat-tile"><b>Free</b><span>no sign-up, nothing to install</span></li>' +
-        '</ul>' +
-      '</div>' +
+      '<div class="hm">' +
+      /* how a chapter works, as one line of steps */
+      '<section class="hm-how" id="tryit" tabindex="-1" aria-labelledby="howH"><h2 id="howH">How it works</h2><ol class="hm-flow">' +
+        '<li><span class="hm-n" aria-hidden="true">1</span><h3>Read the chapter</h3><p>One idea at a time in plain words, then the formal version, then an example with every step worked.</p></li>' +
+        '<li class="hm-join" aria-hidden="true"><i></i></li>' +
+        '<li><span class="hm-n" aria-hidden="true">2</span><h3>Practise it</h3><p>Exam-style questions, calculators, builders and cases, chosen to suit the topic.</p></li>' +
+        '<li class="hm-join" aria-hidden="true"><i></i></li>' +
+        '<li><span class="hm-n" aria-hidden="true">3</span><h3>Mistakes come back</h3><p>Every miss says what went wrong and returns until you get it right twice.</p></li>' +
+      '</ol></section>' +
+      /* one live example: the only box on the page */
+      '<section class="hm-try" aria-labelledby="tryH"><div class="hm-try-copy"><h2 id="tryH">Move the inputs. Make the call.</h2>' +
+        '<p>Practice here is hands-on. Slide the rate and watch a callable bond change hands, the way a Level II item set asks you to think it through.</p>' +
+        '<p class="hm-facts">' + full() + ' of ' + chaps().length + ' chapters taught in full · ' + nq.toLocaleString('en-US') + ' different questions · ' + CARDS.length + ' flashcards · free, no sign-up</p></div>' +
       '<div class="hero-demo" role="group" aria-labelledby="demoQ">' +
-        '<p class="eyebrow">Try it now · Level II fixed income</p>' +
         '<p class="hero-q" id="demoQ">A callable bond will pay 105 next year, and the issuer can call it today at 100. Does the issuer call?</p>' +
         '<div class="field"><label for="demoRate">Interest rate at this node <output id="demoRateO" for="demoRate">4.97%</output></label>' +
           '<input type="range" id="demoRate" min="2" max="8" step="0.01" value="4.97" aria-describedby="demoVerdict"></div>' +
@@ -137,38 +136,21 @@
         '</div>' +
         '<div class="meter" aria-hidden="true"><i id="demoBar"></i><span class="call-line"><span>call price 100</span></span></div>' +
         '<p class="verdict called" id="demoVerdict" aria-live="polite"><b>Called.</b> The bond is worth more than 100, so the issuer buys it back at 100.</p>' +
-        '<a class="btn small" href="#/topic/l2-rate-tree-callable">Build the whole tree <span class="arrow-go" aria-hidden="true">→</span></a>' +
+        '<a class="hm-more" href="#/topic/l2-rate-tree-callable">Build the whole tree <span aria-hidden="true">→</span></a>' +
       '</div></section>' +
-
-      '<section class="section how" aria-labelledby="howH"><h2 id="howH" class="sr">How it works</h2><ol class="how-steps">' +
-        '<li class="how-step"><span class="n" aria-hidden="true">1</span><div><h3>Read the chapter</h3><p>One idea at a time in plain words, then the formal version, then an example with every step worked.</p></div></li>' +
-        '<li class="how-step"><span class="n" aria-hidden="true">2</span><div><h3>Practise it</h3><p>Exam-style questions for every chapter, with calculators, builders, cases and written answers where they suit the topic.</p></div></li>' +
-        '<li class="how-step"><span class="n" aria-hidden="true">3</span><div><h3>Mistakes come back</h3><p>Every miss is tagged with what went wrong and waits on your review list until you get it right twice.</p></div></li>' +
-      '</ol></section>' +
-
-      '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Pick yours, then a subject, and start at its first chapter.</p><div class="level-cards">' +
+      /* the three levels, side by side with rules between, no cards */
+      '<section class="hm-levels" id="levels" tabindex="-1" aria-labelledby="lvH"><h2 id="lvH">Choose your level</h2><ul>' +
         LEVELS.map(L => {
           const n = full(L.n), rd = window.Progress ? window.Progress.lessonTotals(L.n).read : 0;
-          return '<div class="stack"><a class="level-card" href="#/learn/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
-            '<span class="meta"><span>' + plural(chaps(L.n).length, 'chapter') + '</span><span>' + (n ? n + ' taught in full' : 'Full lessons coming') + '</span>' + (rd ? '<span>' + plural(rd, 'section') + ' read</span>' : '') + '</span></a></div>';
+          return '<li><a href="#/learn/' + L.n + '"><span class="hm-lv">' + L.name + ' <span aria-hidden="true">→</span></span><span class="hm-bl">' + esc(L.blurb) + '</span>' +
+            '<span class="hm-meta">' + plural(chaps(L.n).length, 'chapter') + ' · ' + (n ? n + ' taught in full' : 'full lessons coming') + (rd ? ' · ' + plural(rd, 'section') + ' read' : '') + '</span></a></li>';
         }).join('') +
-      '</div></section>' +
-
-      '<section class="section"><h2>Try some practice first</h2><p class="sub">One practice page from each level, to see how it works.</p><ul class="picks">' +
-        picks.map(t => '<li><a class="pick" href="#/topic/' + t.id + '"><span class="chips"><span class="chip blue">' + lvlName(t.level) + '</span><span class="chip">' + esc(subj(t.subject).short) + '</span></span>' +
-          '<span class="t">' + esc(t.title) + '</span><span class="d">' + esc(t.struggle) + '</span>' +
-          '<span class="fmt">' + (t.path || []).map(f => esc(fmtName(f, t.level))).join(' → ') + '</span></a></li>').join('') +
       '</ul></section>' +
-
-      '<section class="section"><h2>Browse by subject</h2><p class="sub">Levels sit inside each subject, so you can drop back a level on the same idea in one tap.</p>' +
-        subjectCards(null, s => '#/subject/' + s.id) +
-      '</section>' +
-
-      '<section class="section split">' +
-        '<div class="panel blue"><h3>Practice that suits the topic</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each practice page picks from these formats.</p><div class="chips">' +
-          Object.keys(FORMATS).map(k => '<span class="chip">' + esc(FORMATS[k].name) + '</span>').join('') + '</div></div>' +
-        '<div class="panel"><h3>Your progress stays with you</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. The chapters you have read are saved in this browser too, with no sign-in.</p><div class="btn-row"><a class="btn small" href="#/review">Open your review list</a><a class="btn small" href="#/privacy">How progress is stored</a></div></div>' +
-      '</section></div>';
+      /* every subject as a plain link */
+      '<section class="hm-subjects" aria-labelledby="sbH"><h2 id="sbH">Or start from a subject</h2><ul>' +
+        SUBJECTS.filter(x => byLS(null, x.id).length).map(x => '<li><a href="#/subject/' + x.id + '"><span class="ic" aria-hidden="true">' + icon(x.id) + '</span><span>' + esc(x.name) + '<span class="hm-meta">Level ' + [1, 2, 3].filter(l => byLS(l, x.id).length).map(l => ROMAN[l]).join(', ') + '</span></span></a></li>').join('') +
+      '</ul></section>' +
+      '</div>';
   }
   function wireHome(root) {
     const r = $('#demoRate', root); if (!r) return;

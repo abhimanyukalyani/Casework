@@ -1,0 +1,62 @@
+/* The calmer look for the pages outside the lessons (Home, practice, question bank, flashcards, review, progress, general pages).
+   Cream is the ground. Pale blue marks the one place on a page that matters most; navy is for the one main action. Few boxes.
+   Colours come from today.css (--td-*) until the shared lesson design file settles. */
+
+/* ---------- Home ---------- */
+.intro { background: var(--td-sky, #e4f0fa); border-bottom: 0; }
+.intro-btns .btn.primary { background: var(--td-navy, #17324d); border-color: var(--td-navy, #17324d); border-radius: 99px; padding: 0 30px; }
+.intro-btns .btn:not(.primary) { border-radius: 99px; background: #fff; border-color: transparent; padding: 0 26px; }
+.intro-note, .intro-more { color: var(--td-soft, #4c5b69); }
+
+.hm { --pad: clamp(20px, 5vw, 84px); color: var(--td-ink, #22303d); }
+.hm > section { padding: 0 var(--pad); max-width: 1500px; margin: 0 auto; }
+.hm h2 { font: 500 clamp(27px, 2.4vw, 36px)/1.16 var(--serif); color: var(--td-navy, #17324d); letter-spacing: -.01em; margin: 0 0 22px; text-wrap: balance; }
+.hm-meta { display: block; font-size: 14px; color: var(--td-soft, #4c5b69); font-weight: 400; }
+
+/* how it works: a flow of three steps with arrows, no boxes */
+.hm-how { padding-top: 88px !important; }
+.hm-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr); align-items: start; }
+.hm-flow h3 { font: 500 23px/1.25 var(--serif); color: var(--td-navy, #17324d); margin: 12px 0 6px; }
+.hm-flow p { margin: 0; color: var(--td-soft, #4c5b69); font-size: 16px; line-height: 1.6; }
+.hm-n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--td-sky, #e4f0fa); color: var(--td-navy, #17324d); font: 600 16px var(--sans); }
+.hm-join { align-self: center; padding: 0 14px; margin-top: -40px; }
+.hm-join i { display: block; position: relative; height: 2.5px; background: var(--td-arrow, #7fa9cc); border-radius: 2px; }
+.hm-join i::after { content: ''; position: absolute; right: -1px; top: 50%; width: 10px; height: 10px; border: solid var(--td-arrow, #7fa9cc); border-width: 2.5px 2.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+
+/* the live example */
+.hm-try { padding-top: 96px !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(40px, 5vw, 88px); align-items: center; }
+.hm-try-copy p { margin: 0 0 14px; font-size: 18px; line-height: 1.65; max-width: 34em; }
+.hm-try-copy .hm-facts { font-size: 15px; color: var(--td-soft, #4c5b69); }
+.hm-try .hero-demo { background: #fff; border: 1px solid var(--td-line, #d9e5ef); border-radius: 20px; box-shadow: none; padding: 28px clamp(18px, 2.6vw, 36px); }
+.hm-try .hero-demo::before { display: none; }
+.hm-more { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--td-1d, #1f5f9e); text-underline-offset: 4px; }
+
+/* levels: three columns divided by rules */
+.hm-levels { padding-top: 96px !important; }
+.hm-levels ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--td-sand, #efe7d8); }
+.hm-levels li + li { border-left: 1px solid var(--td-sand, #efe7d8); }
+.hm-levels a { display: grid; gap: 8px; height: 100%; padding: 26px 28px 28px; text-decoration: none; color: inherit; border-radius: 0; transition: background .15s; }
+.hm-levels li:first-child a { padding-left: 0; }
+.hm-levels a:hover { background: var(--td-sky-2, #f0f6fc); }
+.hm-lv { font: 500 30px/1.15 var(--serif); color: var(--td-navy, #17324d); }
+.hm-bl { font-size: 17px; line-height: 1.55; }
+
+/* subjects: plain links in columns */
+.hm-subjects { padding-top: 88px !important; padding-bottom: 72px !important; }
+.hm-subjects ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px 36px; }
+.hm-subjects a { display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; color: var(--td-navy, #17324d); font-weight: 600; border-bottom: 1px solid var(--td-sand, #efe7d8); }
+.hm-subjects a:hover { color: var(--td-1d, #1f5f9e); }
+.hm-subjects .ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--td-sky-2, #f0f6fc); color: var(--td-1d, #1f5f9e); }
+.hm-subjects .ic svg { width: 20px; height: 20px; }
+
+@media (max-width: 860px) {
+  .hm-how, .hm-try, .hm-levels, .hm-subjects { padding-top: 60px !important; }
+  .hm-flow { grid-template-columns: minmax(0, 1fr); }
+  .hm-join { margin: 0; padding: 10px 0 0 18px; }
+  .hm-join i { width: 2.5px; height: 26px; }
+  .hm-join i::after { right: auto; left: 50%; top: auto; bottom: 0; transform: translateX(-50%) rotate(135deg); }
+  .hm-try { grid-template-columns: minmax(0, 1fr); }
+  .hm-levels ul { grid-template-columns: minmax(0, 1fr); }
+  .hm-levels li + li { border-left: 0; border-top: 1px solid var(--td-sand, #efe7d8); }
+  .hm-levels a { padding: 20px 0; }
+}
