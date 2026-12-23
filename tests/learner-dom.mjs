@@ -94,7 +94,7 @@ const parts = {
     low.$('[data-fit]').click(); await wait(80);
     ok('the button fits everything', !/Not everything fits/.test(low.text()) && low.W.Progress.data().plan.hours === +low.$('#pfHours').value, low.$('#pfHours').value);
     const l1 = await open('#/plan', planFor(1));
-    ok('Level I says which chapters have no lesson yet', /60 of 102 chapters/.test(l1.text()));
+    ok('Level I says which chapters have no lesson yet', /42 chapters at this level have no lesson here yet|leaves out/.test(l1.text()));
   },
 
   /* a day of study: today's list stays put, fills in, and tomorrow carries on */

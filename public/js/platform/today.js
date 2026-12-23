@@ -224,8 +224,9 @@
     if (m.res.dropped.length) return { k: 'over', h: 'Not everything fits', p: 'At ' + S.hours + ' h a week the plan keeps the heaviest subjects and leaves out ' + plural(m.res.dropped.length, 'topic') + '.', fit: S.fitHours <= 60 ? S.fitHours : null, later: laterWindow(plan, now), end };
     if (!end) return { k: 'rev', h: 'First pass done', p: wk(days) + ' left to revise.' };
     const moved = late > 3 ? ' That is ' + plural(late, 'day') + ' later than you set out' + (rev >= 21 ? ', and it still works.' : '.') : '';
-    if (rev < 14) return { k: 'tight', h: 'Tight, but it fits', p: 'You finish on ' + dShort(end) + ', with ' + wk(rev) + ' to revise.' + moved, fit: null, end };
-    return { k: 'ok', h: 'On track', p: 'At ' + S.hours + ' h a week you finish by ' + dShort(end) + ', then have ' + wk(rev) + ' to revise.' + moved, end };
+    const none = S.chapters - S.taught, gapNote = none ? ' ' + (S.taught ? plural(none, 'chapter') + ' at this level ' + (none === 1 ? 'has' : 'have') : 'Chapters at this level have') + ' no lesson here yet, so leave time to read them elsewhere.' : '';
+    if (rev < 14) return { k: 'tight', h: 'Tight, but it fits', p: 'You finish on ' + dShort(end) + ', with ' + wk(rev) + ' to revise.' + moved + gapNote, end };
+    return { k: 'ok', h: 'On track', p: 'At ' + S.hours + ' h a week you finish by ' + dShort(end) + ', then have ' + wk(rev) + ' to revise.' + moved + gapNote, end };
   }
   /* the first later exam window where everything fits at the same hours */
   function laterWindow(plan, now) {
@@ -278,10 +279,10 @@
     h += '<section class="td-pad td-week"><div class="td-two">' + healthHtml(g) + '<a class="td-link" href="#/plan">Open the calendar</a></div>' + weekHtml(m, now) + '</section>';
     return h + again(now, m);
   }
-  /* a chapter opened outside the plan is one tap away too */
+  /* a chapter begun outside the plan is one tap away too */
   function aside(S) {
     if (!S.next) return '';
-    const co = A().carryOn && A().carryOn(), ch = co && (/^#\/(?:lesson|practice\/\d\/[\w-]+)\/([\w-]+)/.exec(co.href) || [])[1];
+    const co = A().carryOn && A().carryOn(), ch = co && (/^#\/lesson\/([\w-]+)/.exec(co.href) || [])[1];
     if (!co || !ch || S.secs.some(x => !x.at && x.ch === ch) || (S.next && S.next.href === co.href)) return '';
     return '<p class="td-aside">Or carry on where you were: <a href="' + co.href + '">' + esc(co.text) + '</a>, ' + esc(co.sub.charAt(0).toLowerCase() + co.sub.slice(1)) + '</p>';
   }
@@ -587,7 +588,7 @@
       '<details class="td-more" id="planAll"><summary>Every week to the exam</summary><div></div></details>' +
       '<details class="td-more"><summary>How the order is set</summary><p>Subjects with the most marks come first, raised by what you miss and what you haven’t started. Chapters keep the curriculum’s order inside a subject. The last ' + (S.reserveWeeks === 1 ? 'week is' : S.reserveWeeks + ' weeks are') + ' for revision.</p><table class="td-table"><thead><tr><th>Subject</th><th>Exam weight</th><th>Topics here</th></tr></thead><tbody>' +
         m.res.areas.map(a => '<tr><td>' + esc(a.name) + '</td><td>' + esc(a.range) + '</td><td>' + a.topics + '</td></tr>').join('') + '</tbody></table></details>' +
-      (S.taught < S.chapters ? '<p class="td-note">' + (S.taught ? S.taught + ' of ' + S.chapters + ' chapters at this level have a full lesson here so far. For the others' : 'The full lessons for this level aren’t written yet. For now') + ' the plan counts practice only, so leave time to read those chapters elsewhere.</p>' : '') + '</section>';
+      '</section>';
     return h;
   }
   const allWeeks = m => '<ol class="td-all">' + m.res.weeks.map(w => '<li><h3>' + (w.i === 0 ? 'This week' : range(w.start, w.end)) + '<span>' + (w.revision ? 'Revision · ' : '') + fmtH(w.used) + '</span></h3>' + (w.items.length ? '<ul class="td-rows">' + w.items.map(planRow).join('') + '</ul>' : '<p>Free week.</p>') + '</li>').join('') + '<li><h3>Exam<span>' + dFull(m.res.summary.exam) + '</span></h3></li></ol>';
