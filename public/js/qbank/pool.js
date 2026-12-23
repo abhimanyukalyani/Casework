@@ -20,6 +20,24 @@
   QB.addQuestion = q => handQs.push(q);
   QB.addSet = s => handSets.push(s);
 
+  /* The written bank (bank/*.mjs, built into bank-l1.js to bank-l3.js): one entry per reading, each question written once.
+     The files load only when the bank is needed; QB.loadBank() resolves once all three are in and the pool is rebuilt. */
+  const bankDefs = [], bankIn = new Set();
+  QB.bank = (reading, d) => bankDefs.push([reading, d]);
+  QB.bankLoaded = l => { bankIn.add(l); QB.reset(); };
+  QB.bankReady = () => bankIn.size === 3;
+  let bankP = null;
+  QB.loadBank = () => bankP || (bankP = Promise.all([1, 2, 3].filter(l => !bankIn.has(l)).map(l => new Promise(done => {
+    const s = document.createElement('script');
+    s.src = 'js/qbank/bank-l' + l + '.js'; s.onload = done;
+    /* offline or blocked: carry on with the rest of the bank */
+    s.onerror = () => { bankIn.add(l); done(); };
+    document.head.appendChild(s);
+  }))));
+  /* how many genuinely different questions a list holds: a template counts once, whatever numbers it is given */
+  QB.sameKey = q => q.src === 'gen' ? q.fam + '#' + (q.qi == null ? '' : q.qi) : q.id;
+  QB.different = list => new Set(list.map(QB.sameKey)).size;
+
   /* ---------- seeded random numbers ---------- */
   function hash(str) { let h = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -168,6 +186,20 @@
         questions.push(Object.assign({ level: s.level, subject: s.subject, topic: s.topic, difficulty: s.difficulty || 2, src: 'hand' }, q, { id, set: s.id }));
       });
       sets.push({ id: s.id, level: s.level, subject: s.subject, topic: s.topic, difficulty: s.difficulty || 2, title: s.title, kind: s.kind || (qids.length ? 'item' : 'essay'), vignette: s.vignette, qids, cr: s.cr || [], src: 'hand' });
+    });
+    bankDefs.forEach(([rid, d]) => {
+      const r = (window.READINGS || []).find(x => x.id === rid); if (!r) return;
+      const base = tp => { const topic = tp || (r.page === 'own' ? r.id : r.covers[0]); return { level: r.level, subject: r.subject, topic, reading: r.id, src: 'hand' }; };
+      const one = (q, id, b, set) => questions.push(Object.assign({}, b, { id, difficulty: q.d, stem: q.s, explain: q.e,
+        options: [{ text: q.a, correct: true }].concat(q.w.map(x => ({ text: x[0], tag: x[1], why: x[2] }))) }, set ? { set } : {}));
+      (d.qs || []).forEach((q, i) => one(q, 'h-' + rid + '-' + (i + 1), base()));
+      (d.sets || []).forEach((s, i) => {
+        const sid = 'h-' + rid + '-s' + (i + 1), b = base(s.topic);
+        s.q.forEach((q, j) => one(q, sid + '-' + (j + 1), b, sid));
+        sets.push(Object.assign({}, b, { id: sid, difficulty: s.d, title: s.t, kind: 'item', vignette: s.v, qids: s.q.map((_, j) => sid + '-' + (j + 1)), cr: [] }));
+      });
+      (d.essays || []).forEach((s, i) => sets.push(Object.assign({}, base(s.topic), { id: 'h-' + rid + '-e' + (i + 1), difficulty: s.d, title: s.t, kind: 'essay', vignette: s.v, qids: [],
+        cr: s.cr.map(c => ({ prompt: c.p, points: c.pts, model: c.m, guide: c.g.map(g => ({ pts: g[0], text: g[1] })) })) })));
     });
     /* 3. templates */
     famDefs.forEach(d => expandFamily(d).forEach(q => questions.push(q)));
