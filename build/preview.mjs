@@ -16,6 +16,8 @@ if (process.argv.includes('--all')) html = html.replace('<script src="js/lessons
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) => '<style>\n' + inlineFonts(readFileSync(join(pub, href), 'utf8')) + '\n</style>');
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => '<script>\n' + readFileSync(join(pub, src), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
 html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent(readFileSync(join(pub, 'favicon.svg'), 'utf8').trim()) + '">');
+/* the preview cannot show videos from another site inside the page, so Watch opens YouTube there */
+html = html.replace('</head>', '<script>window.NO_EMBED = true;</script>\n</head>');
 html = html.replace('</title>', '</title>\n<meta name="claude:search" content="A private preview of Casework, a study site where CFA Program candidates learn hard Level I to III topics by applying them. The Learn section teaches each chapter in full, one section to a page, with the contents down the left, a Next section button and typeset formula cards. Practice, a question bank and flashcards have their own sections. Cream white with light blue accents.">');
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist', 'preview.html'), html);

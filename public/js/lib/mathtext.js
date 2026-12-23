@@ -232,10 +232,34 @@
     if (!K) return null;
     return (cache[key] = K.renderToString((mode !== 'inline' ? '\\displaystyle ' : '') + t, { displayMode: false, throwOnError: false, output: 'htmlAndMathml', strict: 'ignore' }));
   }
+  /* symbols in their page's meaning colours: setInk({ 'S': 1, 'f(': 2, 'DF': 3 }) paints S with its subscript, f with its brackets
+     and DF, the same in words, formulas and drawings. 1 blue, 2 orange, 3 green; setInk() clears it. */
+  const SHADE = { 1: '#1f5f9e', 2: '#b04e0f', 3: '#1f6b4a' };
+  let ink = [];
+  function setInk(map) { ink = Object.entries(map || {}).sort((a, b) => b[0].length - a[0].length).map(([k, c]) => { let base = k.replace(/\($/, ''), t; try { t = tex(base).trim(); } catch (e) { t = base; } return { t, call: /\($/.test(k), c: SHADE[c] }; }); }
+  function brace(s, i, a, b) { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === a) d++; if (s[j] === b && !--d) return j + 1; } return -1; }
+  function tint(t) {
+    if (!ink.length) return t;
+    let out = '', i = 0;
+    while (i < t.length) {
+      const word = /^\\(text|begin|end|textcolor)\{/.exec(t.slice(i, i + 12));
+      if (word) { const z = brace(t, i + word[0].length - 1, '{', '}'); out += t.slice(i, z); i = z; continue; }
+      const hit = ink.find(k => t.startsWith(k.t, i) && !/[A-Za-z]/.test(/[a-z]$/i.test(k.t) && !/^\\/.test(k.t) || /^\\[a-z]+$/i.test(k.t) ? t[i + k.t.length] || '' : '') && !(/^[A-Za-z]/.test(k.t) && /[A-Za-z\\]/.test(t[i - 1] || '')));
+      if (hit) {
+        let z = i + hit.t.length; while (t[z] === ' ' && /^[_^(]/.test(t[z + 1] || '')) z++;
+        if (t[z] === '_') z = t[z + 1] === '{' ? brace(t, z + 1, '{', '}') : z + 2;
+        const open = t.slice(z).match(/^(\\left)?\(/);
+        if (!hit.call || open) { if (hit.call) { const e = brace(t, z + open[0].length - 1, '(', ')'); if (e > 0) z = e; }
+          if (!(hit.call && open[1])) { out += '\\textcolor{' + hit.c + '}{' + t.slice(i, z).trim() + '}'; i = z; continue; } }
+      }
+      const cmd = /^\\[a-zA-Z]+/.exec(t.slice(i)); if (cmd) { out += cmd[0]; i += cmd[0].length; } else out += t[i++];
+    }
+    return out;
+  }
   function html(src, mode) {
-    let t; try { t = tex(src); } catch (e) { return escH(src); }
+    let t; try { t = tint(tex(src)); } catch (e) { return escH(src); }
     return render(t, mode || 'inline') || escH(src.replace(/\*\*/g, ''));
   }
-  const api = { tex, html, runs, render };
+  const api = { tex, html, runs, render, setInk, tint };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MathText = api;
 })(typeof window !== 'undefined' ? window : this);
