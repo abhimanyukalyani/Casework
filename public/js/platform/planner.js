@@ -2,6 +2,8 @@
    Order: the subjects worth the most marks, and the ones you have missed most, come first. Topics inside a
    subject keep their natural order. If the hours don't cover everything, the lowest-priority topics are left out
    and listed, with the hours a week that would fit them. The last weeks are kept for revision.
+   A topic's hours are its chapters' lessons still to read plus its practice. Reading is counted section by section from
+   what the reader has marked read, so nothing about it is saved in the plan; practice is credited in plan.credit.
    Exam weights: midpoints of CFA Institute's published 2027 topic weight ranges (checked on cfainstitute.org, 22 Dec 2026). */
 (function (root) {
   'use strict';
@@ -39,9 +41,29 @@
   const parseDay = s => { const t = new Date(String(s) + 'T00:00:00').getTime(); return isNaN(t) ? null : t; };
   const r25 = x => Math.max(0.25, Math.round(x * 4) / 4);
 
-  function topicHours(t) {
-    const base = t.path.reduce((a, f) => a + (HOURS[f] || 0.75), 0) * (t.level === 1 ? 1 : 1.15);
-    return r25(base);
+  const chaptersFor = id => { const P = deps().Progress; return P && P.chapters ? P.chapters(id) : []; };
+  /* practice hours for a topic: every step on its page, less the "explain" step where a full lesson teaches it */
+  function practiceHours(t, taught) {
+    return t.path.filter(f => !(taught && f === 'explain')).reduce((a, f) => a + (HOURS[f] || 0.75), 0) * (t.level === 1 ? 1 : 1.15);
+  }
+  /* What a topic still takes. `before`: sections read from that moment on still count as unread, so today's
+     own reading doesn't reshuffle today. credit: practice hours already done. */
+  function topicWork(t, credit, before) {
+    const ch = chaptersFor(t.id), taught = ch.filter(c => c.taught);
+    const secs = [].concat(...taught.map(c => c.sections));
+    const unread = secs.filter(s => !(s.at && (before == null || s.at < before)));
+    const sum = a => a.reduce((x, s) => x + s.min, 0) / 60;
+    const practice = practiceHours(t, taught.length > 0);
+    const readLeft = sum(unread), practiceLeft = Math.max(0, practice - (credit || 0));
+    return { chapters: ch, taught: taught.length, sections: secs.length, unread, read: sum(secs), readLeft, practice, practiceLeft: practiceLeft < 0.2 ? 0 : practiceLeft, full: sum(secs) + practice, left: readLeft + (practiceLeft < 0.2 ? 0 : practiceLeft) };
+  }
+  function topicHours(t) { return r25(topicWork(t, 0, 0).full); }
+  /* The sections and practice inside one slice (from..to hours) of a topic's remaining work */
+  function slice(work, from, to) {
+    const read = []; let c = 0;
+    work.unread.forEach(s => { const mid = c + s.min / 120; c += s.min / 60; if (mid >= from - 1e-6 && mid < to - 1e-6) read.push(s); });
+    const practice = Math.max(0, Math.min(to, work.left) - Math.max(from, work.readLeft));
+    return { read, practice: practice < 0.05 ? 0 : practice };
   }
   function areaOf(t, pathway) {
     if (t.level !== 3) return t.subject;
@@ -56,7 +78,7 @@
   }
 
   /* The topics a plan covers, with weight, weakness and priority */
-  function candidates(level, pathway, stats, credit) {
+  function candidates(level, pathway, stats, credit, today) {
     credit = credit || {};
     const ts = deps().TOPICS.filter(t => t.level === level).map(t => ({ t, area: areaOf(t, pathway) })).filter(x => x.area);
     const per = {};
@@ -68,8 +90,12 @@
       if (s.answers) weakness = 1 - s.acc;
       if (s.weak) weakness = Math.min(1, weakness + 0.3);
       if (s.status === 'solid') weakness = 0.1;
-      const full = topicHours(t), left = full - (credit[t.id] || 0);
-      return { id: t.id, title: t.title, area, areaName: areaName(level, area), examWeight: WEIGHTS[level][area], weight, weakness, status: s.status, done: s.status === 'solid' || !!s.done || left < 0.25, hours: left < full ? r25(left) : full, fullHours: full, priority: weight * (0.6 + weakness) };
+      const work = topicWork(t, credit[t.id] || 0, today);
+      const full = r25(work.full), left = work.left;
+      /* a topic finished by today's own work stays on today's list until tomorrow; a bare tick leaves it out at once */
+      const finished = s.status === 'solid' || !!s.done;
+      const byToday = finished && today != null && Math.max(s.pLast || 0, s.lLast || 0) >= today && left >= 0.25;
+      return { id: t.id, title: t.title, area, areaName: areaName(level, area), examWeight: WEIGHTS[level][area], weight, weakness, status: s.status, done: (finished && !byToday) || left < 0.25, hours: r25(left), fullHours: full, work, priority: weight * (0.6 + weakness) };
     });
   }
 
@@ -93,7 +119,7 @@
     const dk = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const credit = {}, todayKey = dk(today);
     Object.keys(settings.credit || {}).forEach(id => { const byDay = settings.credit[id] || {}; credit[id] = Object.keys(byDay).filter(k => k < todayKey).reduce((a, k) => a + (+byDay[k] || 0), 0); });
-    const all = candidates(level, settings.pathway, stats, credit);
+    const all = candidates(level, settings.pathway, stats, credit, today);
     const todo = all.filter(c => !c.done);
     const solid = all.filter(c => c.done);
 
@@ -117,7 +143,10 @@
     /* order: areas by total priority, topics inside an area in site order */
     const areaScore = {};
     todo.forEach(c => { areaScore[c.area] = (areaScore[c.area] || 0) + c.priority; });
-    const order = todo.filter(c => keep.has(c.id)).sort((a, b) => (areaScore[b.area] - areaScore[a.area]) || (all.indexOf(a) - all.indexOf(b)));
+    /* chapters in the order the curriculum teaches them */
+    const reading = root.READINGS || [], firstCh = c => { const x = c.work.chapters[0]; return x ? reading.findIndex(r => r.id === x.id) : -1; };
+    const pos = {}; all.forEach((c, i) => { const f = firstCh(c); pos[c.id] = f >= 0 ? f : 1000 + i; });
+    const order = todo.filter(c => keep.has(c.id)).sort((a, b) => (areaScore[b.area] - areaScore[a.area]) || (pos[a.id] - pos[b.id]));
 
     /* fill the learning weeks; a topic can run over into the next week */
     let wi = 0;
@@ -125,7 +154,7 @@
       let left = c.hours, part = 0;
       const parts = [];
       const place = (w, h) => {
-        const item = { id: c.id, title: c.title, hours: h, kind: 'learn', area: c.areaName, examWeight: c.examWeight, weakness: c.weakness, status: c.status };
+        const item = { id: c.id, title: c.title, hours: h, from: c.hours - left, kind: 'learn', area: c.areaName, examWeight: c.examWeight, weakness: c.weakness, status: c.status };
         w.items.push(item); parts.push(item); w.used += h; left -= h; part++;
       };
       while (left > 1e-9 && wi < learnWeeks.length) {
@@ -165,10 +194,15 @@
       }
     });
 
+    out.weeks.forEach(w => w.items.forEach(it => { if (it.kind === 'learn') detail(it, all.find(c => c.id === it.id)); }));
+    out.work = {}; all.forEach(c => { out.work[c.id] = c; });
+    const chs = [].concat(...all.map(c => c.work.chapters)).filter(x => x.level === level);
     const fitHours = Math.ceil((need / Math.max(1, learnWeeks.reduce((a, w) => a + w.days, 0) / 7)) * 2) / 2;
     out.summary = {
       level, pathway: settings.pathway || null, exam, days, weeks: W, hours, need: Math.round(need * 4) / 4, learnCap: Math.round(learnCap * 4) / 4,
       topics: all.length, todo: todo.length, solid: solid.length, scheduled: keep.size, fitHours,
+      chapters: chs.length, taught: chs.filter(x => x.taught).length, chaptersLeft: [].concat(...todo.map(c => c.work.chapters)).filter(x => x.taught && x.sections.some(q => !(q.at && q.at < today))).length,
+      readHours: todo.reduce((a, c) => a + c.work.readLeft, 0), practiceHours: todo.reduce((a, c) => a + c.work.practiceLeft, 0),
       reserveWeeks, revisionFrom: reserveWeeks ? out.weeks[W - reserveWeeks].start : null
     };
     if (out.dropped.length) out.warnings.push(out.dropped.length + ' topic' + (out.dropped.length === 1 ? '' : 's') + ' won’t fit at ' + hours + ' hours a week. About ' + fitHours + ' hours a week would fit everything.');
@@ -176,6 +210,15 @@
     out.areas = Object.keys(WEIGHTS[level]).filter(a => all.some(c => c.area === a)).map(a => ({ area: a, name: areaName(level, a), weight: WEIGHTS[level][a], range: RANGES[level][a], topics: all.filter(c => c.area === a).length }));
     out.ok = true;
     return out;
+  }
+
+  /* fill in what an item covers: which sections to read, how much practice */
+  function detail(it, c) {
+    if (!c) return it;
+    const k = c.work.left / Math.max(c.hours, 1e-9);        /* hours are rounded to quarters; map back to the real work */
+    const s = slice(c.work, it.from * k, (it.from + it.hours) * k + (it.from + it.hours >= c.hours - 1e-6 ? 1 : 0));
+    it.read = s.read; it.practice = s.practice;
+    return it;
   }
 
   /* Calendar file (.ics) with one all-day event per week listing that week's topics */
@@ -208,29 +251,40 @@
     const d = Array.isArray(settings.days) ? settings.days.filter(x => x >= 0 && x <= 6) : null;
     return d && d.length ? d : [0, 1, 2, 3, 4, 5, 6];
   }
-  /* res: build()'s result; isDone(item) says whether an item no longer needs a slot.
-     Returns every day from today to the day before the exam, each with its items and hours.
-     Rebuilt from today every time, so a skipped day or a topic finished early reshuffles the rest by itself. */
-  function schedule(res, settings, isDone, usedToday) {
-    isDone = isDone || (() => false);
-    usedToday = usedToday || 0;
+  /* res: build()'s result. Returns every day from today to the day before the exam, each with its items and hours.
+     Rebuilt from today every time, so a skipped day or a topic finished early reshuffles the rest by itself.
+     done: work already finished, as hours by 'learn:<topic>' or 'revise:<topic>' (use Infinity for all of it).
+     fixedToday: today's list, once it is set; the remaining work then goes on the days after today. */
+  function schedule(res, settings, done, fixedToday) {
     const sd = studyDays(settings), skips = settings.skips || {};
+    const spent = Object.assign({}, done || {});
     const days = [];
+    let carry = [];                       /* work from a week with no study day left moves to the next one */
     res.weeks.forEach(w => {
       const ds = [];
       for (let t = w.start; t <= w.end; t = addDays(t, 1)) {
         const key = dayKey(t), dow = dowOf(t);
         ds.push({ t, key, dow, week: w.i, revision: !!w.revision, study: sd.includes(dow) && !skips[key], skipped: !!skips[key], items: [], hours: 0 });
       }
-      const open = ds.filter(d => d.study);
-      const items = w.items.filter(it => !isDone(it));
-      if (!open.length) { if (items.length) w.unplaced = items; days.push(...ds); return; }
-      if (w.i === 0 && open[0] && open[0].t === ds[0].t) open[0].hours = usedToday;   /* work already done today fills today's share first */
-      const total = items.reduce((a, it) => a + it.hours, 0) + (w.i === 0 ? usedToday : 0);
+      const setToday = w.i === 0 && fixedToday;
+      if (setToday) { ds[0].items = fixedToday; ds[0].hours = fixedToday.reduce((a, it) => a + it.hours, 0); }
+      const open = ds.filter((d, i) => d.study && !(setToday && i === 0));
+      const items = [];
+      carry.concat(w.items).forEach(it => {
+        const k = it.kind + ':' + it.id, take = Math.min(it.hours, spent[k] || 0);
+        if (take) spent[k] -= take;
+        if (it.hours - take >= 0.2) items.push(take ? Object.assign({}, it, { hours: it.hours - take, from: (it.from || 0) + take }) : it);
+      });
+      carry = [];
+      if (!open.length) {
+        if (items.length) { if (w.i < res.weeks.length - 1) carry = items.filter(it => it.kind === 'learn'); w.unplaced = items; }
+        days.push(...ds); return;
+      }
+      const total = items.reduce((a, it) => a + it.hours, 0);
       const cap = Math.max(0.5, total / open.length);
       let di = 0;
       items.forEach(it => {
-        let left = it.hours;
+        let left = it.hours, from = it.from || 0;
         const pieces = [];
         while (left > 1e-9) {
           const d = open[Math.min(di, open.length - 1)], last = di >= open.length - 1;
@@ -238,13 +292,13 @@
           if (!last && room < Math.min(left, 0.5) - 1e-9) { di++; continue; }
           let h = last ? left : Math.min(left, room);
           if (!last && left - h > 1e-9 && left - h < 0.5) h = left;      /* no tail under 30 minutes */
-          const piece = Object.assign({}, it, { hours: Math.round(h * 4) / 4 || 0.25 });
-          d.items.push(piece); pieces.push(piece); d.hours += h; left -= h;
+          const piece = Object.assign({}, it, { hours: Math.round(h * 4) / 4 || 0.25, from });
+          if (it.kind === 'learn' && res.work) detail(Object.assign(piece, { hours: h }), res.work[it.id]), piece.hours = Math.round(h * 4) / 4 || 0.25;
+          d.items.push(piece); pieces.push(piece); d.hours += h; left -= h; from += h;
           if (!last && d.hours >= cap - 1e-9) di++;
         }
         if (pieces.length > 1) pieces.forEach((p, k) => { p.daypart = (k + 1) + ' of ' + pieces.length; });
       });
-      ds.forEach(d => { if (d.t === ds[0].t && w.i === 0) d.hours = Math.max(0, d.hours - usedToday); });
       days.push(...ds);
     });
     return days;
@@ -309,7 +363,7 @@
     return 'https://calendar.google.com/calendar/render?' + q.map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
   }
 
-  const api = { WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, areaOf, areaName, ics, parseDay, schedule, studyDays, blockLength, icsBlocks, googleLink, dayKey, DOW };
+  const api = { WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, topicWork, practiceHours, areaOf, areaName, ics, parseDay, schedule, studyDays, blockLength, icsBlocks, googleLink, dayKey, DOW };
   root.Planner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

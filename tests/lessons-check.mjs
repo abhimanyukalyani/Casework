@@ -28,6 +28,13 @@ for (const f of files) {
     const texts = [L.why, ...(L.outcomes || []), ...(L.recap || [])];
     (L.formulas || []).forEach(x => texts.push(...x));
     (L.glossary || []).forEach(x => texts.push(...x));
+    /* the path through the chapter: parts in order, and why each section follows the last */
+    if (L.parts) {
+      const at = L.parts.map(p => (L.sections || []).findIndex(s => s.id === p.from));
+      ok(at[0] === 0 && at.every((x, i) => x >= 0 && (!i || x > at[i - 1])), P + 'parts start at the first section and run in order');
+      L.parts.forEach(p => { ok(p.h && p.why, P + 'part has a heading and a reason'); texts.push(p.h, p.why); });
+      L.sections.forEach(s => { ok(s.q && s.q.endsWith('?'), P + s.id + ' has the question it answers (q)'); ok(s.link && s.link.length > 30, P + s.id + ' says why it follows (link)'); texts.push(s.q || '', s.link || ''); });
+    }
     const covered = new Set();
     const ids = new Set();
     for (const s of L.sections || []) {

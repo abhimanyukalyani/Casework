@@ -210,6 +210,24 @@
     built = { questions, sets, qIndex, sIndex, families: famDefs.length + setFamDefs.length };
     return built;
   }
+  /* Which question this really is: every variant of one template asks the same thing with new numbers */
+  QB.sameKey = q => q.src === 'gen' ? q.fam + '#' + (q.qi == null ? '' : q.qi) : q.pageId || q.id;
+  /* How many different questions and cases there are, by level: each template counts once, however many
+     sets of numbers it can make. Worked out from the templates, without building the pool. */
+  let counted = null;
+  QB.counts = () => {
+    if (counted) return counted;
+    const c = counted = { all: 0, sets: 0, level: { 1: 0, 2: 0, 3: 0 }, setLevel: { 1: 0, 2: 0, 3: 0 } };
+    const add = (lv, q, s) => { c.all += q; c.level[lv] += q; c.sets += s; c.setLevel[lv] += s; };
+    const T = {}; (window.TOPICS || []).forEach(t => { T[t.id] = t; });
+    const ids = new Set(), pageSets = new Set();
+    (window.QUESTIONS || []).forEach(q => { const t = T[q.topic]; if (!t) return; const sk = q.set && q.topic + '|' + q.set; add(t.level, ids.has(q.id) ? 0 : 1, sk && !pageSets.has(sk) ? 1 : 0); ids.add(q.id); if (sk) pageSets.add(sk); });
+    handQs.forEach(q => add(q.level, 1, 0));
+    handSets.forEach(s => add(s.level, (s.questions || []).length, 1));
+    famDefs.forEach(d => add(d.level, 1, 0));
+    setFamDefs.forEach(d => { let o = null; for (let s = 1; !o && s < 40; s++) o = d.make(rng(d.id + '#' + s)); add(d.level, ((o && o.questions) || []).length, 1); });
+    return c;
+  };
   QB.build = build;
   QB.reset = () => { built = null; };
   QB.q = id => build().qIndex.get(id);

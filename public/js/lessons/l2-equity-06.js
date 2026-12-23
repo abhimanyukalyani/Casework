@@ -329,7 +329,7 @@ LESSON('r2-equity-06', {
           'Value of operations: `12,126 + 29,189 = **41,315**`'
         ],
         answer: 'The operating business is worth about 41,315, that is $41.3 million, to a controlling owner who runs it normally. This is the value of the firm, before subtracting debt.' } },
-      { fig: { type: 'timeline', title: 'The cash flows behind the value ($ thousands)', from: 0, to: 4, unit: 'Year', flows: [[1, '3,705', 'FCFF'], [2, '3,987', 'FCFF'], [3, '4,251', 'FCFF'], [4, '51,912', 'FCFF and terminal value']], note: 'Year 4 holds that year’s cash flow of 4,489 plus the terminal value of 47,423.' } },
+      { fig: { type: 'timeline', title: 'The cash flows behind the value ($ thousands)', from: 0, to: 4, unit: 'Year', flows: [[1, '3,705', 'FCFF'], [2, '3,987', 'FCFF'], [3, '4,251', 'FCFF'], [4, '51,912', 'FCFF + TV']], note: 'Year 4 holds that year’s cash flow of 4,489 plus the terminal value (TV) of 47,423.' } },
       { h3: 'Check the terminal value' },
       { p: 'The terminal value supplies `29,189 ÷ 41,315 = 71%` of the total, so it deserves a test. Divide it by year 4 EBITDA of 8,273.5 (16.7% of 49,541.9): `47,423 ÷ 8,273.5 = 5.7` times. If similar private firms sell at around 6 times EBITDA, as ours do, that is reasonable.' },
       { trap: 'Some analysts take the terminal value from today’s market multiple of fast-growing listed peers. That multiple already pays for the growth in your forecast years. Applying it at year 4, when growth has slowed, counts the growth twice. Use a multiple that suits the slower, later firm, or use the constant-growth formula.' },

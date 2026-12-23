@@ -610,7 +610,7 @@ LESSON('r2-quant-07', {
         ['1', '12%', '13%', '1 point', 'Some underfit'],
         ['10', '21%', '22%', '1 point', 'Underfit']
       ] } },
-      { fig: { type: 'line', title: 'Validation error is lowest in the middle, between overfitting and underfitting', x: 'Regularisation setting (1 = weakest, 5 = strongest)', y: 'Error rate (%)', yMin: 0, series: [{ name: 'Validation error', pts: [[1, 14], [2, 10], [3, 9], [4, 13], [5, 22]] }, { name: 'Training error', pts: [[1, 2], [2, 5], [3, 8], [4, 12], [5, 21]], dash: true }], marks: [{ x: 3, y: 9, label: 'λ = 0.1' }], note: 'Settings 1 to 5 are λ = 0.001, 0.01, 0.1, 1 and 10. A wide gap means variance error; two high lines mean bias error.' } },
+      { fig: { type: 'line', title: 'Validation error is lowest in the middle, between overfitting and underfitting', x: 'Regularisation (1 weakest, 5 strongest)', y: 'Error rate (%)', yMin: 0, series: [{ name: 'Validation error', pts: [[1, 14], [2, 10], [3, 9], [4, 13], [5, 22]] }, { name: 'Training error', pts: [[1, 2], [2, 5], [3, 8], [4, 12], [5, 21]], dash: true }], marks: [{ x: 3, y: 9, label: 'λ = 0.1' }], note: 'Settings 1 to 5 are λ = 0.001, 0.01, 0.1, 1 and 10. A wide gap means variance error; two high lines mean bias error.' } },
       { h3: 'Grid search' },
       { p: 'Models often have several hyperparameters, and the best value of one depends on the others. **Grid search** trains the model with every combination from a list you set, scores each on validation data, and keeps the best.' },
       { table: { caption: 'Grid search for a decision tree: F1 on validation data', head: ['Maximum depth', 'Smallest leaf 20', 'Smallest leaf 50', 'Smallest leaf 100'], rows: [

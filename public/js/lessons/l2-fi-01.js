@@ -19,14 +19,27 @@ LESSON('r2-fi-01', {
     'Explain how the business cycle and monetary policy move the yield curve and how a manager might position for expected curve changes',
     'Compare modern term structure models (Cox-Ingersoll-Ross, Vasicek, Ho-Lee) by what they assume and what they are used for'
   ],
+  /* the path through the chapter: each part says why it comes where it does */
+  parts: [
+    { from: 'running-curve', h: 'Read every rate from one curve', why: 'Spot rates come first, because every other rate is built from them.' },
+    { from: 'ytm-returns', h: 'Turn rates into returns', why: 'Now that you can read the curve, see what a bond on it really earns.' },
+    { from: 'swap-curve', h: 'Measure against a benchmark', why: 'Real bonds are judged against a reference curve, so you need the swap curve and the spreads over it.' },
+    { from: 'theories', h: 'Explain the shape, and how it moves', why: 'So far the curve was given. Now ask why it looks the way it does, and what happens when it changes.' },
+    { from: 'modern-models', h: 'Model it', why: 'The last step turns these ideas into equations, which the next chapter uses to build interest rate trees.' }
+  ],
   sections: [
-    { id: 'running-curve', h: 'Spot rates and discount factors: the curve we use all chapter', los: [0], blocks: [
+    { id: 'running-curve', h: 'Spot rates and discount factors: the curve we use all chapter', q: 'What is money at one future date worth today?',
+      link: 'Everything in this chapter is built from one set of rates, so we start there.',
+      los: [0], blocks: [
+      { h3: 'One payment, one rate' },
       { p: 'Start with the simplest possible bond: one that pays a single amount at a single date and nothing before. This is a **zero-coupon bond**. Its yield is the cleanest interest rate there is, because there are no coupons in the middle to muddy the picture. That yield is called the **spot rate** (or zero rate) for that maturity.' },
       { def: ['Spot rate (`S_T`)', 'The annual yield on a default-free zero-coupon bond that matures in T years, bought today. It is the rate for money lent from today until year T with no cash flows in between.'] },
       { p: 'If you know the spot rate for every maturity, you can value any default-free cash flow: discount each payment at the spot rate for its own date. That set of rates, plotted against maturity, is the **spot curve** (also called the zero curve or the term structure of interest rates).' },
+      { h3: 'Turning the rate into a price' },
       { p: 'A **discount factor** is just the price today of 1 unit paid at time T. It is the spot rate turned into a price.' },
       { formula: 'DF_T = 1 ÷ (1 + S_T)^T', name: 'Discount factor', vars: [['DF_T', 'price today of 1 paid at year T'], ['S_T', 'T-year spot rate, as a decimal'], ['T', 'number of years']], where: 'The price of a zero-coupon bond per 100 of face value is `100 × DF_T`.' },
       { eg: 'Think of a discount factor as an exchange rate between "money now" and "money at year 3". If `DF₃` is 0.904562, then 100 delivered in three years is worth 90.4562 today. A higher spot rate makes future money cheaper today.' },
+      { h3: 'The market we use all chapter' },
       { p: 'Throughout this chapter we use one invented, default-free, annual-pay market. Its spot curve slopes upwards: longer money costs more, as is normal in most economies most of the time.' },
       { table: { caption: 'The running spot curve for this chapter (annual compounding)', head: ['Maturity T', 'Spot rate `S_T`', '`(1 + S_T)^T`', 'Discount factor `DF_T`'], rows: [
         ['1', '2.50%', '1.025000', '0.975610'],
@@ -47,7 +60,10 @@ LESSON('r2-fi-01', {
       { key: 'Spot rates price single cash flows; a coupon bond is a bundle of zero-coupon bonds, each discounted at its own spot rate.' }
     ] },
 
-    { id: 'forward-rates', h: 'Forward rates and the forward rate model', los: [0, 1], blocks: [
+    { id: 'forward-rates', h: 'Forward rates and the forward rate model', q: 'What rate does today’s curve set for a loan that starts later?',
+      link: 'Spot rates cover loans that start today. Join two of them and a hidden third rate appears: the rate for a loan that starts in the future.',
+      los: [0, 1], blocks: [
+      { h3: 'A rate agreed today for later' },
       { p: 'A **forward rate** is an interest rate agreed today for a loan that starts at a future date. If you agree now to lend for one year starting in year 2, the rate locked in is a forward rate. Forward rates are not guesses pulled from the air: they are fully determined by today’s spot curve, because two routes to the same future date must cost the same.' },
       { def: ['`f(A, B−A)`', 'The forward rate for a loan that starts at year A and lasts B−A years, so it ends at year B. `f(2,3)` is a 3-year rate starting in 2 years. Market slang writes the same thing as "2y3y". `f(0, T)` is simply the spot rate `S_T`.'] },
       { trap: 'The second number in `f(A, B−A)` is the length of the loan, not the end date. `f(2,3)` ends at year 5, not year 3. Read it as "start, length".' },
@@ -93,11 +109,16 @@ LESSON('r2-fi-01', {
       { key: 'Forward rates are pinned down by spot rates through `(1 + S_B)^B = (1 + S_A)^A × (1 + f(A, B−A))^(B−A)`; a rising spot curve means forwards sit above spots.' }
     ] },
 
-    { id: 'forward-pricing', h: 'The forward pricing model: forward prices of zero-coupon bonds', los: [1], blocks: [
+    { id: 'forward-pricing', h: 'The forward pricing model: forward prices of zero-coupon bonds', q: 'What price can you fix today for a bond you will receive later?',
+      link: 'You can now fix a rate for a future loan. Buying a bond at a future date is the same deal stated as a price, so the same two routes give the answer.',
+      los: [1], blocks: [
+      { h3: 'The same deal, stated as a price' },
       { p: 'A forward contract on a bond fixes today the price you will pay at a future date to receive that bond. For a zero-coupon bond the fair forward price follows from the same "two routes" logic, but stated in prices instead of rates.' },
       { def: ['`F(A, B−A)`', 'The forward price, agreed today, to be paid at year A for a zero-coupon bond that matures at year B (so it has B−A years left at delivery). Per 1 of face value.'] },
+      { h3: 'Two routes must cost the same' },
+      { p: 'There are two ways to own that bond after year A. Route 1: buy the B-year zero today for `P(B)`. Route 2: put aside enough today to pay the forward price at year A, which costs `F × P(A)`, and take delivery of the same bond at year A. Both routes leave you holding the same bond after year A, with no risk, so their costs today must match: `P(B) = F × P(A)`. Divide by `P(A)` and you have the model.' },
       { formula: 'F(A, B−A) = P(B) ÷ P(A) = DF_B ÷ DF_A', name: 'The forward pricing model', vars: [['F(A, B−A)', 'forward price, paid at year A, for a zero maturing at year B'], ['P(T)', 'today’s price of a T-year zero per 1 of face value, which is `DF_T`']] },
-      { p: 'Why? Route 1: buy the B-year zero today for `P(B)`. Route 2: put aside enough today to pay the forward price at year A, which costs `F × P(A)`, and take delivery of the same bond at year A. Both routes leave you holding the same bond after year A, with no risk, so their costs today must match: `P(B) = F × P(A)`.' },
+      { h3: 'Two models, one statement' },
       { p: 'The forward pricing model and the forward rate model are the same statement. Since `P(B) = 1 ÷ (1 + S_B)^B` and `P(A) = 1 ÷ (1 + S_A)^A`, the forward price is exactly `1 ÷ (1 + f(A, B−A))^(B−A)`: the forward price discounts the bond’s face value at the forward rate.' },
       { worked: { title: 'Worked example: forward price of a zero delivered in 2 years that matures in 5', setup: 'Find `F(2,3)` per 100 of face value using the running curve.',
         steps: [
@@ -118,7 +139,64 @@ LESSON('r2-fi-01', {
       { key: 'Forward price of a zero = `DF_B ÷ DF_A`; it equals face value discounted at the forward rate `f(A, B−A)`.' }
     ] },
 
-    { id: 'ytm-returns', h: 'Yield to maturity, expected return and realised return', los: [0], blocks: [
+    { id: 'three-curves', h: 'Spot, forward and par curves together: what the shape tells you', q: 'How do spot, forward and par rates line up, and what does the order tell you?',
+      link: 'You have spot rates and forward rates. Add one more way to quote the same market, the par rate, and the shape of the curve starts to tell you something.',
+      los: [0], blocks: [
+      { h3: 'A third way to quote the market' },
+      { p: 'Three curves describe the same market. The spot curve gives rates for single cash flows. The forward curve gives rates for future slices of time. The **par curve** gives, for each maturity, the coupon rate that would make a bond with that maturity price at exactly 100 using the spot curve.' },
+      { formula: 'p_N = (1 − DF_N) ÷ (DF₁ + DF₂ + ... + DF_N)', name: 'Par rate', vars: [['p_N', 'par rate for maturity N: the coupon that prices the bond at 100'], ['DF_N', 'discount factor for the last year'], ['DF₁ + ... + DF_N', 'the annuity factor: value of 1 a year for N years']], where: 'A par bond pays `p_N` each year and 100 at the end, so `100 = p_N × (DF₁ + ... + DF_N) + 100 × DF_N`. Solve that for `p_N`.' },
+      { h3: 'The three curves side by side' },
+      { table: { caption: 'Spot, one-year forward and par rates in the running market', head: ['Maturity', 'Spot', 'Forward for that year', 'Par'], rows: [
+        ['1', '2.50%', '2.5000%', '2.5000%'],
+        ['2', '3.00%', '3.5024%', '2.9926%'],
+        ['3', '3.40%', '4.2047%', '3.3810%'],
+        ['4', '3.70%', '4.6052%', '3.6681%'],
+        ['5', '3.90%', '4.7039%', '3.8576%']
+      ] } },
+      { fig: { type: 'line', title: 'On a rising curve, forwards sit on top, spots below them and par rates lowest', x: 'Maturity (years)', y: 'Rate (%)', series: [{ name: 'One-year forward', pts: [[1, 2.5], [2, 3.5024], [3, 4.2047], [4, 4.6052], [5, 4.7039]] }, { name: 'Spot', pts: [[1, 2.5], [2, 3], [3, 3.4], [4, 3.7], [5, 3.9]] }, { name: 'Par', pts: [[1, 2.5], [2, 2.9926], [3, 3.381], [4, 3.6681], [5, 3.8576]], dash: true }], note: 'Each forward rate is drawn at the end of the year it covers.' } },
+      { h3: 'Why they always line up this way' },
+      { p: 'On an upward-sloping curve the ordering is always: forward above spot above par (for maturities beyond the first). The par rate is a coupon-weighted blend of spot rates up to maturity, so it is pulled down by the cheaper early years. The forward rate is the marginal rate for the last slice, so it is above the average. On a downward-sloping curve the order flips: forward below spot below par. On a flat curve all three coincide.' },
+      { tip: 'Remember "marginal, average, coupon-weighted average": forward is the marginal cost of extending a loan by one year, spot is the average, par is an average weighted towards early cash flows.' },
+      { h3: 'What the slope signals' },
+      { p: 'A curve that rises steeply usually signals that markets expect short rates to climb (often early in a recovery) and that investors demand extra compensation to lock money up for longer. A flat curve suggests short rates are expected to stay put or that the cycle is turning. A downward-sloping (inverted) curve usually signals that markets expect short rates to fall, often because they expect a slowdown and central bank cuts. The section on term structure theories explains why economists disagree about how much of the slope is expectations and how much is risk premium.' },
+      { key: 'Upward curve: forward above spot above par; downward curve: forward below spot below par; flat curve: all equal.' }
+    ] },
+
+    { id: 'bootstrapping', h: 'Bootstrapping spot rates from the par curve', q: 'Where do spot rates come from when the market only shows coupon bonds?',
+      link: 'Until now the spot curve was handed to you. The last section turned spot rates into par rates. Run that backwards and you can find the spot curve yourself.',
+      los: [2], blocks: [
+      { h3: 'What the market shows, and what we want' },
+      { p: 'In real markets we rarely see zero-coupon yields directly for every maturity. What we see are coupon bonds, usually trading near par. **Bootstrapping** recovers the spot curve from the par curve one maturity at a time, using spot rates already found to strip out the earlier coupons.' },
+      { eg: 'It is like working out the weight of each item in a stack of shopping bags. You weigh one bag (the 1-year bond, which has only one cash flow). Then you weigh two bags together and subtract the first to find the second. Each step uses the answer from the step before.' },
+      { h3: 'One maturity at a time' },
+      { p: 'The logic at each step: a par bond with N years to maturity prices at 100. Its coupons in years 1 to N−1 can be valued with the spot rates already found. Whatever is left of the 100 must be the present value of the final payment (coupon plus 100), and that pins down the N-year spot rate.' },
+      { fig: { type: 'flow', title: 'One round of bootstrapping', steps: [['Take the next par bond', 'Its price is 100'], ['Value its early coupons', 'Use the spot rates you already have'], ['Subtract them from 100', 'What is left is the value of the last payment'], ['Solve for the new spot rate', 'Then move on to the next maturity']] } },
+      { formula: '100 = p_N × DF₁ + p_N × DF₂ + ... + p_N × DF_(N−1) + (100 + p_N) × DF_N', name: 'The bootstrapping equation', vars: [['p_N', 'par rate for maturity N, in percent of face value'], ['DF₁ ... DF_(N−1)', 'discount factors already found in earlier steps'], ['DF_N', 'the only unknown']], where: 'Once you have `DF_N`, the spot rate follows: `S_N = (1 ÷ DF_N)^(1/N) − 1`.' },
+      { h3: 'The par curve we start from' },
+      { table: { caption: 'Observed par curve for the running market (annual coupons)', head: ['Maturity', 'Par rate'], rows: [['1', '2.5000%'], ['2', '2.9926%'], ['3', '3.3810%'], ['4', '3.6681%']] } },
+      { worked: { title: 'Worked example: bootstrapping years 1 to 3', setup: 'Use the par curve above to recover the spot rates.',
+        steps: [
+          'Year 1: a 1-year par bond pays 102.5000 at year 1 and costs 100. So 100 = `102.5 ÷ (1 + S₁)`, giving `S₁ = **2.50%**`. A 1-year par rate is always the 1-year spot rate',
+          'Year 2: the 2-year par bond pays 2.9926 at year 1 and 102.9926 at year 2. Value the first coupon at `S₁`: `2.9926 ÷ 1.025 = 2.9196`',
+          'What is left for the final cash flow: `100 − 2.9196 = 97.0804`. So `102.9926 ÷ (1 + S₂)² = 97.0804`',
+          '`(1 + S₂)² = 102.9926 ÷ 97.0804 = 1.060900`, so `S₂ = √1.060900 − 1 = **3.00%**`',
+          'Year 3: the 3-year par bond pays 3.3810, 3.3810 and 103.3810. Value the first coupon at `S₁`: `3.3810 ÷ 1.025 = 3.298537` (we keep six decimals here so rounding does not creep in)',
+          'Value the second coupon at `S₂`: `3.3810 ÷ 1.0609 = 3.186917`',
+          'What is left: `100 − 3.298537 − 3.186917 = 93.514546`, so `(1 + S₃)³ = 103.3810 ÷ 93.514546 = 1.105507`',
+          '`S₃ = 1.105507^(1/3) − 1 = **3.40%**`'
+        ],
+        answer: 'The bootstrap returns exactly the running spot curve: 2.50%, 3.00%, 3.40%. Continuing with the 4-year par rate of 3.6681% gives `S₄ = 3.70%`.' } },
+      { h3: 'The spreadsheet version' },
+      { p: 'The same method works in discount factor form, which is how spreadsheets do it: `DF_N = (1 − p_N × (DF₁ + ... + DF_(N−1))) ÷ (1 + p_N)`, with `p_N` written as a decimal. For year 2: `DF₂ = (1 − 0.029926 × 0.975610) ÷ 1.029926 = 0.942596`, which is the discount factor in our table.' },
+      { trap: 'Each step must discount earlier coupons at their own spot rates, not at the par rate of the bond being stripped. Using the par rate for every cash flow just gives you the par rate back and teaches you nothing.' },
+      { tip: 'With semiannual coupons the method is identical, but each period is half a year, rates are per period (half the annual rate) and the exponent counts periods.' },
+      { key: 'Bootstrapping peels off coupons you can already price, so each new par rate reveals exactly one new spot rate.' }
+    ] },
+
+    { id: 'ytm-returns', h: 'Yield to maturity, expected return and realised return', q: 'If you buy a bond and hold it, what will you really earn?',
+      link: 'You can now price any bond off the curve. The next question is what that price means for your return, starting with the number everyone quotes: yield to maturity.',
+      los: [0], blocks: [
+      { h3: 'One number for the whole bond' },
       { p: '**Yield to maturity (YTM)** is the single discount rate that makes the present value of all a bond’s cash flows equal its price. It is a convenient summary, but it is an average: a complicated blend of the spot rates for each cash flow date, weighted towards the dates with the biggest cash flows.' },
       { worked: { title: 'Worked example: the YTM of our 3-year 4% bond', setup: 'The bond’s price from the spot curve is 101.7473. Find the single rate y that solves `4 ÷ (1 + y) + 4 ÷ (1 + y)² + 104 ÷ (1 + y)³ = 101.7473`.',
         steps: [
@@ -144,54 +222,14 @@ LESSON('r2-fi-01', {
       { p: 'Story B has a neat explanation. If every cash flow is rolled forward to year 3 at the locked-in forward rates, then each cash flow’s value at year 3 is its present value times `(1 + S₃)³`. Adding them up gives `Price × (1 + S₃)³ = 101.7473 × 1.105507 = 112.4824`. The whole bond therefore grows at `S₃`.' },
       { trap: 'YTM is not the expected return of a bond in general. It is a reasonable estimate only if the curve is flat, rates do not change and there is no default. If you sell before maturity, the sale price (driven by rate changes) can swamp the reinvestment effect.' },
       { h3: 'The coupon effect' },
-      { p: 'On a rising spot curve, a bond with a higher coupon has more of its value paid early, when spot rates are lower, so its YTM is a little lower than that of a lower-coupon bond with the same maturity. Our 4% bond has a YTM of 3.3778%; a 3-year bond priced at par on the same curve yields 3.3810% (we derive this in the bootstrapping section); a 3-year zero yields 3.40%. Same maturity, three different yields, all priced fairly. That is why YTM is a weak basis for comparing bonds across coupons.' },
+      { p: 'On a rising spot curve, a bond with a higher coupon has more of its value paid early, when spot rates are lower, so its YTM is a little lower than that of a lower-coupon bond with the same maturity. Our 4% bond has a YTM of 3.3778%; a 3-year bond priced at par on the same curve yields 3.3810% (the par rate from the previous part); a 3-year zero yields 3.40%. Same maturity, three different yields, all priced fairly. That is why YTM is a weak basis for comparing bonds across coupons.' },
       { key: 'YTM equals the realised return only if you hold to maturity, nothing defaults and every coupon is reinvested at the YTM; with forward-rate reinvestment the return is the maturity’s spot rate.' }
     ] },
 
-    { id: 'three-curves', h: 'Spot, forward and par curves together: what the shape tells you', los: [0], blocks: [
-      { p: 'Three curves describe the same market. The spot curve gives rates for single cash flows. The forward curve gives rates for future slices of time. The **par curve** gives, for each maturity, the coupon rate that would make a bond with that maturity price at exactly 100 using the spot curve.' },
-      { formula: 'p_N = (1 − DF_N) ÷ (DF₁ + DF₂ + ... + DF_N)', name: 'Par rate', vars: [['p_N', 'par rate for maturity N: the coupon that prices the bond at 100'], ['DF_N', 'discount factor for the last year'], ['DF₁ + ... + DF_N', 'the annuity factor: value of 1 a year for N years']], where: 'A par bond pays `p_N` each year and 100 at the end, so `100 = p_N × (DF₁ + ... + DF_N) + 100 × DF_N`. Solve that for `p_N`.' },
-      { table: { caption: 'Spot, one-year forward and par rates in the running market', head: ['Maturity', 'Spot', 'Forward for that year', 'Par'], rows: [
-        ['1', '2.50%', '2.5000%', '2.5000%'],
-        ['2', '3.00%', '3.5024%', '2.9926%'],
-        ['3', '3.40%', '4.2047%', '3.3810%'],
-        ['4', '3.70%', '4.6052%', '3.6681%'],
-        ['5', '3.90%', '4.7039%', '3.8576%']
-      ] } },
-      { fig: { type: 'line', title: 'On a rising curve, forwards sit on top, spots below them and par rates lowest', x: 'Maturity (years)', y: 'Rate (%)', series: [{ name: 'One-year forward', pts: [[1, 2.5], [2, 3.5024], [3, 4.2047], [4, 4.6052], [5, 4.7039]] }, { name: 'Spot', pts: [[1, 2.5], [2, 3], [3, 3.4], [4, 3.7], [5, 3.9]] }, { name: 'Par', pts: [[1, 2.5], [2, 2.9926], [3, 3.381], [4, 3.6681], [5, 3.8576]], dash: true }], note: 'Each forward rate is drawn at the end of the year it covers.' } },
-      { p: 'On an upward-sloping curve the ordering is always: forward above spot above par (for maturities beyond the first). The par rate is a coupon-weighted blend of spot rates up to maturity, so it is pulled down by the cheaper early years. The forward rate is the marginal rate for the last slice, so it is above the average. On a downward-sloping curve the order flips: forward below spot below par. On a flat curve all three coincide.' },
-      { tip: 'Remember "marginal, average, coupon-weighted average": forward is the marginal cost of extending a loan by one year, spot is the average, par is an average weighted towards early cash flows.' },
-      { h3: 'What the slope signals' },
-      { p: 'A curve that rises steeply usually signals that markets expect short rates to climb (often early in a recovery) and that investors demand extra compensation to lock money up for longer. A flat curve suggests short rates are expected to stay put or that the cycle is turning. A downward-sloping (inverted) curve usually signals that markets expect short rates to fall, often because they expect a slowdown and central bank cuts. The section on term structure theories explains why economists disagree about how much of the slope is expectations and how much is risk premium.' },
-      { key: 'Upward curve: forward above spot above par; downward curve: forward below spot below par; flat curve: all equal.' }
-    ] },
-
-    { id: 'bootstrapping', h: 'Bootstrapping spot rates from the par curve', los: [2], blocks: [
-      { p: 'In real markets we rarely see zero-coupon yields directly for every maturity. What we see are coupon bonds, usually trading near par. **Bootstrapping** recovers the spot curve from the par curve one maturity at a time, using spot rates already found to strip out the earlier coupons.' },
-      { eg: 'It is like working out the weight of each item in a stack of shopping bags. You weigh one bag (the 1-year bond, which has only one cash flow). Then you weigh two bags together and subtract the first to find the second. Each step uses the answer from the step before.' },
-      { p: 'The logic at each step: a par bond with N years to maturity prices at 100. Its coupons in years 1 to N−1 can be valued with the spot rates already found. Whatever is left of the 100 must be the present value of the final payment (coupon plus 100), and that pins down the N-year spot rate.' },
-      { fig: { type: 'flow', title: 'One round of bootstrapping', steps: [['Take the next par bond', 'Its price is 100'], ['Value its early coupons', 'Use the spot rates you already have'], ['Subtract them from 100', 'What is left is the value of the last payment'], ['Solve for the new spot rate', 'Then move on to the next maturity']] } },
-      { formula: '100 = p_N × DF₁ + p_N × DF₂ + ... + p_N × DF_(N−1) + (100 + p_N) × DF_N', name: 'The bootstrapping equation', vars: [['p_N', 'par rate for maturity N, in percent of face value'], ['DF₁ ... DF_(N−1)', 'discount factors already found in earlier steps'], ['DF_N', 'the only unknown']], where: 'Once you have `DF_N`, the spot rate follows: `S_N = (1 ÷ DF_N)^(1/N) − 1`.' },
-      { table: { caption: 'Observed par curve for the running market (annual coupons)', head: ['Maturity', 'Par rate'], rows: [['1', '2.5000%'], ['2', '2.9926%'], ['3', '3.3810%'], ['4', '3.6681%']] } },
-      { worked: { title: 'Worked example: bootstrapping years 1 to 3', setup: 'Use the par curve above to recover the spot rates.',
-        steps: [
-          'Year 1: a 1-year par bond pays 102.5000 at year 1 and costs 100. So 100 = `102.5 ÷ (1 + S₁)`, giving `S₁ = **2.50%**`. A 1-year par rate is always the 1-year spot rate',
-          'Year 2: the 2-year par bond pays 2.9926 at year 1 and 102.9926 at year 2. Value the first coupon at `S₁`: `2.9926 ÷ 1.025 = 2.9196`',
-          'What is left for the final cash flow: `100 − 2.9196 = 97.0804`. So `102.9926 ÷ (1 + S₂)² = 97.0804`',
-          '`(1 + S₂)² = 102.9926 ÷ 97.0804 = 1.060900`, so `S₂ = √1.060900 − 1 = **3.00%**`',
-          'Year 3: the 3-year par bond pays 3.3810, 3.3810 and 103.3810. Value the first coupon at `S₁`: `3.3810 ÷ 1.025 = 3.298537` (we keep six decimals here so rounding does not creep in)',
-          'Value the second coupon at `S₂`: `3.3810 ÷ 1.0609 = 3.186917`',
-          'What is left: `100 − 3.298537 − 3.186917 = 93.514546`, so `(1 + S₃)³ = 103.3810 ÷ 93.514546 = 1.105507`',
-          '`S₃ = 1.105507^(1/3) − 1 = **3.40%**`'
-        ],
-        answer: 'The bootstrap returns exactly the running spot curve: 2.50%, 3.00%, 3.40%. Continuing with the 4-year par rate of 3.6681% gives `S₄ = 3.70%`.' } },
-      { p: 'The same method works in discount factor form, which is how spreadsheets do it: `DF_N = (1 − p_N × (DF₁ + ... + DF_(N−1))) ÷ (1 + p_N)`, with `p_N` written as a decimal. For year 2: `DF₂ = (1 − 0.029926 × 0.975610) ÷ 1.029926 = 0.942596`, which is the discount factor in our table.' },
-      { trap: 'Each step must discount earlier coupons at their own spot rates, not at the par rate of the bond being stripped. Using the par rate for every cash flow just gives you the par rate back and teaches you nothing.' },
-      { tip: 'With semiannual coupons the method is identical, but each period is half a year, rates are per period (half the annual rate) and the exponent counts periods.' },
-      { key: 'Bootstrapping peels off coupons you can already price, so each new par rate reveals exactly one new spot rate.' }
-    ] },
-
-    { id: 'active-management', h: 'Forward rates as a break-even: the assumption behind active bond management', los: [3], blocks: [
+    { id: 'active-management', h: 'Forward rates as a break-even: the assumption behind active bond management', q: 'When does a longer bond earn more than a short one?',
+      link: 'Reinvesting at the forward rates gave exactly the spot rate, with nothing extra. That was no accident. It is the starting point that every active bond manager tries to beat.',
+      los: [3], blocks: [
+      { h3: 'What break-even means' },
       { p: 'Forward rates are often described as the market’s "break-even" path for future spot rates. Here is what that means precisely: if future spot rates turn out to be exactly today’s forward rates, then every default-free bond, whatever its maturity, earns the same return over the next period, and that return is today’s one-period spot rate.' },
       { worked: { title: 'Worked example: everyone earns 2.50% if rates follow the forwards', setup: 'Buy a 3-year zero today and sell it in one year. Assume that in one year the 2-year spot rate equals today’s forward rate `f(1,2)`.',
         steps: [
@@ -202,6 +240,7 @@ LESSON('r2-fi-01', {
           'Repeat for the 5-year zero: price 82.5890 today; in a year it is a 4-year zero; at `f(1,4) = 4.2530%` its price is `100 ÷ 1.042530⁴ = 84.6537`; return = `84.6537 ÷ 82.5890 − 1 = 2.50%` again'
         ],
         answer: 'If the curve rolls forward exactly as the forwards imply, a 1-year bill, a 3-year zero and a 5-year zero all earn 2.50% over the year. Taking more duration earns nothing extra.' } },
+      { h3: 'The rule for active managers' },
       { p: 'This gives the core rule of active fixed income management. A manager earns more than the one-period rate from holding longer bonds only if future spot rates turn out lower than the forward rates priced today. The question is never "will rates rise?" but "will rates rise by more or less than the forwards already imply?"' },
       { list: [
         'If you expect future spot rates to be **below** today’s forwards, bonds look cheap: buy longer duration than your benchmark, because their prices will be higher than the forwards imply.',
@@ -219,9 +258,13 @@ LESSON('r2-fi-01', {
       { key: 'If spot rates evolve as forwards predict, all bonds earn the one-period rate; beating it requires correctly expecting rates below the forwards.' }
     ] },
 
-    { id: 'riding-curve', h: 'Riding the yield curve', los: [4], blocks: [
+    { id: 'riding-curve', h: 'Riding the yield curve', q: 'Can you earn more just by letting a bond grow shorter?',
+      link: 'Beating the short rate needs future rates below the forwards. The best-known trade built on that idea assumes that the curve simply stays still.',
+      los: [4], blocks: [
+      { h3: 'Buy long, sell before maturity' },
       { p: '**Riding the yield curve** (also called rolling down the curve) means buying a bond with a maturity longer than your investment horizon and selling it at the horizon. The bet is that the curve stays roughly where it is. As time passes, the bond becomes a shorter bond, and on an upward-sloping curve shorter bonds trade at lower yields. A falling yield means a rising price, so you gain on top of the bond’s original yield.' },
       { eg: 'Picture a slide. A 5-year bond sits high up at a 3.90% yield. In two years it has become a 3-year bond, and 3-year bonds yield only 3.40%. It has slid down the curve, and its price has gone up because its yield has gone down.' },
+      { h3: 'When it works' },
       { p: 'Two conditions make it work. The curve must slope **upwards** (otherwise there is no slide to roll down), and it must stay **stable**, meaning the curve in the future looks like today’s curve rather than rising along the forward path. The steeper the curve, the bigger the reward.' },
       { worked: { title: 'Worked example: two ways to invest for two years', setup: 'An investor has a 2-year horizon. Option 1: buy a 2-year zero and hold it to maturity. Option 2: buy a 5-year zero and sell it at the end of year 2. Assume the spot curve in two years is the same as today.',
         steps: [
@@ -245,9 +288,13 @@ LESSON('r2-fi-01', {
       { key: 'Riding an upward-sloping, stable curve earns more than buying a bond that matures at the horizon; it breaks even if rates rise exactly to the forward path.' }
     ] },
 
-    { id: 'swap-curve', h: 'The swap rate curve as a benchmark', los: [5], blocks: [
+    { id: 'swap-curve', h: 'The swap rate curve as a benchmark', q: 'Which curve does the market measure everything against?',
+      link: 'So far there was one default-free curve. Banks and dealers mostly price from another one, made from swaps, and you already know how to read it: a swap rate is a par rate.',
+      los: [5], blocks: [
+      { h3: 'What a swap rate is' },
       { p: 'An **interest rate swap** is an agreement between two parties to exchange interest payments on a notional amount: one pays a fixed rate, the other pays a floating rate that resets to a short-term reference rate. No principal changes hands. The fixed rate that makes the swap worth zero to both sides when it is agreed is the **swap rate**. Plotting swap rates against maturity gives the **swap rate curve** (or swap curve).' },
       { def: ['Swap rate', 'The fixed rate in an interest rate swap that gives the swap zero value at initiation. It is the par rate of a hypothetical bond discounted with the swap curve’s own discount factors.'] },
+      { h3: 'Why it is a par rate' },
       { p: 'Why is the swap rate a par rate? The floating leg, with its rate reset each period to the market rate, is worth par (its notional) at each reset date, in the same way that a floating-rate note resetting to market is worth par. For the swap to be worth zero, the fixed leg plus the notional must also be worth par. A fixed leg plus notional is just a fixed-coupon bond, so the swap rate is the coupon that prices that bond at par.' },
       { formula: '1 = s_N × (DF₁ + DF₂ + ... + DF_N) + DF_N', name: 'Swap rate as a par rate', vars: [['s_N', 'N-year swap rate, as a decimal, with annual payments'], ['DF_t', 'swap curve discount factor for year t']], where: 'Rearranged for bootstrapping: `DF_N = (1 − s_N × (DF₁ + ... + DF_(N−1))) ÷ (1 + s_N)`.' },
       { h3: 'Why market participants use the swap curve' },
@@ -280,7 +327,10 @@ LESSON('r2-fi-01', {
       { key: 'A swap rate is the par rate of the swap curve; swap curves are liquid, cover every maturity and track funding costs, so they are the main benchmark for spreads and valuation.' }
     ] },
 
-    { id: 'swap-spread', h: 'Swap spreads, I-spreads, G-spreads and Z-spreads', los: [6], blocks: [
+    { id: 'swap-spread', h: 'Swap spreads, I-spreads, G-spreads and Z-spreads', q: 'How much extra yield is a bond paying, and over what?',
+      link: 'With two benchmark curves, government and swap, you can measure how far any yield sits above each of them.',
+      los: [6], blocks: [
+      { h3: 'The swap curve against the government curve' },
       { p: 'Once you have two benchmark curves, government and swap, you can measure spreads against either. Each spread answers a slightly different question.' },
       { def: ['Swap spread', 'The swap rate minus the yield on a government bond of the same maturity. It measures how much more the swap market charges than the government for the same term.'] },
       { formula: 'Swap spread_N = swap rate_N − government yield_N', name: 'Swap spread', vars: [['N', 'the same maturity for both rates, quoted on the same basis']], where: 'Usually given in basis points (bp), where 1 bp = 0.01%.' },
@@ -317,10 +367,14 @@ LESSON('r2-fi-01', {
       { key: 'Swap spread = swap rate − government yield; I-spread = bond yield − swap rate; G-spread = bond yield − government yield; Z-spread is a constant spread over every spot rate.' }
     ] },
 
-    { id: 'funding-spreads', h: 'Short-term spreads that gauge credit and liquidity stress', los: [7], blocks: [
+    { id: 'funding-spreads', h: 'Short-term spreads that gauge credit and liquidity stress', q: 'How can two short rates warn you about trouble in the banks?',
+      link: 'The same idea, one rate minus another, also works at the very short end. There it measures worry about banks.',
+      los: [7], blocks: [
+      { h3: 'Two spreads to watch' },
       { p: 'Two short-maturity spreads are watched as quick thermometers for stress in the banking system and the wider economy. Both compare a rate that contains bank credit and liquidity risk with one that contains little or none.' },
       { def: ['TED spread', 'The rate on a short-term unsecured interbank loan (historically 3-month Libor) minus the yield on a government bill of the same maturity (the US Treasury bill, the "T" in TED). It measures the price of lending to banks rather than to the government.'] },
       { def: ['Interbank-to-OIS spread', 'A short-term unsecured interbank term rate (historically 3-month Libor) minus the overnight indexed swap (OIS) rate of the same term. The OIS rate is the fixed rate swapped for compounded overnight rates over the term, so it reflects expected policy rates with almost no bank credit risk.'] },
+      { h3: 'Why they widen when banks look risky' },
       { p: 'Why does each work? A government bill is the safest short asset. A bank term loan adds two risks: the bank might fail before the loan is repaid (credit risk) and cash might become hard to obtain (liquidity risk). The OIS rate strips out expectations of policy rates, because it is built from the overnight rate the central bank targets. So the interbank-to-OIS spread isolates the extra premium banks charge each other for term lending, while the TED spread also captures the flight to safety into government bills.' },
       { worked: { title: 'Worked example: calm market versus stressed market', setup: 'Calm: 3-month bill 3.85%, 3-month unsecured interbank rate 4.20%, 3-month OIS 3.95%. Stress: the interbank rate jumps to 5.10%, investors rush into bills, pushing the bill yield down to 3.40%, and OIS stays at 3.95% because the policy rate path has not changed.',
         steps: [
@@ -330,12 +384,16 @@ LESSON('r2-fi-01', {
           'Stressed interbank-to-OIS spread = `5.10% − 3.95% = 1.15%`, or **115 bp**'
         ],
         answer: 'Both spreads widen sharply in stress. The TED spread widens more because two forces push it: banks look riskier and bills become more sought after.' } },
+      { h3: 'What is used today' },
       { p: 'Today’s equivalents. Since panel Libor was retired and SOFR became the main USD reference rate, the same idea is applied with whatever measures exist in each market: the gap between a term unsecured bank funding rate (or a credit-sensitive bank rate index) and a risk-free overnight-based rate or OIS rate, and the gap between bank funding rates and government bill yields. Note that SOFR itself is a secured, near risk-free rate, so a SOFR-based OIS plays the role of the low-risk leg, not the bank-risk leg.' },
       { trap: 'A rise in the TED spread is not necessarily a rise in bank risk alone. Bill yields can fall because of a flight to quality or a shortage of bills. The interbank-to-OIS spread is the cleaner gauge of bank credit and liquidity risk.' },
       { key: 'TED (bank rate minus bill) and interbank-to-OIS (bank rate minus OIS) widen when markets fear bank credit and liquidity risk; interbank-to-OIS isolates the bank premium more cleanly.' }
     ] },
 
-    { id: 'theories', h: 'Traditional theories of the term structure', los: [8], blocks: [
+    { id: 'theories', h: 'Traditional theories of the term structure', q: 'Why does the curve have the shape it has?',
+      link: 'We have used forward rates as a break-even without asking what they mean. Are they forecasts, or do they include a reward for risk? Five theories give five answers.',
+      los: [8], blocks: [
+      { h3: 'One question, five answers' },
       { p: 'Why does the curve have the shape it has? Each traditional theory gives a different answer about what forward rates represent. The exam tests what each theory implies for forward rates and for the shapes it can explain.' },
       { h3: '1. Unbiased (pure) expectations theory' },
       { p: 'Forward rates are unbiased predictors of future spot rates. Investors are assumed to be risk-neutral: they care only about expected return, so they will not pay or demand anything extra for holding a longer bond. Under this theory `f(1,1) = 3.5024%` means the market expects the 1-year rate in one year to be 3.5024%, nothing more and nothing less.' },
@@ -372,6 +430,7 @@ LESSON('r2-fi-01', {
         'Implication for forwards: forwards equal expected spot rates plus a premium that can be positive or negative.',
         'Implication for shape: any shape is possible. It explains, for example, why heavy demand from pension and insurance funds can push long yields below intermediate yields, giving a dip at the long end, and why central bank purchases of long bonds lower long yields.'
       ] },
+      { h3: 'The five side by side' },
       { table: { caption: 'The five theories side by side', head: ['Theory', 'Forward rate equals', 'Shapes explained'], rows: [
         ['Unbiased expectations', 'Expected future spot rate', 'Any, driven only by expected rate changes'],
         ['Local expectations', 'Rate that gives every bond the short rate over a short period', 'Any, allows risk premia over longer horizons'],
@@ -383,7 +442,10 @@ LESSON('r2-fi-01', {
       { key: 'Expectations theories treat forwards as forecasts; liquidity preference adds a premium that biases forwards upwards; segmented markets break the link; preferred habitat allows premiums of either sign.' }
     ] },
 
-    { id: 'curve-factors', h: 'Yield curve factors and measuring curve risk', los: [9], blocks: [
+    { id: 'curve-factors', h: 'Yield curve factors and measuring curve risk', q: 'When the curve moves, which part of your portfolio is hit?',
+      link: 'The theories explain the shape on a given day. But the shape changes, and most of those changes come down to three simple movements.',
+      los: [9], blocks: [
+      { h3: 'Three ways a curve moves' },
       { p: 'Effective duration tells you how a bond’s price reacts to a parallel shift, where every rate moves by the same amount. Real curves rarely move in parallel. Studies of historical curve moves find that three shapes, or **factors**, describe almost all of what happens:' },
       { list: [
         '**Level**: all rates move up or down together by roughly the same amount. This explains the bulk of curve movements.',
@@ -427,7 +489,10 @@ LESSON('r2-fi-01', {
       { key: 'Level, steepness and curvature explain almost all curve moves; key rate durations and factor sensitivities show where on the curve a portfolio’s risk sits.' }
     ] },
 
-    { id: 'yield-volatility', h: 'The maturity structure of yield volatilities', los: [10], blocks: [
+    { id: 'yield-volatility', h: 'The maturity structure of yield volatilities', q: 'Which yields move most, and which prices?',
+      link: 'You can now measure what happens if a rate moves. The next thing to know is how much each rate usually moves.',
+      los: [10], blocks: [
+      { h3: 'Short yields move more than long ones' },
       { p: 'The **term structure of yield volatility** is the volatility of yield changes plotted against maturity. Usually it slopes downwards: short-term yields move around more than long-term yields.' },
       { p: 'Why are short rates more volatile?' },
       { list: [
@@ -449,7 +514,10 @@ LESSON('r2-fi-01', {
       { key: 'Short-term yields are usually more volatile than long-term yields (policy sensitivity and mean reversion), but long bonds still have the higher price volatility because of their duration.' }
     ] },
 
-    { id: 'cycle-policy', h: 'The business cycle, monetary policy and positioning for curve changes', los: [11], blocks: [
+    { id: 'cycle-policy', h: 'The business cycle, monetary policy and positioning for curve changes', q: 'What pushes the curve around, and how do you position for it?',
+      link: 'You know the kinds of movement and their usual size. Now add the cause, which is the economy and the central bank, and turn a view into a position.',
+      los: [11], blocks: [
+      { h3: 'What drives each end of the curve' },
       { p: 'The curve moves through the business cycle in a recognisable pattern, because the short end is driven by the central bank and the long end by expectations of growth, inflation and the term premium.' },
       { h3: 'The four named curve moves' },
       { p: 'Traders name moves by direction of prices (bull means rates fall, prices rise; bear means rates rise, prices fall) and by what happens to the slope.' },
@@ -495,7 +563,10 @@ LESSON('r2-fi-01', {
       { key: 'Policy drives the short end, growth, inflation and term premium drive the long end; inversion signals expected cuts and often a recession; position with duration for level views and steepeners, flatteners, barbells or bullets for shape views.' }
     ] },
 
-    { id: 'modern-models', h: 'Modern term structure models: an overview', los: [12], blocks: [
+    { id: 'modern-models', h: 'Modern term structure models: an overview', q: 'How do you write a moving curve as an equation?',
+      link: 'Words and single scenarios are not enough to price an option on a bond. For that you need a rule for how the short rate moves, and these models supply one.',
+      los: [12], blocks: [
+      { h3: 'From words to equations' },
       { p: 'The theories above explain shapes in words. To value bonds with options or interest rate derivatives, we need models that say how the short-term interest rate moves randomly through time. Most describe the change in the short rate, dr, as a predictable part (the drift) plus a random part (the volatility term).' },
       { formula: 'dr = drift × dt + volatility × dz', name: 'The general short-rate model', vars: [['dr', 'small change in the short rate'], ['dt', 'small step of time'], ['dz', 'random shock with mean zero']], where: 'Models differ in how they specify the drift and the volatility.' },
       { p: 'There are two families. **Equilibrium models** start from assumptions about the economy and the behaviour of interest rates and derive the whole term structure from a few parameters. **Arbitrage-free models** start from today’s observed market prices and are calibrated so that they reproduce today’s curve exactly.' },
@@ -528,13 +599,14 @@ LESSON('r2-fi-01', {
         'Rates can become negative.',
         'Fits today’s prices exactly by construction, which is what traders need when valuing derivatives relative to the bonds used to hedge them.'
       ] },
+      { h3: 'The three models side by side' },
       { table: { caption: 'Modern term structure models compared', head: ['Model', 'Type', 'Mean reversion', 'Volatility', 'Negative rates?'], rows: [
         ['Vasicek', 'Equilibrium', 'Yes', 'Constant', 'Possible'],
         ['Cox-Ingersoll-Ross', 'Equilibrium', 'Yes', 'Rises with `√r`', 'Not possible'],
         ['Ho-Lee', 'Arbitrage-free', 'No (basic form)', 'Constant', 'Possible']
       ] } },
       { h3: 'What they are used for' },
-      { p: 'Equilibrium models are parsimonious and give economic insight (where rates settle, how fast), but they will not exactly match every bond price today, which matters when a trader values a derivative and hedges it with those bonds. Arbitrage-free models sacrifice some economic structure to fit today’s market exactly, so they are the workhorses for valuing bonds with embedded options, swaptions, caps and floors. The next chapter, The Arbitrage-Free Valuation Framework (r2-fi-02), builds a binomial interest rate tree calibrated to today’s curve and uses it to value bonds step by step.' },
+      { p: 'Equilibrium models are parsimonious and give economic insight (where rates settle, how fast), but they will not exactly match every bond price today, which matters when a trader values a derivative and hedges it with those bonds. Arbitrage-free models sacrifice some economic structure to fit today’s market exactly, so they are the workhorses for valuing bonds with embedded options, swaptions, caps and floors. The next chapter, The Arbitrage-Free Valuation Framework, builds a binomial interest rate tree calibrated to today’s curve and uses it to value bonds step by step.' },
       { trap: 'Do not say equilibrium models fit today’s curve exactly; they generally do not. Arbitrage-free models do, by design. And remember which model allows negative rates: Vasicek and Ho-Lee do, CIR does not.' },
       { key: 'Vasicek and CIR are mean-reverting equilibrium models (constant versus `√r` volatility; CIR keeps rates non-negative); Ho-Lee is an arbitrage-free model with a time-varying drift that fits today’s curve exactly.' }
     ] }
