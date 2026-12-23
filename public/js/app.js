@@ -109,24 +109,23 @@
         '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
         '<h1 id="introH">Learn the CFA curriculum chapter by chapter, then practise it.</h1>' +
         '<p class="intro-sub">Full lessons with every step worked, then questions, tools and flashcards to practise. Free, no sign-up.</p>' +
-        (co ? '<div class="intro-btns"><a class="btn primary" href="' + co.href + '">' + co.btn + ' <span class="arrow-go" aria-hidden="true">→</span></a>' + (plan ? '<a class="btn" href="#/today">Today’s plan</a>' : '<a class="btn" href="#/learn">All chapters</a>') + '</div>' +
+        (co ? '<div class="intro-btns"><a class="d-go" href="' + co.href + '">' + co.btn + ' <span class="arrow-go" aria-hidden="true">→</span></a>' + (plan ? '<a class="d-pick" href="#/today">Today’s plan</a>' : '<a class="d-pick" href="#/learn">All chapters</a>') + '</div>' +
               '<p class="intro-carry">' + esc(co.text) + ' · ' + esc(co.sub) + (LT.read ? ' · ' + plural(LT.read, 'section') + ' read so far' : '') + '</p>'
-            : '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>') +
+            : '<div class="intro-btns"><a class="d-go" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="d-pick" href="#/practice">Practise</a></div>') +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
-      '<div class="hm">' +
-      /* how a chapter works, as one line of steps */
-      '<section class="hm-how" id="tryit" tabindex="-1" aria-labelledby="howH"><h2 id="howH">How it works</h2><ol class="hm-flow">' +
-        '<li><span class="hm-n" aria-hidden="true">1</span><h3>Read the chapter</h3><p>One idea at a time in plain words, then the formal version, then an example with every step worked.</p></li>' +
-        '<li class="hm-join" aria-hidden="true"><i></i></li>' +
-        '<li><span class="hm-n" aria-hidden="true">2</span><h3>Practise it</h3><p>Exam-style questions, calculators, builders and cases, chosen to suit the topic.</p></li>' +
-        '<li class="hm-join" aria-hidden="true"><i></i></li>' +
-        '<li><span class="hm-n" aria-hidden="true">3</span><h3>Mistakes come back</h3><p>Every miss says what went wrong and returns until you get it right twice.</p></li>' +
-      '</ol></section>' +
+      '<div class="d-page hm">' +
+      /* how it works: one flow chart, no boxes */
+      '<section class="d-full hm-how" id="tryit" tabindex="-1" aria-labelledby="howH"><h2 id="howH" class="d-h d-c">How it works</h2>' +
+        (window.Figs ? window.Figs.html({ type: 'flow', title: 'How it works', quiet: true, steps: [
+          ['Read the chapter', 'One idea at a time in plain words, then the formal version, then an example with every step worked.'],
+          ['Practise it', 'Exam-style questions, calculators, builders and cases, chosen to suit the topic.'],
+          ['Mistakes come back', 'Every miss says what went wrong and returns until you get it right twice.']] }, 0) : '') +
+      '</section>' +
       /* one live example: the only box on the page */
-      '<section class="hm-try" aria-labelledby="tryH"><div class="hm-try-copy"><h2 id="tryH">Move the inputs. Make the call.</h2>' +
+      '<section class="d-idea hm-try" aria-labelledby="tryH"><div class="hm-try-copy"><h2 id="tryH" class="d-h">Move the inputs. Make the call.</h2>' +
         '<p>Practice here is hands-on. Slide the rate and watch a callable bond change hands, the way a Level II item set asks you to think it through.</p>' +
         '<p class="hm-facts">' + full() + ' of ' + chaps().length + ' chapters taught in full · ' + nq.toLocaleString('en-US') + ' different questions · ' + CARDS.length + ' flashcards · free, no sign-up</p></div>' +
-      '<div class="hero-demo" role="group" aria-labelledby="demoQ">' +
+      '<div class="hero-demo d-card" role="group" aria-labelledby="demoQ">' +
         '<p class="hero-q" id="demoQ">A callable bond will pay 105 next year, and the issuer can call it today at 100. Does the issuer call?</p>' +
         '<div class="field"><label for="demoRate">Interest rate at this node <output id="demoRateO" for="demoRate">4.97%</output></label>' +
           '<input type="range" id="demoRate" min="2" max="8" step="0.01" value="4.97" aria-describedby="demoVerdict"></div>' +
@@ -139,7 +138,7 @@
         '<a class="hm-more" href="#/topic/l2-rate-tree-callable">Build the whole tree <span aria-hidden="true">→</span></a>' +
       '</div></section>' +
       /* the three levels, side by side with rules between, no cards */
-      '<section class="hm-levels" id="levels" tabindex="-1" aria-labelledby="lvH"><h2 id="lvH">Choose your level</h2><ul>' +
+      '<section class="d-full hm-levels" id="levels" tabindex="-1" aria-labelledby="lvH"><h2 id="lvH" class="d-h">Choose your level</h2><ul>' +
         LEVELS.map(L => {
           const n = full(L.n), rd = window.Progress ? window.Progress.lessonTotals(L.n).read : 0;
           return '<li><a href="#/learn/' + L.n + '"><span class="hm-lv">' + L.name + ' <span aria-hidden="true">→</span></span><span class="hm-bl">' + esc(L.blurb) + '</span>' +
@@ -147,7 +146,7 @@
         }).join('') +
       '</ul></section>' +
       /* every subject as a plain link */
-      '<section class="hm-subjects" aria-labelledby="sbH"><h2 id="sbH">Or start from a subject</h2><ul>' +
+      '<section class="d-full hm-subjects" aria-labelledby="sbH"><h2 id="sbH" class="d-h">Or start from a subject</h2><ul>' +
         SUBJECTS.filter(x => byLS(null, x.id).length).map(x => '<li><a href="#/subject/' + x.id + '"><span class="ic" aria-hidden="true">' + icon(x.id) + '</span><span>' + esc(x.name) + '<span class="hm-meta">Level ' + [1, 2, 3].filter(l => byLS(l, x.id).length).map(l => ROMAN[l]).join(', ') + '</span></span></a></li>').join('') +
       '</ul></section>' +
       '</div>';
