@@ -103,11 +103,14 @@
     document.title = SITE + ': learn hard CFA® Program topics by applying them';
     const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
     const cardsAt = n => CARDS.filter(c => c.level === n).length;
+    const co = carryOn();
     return '<section class="intro" aria-labelledby="introH"><div class="intro-in">' +
         '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
         '<h1 id="introH">Learn the CFA curriculum chapter by chapter, then practise it.</h1>' +
         '<p class="intro-sub">Full lessons with every step worked, then questions, tools and flashcards to practise. Free, no sign-up.</p>' +
-        '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>' +
+        (co ? '<div class="intro-btns"><a class="btn primary" href="' + co.href + '">Carry on reading <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/learn">All chapters</a></div>' +
+              '<p class="intro-carry">' + esc(co.text) + ' · ' + esc(co.sub) + '</p>'
+            : '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>') +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
       '<div class="wrap home">' +
       '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
@@ -315,6 +318,41 @@
   }
 
   /* Topic page */
+  /* ---------- links between practice pages and the full lessons ---------- */
+  /* chapters taught in full that cover a topic, in curriculum order */
+  function lessonsFor(t) {
+    const IX = window.LESSON_INDEX || {};
+    return (window.READINGS || []).filter(r => IX[r.id] && ((r.page === 'own' && r.id === t.id) || (r.covers || []).includes(t.id)));
+  }
+  /* the next chapter at the same level that is taught in full */
+  function nextChapterAfter(r) {
+    const IX = window.LESSON_INDEX || {}, R = window.READINGS || [], i = R.findIndex(x => x.id === r.id);
+    return R.slice(i + 1).find(x => x.level === r.level && IX[x.id]) || null;
+  }
+  const httpsOk = u => /^https:\/\//.test(u || '');
+  /* one small Watch button: the first video, nothing else */
+  function watchPill(id, what) {
+    const R = (window.RESOURCES || {})[id], v = R && (R.videos || []).find(x => x && httpsOk(x.url));
+    return v ? '<a class="watch-pill" href="' + esc(v.url) + '" target="_blank" rel="noopener" aria-label="Watch a video on ' + esc(what || 'this topic') + ', opens YouTube"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z"/></svg>Watch</a>' : '';
+  }
+  /* everything else to watch or read, folded into one quiet line */
+  function moreToWatch(id) {
+    const R = (window.RESOURCES || {})[id]; if (!R) return '';
+    const items = [].concat(R.videos || [], R.articles || []).filter(x => x && httpsOk(x.url));
+    if (!items.length) return '';
+    return '<details class="more-links"><summary>More to watch and read</summary><ul>' + items.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || 'Link') + '<span class="sr-only"> (opens in a new tab)</span></a></li>').join('') + '</ul></details>';
+  }
+  /* where a returning reader left off in the lessons */
+  function carryOn() {
+    const LP = window.LessonProgress, IX = window.LESSON_INDEX || {};
+    const last = LP && LP.last && LP.last(); if (!last || !IX[last.id]) return null;
+    const r = (window.READINGS || []).find(x => x.id === last.id); if (!r) return null;
+    const secs = IX[last.id].sections, i = secs.findIndex(s => s[0] === last.sid);
+    if (i >= 0 && i < secs.length - 1) return { href: '#/lesson/' + r.id + '?s=' + secs[i + 1][0], text: r.title, sub: 'Section ' + (i + 2) + ' of ' + secs.length };
+    if (i === secs.length - 1) return { href: '#/lesson/' + r.id + '?s=recap', text: r.title, sub: 'The recap' };
+    return { href: '#/lesson/' + r.id, text: r.title, sub: 'Chapter ' + r.n };
+  }
+
   function viewTopic(id) {
     const t = topic(id);
     if (!t) return notFound();
@@ -322,7 +360,9 @@
     document.title = t.title + ' · ' + lvlName(t.level) + ' · ' + SITE;
     const siblings = byLS(null, t.subject).filter(x => x.level !== t.level);
     const cards = CARDS.filter(c => c.topic === id);
-    const path = t.path;
+    /* a topic whose chapter is taught in full: this page is the practice; the lesson is linked, not repeated as a step */
+    const taught = C.titles && C.titles.explain === 'Read the full lesson first' ? lessonsFor(t) : [];
+    const path = taught.length ? t.path.filter(f => f !== 'explain') : t.path;
     let body = '';
     if (t.built) {
       body = path.map((f, i) => {
@@ -356,9 +396,19 @@
     return '<div class="wrap">' + crumbs([['Home', '#/'], [lvlName(t.level), '#/level/' + t.level], [S.short, '#/level/' + t.level + '/' + t.subject], [t.title]]) +
       '<header class="topic-head"><div class="chips"><a class="chip blue" href="#/level/' + t.level + '" style="text-decoration:none">' + lvlName(t.level) + '</a><a class="chip" href="#/subject/' + t.subject + '" style="text-decoration:none">' + esc(S.name) + '</a>' +
       (t.pathway ? '<span class="chip">' + esc(t.pathway) + '</span>' : '') + (t.added ? '<span class="chip plain">' + (t.added === 'hard' ? 'Added for 2027: a reported-hard area' : 'Added for 2027: suits hands-on practice') + '</span>' : '') + '</div>' +
-      '<h1>' + esc(t.title) + '</h1><p class="why"><b>Why it’s hard:</b> ' + esc(t.struggle) + '</p>' +
+      (taught.length ? '<div class="tp-title"><h1>' + esc(t.title) + '</h1>' + watchPill(id, t.title) + '</div>' +
+        '<p class="tp-taught">Practice for ' + taught.map(r => '<a href="#/lesson/' + r.id + '">Chapter ' + r.n + ': ' + esc(r.title) + '</a>').join(' and ') + '. New to it? Read the chapter first.</p>'
+        : '<h1>' + esc(t.title) + '</h1>') +
+      '<p class="why"><b>Why it’s hard:</b> ' + esc(t.struggle) + '</p>' +
       (t.built ? '<nav class="path-inline mobile-path" aria-label="Your path for this topic">' + path.map((f, i) => (i ? '<span class="arrow" aria-hidden="true">→</span>' : '') + '<a class="chip blue" href="#/topic/' + id + '/' + f + '">' + (i + 1) + '. ' + esc(fmtName(f, t.level)) + '</a>').join('') + '</nav>' : '') + '</header>' +
-      '<div class="topic-grid"><div class="topic-main">' + body + prevNext(t) + '</div>' + aside + '</div></div>';
+      '<div class="topic-grid"><div class="topic-main">' + body + (taught.length ? moreToWatch(id) + chapterNext(taught) : prevNext(t)) + '</div>' + aside + '</div></div>';
+  }
+  /* after practising a chapter: on to the next chapter, or back to the one just practised */
+  function chapterNext(taught) {
+    const last = taught[taught.length - 1], nx = nextChapterAfter(last);
+    return '<nav class="tp-pns" aria-label="Where to go next">' +
+      '<a class="tp-pn prev" href="#/lesson/' + last.id + '"><span class="small muted">← Back to the chapter</span><span class="t">' + esc(last.title) + '</span></a>' +
+      (nx ? '<a class="tp-pn next" href="#/lesson/' + nx.id + '"><span class="small muted">Next chapter →</span><span class="t">' + esc(nx.title) + (nx.area !== last.area ? ' <span class="small muted">(' + esc(nx.areaName) + ')</span>' : '') + '</span></a>' : '<span></span>') + '</nav>';
   }
   /* the topics either side of this one at the same level, in the site's order */
   function prevNext(t) {

@@ -22,7 +22,7 @@
       const o = { dy: +q('#cmD').value / 100, dS: +q('#cmS').value / 100, infl: +q('#cmI').value / 100, g: +q('#cmG').value / 100, dPE: +q('#cmP').value / 100 };
       ['cmD', 'cmS', 'cmI', 'cmG', 'cmP'].forEach((id, i) => { q('#' + id + 'O').textContent = sp([o.dy, o.dS, o.infl, o.g, o.dPE][i]); });
       const rows = [['Income: dividend yield', o.dy], ['Income: fewer shares (− change in shares)', -o.dS], ['Earnings growth: inflation', o.infl], ['Earnings growth: real growth', o.g], ['Repricing: change in P/E', o.dPE]];
-      q('#cmRows').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td style="text-align:right">' + sp(r[1]) + '</td></tr>').join('') + '<tr style="font-weight:700;background:var(--blue-50)"><td>Expected return</td><td style="text-align:right">' + sp(gk(o)) + '</td></tr>';
+      q('#cmRows').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + sp(r[1]) + '</td></tr>').join('') + '<tr style="font-weight:700;background:var(--blue-50)"><td>Expected return</td><td>' + sp(gk(o)) + '</td></tr>';
       q('#cmNote').textContent = 'Expected return = ' + sp(o.dy) + ' − (' + sp(o.dS) + ') + ' + sp(o.infl) + ' + ' + sp(o.g) + ' + (' + sp(o.dPE) + ') = ' + sp(gk(o)) + '. Of these, the repricing term is the hardest to forecast and the one most often wished for: assuming P/Es keep rising for ever is how optimistic forecasts are built.';
     };
     ['cmD', 'cmS', 'cmI', 'cmG', 'cmP'].forEach(id => q('#' + id).addEventListener('input', draw)); draw();

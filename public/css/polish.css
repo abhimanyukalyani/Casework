@@ -453,3 +453,19 @@ details.every-topic > summary { cursor: pointer; font: 600 18px var(--serif); co
 .intro-note { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
 .intro-note svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 1024px) and (hover: hover) { .intro-note { opacity: .85; } }
+
+/* ---------- the calmer look (Dec 23): one Watch button, extras folded away, a clear way on ---------- */
+.watch-pill { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--blue-50, #e4f0fa); color: var(--navy); text-decoration: none; font: 600 15px/1 var(--sans); flex: none; }
+.watch-pill:hover { background: #d3e6f6; }
+.watch-pill svg { width: 12px; height: 14px; fill: var(--navy); }
+.tp-title { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.tp-taught { margin: 10px 0 0; color: var(--mute); font-size: 16px; }
+.more-links { margin: 40px 0 8px; font-size: 16px; }
+.more-links summary { cursor: pointer; color: var(--mute); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; list-style: none; }
+.more-links summary::-webkit-details-marker { display: none; }
+.more-links summary::after { content: '+'; font-size: 20px; }
+.more-links[open] summary::after { content: '−'; }
+.more-links ul { list-style: none; margin: 0; padding: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 34px; }
+.more-links a { display: inline-block; padding: 6px 0; }
+.intro-carry { margin: 10px 0 0; color: var(--mute); font-size: 15px; }
+@media (max-width: 640px) { .tp-title { flex-direction: column; align-items: flex-start; gap: 12px; } }

@@ -6,7 +6,7 @@
   const KEY = 'casework-platform-v1';
   /* everything a visitor builds up here: answers and cards, plan and use, question bank sessions, notes.
      Ask AI keys are never included. */
-  const DATA_KEYS = ['casework-progress-v1', KEY, 'casework-qbank-v1', 'casework-notes-v1'];
+  const DATA_KEYS = ['casework-progress-v1', KEY, 'casework-qbank-v1', 'casework-notes-v1', 'casework-lessons-v1'];
   const DAY = 864e5;
   let D = null;           /* data: TOPICS, CARDS, QUESTIONS, SUBJECTS, Store */
   let mem = null;
