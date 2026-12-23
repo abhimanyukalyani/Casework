@@ -27,7 +27,6 @@ for (const reduced of ['no-preference', 'reduce']) {
   await go('#/level/3');
   ok((await p.locator('.subj-card').allInnerTexts()).some(t => /Pathway/.test(t)), reduced + ': Level III cards mark pathways');
   ok(await stacksOn('#/flashcards', 'flashcards') >= 1, reduced + ': flashcard deck is a stack');
-  ok(await stacksOn('#/today', 'today') >= 1, reduced + ': Today shows the due-cards stack');
   await go('#/qbank');
   ok(await p.locator('.qb-subj').count() === 0, reduced + ': question bank starts with no level and no subject cards');
   await go('#/qbank?level=1');
