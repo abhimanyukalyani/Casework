@@ -47,7 +47,7 @@
   function sectionSwitch(active, l, aid, id) {
     const learn = '#/' + (id ? 'lesson/' + id : 'learn' + (l ? '/' + l + (aid ? '/' + aid : '') : ''));
     const prac = '#/practice' + (l ? '/' + l + (aid ? '/' + aid + (id ? '/' + id : '') : '') : '');
-    return '<nav class="ls-switch" aria-label="Learn or practise"><a href="' + learn + '" aria-current="' + (active === 'learn') + '">Learn</a><a href="' + prac + '" aria-current="' + (active === 'practice') + '">Practice</a></nav>';
+    return '<nav class="d-switch" aria-label="Learn or practise"><a href="' + learn + '"' + (active === 'learn' ? ' aria-current="page"' : '') + '>Learn</a><a href="' + prac + '"' + (active === 'practice' ? ' aria-current="page"' : '') + '>Practise</a></nav>';
   }
 
   /* ---------- Learn: level, subject, table of contents ---------- */
@@ -121,6 +121,7 @@
   const chLink = x => x ? (INDEX[x.id] ? '#/lesson/' + x.id : '#/learn/' + x.level + '/' + x.area) : '';
   const pracLink = r => '#/practice/' + r.level + '/' + r.area + '/' + r.id;
   /* the contents panel down the left: the part you are in is open, the others fold to their names */
+  const turn = (id, s) => window.Turn ? window.Turn.onLesson(id, s) : '';
   function contents(r, at) {
     const I = INDEX[r.id], prog = LP.read(r.id), done = I.sections.filter(s => prog[s[0]]).length, N = I.sections.length;
     const item = (sid, label, cls) => '<li class="' + (cls || '') + (sid === at ? ' here' : '') + '"><a href="#/lesson/' + r.id + (sid ? '?s=' + sid : '') + '"' + (sid === at ? ' aria-current="page"' : '') + '><span>' + label + '</span></a></li>';
@@ -128,14 +129,14 @@
     const li = s => item(s[0], esc(s[1]) + (prog[s[0]] ? '<span class="sr"> (read)</span>' : ''), prog[s[0]] ? 'done' : '');
     const list = P.length ? P.map((p, k) => { const a = p[1], z = k + 1 < P.length ? P[k + 1][1] : N, now = pos < 0 ? k === 0 && at !== 'recap' : pos >= a && pos < z;
       return '<li class="ls-part"><details' + (now ? ' open' : '') + '><summary>' + esc(p[0]) + '</summary><ol>' + I.sections.slice(a, z).map(li).join('') + '</ol></details></li>'; }).join('') : I.sections.map(li).join('');
-    return '<nav class="ls-panel" aria-label="Contents of this chapter"><details class="ls-panel-in" open><summary><span>' + r.n + '. ' + esc(r.title) + '</span><span class="ls-pos">' + (pos >= 0 ? (pos + 1) + ' of ' + N : at === 'recap' ? 'Recap' : N + ' sections') + '</span></summary>' +
-      '<div class="ls-panel-top"><button type="button" class="ls-hide" data-focus="1">Hide contents</button><a class="ls-up" href="#/learn/' + r.level + '/' + r.area + '">' + esc(r.areaName) + ', <span class="nb">Level ' + ROMAN[r.level] + '</span></a>' +
+    return '<div class="ls-panel"><div class="ls-turnbar">' + turn(r.id, at) + '</div><nav aria-label="Contents of this chapter"><details class="ls-panel-in" open><summary><span>' + (pos >= 0 ? 'Section ' + (pos + 1) + ' of ' + N : at === 'recap' ? 'Recap' : 'Contents') + '</span></summary>' +
+      '<div class="ls-panel-top"><div class="ls-tools">' + turn(r.id, at) + '<button type="button" class="ls-hide" data-focus="1">Hide contents</button></div><a class="ls-up" href="#/learn/' + r.level + '/' + r.area + '">' + esc(r.areaName) + ', <span class="nb">Level ' + ROMAN[r.level] + '</span></a>' +
       '<p class="ls-ptitle"><a href="#/lesson/' + r.id + '"' + (at === '' ? ' aria-current="page"' : '') + '>' + r.n + '. ' + esc(r.title) + '</a></p>' + bar(done, N, done + ' of ' + N + ' sections read') + '</div>' +
-      '<ol class="ls-toc">' + list + item('recap', 'Recap, formulas and terms', 'ls-end') + '</ol><a class="ls-toprac" href="' + pracLink(r) + '">Practise this chapter</a></details></nav>';
+      '<ol class="ls-toc">' + list + item('recap', 'Recap, formulas and terms', 'ls-end') + '</ol></details></nav></div>';
   }
   /* the row at the end of every page: back on the left, on to the next section on the right */
-  const stepNav = (prev, next, mark) => '<nav class="ls-step" aria-label="Move through the chapter">' +
-    (prev ? '<a class="ls-prev" href="' + prev[0] + '" title="' + esc(prev[1]) + '">Previous</a>' : '<span></span>') +
+  const stepNav = (prev, next, mark, tries) => '<nav class="ls-step" aria-label="Move through the chapter">' +
+    (prev ? '<a class="ls-prev" href="' + prev[0] + '" title="' + esc(prev[1]) + '">Previous</a>' : '<span></span>') + (tries || '') +
     (next ? '<a class="ls-next" href="' + next[0] + '"' + (mark ? ' data-read="' + mark + '"' : '') + '><b>' + esc(next[2] || 'Next section') + '</b><span>' + esc(next[1]) + '</span></a>' : '') + '</nav>';
 
   function lessonPage(id, params) {
@@ -154,15 +155,15 @@
       const parts = L.parts || [], k = parts.findIndex(p => i + 1 < N && p.from === L.sections[i + 1].id), body = C.section(S), v = ((window.SECTION_VIDEOS || {})[id] || {})[S.id];
       figList = body.figs;
       page = '<header class="d-top"><div class="d-row"><h1>' + md(S.h) + '</h1>' + C.watch(v) + '</div>' + (S.link || S.q ? '<p class="d-lede">' + md(S.link || S.q) + '</p>' : '') + '</header>' + body.html +
-        '<footer class="ls-foot">' + (k > 0 ? '<p class="ls-turn">Next part: <b>' + md(parts[k].h) + '.</b> ' + md(parts[k].why) + '</p>' : '') + stepNav(link(i - 1), i + 1 < N ? link(i + 1) : link(N).concat('Next: recap'), S.id) + C.more(resKey) + '</footer>';
+        '<footer class="ls-foot">' + (k > 0 ? '<p class="ls-turn">Next part: <b>' + md(parts[k].h) + '.</b> ' + md(parts[k].why) + '</p>' : '') + stepNav(link(i - 1), i + 1 < N ? link(i + 1) : link(N).concat('Next: recap'), S.id, (n => n ? '<a class="d-pick ls-try" href="#/try/' + id + '/' + S.id + '">' + (n === 1 ? 'Try a question on this' : 'Try ' + n + ' questions on this') + '</a>' : '')(window.Turn ? window.Turn.count(id, S.id) : 0)) + C.more(resKey) + '</footer>';
     } else if (at === 'recap') {
       const sib = siblings(r);
       page = '<header class="d-top"><h1>What to take away</h1><p class="d-lede">' + r.n + '. ' + esc(r.title) + '</p></header>' +
         '<section class="d-full ls-takeaways"><ul>' + L.recap.map(x => '<li>' + md(x) + '</li>').join('') + '</ul></section>' +
         (L.formulas && L.formulas.length ? '<section class="d-full"><div class="d-card"><h2 class="d-h">Formula sheet</h2><dl class="ls-fsheet">' + L.formulas.map(([k, f]) => '<div class="' + (f.length > 58 ? 'wide' : '') + '"><dt>' + md(k) + '</dt><dd class="d-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('') + '</dd></div>').join('') + '</dl></div></section>' : '') +
         (L.glossary && L.glossary.length ? '<section class="d-full"><h2 class="d-h">Key terms</h2><dl class="ls-gloss">' + L.glossary.map(([k, d]) => '<div><dt>' + md(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl></section>' : '') +
-        '<section class="d-keep ls-practise" aria-labelledby="h-prac"><h2 class="d-h" id="h-prac">Finished the chapter?</h2><p class="ls-pp">When you feel ready, test yourself on it in the Practice section: questions, worked cases and flashcards.</p>' +
-        '<a class="d-go" href="' + pracLink(r) + '">Practise chapter ' + r.n + '</a></section>' +
+        '<section class="d-keep ls-practise" aria-labelledby="h-prac"><h2 class="d-h" id="h-prac">Finished the chapter?</h2><p class="ls-pp">When you feel ready, test yourself on it.</p>' +
+        '<p class="ls-go"><a class="d-go" href="' + (window.Turn && window.Turn.count(id) ? '#/try/' + id : pracLink(r)) + '">Practise chapter ' + r.n + '</a><a href="' + pracLink(r) + '">Cases, tools and flashcards</a></p></section>' +
         '<footer class="ls-foot">' + stepNav(link(N - 1), sib.next ? [chLink(sib.next), sib.next.title + (sib.next.area !== r.area ? ' (' + sib.next.areaName + ')' : ''), 'Next chapter'] : null) + C.more(resKey) + '</footer>';
     } else {
       const prog = LP.read(id), done = L.sections.filter(s => prog[s.id]).length, k = L.sections.findIndex(s => !prog[s.id]);
@@ -178,7 +179,7 @@
         stepNav(null, link(0).concat('First section')) + C.more(resKey) + '</footer>';
     }
     /* with the contents hidden, this button is the way back to them */
-    return '<div class="ls-shell">' + contents(r, at) + '<article class="ls-page d-page" data-lesson="' + id + '" data-at="' + at + '"><div class="ls-fbar"><button type="button" class="ls-hide" data-focus="0">Show contents</button></div>' + page + '</article></div>';
+    return '<div class="ls-shell">' + contents(r, at) + '<article class="ls-page d-page" data-lesson="' + id + '" data-at="' + at + '"><div class="ls-fbar"><button type="button" class="ls-hide" data-focus="0">Show contents</button>' + turn(id, at) + '</div>' + page + '</article></div>';
   }
   /* the reader can hide the contents (and the site's own bars) and read the lesson alone; the choice is kept between pages */
   const FKEY = 'casework-lesson-focus';
@@ -197,6 +198,7 @@
       if (mark && window.scrollY > 120) window.scrollBy(0, mark.getBoundingClientRect().top - y);
     }));
     C.wireWatch(main);
+    if (window.Turn) window.Turn.wire(main);
     /* moving on marks the page just read */
     const art = main.querySelector('.ls-page');
     main.querySelectorAll('[data-read]').forEach(a => a.addEventListener('click', () => LP.set(art.dataset.lesson, a.dataset.read, true)));

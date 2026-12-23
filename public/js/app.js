@@ -18,7 +18,7 @@
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   /* Exam-style practice is short items at Level I and item sets at Levels II and III */
   const fmtName = (f, level) => f === 'practice' ? (level === 1 ? 'Short items' : 'Item set') : FORMATS[f].name;
-  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge, carryOn: () => carryOn(), lessonsFor: t => lessonsFor(t), lessonLink: (id, text) => lessonLink(id, text) };
+  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge, carryOn: () => carryOn(), lessonsFor: t => lessonsFor(t), lessonLink: (id, text, q) => lessonLink(id, text, q) };
 
   /* ---------- small renderers ---------- */
   function crumbs(items) {
@@ -309,7 +309,8 @@
   }
   /* After a miss: the chapter that teaches it. A topic can span chapters, so pick the one whose title and headings
      share the most words with the question. */
-  function lessonLink(id, text) {
+  function lessonLink(id, text, asked) {
+    const at = asked && window.Turn && window.Turn.taughtLink(asked, true); if (at) return at;
     const t = topic(id), list = t ? lessonsFor(t) : []; if (!list.length) return '';
     const W = s => new Set((String(s || '').toLowerCase().match(/[a-z]{4,}/g) || []));
     const q = W(text), fit = r => { const w = W(r.title + ' ' + window.LESSON_INDEX[r.id].sections.map(s => s[1]).join(' ')); let n = 0; q.forEach(x => { if (w.has(x)) n++; }); return n / Math.sqrt(w.size); };
@@ -500,7 +501,7 @@
         $('.fb', box).innerHTML = o.correct
           ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + (window.Store.isWeak(e) ? '<br><span class="small">Get it right once more to clear it from your review list.</span>' : '') + '</div>'
           : '<div class="callout bad"><span class="tag">' + esc(MISTAKES[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>' +
-            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.' + (rd => rd ? ' ' + rd + '.' : '')(lessonLink(q.topic, q.stem + ' ' + q.explain)) + '</p>' +
+            '<p class="small muted" style="margin-top:8px">Added to your <a href="#/review">review list</a>. It stays there until you get it right twice in a row.' + (rd => rd ? ' ' + rd + '.' : '')(lessonLink(q.topic, q.stem + ' ' + q.explain, Object.assign({ pageId: q.id }, q))) + '</p>' +
             '<button type="button" class="btn small ask-why" data-ask-why="topic" data-qid="' + q.id + '" data-pick="' + btn.dataset.k + '">Ask AI to explain my mistake</button>';
         refreshReviewBadge();
         box.dispatchEvent(new CustomEvent('casework:answered', { bubbles: true, detail: { id: q.id, correct: !!o.correct } }));
