@@ -14,77 +14,44 @@ const iso = d => { const x = new Date(Date.now() + d * 864e5); return x.getFullY
 const ctx = await b.newContext({ viewport: { width: 390, height: 860 }, acceptDownloads: true });
 const p = await ctx.newPage(); p.on('pageerror', e => errs.push('pageerror ' + e.message));
 await go(p, '#/today');
-check('Today shows 10 new cards due on a fresh start', (await p.locator('.pf-tile').first().innerText()).includes('10'));
-check('Today offers to make a plan', await p.locator('a[href="#/plan"]').count() > 0);
-await p.click('text=Review 10 cards'); await p.waitForTimeout(150);
-check('Review button opens the due queue', (await p.locator('#fcPos').innerText()).includes('of 10') && await p.locator('#fcMode').inputValue() === 'due');
+check('Today asks one question on a first visit', await p.locator('[data-ask-level]').count() === 3 && await p.locator('.td [aria-pressed="true"]').count() === 0);
+check('the phone bar opens Today', await p.locator('.tabbar a[href="#/today"]').isVisible());
+await go(p, '#/flashcards?mode=due');
+check('the due queue opens', (await p.locator('#fcPos').innerText()).includes('of 10') && await p.locator('#fcMode').inputValue() === 'due');
 check('card shows its box label', (await p.locator('#fcBackTag').innerText()).includes('New card'));
 await p.keyboard.press('m'); await p.waitForTimeout(80);
 check('a missed card comes back later in the session (deck grows to 11)', (await p.locator('#fcPos').innerText()).includes('of 11'));
 for (let i = 0; i < 10; i++) { await p.keyboard.press('k'); await p.waitForTimeout(40); }
 check('deck finishes after the missed card is known', !(await p.locator('#fcDone').isHidden()) && (await p.locator('#fcDoneTxt').innerText()).includes('due tomorrow'));
-await go(p, '#/today');
-check('after the session nothing is due today', (await p.locator('.pf-tile').first().innerText()).match(/\n0\n/) !== null);
-check('streak shows 1 day', (await p.locator('.pf-tile').nth(1).innerText()).includes('1 day'));
+await go(p, '#/progress');
 check('the 7-day forecast shows cards tomorrow', Number((await p.locator('.pf-fore .f').nth(1).locator('.n').innerText())) > 0);
 
-/* plan: set it once */
+/* plan: three taps */
+await go(p, '#/today');
+await p.click('[data-ask-level="2"]'); await p.fill('#tdDate', iso(120)); await p.click('[data-ask-date]'); await p.click('[data-ask-hours="5"]'); await p.waitForTimeout(200);
+check('three answers leave one next step', await p.locator('.td-go').count() === 1 && /#\/lesson\//.test(await p.locator('.td-go').getAttribute('href')));
+check('nothing is wider than the phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+check('Start is on the first screen, above the bar', await p.evaluate(() => { const r = document.querySelector('.td-go').getBoundingClientRect(), t = document.querySelector('.tabbar').getBoundingClientRect(); return r.bottom < t.top; }));
+await p.click('[data-mins="15"]'); await p.waitForTimeout(100);
+check('15 minutes re-cuts the session', await p.locator('[data-mins="15"][aria-pressed="true"]').count() === 1);
 await go(p, '#/plan');
-check('plan starts empty: nothing planned until set up', await p.locator('.pf-week').count() === 0 && (await p.locator('#planOut').innerText()).includes('What you’ll get'));
-await p.click('[data-level="2"]');
-await p.fill('#pfExam', iso(120)); await p.locator('#pfExam').dispatchEvent('change');
-await p.fill('#pfHours', '5'); await p.locator('#pfHours').dispatchEvent('input'); await p.waitForTimeout(150);
-check('plan shows a month calendar first', await p.locator('.mcal .mc.on').count() > 3 && await p.locator('#calWeeks').isHidden());
-check('the first study day opens with its topics', await p.locator('#mDay .pf-plan').count() > 0);
-await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
-check('plan shows weeks', await p.locator('.pf-week').count() >= 17);
-check('pathway field hidden below Level III', await p.locator('#pathF').isHidden());
-/* study only Mon, Wed, Sat */
-for (const d of [1, 3, 4, 6]) await p.click('[data-dow="' + d + '"]');
-await p.waitForTimeout(150);
-check('session length follows the days picked', (await p.locator('#pfBlock').innerText()).includes('3 study days'));
-check('no study set on days you do not study', await p.evaluate(() => [...document.querySelectorAll('.mcal button.mc.on')].every(b => { const d = new Date(b.dataset.day + 'T00:00:00').getDay(); return [1, 3, 6].includes(d); })));
-await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
-const firstTopic = await p.locator('.pf-week.now .pf-plan .t').first().innerText();
-await p.locator('.pf-week.now .pf-plan input').first().check(); await p.waitForTimeout(100);
-check('ticking a topic marks it done', await p.locator('.pf-week.now .pf-plan.done').count() >= 1);
-await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(150);
-await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
-check('plan is remembered and the ticked topic has moved on', await p.locator('[data-level="2"][aria-pressed="true"]').count() === 1 && await p.locator('[data-dow="1"][aria-pressed="false"]').count() === 1 && !(await p.locator('.pf-week.now .pf-plan .t').allInnerTexts()).slice(0, 1).includes(firstTopic));
+check('the calendar opens on weeks on a phone', await p.locator('.td-list .td-lw').count() > 0);
+check('no sideways scroll on the calendar', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+await p.click('#planEdit');
+for (const d of [1, 3, 4, 6]) { await p.click('[data-dow="' + d + '"]'); await p.waitForTimeout(80); }
+check('no study set on days you do not study', await p.evaluate(() => { const pl = window.Progress.data().plan; return window.Planner.schedule(window.Planner.build(pl, Date.now()), pl).every(d => !d.items.length || [0, 2, 5].includes(d.dow)); }));
 const gl = await p.locator('#planGoogle').getAttribute('href');
 check('Google Calendar link adds one repeating block until the exam', gl.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE') && decodeURIComponent(gl).includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,SA'));
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#planIcs')]);
 const icsText = require('node:fs').readFileSync(await dl.path(), 'utf8');
 check('calendar file downloads with the repeating block and the exam', dl.suggestedFilename() === 'cfa-study-block.ics' && icsText.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,SA') && icsText.includes('exam'));
-await p.click('[data-level="3"]'); await p.waitForTimeout(100);
-check('Level III asks for a pathway', (await p.locator('#planErr').innerText()).includes('pathway') && !(await p.locator('#pathF').isHidden()));
-await p.click('[data-path="pw"]'); await p.waitForTimeout(100);
-await p.click('[data-calview="weeks"]'); await p.waitForTimeout(100);
-check('Level III private wealth plan builds', await p.locator('.pf-week').count() > 3 && (await p.locator('#planOut').innerText()).includes('Investment policy'));
-await p.click('[data-level="2"]'); await p.waitForTimeout(100);
-for (const d of [1, 3, 4, 6]) await p.click('[data-dow="' + d + '"]');   /* back to every day */
-await p.waitForTimeout(150);
+for (const d of [1, 3, 4, 6]) { await p.click('[data-dow="' + d + '"]'); await p.waitForTimeout(80); }   /* back to every day */
 await go(p, '#/today');
-check('Today opens on today’s session with planned topics', (await p.locator('.ss h2').innerText()).includes('Today’s session') && await p.locator('.ss .pf-plan:not(.ss-row):not(.done) a[href^="#/lesson/"]').count() > 0);
-check('Today shows the next 7 days', await p.locator('.ss-strip li').count() === 7);
-const todayTopics = await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts();
-await p.click('[data-skip]'); await p.waitForTimeout(300);
-check('skipping today moves its topics to later days', (await p.locator('.ss').innerText()).includes('took today off') && await p.locator('[data-unskip]').count() === 1);
-await p.click('[data-unskip]'); await p.waitForTimeout(300);
-check('undo skip brings today back', JSON.stringify(await p.locator('.ss .pf-plan:not(.done) .t').allInnerTexts()) === JSON.stringify(todayTopics));
-
-/* the plan keeps itself up to date from what you do */
-/* (tests/learner-dom.mjs checks the plan's memory in full, without a browser) */
-const planned = await p.evaluate(() => { const pl = window.Progress.data().plan; return window.Planner.schedule(window.Planner.build(pl, Date.now()), pl)[0].items[0].id; });
-const readAll = id => p.evaluate(x => window.Progress.chapters(x).forEach(c => c.sections.forEach(s => window.LessonProgress.set(c.id, s.id, true))), id);
-await readAll(planned);
-await p.evaluate(id => { const pl = window.Progress.data().plan; pl.credit = { [id]: { '2000-01-01': 99 } }; window.Progress.save(); window.Progress.markUsed(id, Date.now() + 5); }, planned);
-await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
-check('reading a topic’s last section with its practice covered ticks it for you', (await p.locator('.ss').innerText()).includes('Ticked for you') && await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 1);
-await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').uncheck(); await p.waitForTimeout(100);
-await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(200);
-check('unticking sticks until you work on it again', await p.locator('.ss .pf-plan.done input[data-done="' + planned + '"]').count() === 0 && !(await p.locator('.ss').innerText()).includes('Ticked for you'));
-check('exam countdown in the header line', (await p.locator('.pf-head .eyebrow').innerText()).includes('exam in'));
+await p.click('[data-skip]'); await p.waitForTimeout(200);
+check('not today: a day off, and it can be undone', /Day off/.test(await p.locator('.td h1').innerText()) && await p.locator('[data-unskip]').count() === 1);
+await p.click('[data-unskip]'); await p.waitForTimeout(200);
+check('undo brings today back', await p.locator('.td-go').count() === 1);
+/* the plan's memory and every other situation: tests/learner-dom.mjs today, without a browser */
 
 /* topic use and progress */
 await go(p, '#/topic/l1-bond-duration');
@@ -133,6 +100,8 @@ check('suggestions close after choosing', await d.locator('.sx-pop').count() ===
 await d.fill('.head-row input[name=q]', 'gips'); await d.waitForTimeout(150);
 await d.locator('.sx-opt.all').click(); await d.waitForTimeout(250);
 check('"See all" opens the search page', d.url().includes('#/search?q=gips') && await d.locator('.sx-row').count() > 0);
+await go(d, '#/plan');
+check('laptop calendar opens on the month', await d.locator('.td, .td-setup').count() > 0);
 await go(d, '#/today');
 check('Today nav link is marked current', await d.locator('.nav a[data-nav="study"][aria-current="page"]').count() === 1);
 await c3.close();

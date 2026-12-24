@@ -26,7 +26,10 @@ questions and cards go to the review list.
 - Progress (missed cards and questions) is saved in the browser with localStorage. No sign-in yet.
 
 ## Study platform (`public/js/platform/`)
-- **Today** (`#/today`): cards due, streak, accuracy, this week's plan, topics to fix next, where you left off.
+- **Today** (`#/today`, `today.js`, `today.css`): one next step with one button, then the rest of the session as a path (Read, Practise, Recall, Retry).
+  "I have 15 min / 30 min / 1 h" re-cuts the same session. Below it: whether the exam date works, the next seven days, and up to three weak topics.
+  Today's list is set the first time it is seen each day (`plan.day`), so finishing it means finished. With no plan it asks three questions, one at a time,
+  and picks nothing for the visitor. Its own states: done, rest day, day off, back after a gap, the last week, the day before, exam day, date passed.
 - **Progress** (`#/progress`): every level and subject (tried, accuracy, weak items, with each topic's status inside),
   weakest topics, mistake types, a 12-week activity map, flashcard boxes, and download/load of progress to move devices.
 - **Spaced repetition** (`srs.js`): Leitner boxes worked out from each card's Knew it / Missed it history in the Store.
@@ -34,7 +37,10 @@ questions and cards go to the review list.
   Flashcards get a "Due today" mode with a daily new-card allowance.
 - **What it remembers** (`progress.js`): lesson sections read (`casework-lessons-v1`), topic-page and question bank answers, and flashcards all count
   toward a topic. Each chapter belongs to one topic at its level (`Progress.chapters`), so its reading is counted once. Reading alone never makes a topic solid.
-- **Study plan** (`#/plan`, `planner.js`): level, pathway, exam date and weekly hours give a week-by-week schedule. A topic's hours are its lessons'
+- **Calendar** (`#/plan`, `planner.js`, page in `today.js`): the way to the exam, one stop per subject; a month with each chapter as a bar across the days it takes, and what was
+  done on past days; the same by week, which is the phone's first view; any day can be taken off. Exam windows are in `Planner.EXAMS` with the date they were read from
+  cfainstitute.org: **add each new year's there**. Subjects keep their order once a plan is running (`plan.road`), the last week adds no new chapters, and the day before the exam stays light.
+  Level, pathway, exam date and weekly hours give the schedule. A topic's hours are its lessons'
   minutes still to read plus its practice; each day lists the sections to open next. Reading is counted from the sections marked read, practice in `plan.credit`. Areas are weighted by the
   midpoints of CFA Institute's 2027 topic weight ranges and raised for topics you miss; the last weeks are kept for revision; exports an .ics calendar file.
 - **Search** (`#/search`, `search.js`): ranked search across lessons (chapters and section headings), practice pages, flashcards and questions, with exam shorthand (FCFF, WACC, OAS...),

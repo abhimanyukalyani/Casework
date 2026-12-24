@@ -32,6 +32,16 @@
   /* Rough hours for each teaching format, first pass */
   const HOURS = { explain: 0.5, story: 0.25, calculator: 0.75, builder: 1, case: 1, branching: 0.75, casefile: 1, written: 1, spot: 0.5, arbitrage: 0.5, practice: 0.75 };
 
+  /* Exam windows, first and last day, as published on cfainstitute.org (dates and fees page, read 23 Dec 2026).
+     A plan aims for the first day until the candidate enters the day they booked. Add new windows here each year. */
+  const EXAMS = {
+    1: [['2027-02-22', '2027-02-28'], ['2027-05-11', '2027-05-17'], ['2027-08-15', '2027-08-22'], ['2027-11-13', '2027-11-19']],
+    2: [['2027-05-18', '2027-05-22'], ['2027-08-23', '2027-08-27'], ['2027-11-20', '2027-11-24']],
+    3: [['2027-02-18', '2027-02-21'], ['2027-08-11', '2027-08-14']]
+  };
+  const windows = (level, now) => (EXAMS[level] || []).filter(w => parseDay(w[0]) > dayStart(now || Date.now()));
+  const windowOf = (level, exam) => (EXAMS[level] || []).find(w => w[0] <= exam && exam <= w[1]) || null;
+
   let D = null;
   function init(deps) { D = deps; return api; }
   function deps() { return D || { TOPICS: root.TOPICS, SUBJECTS: root.SUBJECTS, Progress: root.Progress }; }
@@ -99,6 +109,7 @@
     });
   }
 
+  const roadSig = s => [s.level, s.exam, s.pathway || ''].join('|');
   /* settings: { level, exam: 'YYYY-MM-DD', hours: per week, pathway } */
   function build(settings, now) {
     now = now || Date.now();
@@ -127,10 +138,13 @@
     for (let i = 0, s = today; s < exam; i++, s = addDays(s, 7)) {
       const e = Math.min(addDays(s, 6), addDays(exam, -1));
       const n = Math.round((e - s) / 864e5) + 1;
-      out.weeks.push({ i, start: s, end: e, days: n, cap: hours * n / 7, used: 0, items: [] });
+      /* the day before the exam is left out: it stays light */
+      const eve = e >= addDays(exam, -1) && n > 1 ? 1 : 0;
+      out.weeks.push({ i, start: s, end: e, days: n, cap: hours * (n - eve) / 7, used: 0, items: [] });
     }
     const W = out.weeks.length;
-    const reserveWeeks = W >= 10 ? 2 : (W >= 4 ? 1 : 0);
+    /* the last week is always for going over what you know; two weeks when there is time */
+    const reserveWeeks = W >= 10 ? 2 : 1, last = W === 1;
     const learnWeeks = out.weeks.slice(0, W - reserveWeeks);
     const learnCap = learnWeeks.reduce((a, w) => a + w.cap, 0);
     const need = todo.reduce((a, c) => a + c.hours, 0);
@@ -143,10 +157,15 @@
     /* order: areas by total priority, topics inside an area in site order */
     const areaScore = {};
     todo.forEach(c => { areaScore[c.area] = (areaScore[c.area] || 0) + c.priority; });
+    /* once a plan is running its subjects keep their order (settings.road), so a subject is finished before the next begins
+       and the calendar doesn't rearrange itself after every answer */
+    const road = settings.road && settings.road.sig === roadSig(settings) ? settings.road.areas : [];
+    const place = a => { const i = road.indexOf(a); return i < 0 ? road.length : i; };
     /* chapters in the order the curriculum teaches them */
     const reading = root.READINGS || [], firstCh = c => { const x = c.work.chapters[0]; return x ? reading.findIndex(r => r.id === x.id) : -1; };
     const pos = {}; all.forEach((c, i) => { const f = firstCh(c); pos[c.id] = f >= 0 ? f : 1000 + i; });
-    const order = todo.filter(c => keep.has(c.id)).sort((a, b) => (areaScore[b.area] - areaScore[a.area]) || (pos[a.id] - pos[b.id]));
+    const order = todo.filter(c => keep.has(c.id)).sort((a, b) => (place(a.area) - place(b.area)) || (areaScore[b.area] - areaScore[a.area]) || (pos[a.id] - pos[b.id]));
+    out.road = road.concat(Object.keys(areaScore).filter(a => !road.includes(a)).sort((a, b) => areaScore[b] - areaScore[a]));
 
     /* fill the learning weeks; a topic can run over into the next week */
     let wi = 0;
@@ -176,7 +195,8 @@
     out.firstPassEnd = lastLearn ? lastLearn.end : today;
 
     /* revision: weakest, heaviest topics first, then solid ones, in the reserved weeks and any spare room */
-    const revisePool = all.filter(c => keep.has(c.id) || c.done).map(c => ({ c, score: c.examWeight * (0.4 + c.weakness) }))
+    const known = all.filter(c => keep.has(c.id) || c.done || c.status !== 'not-started');
+    const revisePool = (known.length ? known : all).map(c => ({ c, score: c.examWeight * (0.4 + c.weakness) }))
       .sort((a, b) => b.score - a.score).map(x => x.c);
     let ri = 0;
     const revStartIdx = Math.max(0, W - reserveWeeks);
@@ -197,16 +217,16 @@
     out.weeks.forEach(w => w.items.forEach(it => { if (it.kind === 'learn') detail(it, all.find(c => c.id === it.id)); }));
     out.work = {}; all.forEach(c => { out.work[c.id] = c; });
     const chs = [].concat(...all.map(c => c.work.chapters)).filter(x => x.level === level);
-    const fitHours = Math.ceil((need / Math.max(1, learnWeeks.reduce((a, w) => a + w.days, 0) / 7)) * 2) / 2;
+    const fitHours = last ? null : Math.ceil((need / Math.max(1, learnWeeks.reduce((a, w) => a + w.days, 0) / 7)) * 2) / 2;
     out.summary = {
       level, pathway: settings.pathway || null, exam, days, weeks: W, hours, need: Math.round(need * 4) / 4, learnCap: Math.round(learnCap * 4) / 4,
       topics: all.length, todo: todo.length, solid: solid.length, scheduled: keep.size, fitHours,
       chapters: chs.length, taught: chs.filter(x => x.taught).length, chaptersLeft: [].concat(...todo.map(c => c.work.chapters)).filter(x => x.taught && x.sections.some(q => !(q.at && q.at < today))).length,
       readHours: todo.reduce((a, c) => a + c.work.readLeft, 0), practiceHours: todo.reduce((a, c) => a + c.work.practiceLeft, 0),
-      reserveWeeks, revisionFrom: reserveWeeks ? out.weeks[W - reserveWeeks].start : null
+      reserveWeeks, last, revisionFrom: reserveWeeks ? out.weeks[W - reserveWeeks].start : null
     };
-    if (out.dropped.length) out.warnings.push(out.dropped.length + ' topic' + (out.dropped.length === 1 ? '' : 's') + ' won’t fit at ' + hours + ' hours a week. About ' + fitHours + ' hours a week would fit everything.');
-    if (days < 14) out.warnings.push('Your exam is close, so the plan goes straight to your heaviest and weakest topics.');
+    if (last) out.warnings.push('Your exam is close, so the plan goes over what you know, heaviest and weakest first. No new chapters.');
+    else if (out.dropped.length) out.warnings.push(out.dropped.length + ' topic' + (out.dropped.length === 1 ? '' : 's') + ' won’t fit at ' + hours + ' hours a week. About ' + fitHours + ' hours a week would fit everything.');
     out.areas = Object.keys(WEIGHTS[level]).filter(a => all.some(c => c.area === a)).map(a => ({ area: a, name: areaName(level, a), weight: WEIGHTS[level][a], range: RANGES[level][a], topics: all.filter(c => c.area === a).length }));
     out.ok = true;
     return out;
@@ -268,7 +288,10 @@
       }
       const setToday = w.i === 0 && fixedToday;
       if (setToday) { ds[0].items = fixedToday; ds[0].hours = fixedToday.reduce((a, it) => a + it.hours, 0); }
-      const open = ds.filter((d, i) => d.study && !(setToday && i === 0));
+      let open = ds.filter((d, i) => d.study && !(setToday && i === 0));
+      /* the day before the exam stays light */
+      const eve = ds[ds.length - 1];
+      if (w === res.weeks[res.weeks.length - 1] && w.revision && (open.length > 2 || ds.length === 1)) { eve.light = true; open = open.filter(d => d !== eve); }
       const items = [];
       carry.concat(w.items).forEach(it => {
         const k = it.kind + ':' + it.id, take = Math.min(it.hours, spent[k] || 0);
@@ -284,6 +307,8 @@
       const cap = Math.max(0.5, total / open.length);
       let di = 0;
       items.forEach(it => {
+        /* revision topics are whole: each goes to the lightest day */
+        if (it.kind === 'revise') { const d = open.reduce((a, b) => (b.hours < a.hours - 1e-9 ? b : a)); d.items.push(Object.assign({}, it)); d.hours += it.hours; return; }
         let left = it.hours, from = it.from || 0;
         const pieces = [];
         while (left > 1e-9) {
@@ -363,7 +388,7 @@
     return 'https://calendar.google.com/calendar/render?' + q.map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
   }
 
-  const api = { WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, topicWork, practiceHours, areaOf, areaName, ics, parseDay, schedule, studyDays, blockLength, icsBlocks, googleLink, dayKey, DOW };
+  const api = { roadSig, EXAMS, windows, windowOf, WEIGHTS, RANGES, PATHWAYS, HOURS, L3_AREA, init, build, candidates, topicHours, topicWork, practiceHours, areaOf, areaName, ics, parseDay, schedule, studyDays, blockLength, icsBlocks, googleLink, dayKey, DOW };
   root.Planner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
