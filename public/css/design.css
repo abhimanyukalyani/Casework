@@ -29,6 +29,8 @@
 .d-pick { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 18px; border: 1.5px solid transparent; border-radius: 99px; background: #fff; color: var(--d-navy); font: 600 15px/1.25 var(--sans); text-align: center; text-decoration: none; cursor: pointer; }
 .d-pick:hover { border-color: var(--d-rule); color: var(--d-navy); }
 .d-pick[aria-pressed='true'], .d-pick[aria-current]:not([aria-current='false']), .d-pick[aria-expanded='true'] { background: var(--d-1d); color: #fff; }
+/* two sides of one thing, always in the same words: Learn | Practise (js/lessons/turn.js) */
+.d-switch { display: inline-flex; background: #fff; border: 1.5px solid var(--d-line); border-radius: 99px; padding: 3px; flex: none; } .d-switch a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 99px; color: var(--d-navy); font: 600 14px/1.2 var(--sans); text-decoration: none; white-space: nowrap; } .d-switch a:hover { background: var(--d-sky-2); } .d-switch a[aria-current] { background: var(--d-1d); color: #fff; }
 .d-pick.on-cream { border-color: var(--d-rule); } .d-pick.on-cream:hover { background: var(--d-sky); }
 
 /* title, with one small Watch button beside it */

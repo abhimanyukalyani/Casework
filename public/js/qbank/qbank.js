@@ -337,7 +337,7 @@
     document.title = s.title + ' · Casework';
     return '<div class="qb-run" data-sid="' + s.id + '">' +
       '<div class="qb-bar-top"><div class="wrap qb-bar-in">' +
-        '<a class="qb-x" href="#/qbank" aria-label="Pause and leave">✕</a>' +
+        (window.Turn && window.Turn.bar(s) || '<a class="qb-x" href="#/qbank" aria-label="Pause and leave">✕</a>') +
         '<div class="qb-where"><span id="qbPos"></span><span class="qb-prog"><i id="qbProg"></i></span></div>' +
         '<span class="qb-clock" id="qbClock" aria-live="off"></span>' +
         '<button class="qb-navbtn" id="qbNavBtn" aria-expanded="false" aria-controls="qbNav">All</button>' +
@@ -470,7 +470,7 @@
     const o = q.options[k];
     return (o.correct ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + '</div>'
       : '<div class="callout bad"><span class="tag">' + esc(MISTAKES()[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>') +
-      (q.topic ? '<p class="small" style="margin-top:8px">' + (o.correct ? topicLink(q.topic) : topicLink(q.topic, 'Practise it on its page', q)) + '</p>' : '') +
+      (window.Turn && window.Turn.taughtLink(q) ? '<p style="margin-top:14px">' + window.Turn.taughtLink(q, !o.correct) + '</p>' : q.topic ? '<p class="small" style="margin-top:8px">' + (o.correct ? topicLink(q.topic) : topicLink(q.topic, 'Practise it on its page', q)) + '</p>' : '') +
       (o.correct ? '' : '<button type="button" class="btn small ask-why" data-ask-why="bank" data-qid="' + esc(q.id) + '" data-pick="' + k + '">Ask AI to explain my mistake</button>');
   }
   function essayMarking(s, key, c) {
@@ -512,7 +512,7 @@
       '<header class="qb-res-head"><p class="eyebrow">' + esc(s.title) + '</p>' +
         '<div class="qb-res-score ' + band + '"><b>' + s.score.pct + '%</b><span>' + s.score.right + ' of ' + s.score.total + ' right' + (crPts ? ' · essays ' + crGot + ' of ' + crPts + ' points, self-marked' : '') + '</span></div>' +
         '<p class="small muted">' + (s.timeUp ? 'Time ran out. ' : '') + 'Time used ' + mmss(s.elapsed) + (s.limit ? ' of ' + mmss(s.limit) : '') + '. ' + (s.kind === 'mock' ? 'There is no published pass mark; many candidates aim for 70% or more on mocks.' : '') + '</p>' +
-        '<div class="btn-row">' + (missed.length ? '<button class="btn primary" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
+        '<div class="btn-row">' + (window.Turn ? window.Turn.finish(s) : '') + (missed.length ? '<button class="btn' + (s.from ? '' : ' primary') + '" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
       '</header>' +
       (s.short ? '<p class="callout info small">The pool ran short in one subject, so ' + s.short + ' of this mock’s places were filled from the session’s other subjects.</p>' : '') +
       '<div class="qb-grid section">' +
@@ -537,7 +537,7 @@
     const wrongWhy = a != null && !ok ? '<div class="callout bad small"><span class="tag">' + esc(MISTAKES()[q.options[a].tag] || 'Not quite') + '</span><br>' + esc(q.options[a].why || '') + '</div>' : a == null ? '<div class="callout bad small">Not answered.</div>' : '';
     return '<li class="qb-ri" data-miss="' + (ok ? 0 : 1) + '" data-slow="' + slow + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span class="tx">' + esc(q.stem) + '</span>' + took + '</summary>' +
       '<div class="qb-ri-body">' + (set ? '<details class="qb-case"><summary>Case · ' + esc(set.title || '') + '</summary><div class="qb-case-body">' + vignetteHtml(set) + '</div></details>' : '') +
-      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
+      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (window.Turn && window.Turn.taughtLink(q) ? '<p>' + window.Turn.taughtLink(q, !ok) + '</p>' : q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
   }
   function wireResults(root) {
     const id = location.hash.split('/')[3], s = load().sessions[id]; if (!s) return;
@@ -614,7 +614,7 @@
   /* ---------- routes ---------- */
   window.Routes = window.Routes || {};
   window.Routes.qbank = (parts, params) => {
-    stopTick();
+    stopTick(); if (window.Turn) window.Turn.ready();
     if (parts[1] === 'run') return { html: viewRun(parts[2]), nav: 'qbank', after: root => wireRun(root) };
     document.body.classList.remove('qb-focus');
     if (parts[1] === 'results') return { html: viewResults(parts[2]), nav: 'qbank', after: root => wireResults(root) };
@@ -622,5 +622,5 @@
     return { html: viewHome(params), nav: 'qbank', after: root => wireHome(root) };
   };
   window.addEventListener('hashchange', () => { if (!/^#\/qbank\/run\//.test(location.hash)) { document.body.classList.remove('qb-focus'); stopTick(); } });
-  window.QBank = { weakCount: weakCountFast, reviewHtml, startQuiz, startMock, match, perf, allocate, _load: load };
+  window.QBank = { weakCount: weakCountFast, reviewHtml, startQuiz, startMock, match, perf, allocate, newSession, save, _load: load };
 })();
