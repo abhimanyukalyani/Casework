@@ -2,7 +2,7 @@
 
 One file per 2027 reading: `bank/<reading id>.mjs` (ids in `public/js/data/readings.js`). Every question here is written once, by hand, and counts once.
 `node build/bank.mjs` turns these files into `public/js/qbank/bank-l1.js`, `bank-l2.js`, `bank-l3.js` (loaded when the question bank opens) and
-`bank-counts.js` (the honest count shown on the site). Never edit those four by hand.
+`bank-counts.js` (the honest count shown on the site), and `public/js/data/taught-in-bank.js` (which lesson section teaches each question). Never edit those four by hand.
 `node tests/bank-check.mjs [reading id ...]` checks shape and works out every numeric option again from the `c` and `cw` functions.
 
 ```js
@@ -16,6 +16,7 @@ export default {
            ['4.31%', 'sign', '...'] ],   // tag: 'input' | 'formula' | 'sign' | 'misread'
       e: 'Explanation: the full working or the reasoning, so a reader who missed it can now do it.',
       c: () => (1.05 ** 3 / 1.06 - 1) * 100,        // right answer worked from the inputs, unrounded
+      at: 'forward-rates',       // lesson section that teaches it (this reading's), or 'r2-fi-01/riding-curve' for another reading's; optional
       cw: [ () => 4.75, () => 4.31 ] },             // each wrong number worked from the mistake it stands for (null if not a number)
   ],
   // Levels II and III: a case with exactly four questions

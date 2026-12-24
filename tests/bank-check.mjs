@@ -1,11 +1,14 @@
 // Checks the written bank (bank/*.mjs): shape, tags, and every numeric option worked out again from its own function.
 // node tests/bank-check.mjs [reading id ...]
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'bank');
 const only = process.argv.slice(2);
 const TAGS = new Set(['input', 'formula', 'sign', 'misread']);
+/* lesson sections by reading, to check where each question says it is taught */
+const SEC = {}; { const w = { LESSON_INDEX: {} }; new Function('window', readFileSync(join(dir, '..', 'public/js/lessons/index.js'), 'utf8'))(w); for (const [id, l] of Object.entries(w.LESSON_INDEX || {})) SEC[id] = new Set(l.sections.map(x => x[0])); }
+const noAt = [];
 let fails = 0, worked = 0, n = 0, parts = 0; const stems = new Map(), titles = new Map();
 const fail = m => { fails++; console.log('FAIL ' + m); };
 /* first number in a text: value and the size of half its last shown digit */
@@ -27,6 +30,8 @@ function question(q, w) {
   if (![1, 2, 3].includes(q.d)) fail(w + ' difficulty');
   if (!Array.isArray(q.w) || q.w.length !== 2) return fail(w + ' needs two wrong options');
   q.w.forEach((x, i) => { x.forEach(t => plain(t, w + ' wrong ' + (i + 1))); if (!TAGS.has(x[1])) fail(w + ' tag ' + x[1]); });
+  if (q.at) { const [r, x] = q.at.includes('/') ? q.at.split('/') : [w.match(/^r\d-[a-z]+-\d+/)[0], q.at]; if (!SEC[r] || !SEC[r].has(x)) fail(w + ' at: no lesson section ' + r + '/' + x); }
+  else if (SEC[w.match(/^r\d-[a-z]+-\d+/)[0]]) noAt.push(w);
   const opts = [q.a, q.w[0][0], q.w[1][0]];
   if (new Set(opts.map(t => t.toLowerCase())).size !== 3) fail(w + ' repeated option');
   if (q.c) near(q.c, q.a, w + ' right option');
@@ -61,5 +66,6 @@ for (const f of readdirSync(dir).filter(f => /^r[123]-.*\.mjs$/.test(f)).sort())
   const share = long / Math.max(1, n - m0);
   if (share > 0.4) fail(id + ' the right option is clearly the longest in ' + long + ' of ' + (n - m0) + ' questions: even the options out');
 }
+if (noAt.length) console.log(noAt.length + ' questions with no `at` (lesson section): ' + noAt.slice(0, 6).join(', ') + (noAt.length > 6 ? ' ...' : ''));
 console.log(`${n} questions and ${parts} essay parts read, ${worked} numbers worked again, ${fails} failures`);
 process.exit(fails ? 1 : 0);
