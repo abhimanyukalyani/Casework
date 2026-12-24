@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 const require = createRequire('/opt/node-tools/node_modules/');
 const { chromium } = require('playwright-core');
 const b = await chromium.launch({ executablePath: '/opt/chs/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--proxy-server=' + (process.env.HTTPS_PROXY || ''), '--proxy-bypass-list=127.0.0.1;localhost'] });
-const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+// Reduced motion: numbers show their final value at once, so the checks read settled results.
+const p = await b.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) errs.push(name); };
 await p.goto('http://127.0.0.1:8787/#/topic/l1-bond-duration', { waitUntil: 'networkidle' });
@@ -22,7 +23,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 20 cards', (await p.locator('#fcPos').innerText()).includes('of 20'));
+check('level filter gives 62 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 62'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -226,6 +227,153 @@ await p.goto('http://127.0.0.1:8787/#/topic/l2-commodities'); await p.waitForTim
 check('commodities: roll −3.00%, total +6.00%', (await p.locator('#coRes').innerText()).includes('−3.00%') && (await p.locator('#coRes').innerText()).includes('+6.00%'));
 await p.locator('#coF').fill('97'); await p.waitForTimeout(40);
 check('commodities: backwardation explained', (await p.locator('#coNote').innerText()).startsWith('Backwardation'));
+// CAPM: SML default shows Arun +1.00%, CML view shows the trap
+await p.goto('http://127.0.0.1:8787/#/topic/l1-capm-sml'); await p.waitForTimeout(200);
+check('capm: Arun alpha +1.00% on SML', (await p.locator('#cmRows').innerText()).includes('+1.00%'));
+await p.click('#cmCml'); await p.waitForTimeout(100);
+check('capm: CML view explains the trap', (await p.locator('#cmNote').innerText()).startsWith('This is the trap') && (await p.locator('#cmNote').innerText()).includes('−0.50%'));
+// two-asset risk: default 11.18%, correlation -1 note
+await p.goto('http://127.0.0.1:8787/#/topic/l1-two-asset-risk'); await p.waitForTimeout(200);
+check('two-asset: default risk 11.18%', (await p.locator('#taRes').innerText()).includes('11.18%'));
+await p.locator('#taR').evaluate(e => { e.value = -1; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('two-asset: correlation -1 removes risk at 33.3%', (await p.locator('#taNote').innerText()).includes('33.3%'));
+// hedge fund fees: default 114.40, hard hurdle 115.40, then the Kaveri case's high-water mark step
+await p.goto('http://127.0.0.1:8787/#/topic/l1-hedge-fund-fees'); await p.waitForTimeout(200);
+check('hedge fund fees: plan example 114.40', (await p.locator('#hfRes').innerText()).includes('114.40'));
+await p.click('[data-g="hurdle"][data-v="hard"]'); await p.waitForTimeout(100);
+check('hedge fund fees: hard hurdle 115.40', (await p.locator('#hfRes').innerText()).includes('115.40'));
+for (const [i, v] of [[0, '3.6'], [1, '176.4'], [2, '4.3']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
+await p.fill('#case #sc3', '6.86'); await p.click('#case [data-check="3"]'); await p.waitForTimeout(50);
+check('hedge fund fees: ignoring the high-water mark is caught', (await p.locator('#case #sc3Fb').innerText()).includes('high-water mark'));
+// leverage: own plant DTL 2.67, buy in DOL 1.00
+await p.goto('http://127.0.0.1:8787/#/topic/l1-leverage'); await p.waitForTimeout(200);
+check('leverage: own plant DTL 2.67, profit +26.7%', (await p.locator('#lvRes').innerText()).includes('2.67') && (await p.locator('#lvRes').innerText()).includes('+26.7%'));
+await p.click('[data-p="buy"]'); await p.waitForTimeout(100);
+check('leverage: buy in DOL 1.00', (await p.locator('#lvRes').innerText()).includes('1.00'));
+// NPV and IRR: at 10% the measures disagree; at 12% they agree on A
+await p.goto('http://127.0.0.1:8787/#/topic/l1-npv-irr'); await p.waitForTimeout(200);
+check('npv: plan example NPV 4.13, IRR 13.07%', (await p.locator('#nvRes').innerText()).includes('4.13') && (await p.locator('#nvRes').innerText()).includes('13.07%'));
+check('npv: rankings conflict at 10%', (await p.locator('#nvNote').innerText()).startsWith('The measures disagree'));
+await p.locator('#nvR').evaluate(e => { e.value = 12; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('npv: both pick A at 12%', (await p.locator('#nvNote').innerText()).startsWith('Both measures pick Project A'));
+await p.fill('#case #sc0', '62.96'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+check('npv case: discounting year 2 once is caught', (await p.locator('#case #sc0Fb').innerText()).includes('1.08²'));
+// working capital: story total 35, calculator 35 days and 3.5 lakh, negative cycle note
+await p.goto('http://127.0.0.1:8787/#/topic/l1-working-capital'); await p.waitForTimeout(200);
+check('working capital: story shows a 35-day cycle', (await p.locator('#story').innerText()).includes('35 days'));
+check('working capital: 35 days, 3.5 lakh', (await p.locator('#wcRes').innerText()).includes('35 days') && (await p.locator('#wcRes').innerText()).includes('3.5 lakh'));
+await p.locator('#wcP').evaluate(e => { e.value = 90; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('working capital: negative cycle explained', (await p.locator('#wcNote').innerText()).startsWith('A negative cycle'));
+// margin: call at 33.33; price 30 triggers a call
+await p.goto('http://127.0.0.1:8787/#/topic/l1-margin'); await p.waitForTimeout(200);
+check('margin: call price 33.33', (await p.locator('#mgRes').innerText()).includes('33.33'));
+await p.locator('#mgP').evaluate(e => { e.value = 30; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('margin: price 30 triggers a call', (await p.locator('#mgNote').innerText()).startsWith('Margin call'));
+// DDM basics: value 40, P/E 10; g = r gives no answer
+await p.goto('http://127.0.0.1:8787/#/topic/l1-ddm-multiples'); await p.waitForTimeout(200);
+check('ddm: value 40.00 and P/E 10.00', (await p.locator('#ddRes').innerText()).includes('40.00') && (await p.locator('#ddRes').innerText()).includes('10.00×'));
+await p.locator('#ddG').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.locator('#ddR').evaluate(e => { e.value = 9; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('ddm: growth at the required return gives no answer', (await p.locator('#ddRes').innerText()).includes('no answer'));
+// FX cross: 89.64 and +209.7 points; equal rates give zero points
+await p.goto('http://127.0.0.1:8787/#/topic/l1-fx-cross-rates'); await p.waitForTimeout(200);
+check('fx: EUR/INR 89.64', (await p.locator('#fxRes').innerText()).includes('89.64'));
+check('fx: forward points +209.7', (await p.locator('#fxFwd').innerText()).includes('+209.7'));
+await p.locator('#fxIe').evaluate(e => { e.value = 5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(100);
+check('fx: equal rates, zero points', (await p.locator('#fxNote').innerText()).includes('zero points'));
+// inventory: story 1,600/1,700/1,650; LIFO switch shows 1,700
+await p.goto('http://127.0.0.1:8787/#/topic/l1-inventory'); await p.waitForTimeout(200);
+check('inventory: story shows all three COGS', (await p.locator('#story').innerText()).includes('₹1,650'));
+await p.click('[data-m="lifo"]'); await p.waitForTimeout(100);
+check('inventory: LIFO COGS 1,700', (await p.locator('#ivRes').innerText()).includes('₹1,700'));
+// cash flow indirect: right signs give 57; flipped receivables caught in the case
+await p.goto('http://127.0.0.1:8787/#/topic/l1-cash-flow-indirect'); await p.waitForTimeout(200);
+await p.click('[data-l="dep"][data-s="1"]'); await p.click('[data-l="rec"][data-s="-1"]'); await p.click('[data-l="pay"][data-s="1"]'); await p.click('#cfCheck'); await p.waitForTimeout(100);
+check('cash flow builder: all signs right gives 57', (await p.locator('#cfOut').innerText()).includes('3 of 3') && (await p.locator('#cfOut').innerText()).includes('57'));
+await p.fill('#case #sc0', '24'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+await p.fill('#case #sc1', '15'); await p.click('#case [data-check="1"]'); await p.waitForTimeout(50);
+check('cash flow case: receivables sign flip caught', (await p.locator('#case #sc1Fb').innerText()).includes('subtraction'));
+// deferred tax: 12.5 liability; slower gives an asset
+await p.goto('http://127.0.0.1:8787/#/topic/l1-deferred-tax'); await p.waitForTimeout(200);
+check('deferred tax: 12.5 liability in year 1', (await p.locator('#dtRows').innerText()).includes('12.5 liability'));
+await p.click('[data-t="slow"]'); await p.waitForTimeout(100);
+check('deferred tax: slower tax depreciation gives an asset', (await p.locator('#dtRows').innerText()).includes('12.5 asset'));
+// long-lived assets: expensed year 1 loss; impairment step catches the IFRS slip
+await p.goto('http://127.0.0.1:8787/#/topic/l1-long-lived-assets'); await p.waitForTimeout(200);
+await p.click('[data-c="exp"]'); await p.waitForTimeout(100);
+check('long-lived: expensed shows a year 1 loss of 200', (await p.locator('#llRows').innerText()).includes('−200'));
+for (const [i, v] of [[0, '200'], [1, '300']]) { await p.fill('#case #sc' + i, v); await p.click('#case [data-check="' + i + '"]'); await p.waitForTimeout(50); }
+await p.fill('#case #sc2', '220'); await p.click('#case [data-check="2"]'); await p.waitForTimeout(50);
+check('long-lived: using sale value alone is caught', (await p.locator('#case #sc2Fb').innerText()).includes('higher of'));
+// time value: 3,992.71 ordinary, 4,312.13 due
+await p.goto('http://127.0.0.1:8787/#/topic/l1-time-value'); await p.waitForTimeout(200);
+check('time value: ordinary annuity 3,992.71', (await p.locator('#tvRes').innerText()).includes('3,992.71'));
+await p.click('[data-due="1"]'); await p.waitForTimeout(100);
+check('time value: annuity due 4,312.13', (await p.locator('#tvRes').innerText()).includes('4,312.13'));
+// hypothesis testing: no skill shows Type I errors; skill shows Type II
+await p.goto('http://127.0.0.1:8787/#/topic/l1-hypothesis-testing'); await p.waitForTimeout(400);
+check('hypothesis: no-skill passes are Type I errors', (await p.locator('#htRes').innerText()).includes('Type I'));
+await p.locator('#htA').evaluate(e => { e.value = 0.5; e.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
+check('hypothesis: skilled managers missed are Type II errors', (await p.locator('#htRes').innerText()).includes('Type II'));
+// L1 ethics: four scenes, score shown at the end
+await p.goto('http://127.0.0.1:8787/#/topic/l1-ethics'); await p.waitForTimeout(200);
+for (const k of [0, 1, 1, 1]) { await p.click('#branching [data-k="' + k + '"]'); await p.waitForTimeout(50); await p.click('#e1Next'); await p.waitForTimeout(50); }
+check('l1 ethics: all right choices score 4 of 4', (await p.locator('#branching').innerText()).includes('4 of 4'));
+// option strategies: collar max loss 10; straddle two breakevens
+await p.goto('http://127.0.0.1:8787/#/topic/l3-option-strategies'); await p.waitForTimeout(200);
+check('options: collar max loss 10', (await p.locator('#osRes').innerText()).includes('Maximum loss\n10'));
+await p.click('[data-st="straddle"]'); await p.waitForTimeout(100);
+check('options: straddle breakevens 89 and 111', (await p.locator('#osRes').innerText()).includes('89 and 111'));
+// attribution: excess +1.00%, Banks allocation +0.20%
+await p.goto('http://127.0.0.1:8787/#/topic/l3-attribution'); await p.waitForTimeout(200);
+check('attribution: excess return +1.00%', (await p.locator('#atRes').innerText()).includes('+1.00%'));
+check('attribution: Banks allocation +0.20%', (await p.locator('#atRows').innerText()).includes('+0.20%'));
+// trading costs: shortfall 1,110
+await p.goto('http://127.0.0.1:8787/#/topic/l3-trading-costs'); await p.waitForTimeout(200);
+check('trading costs: shortfall ₹1,110', (await p.locator('#tcRes').innerText()).includes('₹1,110'));
+// behavioural: case file feedback and written marking guide
+await p.goto('http://127.0.0.1:8787/#/topic/l3-behavioural'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="1"]'); await p.waitForTimeout(50);
+check('behavioural: anchoring is marked not quite', (await p.locator('#cfFb0').innerText()).startsWith('Not quite'));
+await p.fill('#written textarea', 'Loss aversion, an emotional bias. Adapt, since his wealth is high.'); await p.click('#written .btn'); await p.waitForTimeout(50);
+await p.locator('#written [data-pt]').first().check(); await p.locator('#written [data-pt]').nth(1).check(); await p.waitForTimeout(50);
+check('behavioural: written answer shows model and marks', (await p.locator('#written').innerText()).includes('Model answer') && (await p.locator('#written').innerText()).includes('2 of 5 points'));
+// IPS and constructed response
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ips'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('ips: above-average risk is marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-constructed-response'); await p.waitForTimeout(200);
+check('constructed response: two written prompts', (await p.locator('#written textarea').count()) === 2);
+// CME and overlay
+await p.goto('http://127.0.0.1:8787/#/topic/l3-cme'); await p.waitForTimeout(200);
+check('cme: expected return +9.0%', (await p.locator('#cmRows').innerText()).includes('+9.0%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-overlay-derivatives'); await p.waitForTimeout(200);
+check('overlay: buy 50 bond futures and 150 index futures', (await p.locator('#ovRes1').innerText()).includes('Buy 50') && (await p.locator('#ovRes2').innerText()).includes('Buy 150'));
+// private markets
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-debt'); await p.waitForTimeout(200);
+check('private debt: junior recovers 50%', (await p.locator('#pdRes').innerText()).includes('50%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-buyouts'); await p.waitForTimeout(200);
+check('buyouts: equity 520 and 2.60x', (await p.locator('#boRes').innerText()).includes('520') && (await p.locator('#boRes').innerText()).includes('2.60×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-structures'); await p.waitForTimeout(200);
+check('private structures: DPI 1.80x', (await p.locator('#psRes').innerText()).includes('1.80×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-real-assets'); await p.waitForTimeout(200);
+await p.fill('#case #sc0', '0.83'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+check('real assets: inverted coverage caught', (await p.locator('#case #sc0Fb').innerText()).includes('income over debt service'));
+// taxes and equity strategies
+await p.goto('http://127.0.0.1:8787/#/topic/l3-taxes-concentrated'); await p.waitForTimeout(200);
+check('taxes: 5.60% after tax a year', (await p.locator('#txRes').innerText()).includes('5.60%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-equity-strategies'); await p.waitForTimeout(200);
+check('equity strategies: active share 25%', (await p.locator('#asRes').innerText()).includes('25%'));
+// currency, asset allocation, ethics and GIPS
+await p.goto('http://127.0.0.1:8787/#/topic/l3-currency-management'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="0"]'); await p.waitForTimeout(50);
+check('currency: −3% marked right', (await p.locator('#cfFb0').innerText()).startsWith('Yes'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-asset-allocation'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('asset allocation: 111% marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ethics-gips'); await p.waitForTimeout(200);
+for (const i of [0, 1, 3, 5]) await p.click('#spot [data-f="' + i + '"]');
+await p.click('#egCheck'); await p.waitForTimeout(50);
+check('ethics and GIPS: all four breaches flagged, 6 of 6', (await p.locator('#egOut').innerText()).startsWith('6 of 6'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));

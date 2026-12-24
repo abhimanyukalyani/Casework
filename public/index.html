@@ -3,23 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casework: learn hard CFA topics by applying them</title>
-<meta name="description" content="Free, hands-on practice for CFA Program candidates at Levels I, II and III: calculators, step-by-step builders, cases, flashcards and a review list for every miss.">
+<title>Casework: learn hard CFA® Program topics by applying them</title>
+<meta name="description" content="Free, hands-on practice for CFA® Program candidates at Levels I, II and III: calculators, step-by-step builders, cases, flashcards and a review list for every miss.">
 <meta name="theme-color" content="#fbf7ee">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Casework">
+<meta property="og:title" content="Casework: learn the hard topics by using them">
+<meta property="og:description" content="Free, hands-on practice for CFA® Program candidates at Levels I, II and III. Not endorsed by CFA Institute.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Casework: learn the hard topics by using them. Levels I, II and III.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
     <div class="head-row">
-      <a class="brand" href="#/" aria-label="Casework home">
+      <a class="brand" href="#/">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#dceaf8" stroke="#9cc3e8"/><path d="M8 22.5 13 16l4 3.5 7-9" fill="none" stroke="#17324d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10.5" r="2.2" fill="#17324d"/></svg>
-        <span><span class="brand-name">Casework</span><span class="brand-tag">CFA topics, learned by doing</span></span>
+        <span><span class="brand-name">Casework</span><span class="brand-tag">Levels I–III, learned by doing</span></span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#/level/1" data-nav="levels">Levels</a>
@@ -43,6 +56,8 @@
         <a href="#/subjects" data-nav="subjects">Subjects</a>
         <a href="#/flashcards" data-nav="flashcards">Flashcards</a>
         <a href="#/review" data-nav="review">Review<span data-review-count></span></a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/privacy" data-nav="privacy">Privacy</a>
       </nav>
     </div>
   </div>
@@ -52,15 +67,31 @@
 
 <footer class="site-foot">
   <div class="wrap foot-grid">
-    <div>
-      <p class="disclaimer"><strong>Not endorsed by CFA Institute.</strong> CFA Institute does not endorse, promote or warrant the accuracy or quality of this site. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute. All cases, cards and questions here are original.</p>
+    <div class="foot-brand">
+      <p class="foot-name">Casework</p>
+      <p class="small">Hard topics at Levels I, II and III, learned by doing. Free, with no sign-up.</p>
+      <p class="disclaimer"><strong>Not endorsed by CFA Institute.</strong> CFA Institute does not endorse, promote or warrant the accuracy or quality of Casework. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute. All cases, cards and questions here are original.</p>
     </div>
-    <div>
-      <div class="foot-links"><a href="#/about">About</a><a href="#/level/1">Level I</a><a href="#/level/2">Level II</a><a href="#/level/3">Level III</a><a href="https://duration-derivatives-lab.abhimanyukalyani-ak.workers.dev/" target="_blank" rel="noopener">Duration &amp; Derivatives Lab ↗</a></div>
-      <p class="small muted" style="margin-top:10px">Your progress is saved in this browser only. © <span id="year"></span> Casework</p>
-    </div>
+    <nav class="foot-col" aria-label="Study">
+      <p class="foot-h">Study</p>
+      <a href="#/level/1">Level I</a><a href="#/level/2">Level II</a><a href="#/level/3">Level III</a><a href="#/subjects">Subjects</a><a href="#/flashcards">Flashcards</a><a href="#/review">Review list</a>
+    </nav>
+    <nav class="foot-col" aria-label="This site">
+      <p class="foot-h">This site</p>
+      <a href="#/about">About</a><a href="#/disclaimer">Disclaimer</a><a href="#/privacy">Privacy</a>
+      <a href="https://duration-derivatives-lab.abhimanyukalyani-ak.workers.dev/" target="_blank" rel="noopener">Duration &amp; Derivatives Lab<span class="sr"> (opens in a new tab)</span> ↗</a>
+    </nav>
   </div>
+  <div class="wrap"><p class="small muted foot-base">Your progress is saved in this browser only. © <span id="year"></span> Casework</p></div>
 </footer>
+
+<nav class="tabbar" aria-label="Quick links">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="#/level/1" data-nav="levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-5H4zM10 18h4V9h-4zM16 18h4V5h-4z"/></svg><span>Levels</span></a>
+  <a href="#/subjects" data-nav="subjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span>Subjects</span></a>
+  <a href="#/flashcards" data-nav="flashcards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12v12H7z"/><path d="M4 8v12h12"/></svg><span>Cards</span></a>
+  <a href="#/review" data-nav="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg><span>Review<span data-review-count></span></span></a>
+</nav>
 
 <script src="js/data/subjects.js"></script>
 <script src="js/data/topics.js"></script>
@@ -68,8 +99,12 @@
 <script src="js/data/questions.js"></script>
 <script src="js/lib/fi.js"></script>
 <script src="js/lib/store.js"></script>
+<script src="js/lib/motion.js"></script>
+<script src="js/lib/a11y.js"></script>
+<script src="js/lib/pin.js"></script>
 <script src="js/lib/dv.js"></script>
 <script src="js/lib/steps.js"></script>
+<script src="js/lib/written.js"></script>
 <script src="js/tools/bond-duration.js"></script>
 <script src="js/tools/curve-builder.js"></script>
 <script src="js/tools/rate-tree.js"></script>
@@ -101,6 +136,33 @@
 <script src="js/tools/growth-accounting.js"></script>
 <script src="js/tools/sharepay-banks.js"></script>
 <script src="js/tools/commodities.js"></script>
+<script src="js/tools/two-asset-risk.js"></script>
+<script src="js/tools/capm-sml.js"></script>
+<script src="js/tools/hedge-fund-fees.js"></script>
+<script src="js/tools/leverage.js"></script>
+<script src="js/tools/npv-irr.js"></script>
+<script src="js/tools/working-capital.js"></script>
+<script src="js/tools/margin.js"></script>
+<script src="js/tools/ddm-basics.js"></script>
+<script src="js/tools/fx-cross.js"></script>
+<script src="js/tools/inventory.js"></script>
+<script src="js/tools/cash-flow-indirect.js"></script>
+<script src="js/tools/deferred-tax.js"></script>
+<script src="js/tools/long-lived-assets.js"></script>
+<script src="js/tools/time-value.js"></script>
+<script src="js/tools/hypothesis-testing.js"></script>
+<script src="js/tools/ethics-branching.js"></script>
+<script src="js/tools/option-strategies.js"></script>
+<script src="js/tools/attribution.js"></script>
+<script src="js/tools/trading-costs.js"></script>
+<script src="js/tools/behavioural.js"></script>
+<script src="js/tools/ips.js"></script>
+<script src="js/tools/constructed-response.js"></script>
+<script src="js/tools/cme.js"></script>
+<script src="js/tools/overlay.js"></script>
+<script src="js/tools/private-markets.js"></script>
+<script src="js/tools/l3-wealth.js"></script>
+<script src="js/tools/l3-mandates.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
