@@ -1,0 +1,101 @@
+/* Motion: one place for durations, easings and every animation on the site.
+   Use the tokens in new features: transition: transform var(--dur-fast) var(--ease-out);
+   Everything collapses to no motion when the visitor asks for reduced motion. */
+:root {
+  --dur-instant: 90ms;   /* presses */
+  --dur-fast: 160ms;     /* hovers, colour changes */
+  --dur-base: 240ms;     /* small moves, numbers */
+  --dur-slow: 420ms;     /* sections easing in */
+  --dur-page: 300ms;     /* page to page */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+  --stagger: 45ms;
+  --rise: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-page: 0ms; --stagger: 0ms; --rise: 0px; }
+}
+
+/* ---------- Page to page ---------- */
+.site-head { view-transition-name: site-head; }
+.tabbar { view-transition-name: tabbar; }
+::view-transition-old(root) { animation: vt-out var(--dur-fast) var(--ease-in-out) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-page) var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+main.page-enter { animation: vt-in var(--dur-page) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), main.page-enter { animation: none; }
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Sections and cards ease in as they arrive ---------- */
+[data-reveal] { opacity: 0; transform: translateY(var(--rise)); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+[data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+/* ---------- Hover and press ---------- */
+.btn, .seg button, .q .opt, .tabs a, .nav a, .tabbar a, .chip, .menu-btn {
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+}
+.btn:active:not(:disabled), .seg button:active, .q .opt:active:not(:disabled), .menu-btn:active, .tabbar a:active { transform: scale(.97); }
+.btn.primary:hover { box-shadow: 0 6px 16px -8px rgba(23, 50, 77, .55); }
+.level-card, .subject-tile, .topic-row, .lab-link, .pick, .feature, .panel.link {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .level-card:hover, .subject-tile:hover, .topic-row:hover, .pick:hover, .lab-link:hover { transform: translateY(-2px); box-shadow: 0 2px 0 rgba(29, 42, 54, .03), 0 14px 28px -18px rgba(29, 42, 54, .42); }
+}
+.level-card:active, .subject-tile:active, .topic-row:active, .pick:active { transform: translateY(0) scale(.99); }
+.topic-row .t, .pick .t { transition: color var(--dur-fast) var(--ease-out); }
+.topic-row:hover .t { color: var(--blue-700); }
+.arrow-go { display: inline-block; transition: transform var(--dur-base) var(--ease-spring); }
+a:hover .arrow-go, .btn:hover .arrow-go { transform: translateX(3px); }
+
+/* ---------- Numbers ---------- */
+.stat .v, .node .v, [data-tween] { transition: color var(--dur-base) var(--ease-out); }
+.gliding { color: var(--blue-700) !important; }
+.stat { transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.prog i { transition: width var(--dur-slow) var(--ease-out); }
+.node { transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring); }
+.node.current { transform: scale(1.04); }
+.chart path, .chart circle, .chart line, .chart rect { transition: opacity var(--dur-base) var(--ease-out); }
+
+/* ---------- Answers, feedback and reveals ---------- */
+.q .fb, .callout, .bstep[data-state='done'] .fb { animation: pop-in var(--dur-base) var(--ease-out) both; }
+.q .opt.right, .q .opt.wrong { animation: answer var(--dur-slow) var(--ease-spring) both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes answer { 0% { transform: scale(.98); } 60% { transform: scale(1.01); } 100% { transform: none; } }
+.bstep { transition: opacity var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+details > summary { cursor: pointer; }
+details[open] > :not(summary) { animation: pop-in var(--dur-base) var(--ease-out) both; }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { transition: height var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; height: 0; overflow: clip; }
+  details[open]::details-content { height: auto; }
+}
+
+/* ---------- Flashcards ---------- */
+.fcard { transition: transform 520ms var(--ease-spring); }
+.fcard:active:not(.flip) { transform: scale(.99); }
+.stage .fcard.enter { animation: card-in var(--dur-slow) var(--ease-out) backwards; }
+.fcard.instant, .fcard.instant .face { transition: none !important; }
+@keyframes card-in { from { opacity: 0; transform: translateX(24px) rotate(1deg); } }
+
+/* ---------- Mobile menu ---------- */
+.mobile-panel[data-open='true'] { animation: menu-in var(--dur-base) var(--ease-out) both; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Home ---------- */
+.hero-demo .verdict { transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring); }
+.hero-demo .verdict.flip { animation: verdict var(--dur-slow) var(--ease-spring); }
+@keyframes verdict { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+.hero-demo .meter i { transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+  .node.current { transform: none; }
+}
