@@ -1,7 +1,7 @@
 // Cloudflare Worker serving the static site in ./public (same setup as the Duration & Derivatives Lab).
 // Every page is a static file; worker/index.js only answers /api/* (the Ask panel's free model).
 // Pages are routed by the URL hash (#/level/2), so an unknown path gets public/404.html with a 404 status.
-// Cloudflare Workers Builds deploys this from main as the "casework" Worker; see docs/ASK.md for the Ask panel.s steps.
+// Cloudflare Workers Builds deploys this from main as the "casework" Worker; see docs/ASK.md for the Ask panel's steps.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "casework",
