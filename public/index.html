@@ -3,46 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casework: learn hard CFA topics by applying them</title>
-<meta name="description" content="Free, hands-on practice for CFA Program candidates at Levels I, II and III: calculators, step-by-step builders, cases, flashcards and a review list for every miss.">
+<title>Casework: learn the CFA® Program curriculum, then practise it</title>
+<meta name="description" content="Learn the CFA® Program curriculum free, chapter by chapter, with every step worked. Then practise with questions, tools, cases and flashcards at Levels I, II and III.">
 <meta name="theme-color" content="#fbf7ee">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Casework">
+<meta property="og:title" content="Casework: learn the CFA® Program curriculum, then practise it">
+<meta property="og:description" content="Free lessons and practice for CFA® Program candidates at Levels I, II and III. Not endorsed by CFA Institute.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Casework: learn the hard topics by using them. Levels I, II and III.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/platform.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/qbank.css">
+<link rel="stylesheet" href="css/readings.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/lessons.css">
+<link rel="stylesheet" href="css/today.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
     <div class="head-row">
-      <a class="brand" href="#/" aria-label="Casework home">
+      <a class="brand" href="#/">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#dceaf8" stroke="#9cc3e8"/><path d="M8 22.5 13 16l4 3.5 7-9" fill="none" stroke="#17324d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10.5" r="2.2" fill="#17324d"/></svg>
-        <span><span class="brand-name">Casework</span><span class="brand-tag">CFA topics, learned by doing</span></span>
+        <span><span class="brand-name">Casework</span><span class="brand-tag">Learn it, then practise it</span></span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#/level/1" data-nav="levels">Levels</a>
-        <a href="#/subjects" data-nav="subjects">Subjects</a>
+        <a href="#/today" data-nav="study">Today</a>
+        <a href="#/learn" data-nav="learn">Learn</a>
+        <a href="#/practice" data-nav="practice">Practice</a>
+        <a href="#/qbank" data-nav="qbank">QBank</a>
         <a href="#/flashcards" data-nav="flashcards">Flashcards</a>
         <a href="#/review" data-nav="review">Review<span data-review-count></span></a>
       </nav>
       <form class="head-search" role="search" data-search>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="search" name="q" placeholder="Search topics and cards" aria-label="Search topics and flashcards">
+        <input type="search" name="q" placeholder="Search lessons, cards, questions" aria-label="Search lessons, practice, flashcards and questions" autocomplete="off">
       </form>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
     </div>
     <div class="mobile-panel" id="mobilePanel" data-open="false">
       <form class="head-search" role="search" data-search>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="search" name="q" placeholder="Search topics and cards" aria-label="Search topics and flashcards">
+        <input type="search" name="q" placeholder="Search lessons, cards, questions" aria-label="Search lessons, practice, flashcards and questions" autocomplete="off">
       </form>
       <nav aria-label="Main, mobile">
-        <a href="#/level/1" data-nav="levels">Levels</a>
-        <a href="#/subjects" data-nav="subjects">Subjects</a>
+        <a href="#/today" data-nav="study">Today</a>
+        <a href="#/learn" data-nav="learn">Learn</a>
+        <a href="#/practice" data-nav="practice">Practice</a>
+        <a href="#/levels" data-nav="levels">Topics by level</a>
+        <a href="#/readings" data-nav="readings">Every reading</a>
+        <a href="#/qbank" data-nav="qbank">QBank</a>
         <a href="#/flashcards" data-nav="flashcards">Flashcards</a>
         <a href="#/review" data-nav="review">Review<span data-review-count></span></a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/privacy" data-nav="privacy">Privacy</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
       </nav>
     </div>
   </div>
@@ -52,15 +80,31 @@
 
 <footer class="site-foot">
   <div class="wrap foot-grid">
-    <div>
-      <p class="disclaimer"><strong>Not endorsed by CFA Institute.</strong> CFA Institute does not endorse, promote or warrant the accuracy or quality of this site. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute. All cases, cards and questions here are original.</p>
+    <div class="foot-brand">
+      <p class="foot-name">Casework</p>
+      <p class="small">The CFA® curriculum, chapter by chapter, then practice. Free, with no sign-up.</p>
+      <p class="disclaimer"><strong>Not endorsed by CFA Institute.</strong> CFA Institute does not endorse, promote or warrant the accuracy or quality of Casework. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute. All cases, cards and questions here are original.</p>
     </div>
-    <div>
-      <div class="foot-links"><a href="#/about">About</a><a href="#/level/1">Level I</a><a href="#/level/2">Level II</a><a href="#/level/3">Level III</a><a href="https://duration-derivatives-lab.abhimanyukalyani-ak.workers.dev/" target="_blank" rel="noopener">Duration &amp; Derivatives Lab ↗</a></div>
-      <p class="small muted" style="margin-top:10px">Your progress is saved in this browser only. © <span id="year"></span> Casework</p>
-    </div>
+    <nav class="foot-col" aria-label="Study">
+      <p class="foot-h">Study</p>
+      <a href="#/learn">Learn</a><a href="#/practice">Practice</a><a href="#/levels">Topics by level</a><a href="#/subjects">Subjects</a><a href="#/readings">Every reading</a><a href="#/flashcards">Flashcards</a><a href="#/review">Review list</a>
+    </nav>
+    <nav class="foot-col" aria-label="This site">
+      <p class="foot-h">This site</p>
+      <a href="#/about">About</a><a href="#/disclaimer">Disclaimer</a><a href="#/privacy">Privacy</a><a href="#/settings">Settings</a>
+      <a href="https://duration-derivatives-lab.abhimanyukalyani-ak.workers.dev/" target="_blank" rel="noopener">Duration &amp; Derivatives Lab<span class="sr"> (opens in a new tab)</span> ↗</a>
+    </nav>
   </div>
+  <div class="wrap"><p class="small muted foot-base">Your progress is saved in this browser only. © <span id="year"></span> Casework</p></div>
 </footer>
+
+<nav class="tabbar" aria-label="Quick links">
+  <a href="#/today" data-nav="study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3.5V7M15 3.5V7"/><path d="m9 15 2.2 2 4-4"/></svg><span>Today</span></a>
+  <a href="#/learn" data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6.5c2.5-2 5.5-2 8-1V19c-2.5-1-5.5-1-8 1-2.5-2-5.5-2-8-1z"/><path d="M12 6.5V20"/></svg><span>Learn</span></a>
+  <a href="#/practice" data-nav="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span>Practice</span></a>
+  <a href="#/flashcards" data-nav="flashcards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12v12H7z"/><path d="M4 8v12h12"/></svg><span>Cards</span></a>
+  <a href="#/review" data-nav="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg><span>Review<span data-review-count></span></span></a>
+</nav>
 
 <script src="js/data/subjects.js"></script>
 <script src="js/data/topics.js"></script>
@@ -68,9 +112,120 @@
 <script src="js/data/questions.js"></script>
 <script src="js/lib/fi.js"></script>
 <script src="js/lib/store.js"></script>
+<script src="js/lib/motion.js"></script>
+<script src="js/lib/stack.js"></script>
+<script src="js/lib/icons.js"></script>
+<script src="js/lib/a11y.js"></script>
+<script src="js/lib/pin.js"></script>
+<script src="js/lib/dv.js"></script>
+<script src="js/lib/steps.js"></script>
+<script src="js/lib/written.js"></script>
 <script src="js/tools/bond-duration.js"></script>
 <script src="js/tools/curve-builder.js"></script>
 <script src="js/tools/rate-tree.js"></script>
+<script src="js/tools/securitization.js"></script>
+<script src="js/tools/immunisation.js"></script>
+<script src="js/tools/yield-curve.js"></script>
+<script src="js/tools/credit-strategies.js"></script>
+<script src="js/tools/forward-arbitrage.js"></script>
+<script src="js/tools/put-call-parity.js"></script>
+<script src="js/tools/valuing-forwards-swaps.js"></script>
+<script src="js/tools/option-hedging.js"></script>
+<script src="js/tools/fcf-valuation.js"></script>
+<script src="js/tools/residual-income.js"></script>
+<script src="js/tools/regression-detective.js"></script>
+<script src="js/tools/fx-translation.js"></script>
+<script src="js/tools/pensions.js"></script>
+<script src="js/tools/intercorporate.js"></script>
+<script src="js/tools/credit-cds.js"></script>
+<script src="js/tools/parity-lab.js"></script>
+<script src="js/tools/ethics-vignette.js"></script>
+<script src="js/tools/cost-of-capital.js"></script>
+<script src="js/tools/time-series.js"></script>
+<script src="js/tools/active-management.js"></script>
+<script src="js/tools/private-company.js"></script>
+<script src="js/tools/buybacks.js"></script>
+<script src="js/tools/real-estate.js"></script>
+<script src="js/tools/ml-metrics.js"></script>
+<script src="js/tools/backtesting.js"></script>
+<script src="js/tools/growth-accounting.js"></script>
+<script src="js/tools/sharepay-banks.js"></script>
+<script src="js/tools/commodities.js"></script>
+<script src="js/tools/two-asset-risk.js"></script>
+<script src="js/tools/capm-sml.js"></script>
+<script src="js/tools/hedge-fund-fees.js"></script>
+<script src="js/tools/leverage.js"></script>
+<script src="js/tools/npv-irr.js"></script>
+<script src="js/tools/working-capital.js"></script>
+<script src="js/tools/margin.js"></script>
+<script src="js/tools/ddm-basics.js"></script>
+<script src="js/tools/fx-cross.js"></script>
+<script src="js/tools/inventory.js"></script>
+<script src="js/tools/cash-flow-indirect.js"></script>
+<script src="js/tools/deferred-tax.js"></script>
+<script src="js/tools/long-lived-assets.js"></script>
+<script src="js/tools/time-value.js"></script>
+<script src="js/tools/hypothesis-testing.js"></script>
+<script src="js/tools/ethics-branching.js"></script>
+<script src="js/tools/option-strategies.js"></script>
+<script src="js/tools/attribution.js"></script>
+<script src="js/tools/trading-costs.js"></script>
+<script src="js/tools/behavioural.js"></script>
+<script src="js/tools/ips.js"></script>
+<script src="js/tools/constructed-response.js"></script>
+<script src="js/tools/cme.js"></script>
+<script src="js/tools/overlay.js"></script>
+<script src="js/tools/private-markets.js"></script>
+<script src="js/tools/l3-wealth.js"></script>
+<script src="js/tools/l3-mandates.js"></script>
+<script src="js/data/readings.js"></script>
+<script src="js/readings/core.js"></script>
+<script src="js/readings/l1-quant.js"></script>
+<script src="js/readings/l1-econ.js"></script>
+<script src="js/readings/l1-corp.js"></script>
+<script src="js/readings/l1-fsa.js"></script>
+<script src="js/readings/l1-equity.js"></script>
+<script src="js/readings/l1-fi.js"></script>
+<script src="js/readings/l1-deriv.js"></script>
+<script src="js/readings/l1-alt.js"></script>
+<script src="js/readings/l1-port.js"></script>
+<script src="js/readings/l1-ethics.js"></script>
+<script src="js/readings/l2-a.js"></script>
+<script src="js/readings/l2-b.js"></script>
+<script src="js/readings/l3-a.js"></script>
+<script src="js/readings/l3-b.js"></script>
+<script src="js/readings/view.js"></script>
+<script src="js/platform/progress.js"></script>
+<script src="js/platform/srs.js"></script>
+<script src="js/platform/planner.js"></script>
+<script src="js/platform/search.js"></script>
+<script src="js/platform/views.js"></script>
+<script src="js/platform/today.js"></script>
+<script src="js/qbank/pool.js"></script>
+<script src="js/qbank/gen-l1-a.js"></script>
+<script src="js/qbank/gen-l1-b.js"></script>
+<script src="js/qbank/gen-sets-l2.js"></script>
+<script src="js/qbank/gen-sets-l3.js"></script>
+<script src="js/qbank/gen-l23-x.js"></script>
+<script src="js/qbank/hand-ethics.js"></script>
+<script src="js/qbank/hand-ethics-2.js"></script>
+<script src="js/qbank/hand-depth-l1.js"></script>
+<script src="js/qbank/hand-depth-l2.js"></script>
+<script src="js/qbank/hand-depth-l3.js"></script>
+<script src="js/qbank/qbank.js"></script>
+<script src="js/data/learn-l1.js"></script>
+<script src="js/data/learn-l2.js"></script>
+<script src="js/data/learn-l3.js"></script>
+<script src="js/data/resources.js"></script>
+<script src="js/lib/learn.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/lib/mathtext.js"></script>
+<script src="js/lib/figs.js"></script>
+<script src="js/lessons/core.js"></script>
+<script src="js/lessons/index.js"></script>
+<script src="js/lessons/view.js"></script>
 <script src="js/app.js"></script>
+<script src="js/lib/ask-prompt.js"></script>
+<script src="js/lib/ask.js"></script>
 </body>
 </html>

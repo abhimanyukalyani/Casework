@@ -64,7 +64,9 @@
             : '<p style="margin:8px 0 0">' + cur.raw.toFixed(4) + ' is below the call price, so the issuer doesn’t call. The node keeps <strong>' + cur.v.toFixed(4) + '</strong>.</p>');
       }
       if (next) {
-        tryEl.innerHTML = '<label for="rtGuess" class="small" style="font-weight:600">Your value for the next node</label><input id="rtGuess" type="number" step="0.01" inputmode="decimal"><button class="btn small" id="rtCheck">Check</button><span class="small" id="rtFb" aria-live="polite"></span>';
+        const nm = n => yr[n.t] + ', ' + (n.t === 0 ? 'root' : ['low', 'middle', 'high'][n.t === 1 ? n.j * 2 : n.j]) + ' node';
+        ex.innerHTML += '<p class="small" style="margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--blue-200)"><strong>Next: ' + nm(next) + '</strong> at ' + pc(next.r) + '. The two values ahead of it are ' + next.up.toFixed(2) + ' and ' + next.down.toFixed(2) + ', plus the ' + next.coupon + ' coupon on each path.</p>';
+        tryEl.innerHTML = '<label for="rtGuess" class="small" style="font-weight:600">Your value for the ' + nm(next).toLowerCase() + '</label><input id="rtGuess" type="number" step="0.01" inputmode="decimal"><button class="btn small" id="rtCheck">Check</button><span class="small" id="rtFb" aria-live="polite"></span>';
         el.querySelector('#rtCheck').addEventListener('click', () => {
           const v = parseFloat(el.querySelector('#rtGuess').value), fb = el.querySelector('#rtFb');
           if (!isFinite(v)) { fb.textContent = 'Enter a value such as 100.50.'; return; }

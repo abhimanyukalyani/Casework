@@ -1,11 +1,36 @@
 // Cloudflare Worker serving the static site in ./public (same setup as the Duration & Derivatives Lab).
-// No Worker code yet: every request is answered from the static files.
+// Every page is a static file; worker/index.js only answers /api/* (the Ask panel's free model).
+// Pages are routed by the URL hash (#/level/2), so an unknown path gets public/404.html with a 404 status.
+// Nothing here is deployed yet. Going live waits for the owner; see docs/ASK.md for the Ask panel's steps.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cfa-learning-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only /api/* reaches the script; every other address is a file from ./public.
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+
+  // The Ask panel's free model. All within free allowances: Workers AI's 10,000 free neurons a day (per account,
+  // reset at midnight UTC), KV's free tier and the rate-limit binding. The script counts the neurons each answer
+  // really uses and stops at DAILY_NEURON_BUDGET, so the site never goes past its share of the free allowance.
+  // At about 19 neurons a typical answer on Gemma 4 26B, 6,000 neurons is about 320 answers a day.
+  // The Duration & Derivatives Lab's Ask panel uses the same account allowance; see docs/ASK.md for the split.
+  "ai": { "binding": "AI" },
+  "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } }],
+  // Until this KV namespace exists, the free model stays off and the panel offers the visitor's own key.
+  // Create it with: npx wrangler kv namespace create ASK_KV, then paste its id here and remove the comment marks.
+  // "kv_namespaces": [{ "binding": "ASK_KV", "id": "PASTE_ID_HERE" }],
+  "vars": {
+    "DEFAULT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "DEFAULT_MODEL_LABEL": "Gemma 4 (free on this site)",
+    "DAILY_NEURON_BUDGET": "6000",
+    "DAILY_CAP": "400",
+    "PER_VISITOR_DAILY": "15"
   }
 }

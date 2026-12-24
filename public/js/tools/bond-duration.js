@@ -34,7 +34,7 @@
         field('years', 'Years to maturity', 1, 30, 1, ' yrs') +
         '<div class="field"><span class="lbl">Coupons per year</span><div class="seg" role="group" aria-label="Coupons per year"><button type="button" data-freq="1" aria-pressed="true">Once</button><button type="button" data-freq="2" aria-pressed="false">Twice</button></div></div>' +
         field('ytm', 'Yield to maturity', 0.25, 12, 0.05, '%') +
-        field('shock', 'Yield shock', -300, 300, 5, ' bp') +
+        field('shock', 'Yield change to test (100 bp = 1%)', -300, 300, 5, ' bp') +
       '</div>' +
       '<div><div class="results" id="bdRes"></div>' +
       '<svg class="chart" id="bdChart" viewBox="0 0 560 300" role="img" aria-label="Price against yield, with the duration line and the duration plus convexity curve" style="margin-top:12px"></svg>' +
@@ -64,7 +64,7 @@
         stat('Price per 100', f2(r.price), 'PV of each cash flow at ' + s.ytm.toFixed(2) + '%') +
         stat('Macaulay duration', f2(r.macaulay, 3) + ' yrs', 'Σ t × PV(CF) ÷ price') +
         stat('Modified duration', f2(r.modified, 3), 'Macaulay ÷ (1 + ' + rate + ')') +
-        stat('Convexity', f2(r.convexity, 2), 'annual, per 1.00 yield change') +
+        stat('Convexity', f2(r.convexity, 2), 'use with Δy as a decimal: 1% = 0.01') +
         stat('Duration estimate', pct(e.durPart), '−' + f2(r.modified, 3) + ' × ' + f2(dy, 4)) +
         stat('With convexity', pct(e.total), '+ ½ × ' + f2(r.convexity, 2) + ' × ' + f2(dy, 4) + '²', true) +
         stat('Actual change', pct(actual), 'reprice at ' + (yNew * 100).toFixed(2) + '%', true);
