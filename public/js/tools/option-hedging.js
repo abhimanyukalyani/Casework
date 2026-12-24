@@ -68,7 +68,7 @@
       const big = Math.abs(PATH[wk] - PATH[wk - 1]) >= 5, off = Math.abs(n - need) > 20;
       q('#hgMsg').textContent = 'The share moved from ' + PATH[wk - 1] + ' to ' + PATH[wk] + '. ' +
         (off ? 'You held ' + n.toLocaleString('en-US') + ' shares against a delta of ' + need.toLocaleString('en-US') + ', so part of the result is a bet on direction. ' : '') +
-        (big ? 'A big move: delta changed a lot during the week, so a hedge set at the start fell behind. This is the cost of being short gamma.' : 'A small move: the hedge kept pace, and the calls lost a week of time value, which the desk keeps.');
+        (big ? 'A big move: delta changed a lot during the week, so a hedge set at the start fell behind. This is the cost of being short gamma: delta moves against you as the share moves.' : 'A small move: the hedge kept pace, and the calls lost a week of time value, which the desk keeps.');
       now();
       if (wk === 4) q('#hgEnd').innerHTML = '<div class="callout info" style="margin-top:14px"><strong>Four weeks done.</strong> Hedged result ' + money(tot.opt + tot.sh) + ', against ' + money(tot.opt) + ' if you had held no shares. ' +
         'Unhedged, the result depends on where the share ends up. Hedged, it depends on how far the share moves each week: quiet weeks pay the desk, wild weeks cost it, whichever way they go.</div>';
