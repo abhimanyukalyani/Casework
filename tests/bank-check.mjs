@@ -7,7 +7,7 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'bank');
 const only = process.argv.slice(2);
 const TAGS = new Set(['input', 'formula', 'sign', 'misread']);
 /* lesson sections by reading, to check where each question says it is taught */
-const SEC = {}; { const w = { LESSON_INDEX: {} }; new Function('window', readFileSync(join(dir, '..', 'public/js/lessons/index.js'), 'utf8'))(w); for (const [id, l] of Object.entries(w.LESSON_INDEX || {})) SEC[id] = new Set(l.sections.map(x => x[0])); }
+const SEC = {}; { const w = { LESSON_INDEX: {} }; new Function('window', readFileSync(process.env.LESSONS || join(dir, '..', 'public/js/lessons/index.js'), 'utf8'))(w); for (const [id, l] of Object.entries(w.LESSON_INDEX || {})) SEC[id] = new Set(l.sections.map(x => x[0])); }
 const noAt = [];
 let fails = 0, worked = 0, n = 0, parts = 0; const stems = new Map(), titles = new Map();
 const fail = m => { fails++; console.log('FAIL ' + m); };
