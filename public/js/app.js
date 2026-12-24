@@ -804,11 +804,25 @@
     return '<nav class="tabs page-tabs" aria-label="About this site">' + [['about', 'About'], ['disclaimer', 'Disclaimer'], ['privacy', 'Privacy']].map(p =>
       '<a href="#/' + p[0] + '" aria-current="' + (p[0] === cur) + '">' + p[1] + '</a>').join('') + '</nav>';
   }
+  /* honest state of the site, from the data: shown in the footer and on About */
+  function devState() {
+    const IX = window.LESSON_INDEX || {}, all = window.READINGS || [], full = all.filter(r => IX[r.id]);
+    const lv = n => ({ n, all: all.filter(r => r.level === n).length, full: full.filter(r => r.level === n).length });
+    return { full: full.length, all: all.length, levels: [1, 2, 3].map(lv) };
+  }
+  function devLine() {
+    const d = devState(), none = d.levels.filter(l => !l.full).map(l => 'Level ' + ROMAN[l.n]);
+    return 'Still in development: ' + d.full + ' of ' + d.all + ' chapters have full lessons so far' + (none.length ? ', with ' + none.join(' and ') + ' still to come' : '') + ', and not every lesson has been checked for accuracy yet.';
+  }
   function viewAbout() {
     document.title = 'About · ' + SITE;
+    const d = devState();
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['About']]) +
       '<header class="page-head"><h1>About ' + SITE + '</h1><p class="lede">A free place to learn the CFA® Program curriculum chapter by chapter and practise it the way the exam tests, built by a candidate.</p>' + pageNav('about') + '</header>' +
       '<div class="page-body">' +
+        '<section class="about-dev" id="building"><h2 class="h3">Still being built</h2><p>' + esc(devLine().replace('Still in development: ', '').replace(/^./, c => c.toUpperCase())) + '</p>' +
+          '<ul class="about-dev-list">' + d.levels.map(l => '<li><strong>Level ' + ROMAN[l.n] + ':</strong> ' + (l.full ? l.full + ' of ' + l.all + ' chapters taught in full' : 'full lessons still to come; its ' + l.all + ' chapters have reading pages and practice') + '</li>').join('') + '</ul>' +
+          '<p class="small">Chapters without a full lesson still have a reading page, questions and tools. If a lesson and the official curriculum disagree, go by the curriculum.</p></section>' +
         '<section class="split"><div class="panel"><h2 class="h3">Who it’s for</h2><p class="small">Candidates at Levels I, II and III, whether you are starting a chapter for the first time or know the formulas and don’t yet trust them under time pressure.</p></div>' +
           '<div class="panel"><h2 class="h3">How it teaches</h2><p class="small">Each chapter has a full lesson: plain words, then the formal version, then worked examples. Its practice uses what suits it: calculators, builders, client cases, ethics scenarios or written answers. ' + (() => { const IX = window.LESSON_INDEX || {}, R = window.READINGS || []; return R.filter(r => IX[r.id]).length + ' of ' + R.length; })() + ' chapters are taught in full so far.</p></div></section>' +
         '<section class="split"><div class="panel"><h2 class="h3">How the numbers are checked</h2><p class="small">The numbers behind the calculators, worked answers and questions are checked by automated tests before they go up. If something still looks wrong, check it against your official curriculum, which is always the final word.</p></div>' +
@@ -952,6 +966,7 @@
       p.dataset.open = String(open); $('#menuBtn').setAttribute('aria-expanded', String(open));
     });
     $('#year').textContent = new Date().getFullYear();
+    { const n = $('#devNote'); if (n) n.innerHTML = esc(devLine()) + ' <a href="#/about">What’s finished</a>'; }
     render();
   });
 })();

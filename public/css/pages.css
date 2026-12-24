@@ -95,3 +95,26 @@
   .qbd .qb-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .qbd .qb-lv { padding: 8px 6px; border-radius: 16px; font-size: 15px; } .qbd .qb-lv small { font-size: 12px; line-height: 1.25; }
 }
+
+/* ---------- Still in development: a quiet pill beside the name, a footer line and a section on About ---------- */
+.dev-pill { align-self: center; flex: none; margin-left: 10px; margin-right: auto; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--d-rule, #a9c8e2);
+  background: var(--d-sky-2, #f0f6fc); color: var(--d-navy, #17324d); font: 600 11.5px/1.3 var(--sans); letter-spacing: .01em; text-decoration: none; white-space: nowrap; }
+.dev-pill:hover { background: var(--d-sky, #e4f0fa); }
+.dev-pill:focus-visible { outline: 2px solid var(--d-navy, #17324d); outline-offset: 2px; }
+.head-row .brand + .dev-pill + .nav { margin-left: 0; }
+.brand-dev { display: none; }
+/* phones: the header has no room for the pill, so the words sit under the name where the tagline was */
+@media (max-width: 760px) {
+  .dev-pill { display: none; }
+  .brand-dev { display: block; font: 600 10.5px/1.2 var(--sans); color: var(--d-navy, #17324d); letter-spacing: .02em; margin-top: 3px; }
+}
+.foot-dev { color: var(--d-soft, #4c5b69); border-top: 1px solid var(--d-line, #d9e5ef); padding-top: 14px; margin: 0 0 6px; }
+.about-dev { background: var(--d-sky-2, #f0f6fc); border: 1px solid var(--d-line, #d9e5ef); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; }
+.about-dev h2 { margin-top: 0; }
+.about-dev-list { margin: 10px 0 10px 1.1em; padding: 0; } .about-dev-list li { margin: 4px 0; }
+/* laptops up to 1359px: five links and search fill the header, so the words sit under the name there too */
+@media (min-width: 861px) and (max-width: 1359px) {
+  .dev-pill { display: none; }
+  .brand-tag { display: none; }
+  .brand-dev { display: block; font: 600 10.5px/1.2 var(--sans); color: var(--d-navy, #17324d); letter-spacing: .02em; margin-top: 3px; }
+}
