@@ -18,7 +18,7 @@
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   /* Exam-style practice is short items at Level I and item sets at Levels II and III */
   const fmtName = (f, level) => f === 'practice' ? (level === 1 ? 'Short items' : 'Item set') : FORMATS[f].name;
-  window.App = { esc, $, $$ };
+  window.App = { esc, $, $$, crumbs, topicList, lvlName, plural, refreshReviewBadge };
 
   /* ---------- small renderers ---------- */
   function crumbs(items) {
@@ -51,42 +51,84 @@
 
   /* ---------- views ---------- */
   function viewHome() {
-    const built = TOPICS.filter(t => t.built);
-    document.title = SITE + ': learn hard CFA topics by applying them';
-    return '<div class="wrap">' +
-      '<section class="hero"><div>' +
-        '<p class="eyebrow">For CFA Program candidates at Levels I, II and III</p>' +
+    document.title = SITE + ': learn hard CFA® Program topics by applying them';
+    const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
+    const cardsAt = n => CARDS.filter(c => c.level === n).length;
+    return '<div class="wrap home">' +
+      '<section class="hero"><div class="hero-copy">' +
+        '<p class="eyebrow">For CFA® Program candidates · Levels I, II and III</p>' +
         '<h1>Learn the hard topics by using them.</h1>' +
-        '<p class="lede">Move the inputs, build the model a step at a time, make the call on a client case. Each topic is taught the way that suits it, and every miss comes back until you get it right twice.</p>' +
-        '<div class="btn-row"><a class="btn primary" href="#/topic/l1-bond-duration">Start with bond duration</a><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
+        '<p class="lede">Move the inputs, build the model a step at a time and make the call on a client case. Each topic is taught the way that suits it, and every miss comes back until you get it right twice.</p>' +
+        '<div class="btn-row"><button class="btn primary" type="button" data-scroll="levels">Pick your level <span class="arrow-go" aria-hidden="true">→</span></button><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
+        '<ul class="stat-strip" aria-label="What is here">' +
+          '<li class="stat-tile"><b class="tnum" data-count="' + TOPICS.length + '">' + TOPICS.length + '</b><span>hard topics, all interactive</span></li>' +
+          '<li class="stat-tile"><b class="tnum" data-count="' + QUESTIONS.length + '">' + QUESTIONS.length + '</b><span>exam-style questions</span></li>' +
+          '<li class="stat-tile"><b class="tnum" data-count="' + CARDS.length + '">' + CARDS.length + '</b><span>flashcards</span></li>' +
+          '<li class="stat-tile"><b>Free</b><span>no sign-up, nothing to install</span></li>' +
+        '</ul>' +
       '</div>' +
-      '<div class="hero-card" aria-label="Example of how a topic works"><p class="eyebrow" style="margin:6px 0 0">Level II · Fixed income</p>' +
-        '<p class="hero-q">Is the callable bond called at the middle node, where the rate is 4.97%?</p>' +
-        '<div class="step"><b>1</b><span>Discount the year-3 cash flow: 105 ÷ 1.0497 = <strong class="tnum">100.02</strong></span></div>' +
-        '<div class="step"><b>2</b><span>Compare with the call price of 100. It is higher, so the issuer calls.</span></div>' +
-        '<div class="step"><b>3</b><span>Cap the node at 100 and carry on back through the tree.</span></div>' +
-        '<a class="btn small" style="margin-top:8px" href="#/topic/l2-rate-tree-callable">Build the tree yourself</a>' +
+      '<div class="hero-demo" role="group" aria-labelledby="demoQ">' +
+        '<p class="eyebrow">Try it now · Level II fixed income</p>' +
+        '<p class="hero-q" id="demoQ">A callable bond will pay 105 next year, and the issuer can call it today at 100. Does the issuer call?</p>' +
+        '<div class="field"><label for="demoRate">Interest rate at this node <output id="demoRateO" for="demoRate">4.97%</output></label>' +
+          '<input type="range" id="demoRate" min="2" max="8" step="0.01" value="4.97" aria-describedby="demoVerdict"></div>' +
+        '<div class="results">' +
+          '<div class="stat"><div class="k">Worth if not called</div><div class="v" id="demoVal">100.03</div><div class="f" id="demoF">105 ÷ 1.0497</div></div>' +
+          '<div class="stat hl"><div class="k">Worth to the holder</div><div class="v" id="demoHold">100.00</div><div class="f">the lower of the two</div></div>' +
+        '</div>' +
+        '<div class="meter" aria-hidden="true"><i id="demoBar"></i><span class="call-line"><span>call price 100</span></span></div>' +
+        '<p class="verdict called" id="demoVerdict" aria-live="polite"><b>Called.</b> The bond is worth more than 100, so the issuer buys it back at 100.</p>' +
+        '<a class="btn small" href="#/topic/l2-rate-tree-callable">Build the whole tree <span class="arrow-go" aria-hidden="true">→</span></a>' +
       '</div></section>' +
 
-      '<section class="section"><h2>Choose your level</h2><p class="sub">Each level has its own kind of hard. Pick yours, then a subject.</p><div class="level-cards">' +
+      '<section class="section how" aria-labelledby="howH"><h2 id="howH" class="sr">How it works</h2><ol class="how-steps">' +
+        '<li class="how-step"><span class="n" aria-hidden="true">1</span><div><h3>Pick a hard topic</h3><p>Every topic is one that candidates find hard, with the reason it trips people up.</p></div></li>' +
+        '<li class="how-step"><span class="n" aria-hidden="true">2</span><div><h3>Do it, don’t read it</h3><p>Calculators, step-by-step builders, client cases and written answers, chosen to suit the topic.</p></div></li>' +
+        '<li class="how-step"><span class="n" aria-hidden="true">3</span><div><h3>Mistakes come back</h3><p>Every miss is tagged with what went wrong and waits on your review list until you get it right twice.</p></div></li>' +
+      '</ol></section>' +
+
+      '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Each level has its own kind of hard. Pick yours, then a subject.</p><div class="level-cards">' +
         LEVELS.map(L => {
-          const all = byLS(L.n), ready = all.filter(t => t.built).length;
-          return '<a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + '</span><span>' + esc(L.blurb) + '</span>' +
-            '<span class="meta"><span>' + plural(all.length, 'topic') + '</span><span>' + ready + ' interactive now</span></span></a>';
+          const all = byLS(L.n);
+          return '<a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
+            '<span class="meta"><span>' + plural(all.length, 'topic') + '</span><span>' + plural(cardsAt(L.n), 'flashcard') + '</span></span></a>';
         }).join('') +
       '</div></section>' +
+
+      '<section class="section"><h2>Good places to start</h2><p class="sub">One topic from each level that shows how the site teaches.</p><ul class="picks">' +
+        picks.map(t => '<li><a class="pick" href="#/topic/' + t.id + '"><span class="chips"><span class="chip blue">' + lvlName(t.level) + '</span><span class="chip">' + esc(subj(t.subject).short) + '</span></span>' +
+          '<span class="t">' + esc(t.title) + '</span><span class="d">' + esc(t.struggle) + '</span>' +
+          '<span class="fmt">' + (t.path || []).map(f => esc(fmtName(f, t.level))).join(' → ') + '</span></a></li>').join('') +
+      '</ul></section>' +
 
       '<section class="section"><h2>Browse by subject</h2><p class="sub">Levels sit inside each subject, so you can drop back a level on the same idea in one tap.</p><div class="subject-grid">' +
         SUBJECTS.map(s => '<a class="subject-tile" href="#/subject/' + s.id + '"><span class="nm">' + esc(s.name) + '</span>' + (s.note ? '<span class="small muted">' + esc(s.note) + '</span>' : '') + lvlDots(s.id) + '</a>').join('') +
       '</div></section>' +
 
-      '<section class="section"><h2>Ready to use now</h2><p class="sub">' + built.length + ' topics so far: every Level I and Level II topic, plus Level III fixed income.</p>' + topicList(built, { level: true, subject: true }) + '</section>' +
-
       '<section class="section split">' +
         '<div class="panel blue"><h3>No fixed lesson plan</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each topic picks its own path from these formats.</p><div class="chips">' +
           Object.keys(FORMATS).map(k => '<span class="chip">' + esc(FORMATS[k].name) + '</span>').join('') + '</div></div>' +
-        '<div class="panel"><h3>Mistakes come back</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. Progress is saved in this browser, with no sign-in.</p><a class="btn small" href="#/review">Open your review list</a></div>' +
+        '<div class="panel"><h3>Your progress stays with you</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. Progress is saved in this browser, with no sign-in.</p><div class="btn-row"><a class="btn small" href="#/review">Open your review list</a><a class="btn small" href="#/privacy">How progress is stored</a></div></div>' +
       '</section></div>';
+  }
+  function wireHome(root) {
+    const r = $('#demoRate', root); if (!r) return;
+    let was = null;
+    const upd = () => {
+      const rate = +r.value, v = 105 / (1 + rate / 100), called = v > 100;
+      $('#demoRateO', root).textContent = rate.toFixed(2) + '%';
+      $('#demoVal', root).textContent = v.toFixed(2);
+      $('#demoF', root).textContent = '105 ÷ ' + (1 + rate / 100).toFixed(4);
+      $('#demoHold', root).textContent = Math.min(v, 100).toFixed(2);
+      const bar = $('#demoBar', root); bar.style.width = Math.max(4, Math.min(100, (v - 96) / 8 * 100)) + '%'; bar.className = called ? 'over' : '';
+      const vd = $('#demoVerdict', root);
+      vd.className = 'verdict ' + (called ? 'called' : 'kept');
+      vd.innerHTML = called ? '<b>Called.</b> The bond is worth more than 100, so the issuer buys it back at 100.' : '<b>Not called.</b> The bond is worth less than 100, so calling it would cost the issuer money.';
+      if (was !== null && was !== called) { vd.classList.add('flip'); }
+      was = called;
+    };
+    r.addEventListener('input', upd); upd();
+    $$('[data-scroll]', root).forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.scroll); if (t) { window.Motion ? window.Motion.scrollTo(t) : t.scrollIntoView(); t.focus({ preventScroll: true }); } }));
   }
 
   function viewLevel(n, sid) {
@@ -231,9 +273,10 @@
       '</div>' +
       '<div class="fc-toggles" style="margin-bottom:16px"><button class="btn small" id="fcShuf" aria-pressed="' + fc.shuffle + '">Shuffle</button><button class="btn small" id="fcRev" aria-pressed="' + fc.reverse + '">Answer first</button><button class="btn small" id="fcRestart">Restart</button></div>' +
       '<div class="fc-meta"><span id="fcPos"></span><span id="fcScore"></span></div><div class="prog"><i id="fcBar"></i></div>' +
-      '<div class="stage" id="fcStage"><div class="fcard" id="fcCard" role="button" tabindex="0" aria-label="Flip card">' +
+      '<div class="stage" id="fcStage"><div class="fcard" id="fcCard" role="group" aria-label="Flashcard">' +
         '<div class="face front"><div class="top"><span id="fcFrontLbl"></span><span id="fcFrontTag"></span></div><div class="txt" id="fcFront"></div></div>' +
-        '<div class="face back"><div class="top"><span id="fcBackLbl"></span><span id="fcBackTag"></span></div><div class="txt" id="fcBack"></div></div>' +
+        '<div class="face back" aria-hidden="true"><div class="top"><span id="fcBackLbl"></span><span id="fcBackTag"></span></div><div class="txt" id="fcBack"></div></div>' +
+        '<span class="sr" id="fcSay" aria-live="polite"></span>' +
       '</div></div>' +
       '<div class="panel done-box" id="fcDone" hidden><h2>Deck finished</h2><p id="fcDoneTxt"></p><div class="btn-row" style="justify-content:center"><button class="btn" id="fcAgain">Go again</button><button class="btn primary" id="fcWeak">Drill the weak cards</button></div></div>' +
       '<div class="fc-ans" id="fcAns"><button class="btn miss" id="fcMiss">Missed it (M)</button><button class="btn flipb" id="fcFlip">Flip (Space)</button><button class="btn got" id="fcGot">Knew it (K)</button></div>' +
@@ -278,7 +321,10 @@
     function show() {
       const end = fc.i >= fc.deck.length;
       $('#fcStage').hidden = end; $('#fcAns').hidden = end; $('#fcDone').hidden = !end;
-      $('#fcCard').classList.remove('flip');
+      const card = $('#fcCard');
+      if (card.classList.contains('flip')) { card.classList.add('instant'); card.classList.remove('flip'); void card.offsetWidth; card.classList.remove('instant'); }
+      card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
+      $('#fcSay').textContent = ''; $('.face.front', card).setAttribute('aria-hidden', 'false'); $('.face.back', card).setAttribute('aria-hidden', 'true');
       $('#fcBar').style.width = (fc.deck.length ? Math.min(fc.i, fc.deck.length) / fc.deck.length * 100 : 0) + '%';
       score();
       if (!fc.deck.length) {
@@ -296,7 +342,12 @@
       const tag = e && e.misses ? '<span class="chip ' + (window.Store.isWeak(e) ? '' : 'ready') + '">' + (window.Store.isWeak(e) ? 'Weak · missed ' + e.misses + '×' : 'Fixed') + '</span>' : '';
       $('#fcFrontTag').innerHTML = tag; $('#fcBackTag').innerHTML = tag;
     }
-    const flip = () => { if (fc.i < fc.deck.length) $('#fcCard').classList.toggle('flip'); };
+    const faces = () => {
+      const c = $('#fcCard'), on = c.classList.contains('flip');
+      $('#fcSay').textContent = on ? 'Answer: ' + $('#fcBack').textContent : '';
+      $('.face.front', c).setAttribute('aria-hidden', String(on)); $('.face.back', c).setAttribute('aria-hidden', String(!on));
+    };
+    const flip = () => { if (fc.i < fc.deck.length) { $('#fcCard').classList.toggle('flip'); faces(); } };
     const mark = right => {
       if (fc.i >= fc.deck.length) return;
       window.Store.record('cards', fc.deck[fc.i].id, right);
@@ -388,22 +439,55 @@
         : '<p class="muted section" style="margin-top:20px">Search every topic, subject and flashcard.</p>') + '</div>';
   }
 
-  /* ---------- About ---------- */
+  /* ---------- About, disclaimer, privacy ---------- */
+  const DISCLAIMER = 'CFA Institute does not endorse, promote or warrant the accuracy or quality of ' + SITE + '. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute.';
+  function pageNav(cur) {
+    return '<nav class="tabs page-tabs" aria-label="About this site">' + [['about', 'About'], ['disclaimer', 'Disclaimer'], ['privacy', 'Privacy']].map(p =>
+      '<a href="#/' + p[0] + '" aria-current="' + (p[0] === cur) + '">' + p[1] + '</a>').join('') + '</nav>';
+  }
   function viewAbout() {
     document.title = 'About · ' + SITE;
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['About']]) +
-      '<header class="page-head"><h1>About this site</h1><p class="lede">A free place for CFA Program candidates to learn the hardest topics by applying them, built by a candidate.</p></header>' +
-      '<div class="split section" style="margin-top:16px">' +
-        '<div class="panel"><h3>How it teaches</h3><p class="small" style="margin-top:8px">Each topic uses the formats that suit it, from calculators and step-by-step builders to branching ethics scenarios and written Level III answers. Flashcards and the review list run across the whole site.</p>' +
-          '<p class="small">Every number in a calculator or worked answer is checked by hand before it goes up. All cases, cards and questions are written from scratch. None is copied from the official curriculum or any question bank.</p></div>' +
-        '<div class="panel"><h3>Your progress</h3><p class="small" style="margin-top:8px">There is no sign-in. Your misses and streaks are saved in this browser, so they do not move between devices yet.</p><button class="btn small" id="resetBtn">Clear my progress in this browser</button><p class="small muted" id="resetMsg" style="margin-top:8px"></p></div>' +
-      '</div>' +
-      '<section class="section panel"><h3>Not endorsed by CFA Institute</h3><p class="small" style="margin-top:8px">CFA Institute does not endorse, promote or warrant the accuracy or quality of this site. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute. Topic names follow the public exam outlines so you can find what you are studying.</p></section></div>';
+      '<header class="page-head"><h1>About ' + SITE + '</h1><p class="lede">A free place for CFA® Program candidates to learn the hardest topics by applying them, built by a candidate who wanted to practise the way the exam tests.</p>' + pageNav('about') + '</header>' +
+      '<div class="page-body">' +
+        '<section class="split"><div class="panel"><h2 class="h3">Who it’s for</h2><p class="small">Candidates at Levels I, II and III who know the formulas but don’t yet trust them under time pressure. Each topic starts with why it is hard, then gets you doing it.</p></div>' +
+          '<div class="panel"><h2 class="h3">How it teaches</h2><p class="small">Each topic uses the formats that suit it: calculators, step-by-step builders, client cases, branching ethics scenarios and written Level III answers. Flashcards and the review list run across the whole site.</p></div></section>' +
+        '<section class="split"><div class="panel"><h2 class="h3">How the numbers are checked</h2><p class="small">The numbers behind the calculators, worked answers and questions are checked by automated tests before they go up. If something still looks wrong, check it against your official curriculum, which is always the final word.</p></div>' +
+          '<div class="panel"><h2 class="h3">Written from scratch</h2><p class="small">All cases, cards and questions are original. None is copied from the official curriculum, its Learning Outcome Statements or any question bank. Topic names describe what candidates study so you can find your place.</p></div></section>' +
+        '<section class="panel blue"><h2 class="h3">The fine print</h2><p class="small">' + esc(DISCLAIMER) + ' Read the <a href="#/disclaimer">full disclaimer</a> and how <a href="#/privacy">your progress is stored</a>.</p></section>' +
+      '</div></div>';
+  }
+  function viewDisclaimer() {
+    document.title = 'Disclaimer · ' + SITE;
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Disclaimer']]) +
+      '<header class="page-head"><h1>Disclaimer</h1><p class="lede">' + SITE + ' is an independent study aid. It is not part of CFA Institute and is not one of its prep providers.</p>' + pageNav('disclaimer') + '</header>' +
+      '<div class="page-body prose">' +
+        '<section class="panel blue"><h2 class="h3">Not endorsed by CFA Institute</h2><p>' + esc(DISCLAIMER) + '</p></section>' +
+        '<section><h2 class="h3">Original material</h2><p>Every case, question, flashcard and worked answer on this site was written for it. Nothing is copied from the CFA Program curriculum, its Learning Outcome Statements, past or sample exam questions, or any other provider’s materials. Topic names describe the areas candidates study, so you can find what you are working on.</p></section>' +
+        '<section><h2 class="h3">A study aid, not advice</h2><p>The examples use made-up companies, clients and numbers to teach exam methods. Nothing here is investment, tax, legal or financial advice, and none of it is a recommendation to buy or sell anything.</p></section>' +
+        '<section><h2 class="h3">Accuracy</h2><p>Numbers are checked by automatic tests, and the methods follow the published curriculum topics as closely as an outsider can. Mistakes can still happen, and curriculum details change from year to year. Your official CFA Program curriculum is always the final word.</p></section>' +
+        '<section><h2 class="h3">Other sites</h2><p>Links to other sites, such as the Duration &amp; Derivatives Lab, open sites run separately. This site is not responsible for their content.</p></section>' +
+      '</div></div>';
+  }
+  function viewPrivacy() {
+    document.title = 'Privacy · ' + SITE;
+    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Privacy']]) +
+      '<header class="page-head"><h1>Privacy</h1><p class="lede">Your progress stays in your own browser. There is no account, no sign-in, no tracking and no advertising.</p>' + pageNav('privacy') + '</header>' +
+      '<div class="page-body prose">' +
+        '<section><h2 class="h3">What is saved, and where</h2><p>When you answer a question or mark a flashcard, the site saves the result in your browser’s local storage on this device: which cards and questions you missed, your streaks and when you last tried them. It is never sent to us or to anyone else, so it does not move between devices.</p></section>' +
+        '<section><h2 class="h3">What is not collected</h2><p>No name, email address or account. No cookies, analytics, tracking pixels or adverts. Fonts are served from this site, so loading a page does not contact a font service.</p></section>' +
+        '<section><h2 class="h3">The web host</h2><p>Like any website, the service that delivers these pages may keep short-lived technical logs, such as your IP address, browser and the page requested, to keep the site secure and running. The site itself adds nothing to them.</p></section>' +
+        '<section class="panel"><h2 class="h3">Clear your progress</h2><p>This removes every saved result from this browser. It cannot be undone.</p><button class="btn small" id="resetBtn" type="button">Clear my progress in this browser</button><p class="small muted" id="resetMsg" role="status" style="margin-top:8px"></p></section>' +
+        '<p class="small muted">Last updated 22 December 2026.</p>' +
+      '</div></div>';
   }
 
   function notFound() {
     document.title = 'Not found · ' + SITE;
-    return '<div class="wrap"><header class="page-head" style="padding-top:48px"><h1>That page isn’t here</h1><p class="lede">The link may be old. Try <a href="#/">the home page</a> or <a href="#/search">search</a>.</p></header></div>';
+    return '<div class="wrap"><header class="page-head nf"><p class="eyebrow">Page not found</p><h1>That page isn’t here</h1><p class="lede">The link may be old, or the topic may have moved. These will get you back on track.</p></header>' +
+      '<div class="level-cards" style="margin-top:20px">' + LEVELS.map(L => '<a class="level-card" href="#/level/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span></a>').join('') + '</div>' +
+      '<form class="head-search" role="search" style="margin:20px 0 0;width:100%;max-width:520px" data-search><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" aria-label="Search topics and flashcards" placeholder="Search topics and cards"></form>' +
+      '<p style="margin-top:20px"><a class="btn primary" href="#/">Go to the home page</a></p></div>';
   }
 
   /* ---------- Router ---------- */
@@ -416,24 +500,43 @@
     return { parts: path.split('/').filter(Boolean), params };
   }
   let current = '';
+  const DESC = {
+    home: 'Free, hands-on practice for CFA® Program candidates at Levels I, II and III: calculators, step-by-step builders, cases, flashcards and a review list for every miss.',
+    levels: 'Hard topics at each level of the CFA® Program, each taught by doing: calculators, builders, cases and item sets.',
+    subjects: 'Browse hard CFA® Program topics by subject, with every level of the same idea side by side.',
+    flashcards: 'Original flashcards for CFA® Program candidates. Say your answer, flip, and missed cards come back until you get them right twice.',
+    review: 'Your review list: every question and flashcard you missed, until you get it right twice in a row.',
+    search: 'Search every topic and flashcard.',
+    about: 'Who built this site, who it is for and how it teaches.',
+    disclaimer: 'This site is an independent study aid and is not endorsed by CFA Institute.',
+    privacy: 'Your progress stays in your own browser. No account, no tracking.'
+  };
+  function setMeta(desc) {
+    const m = document.querySelector('meta[name="description"]'); if (m && desc) m.setAttribute('content', desc);
+  }
   function render() {
     const { parts, params } = parse();
     const main = $('#main');
     /* Moving between steps of the same topic only scrolls, so tool inputs are kept */
     if (parts[0] === 'topic' && current === 'topic/' + parts[1] && parts[2]) {
       const el = document.getElementById(parts[2]);
-      if (el) { el.scrollIntoView(); return; }
+      if (el) { if (window.Motion) window.Motion.scrollTo(el); else el.scrollIntoView(); return; }
     }
     current = parts.slice(0, 2).join('/');
     keyHandler = null;
-    let html, after = null, anchor = null, nav = '';
+    let html, after = null, anchor = null, nav = '', desc = '';
     const [a, b, c] = parts;
-    if (!a) { html = viewHome(); nav = 'home'; }
+    const wireReset = () => $('#resetBtn').addEventListener('click', () => { window.Store.reset(); if (window.Progress) window.Progress.reset(); $('#resetMsg').textContent = 'Cleared. Your review list is empty.'; refreshReviewBadge(); });
+    /* Routes added by other modules (platform/views.js) come first */
+    const ext = a && window.Routes && window.Routes[a];
+    if (ext) { const r = ext(parts, params) || {}; html = r.html; nav = r.nav || ''; if (r.after) after = () => r.after(main); }
+    else if (!a) { html = viewHome(); nav = 'home'; after = () => wireHome(main); }
     else if (a === 'level') { html = viewLevel(+b, c); nav = 'levels'; }
     else if (a === 'subjects') { html = viewSubjects(); nav = 'subjects'; }
     else if (a === 'subject') { html = viewSubject(b); nav = 'subjects'; }
     else if (a === 'topic') {
-      html = viewTopic(b); anchor = c;
+      html = viewTopic(b); anchor = c; nav = 'topic';
+      const T = topic(b); if (T) desc = T.title + ' (' + lvlName(T.level) + '): ' + T.struggle;
       after = () => {
         const C = CONTENT[b] || {};
         $$('[data-mount]', main).forEach(el => { const [f, k] = el.dataset.mount.split(':'); const fn = [].concat(C[f])[+k]; if (typeof fn === 'function') fn(el); });
@@ -443,17 +546,24 @@
     else if (a === 'flashcards') { html = viewFlashcards(params); nav = 'flashcards'; after = () => wireFlashcards(main); }
     else if (a === 'review') { html = viewReview(); nav = 'review'; after = () => wirePractice(main); }
     else if (a === 'search') { html = viewSearch(params.q); nav = 'search'; }
-    else if (a === 'about') { html = viewAbout(); nav = 'about'; after = () => $('#resetBtn').addEventListener('click', () => { window.Store.reset(); $('#resetMsg').textContent = 'Cleared. Your review list is empty.'; refreshReviewBadge(); }); }
-    else html = notFound();
-    main.innerHTML = html;
-    $$('[data-nav]').forEach(l => { if (l.dataset.nav === nav) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
-    closeMenu();
-    if (after) after();
-    wireSearchForms();
-    refreshReviewBadge();
-    if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
-    else window.scrollTo(0, 0);
-    if (!anchor) main.focus({ preventScroll: true });
+    else if (a === 'about') { html = viewAbout(); nav = 'about'; }
+    else if (a === 'disclaimer') { html = viewDisclaimer(); nav = 'disclaimer'; }
+    else if (a === 'privacy') { html = viewPrivacy(); nav = 'privacy'; after = wireReset; }
+    else { html = notFound(); nav = 'notfound'; }
+    const apply = () => {
+      main.innerHTML = html;
+      $$('[data-nav]').forEach(l => { if (l.dataset.nav === nav) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
+      setMeta(desc || DESC[nav] || DESC.home);
+      closeMenu();
+      if (after) after();
+      wireSearchForms();
+      refreshReviewBadge();
+      if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!anchor) main.focus({ preventScroll: true });
+      if (window.Motion) window.Motion.enter(main);
+    };
+    if (window.Motion) window.Motion.swap(apply); else apply();
   }
   function wireSearchForms() {
     $$('form[data-search]').forEach(f => {

@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 const require = createRequire('/opt/node-tools/node_modules/');
 const { chromium } = require('playwright-core');
 const b = await chromium.launch({ executablePath: '/opt/chs/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--proxy-server=' + (process.env.HTTPS_PROXY || ''), '--proxy-bypass-list=127.0.0.1;localhost'] });
-const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+// Reduced motion: numbers show their final value at once, so the checks read settled results.
+const p = await b.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) errs.push(name); };
 await p.goto('http://127.0.0.1:8787/#/topic/l1-bond-duration', { waitUntil: 'networkidle' });
@@ -22,7 +23,7 @@ await p.goto('http://127.0.0.1:8787/#/review'); await p.waitForTimeout(200);
 check('two right answers clear it', await p.locator('[data-q="q-bd-1"]').count() === 0);
 // flashcards
 await p.goto('http://127.0.0.1:8787/#/flashcards?level=3'); await p.waitForTimeout(200);
-check('level filter gives 20 cards', (await p.locator('#fcPos').innerText()).includes('of 20'));
+check('level filter gives 62 Level III cards', (await p.locator('#fcPos').innerText()).includes('of 62'));
 await p.keyboard.press('Space'); await p.waitForTimeout(100);
 check('space flips', await p.locator('#fcCard.flip').count() === 1);
 await p.keyboard.press('m'); await p.waitForTimeout(100);
@@ -317,6 +318,62 @@ check('hypothesis: skilled managers missed are Type II errors', (await p.locator
 await p.goto('http://127.0.0.1:8787/#/topic/l1-ethics'); await p.waitForTimeout(200);
 for (const k of [0, 1, 1, 1]) { await p.click('#branching [data-k="' + k + '"]'); await p.waitForTimeout(50); await p.click('#e1Next'); await p.waitForTimeout(50); }
 check('l1 ethics: all right choices score 4 of 4', (await p.locator('#branching').innerText()).includes('4 of 4'));
+// option strategies: collar max loss 10; straddle two breakevens
+await p.goto('http://127.0.0.1:8787/#/topic/l3-option-strategies'); await p.waitForTimeout(200);
+check('options: collar max loss 10', (await p.locator('#osRes').innerText()).includes('Maximum loss\n10'));
+await p.click('[data-st="straddle"]'); await p.waitForTimeout(100);
+check('options: straddle breakevens 89 and 111', (await p.locator('#osRes').innerText()).includes('89 and 111'));
+// attribution: excess +1.00%, Banks allocation +0.20%
+await p.goto('http://127.0.0.1:8787/#/topic/l3-attribution'); await p.waitForTimeout(200);
+check('attribution: excess return +1.00%', (await p.locator('#atRes').innerText()).includes('+1.00%'));
+check('attribution: Banks allocation +0.20%', (await p.locator('#atRows').innerText()).includes('+0.20%'));
+// trading costs: shortfall 1,110
+await p.goto('http://127.0.0.1:8787/#/topic/l3-trading-costs'); await p.waitForTimeout(200);
+check('trading costs: shortfall ₹1,110', (await p.locator('#tcRes').innerText()).includes('₹1,110'));
+// behavioural: case file feedback and written marking guide
+await p.goto('http://127.0.0.1:8787/#/topic/l3-behavioural'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="1"]'); await p.waitForTimeout(50);
+check('behavioural: anchoring is marked not quite', (await p.locator('#cfFb0').innerText()).startsWith('Not quite'));
+await p.fill('#written textarea', 'Loss aversion, an emotional bias. Adapt, since his wealth is high.'); await p.click('#written .btn'); await p.waitForTimeout(50);
+await p.locator('#written [data-pt]').first().check(); await p.locator('#written [data-pt]').nth(1).check(); await p.waitForTimeout(50);
+check('behavioural: written answer shows model and marks', (await p.locator('#written').innerText()).includes('Model answer') && (await p.locator('#written').innerText()).includes('2 of 5 points'));
+// IPS and constructed response
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ips'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('ips: above-average risk is marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-constructed-response'); await p.waitForTimeout(200);
+check('constructed response: two written prompts', (await p.locator('#written textarea').count()) === 2);
+// CME and overlay
+await p.goto('http://127.0.0.1:8787/#/topic/l3-cme'); await p.waitForTimeout(200);
+check('cme: expected return +9.0%', (await p.locator('#cmRows').innerText()).includes('+9.0%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-overlay-derivatives'); await p.waitForTimeout(200);
+check('overlay: buy 50 bond futures and 150 index futures', (await p.locator('#ovRes1').innerText()).includes('Buy 50') && (await p.locator('#ovRes2').innerText()).includes('Buy 150'));
+// private markets
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-debt'); await p.waitForTimeout(200);
+check('private debt: junior recovers 50%', (await p.locator('#pdRes').innerText()).includes('50%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-buyouts'); await p.waitForTimeout(200);
+check('buyouts: equity 520 and 2.60x', (await p.locator('#boRes').innerText()).includes('520') && (await p.locator('#boRes').innerText()).includes('2.60×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-private-structures'); await p.waitForTimeout(200);
+check('private structures: DPI 1.80x', (await p.locator('#psRes').innerText()).includes('1.80×'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-real-assets'); await p.waitForTimeout(200);
+await p.fill('#case #sc0', '0.83'); await p.click('#case [data-check="0"]'); await p.waitForTimeout(50);
+check('real assets: inverted coverage caught', (await p.locator('#case #sc0Fb').innerText()).includes('income over debt service'));
+// taxes and equity strategies
+await p.goto('http://127.0.0.1:8787/#/topic/l3-taxes-concentrated'); await p.waitForTimeout(200);
+check('taxes: 5.60% after tax a year', (await p.locator('#txRes').innerText()).includes('5.60%'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-equity-strategies'); await p.waitForTimeout(200);
+check('equity strategies: active share 25%', (await p.locator('#asRes').innerText()).includes('25%'));
+// currency, asset allocation, ethics and GIPS
+await p.goto('http://127.0.0.1:8787/#/topic/l3-currency-management'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="0"][data-o="0"]'); await p.waitForTimeout(50);
+check('currency: −3% marked right', (await p.locator('#cfFb0').innerText()).startsWith('Yes'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-asset-allocation'); await p.waitForTimeout(200);
+await p.click('#casefile [data-q="1"][data-o="1"]'); await p.waitForTimeout(50);
+check('asset allocation: 111% marked not quite', (await p.locator('#cfFb1').innerText()).startsWith('Not quite'));
+await p.goto('http://127.0.0.1:8787/#/topic/l3-ethics-gips'); await p.waitForTimeout(200);
+for (const i of [0, 1, 3, 5]) await p.click('#spot [data-f="' + i + '"]');
+await p.click('#egCheck'); await p.waitForTimeout(50);
+check('ethics and GIPS: all four breaches flagged, 6 of 6', (await p.locator('#egOut').innerText()).startsWith('6 of 6'));
 // search
 await p.goto('http://127.0.0.1:8787/#/search?q=goodwill'); await p.waitForTimeout(200);
 check('search finds goodwill topic', (await p.locator('main').innerText()).includes('Intercorporate'));
