@@ -12,7 +12,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.goto(base + '#/flashcards', { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
 ok(await p.locator('#fcCard').count() === 0, 'Flashcards opens on a choice of decks, not on a card');
 ok(await p.locator('.fc-deck').count() === 3 && await p.locator('.fc-lv').count() === 3, 'study-now decks and the three levels are shown');
-ok(await p.locator('.subj-cards .subj-card .ic svg').count() >= 10, 'subject decks are cards with icons');
+ok(await p.locator('.fcp-subjects a .ic svg').count() >= 10, 'subject decks are plain rows with icons');
 ok((await p.locator('.fc-lv').first().innerText()).includes('0 of'), 'each level deck shows how many cards are known');
 await p.click('.fc-lv >> nth=1'); await p.waitForTimeout(300);
 ok(p.url().includes('level=2') && await p.locator('#fcCard').count() === 1, 'a level deck opens straight into its cards');

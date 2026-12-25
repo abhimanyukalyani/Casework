@@ -137,3 +137,28 @@
 @media (prefers-reduced-motion: reduce) { .ol-level > summary::after { transition: none; } }
 /* laptops: the side column is sticky; once a level is opened it can be taller than the screen, so let it scroll with the page */
 .topic-aside:has(.ol-level[open]) { position: static; }
+
+/* ---------- Flashcards: one pale-blue band to start, levels and subjects as plain rows ---------- */
+.fcp-sky { display: grid; justify-items: start; gap: 10px; }
+.fcp-sky .d-h { margin: 0 0 4px; }
+.fcp-main { min-height: 56px; padding: 0 28px; font-size: 17px; }
+.fcp-note { margin: 0; color: var(--d-soft); font-size: 15px; }
+.fcp-picks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.fcp-picks .d-pick small { margin-left: 6px; font-weight: 500; color: var(--d-soft); }
+.fcp-picks .d-pick[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.fcp-levels .hm-lv { font-size: 26px; }
+.fc-bar-line { display: block; height: 4px; border-radius: 99px; background: var(--d-sand); overflow: hidden; max-width: 260px; }
+.fc-bar-line i { display: block; height: 100%; background: var(--d-1, #3a7bbf); border-radius: inherit; }
+.fc-known { font-size: 13px; color: var(--d-soft); }
+.fcp-sname { display: block; }
+.fcp-fine { color: var(--d-soft); font-size: 14px; padding-bottom: 60px; }
+@media (max-width: 480px) { .fcp-main { width: 100%; justify-content: center; } }
+/* round 2: the old deck and level styles (boxes, stacked numbers) no longer apply here */
+.fcp .fc-deck, .fcp .fc-lv { border: 0; box-shadow: none; transform: none; }
+.fcp a.d-go.fc-deck { display: inline-flex; align-items: center; justify-content: center; flex-direction: row; background: var(--d-navy); color: #fff; border-radius: 99px; }
+.fcp a.d-pick.fc-deck { display: inline-flex; flex-direction: row; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--d-line); background: #fff; border-radius: 99px; }
+.fcp .fcp-levels a.fc-lv { display: grid; gap: 8px; padding: 22px 0 24px; background: none; border-radius: 0; }
+.fcp .fcp-levels li + li a.fc-lv { padding-left: 28px; }
+@container d-page (max-width: 819px) { .fcp .fcp-levels li + li a.fc-lv { padding-left: 0; } }
+.fcp .fc-deck { height: auto; gap: 0; }
+@media (max-width: 600px) { .fcp .fcp-levels a.fc-lv { padding: 16px 0 18px; } .fcp-levels .hm-lv { font-size: 23px; } }

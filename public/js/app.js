@@ -521,24 +521,32 @@
     const due = window.SRS ? window.SRS.queue(CARDS).list.length : 0;
     const weak = CARDS.filter(c => window.Store.isWeak(window.Store.get('cards', c.id))).length;
     const seen = CARDS.filter(c => window.Store.get('cards', c.id)).length;
-    const deck = (href, title, n, note, tone) => '<div class="stack"><a class="fc-deck' + (tone ? ' ' + tone : '') + '" href="' + href + '"' + (n === 0 ? ' aria-disabled="true"' : '') + '><span class="n">' + n.toLocaleString() + '</span><span class="t">' + esc(title) + '</span><span class="small muted">' + esc(note) + '</span></a></div>';
-    const bar = list => { const k = list.filter(cardKnown).length; return '<span class="pbar" aria-hidden="true"><i style="width:' + (list.length ? Math.round(k / list.length * 100) : 0) + '%"></i></span><span class="small muted">' + k + ' of ' + list.length + ' known</span>'; };
+    const known = list => list.filter(cardKnown).length;
+    const bar = list => { const k = known(list); return '<span class="fc-bar-line" aria-hidden="true"><i style="width:' + (list.length ? Math.round(k / list.length * 100) : 0) + '%"></i></span><span class="fc-known">' + k + ' of ' + list.length + ' known</span>'; };
     const subs = SUBJECTS.filter(sb => CARDS.some(c => c.subject === sb.id));
-    return '<div class="wrap">' + crumbs([['Home', '#/'], ['Flashcards']]) +
-      '<header class="page-head"><h1>Flashcards</h1><p class="lede">' + CARDS.length + ' original cards. Pick a deck: say your answer before you flip, then mark it honestly.</p></header>' +
-      '<section aria-labelledby="fcStartH"><h2 id="fcStartH" class="h3">Study now</h2><div class="fc-decks">' +
-        (window.SRS ? deck('#/flashcards?mode=due', 'Due today', due, due ? (window.Progress && window.Progress.studyLevel() ? 'Spaced repetition picks these, with new Level ' + ROMAN[window.Progress.studyLevel()] + ' cards' : 'Spaced repetition picks these, new cards included') : 'Nothing due. New cards come tomorrow', due ? 'hl' : '') : '') +
-        deck('#/flashcards?mode=weak', 'Still weak', weak, weak ? 'Missed and not yet right twice in a row' : 'Cards you miss land here') +
-        deck('#/flashcards?mode=all', 'Every card, shuffled', CARDS.length, seen ? seen + ' seen so far' : 'A mixed run across all levels') +
-      '</div></section>' +
-      '<section class="section" aria-labelledby="fcLvH"><h2 id="fcLvH" class="h3">By level</h2><div class="fc-levels">' +
-        LEVELS.map(L => { const list = CARDS.filter(c => c.level === L.n); return '<div class="stack"><a class="fc-lv" href="#/flashcards?level=' + L.n + '"><span class="t">' + esc(L.name) + '</span><span class="small muted">' + plural(list.length, 'card') + '</span>' + bar(list) + '</a></div>'; }).join('') +
-      '</div></section>' +
-      '<section class="section" aria-labelledby="fcSubH"><h2 id="fcSubH" class="h3">By subject</h2><div class="subj-cards">' +
-        subs.map(sb => { const list = CARDS.filter(c => c.subject === sb.id); return '<div class="stack"><a class="subj-card" href="#/flashcards?subject=' + sb.id + '"><span class="ic">' + icon(sb.id) + '</span><span class="nm">' + esc(sb.name) + '</span><span class="meta"><span>' + plural(list.length, 'card') + '</span><span>' + [1, 2, 3].filter(l => list.some(c => c.level === l)).map(l => ROMAN[l]).join(' · ') + '</span></span>' + bar(list) + '</a></div>'; }).join('') +
-      '</div></section>' +
-      (seen ? '<p class="section"><a href="#/flashcards?mode=missed">Every card you’ve missed, with the log</a></p>' : '') +
-      '<p class="small muted section">Topic decks are on each topic page. Keys while studying: Space flips, K knew it, M missed it.</p></div>';
+    const lvNote = window.Progress && window.Progress.studyLevel() ? 'with new Level ' + ROMAN[window.Progress.studyLevel()] + ' cards' : 'new cards included';
+    /* the main action: the cards due today, or, when none are due, a shuffled run */
+    const main = window.SRS && due ? ['#/flashcards?mode=due', 'Study the ' + due.toLocaleString() + ' due today', 'Spaced repetition picks these, ' + lvNote + '.']
+      : ['#/flashcards?mode=all', 'Study every card, shuffled', (window.SRS ? 'Nothing is due today. ' : '') + 'A mixed run across all levels.'];
+    const pick = (href, title, n, cls) => '<a class="d-pick fc-deck' + (cls ? ' ' + cls : '') + '" href="' + href + '"' + (n === 0 ? ' aria-disabled="true" tabindex="-1"' : '') + '>' + esc(title) + ' <small>' + n.toLocaleString() + '</small></a>';
+    return '<div class="d-page fcp"><div class="d-top">' + crumbs([['Home', '#/'], ['Flashcards']]) +
+      '<h1>Flashcards</h1><p class="d-lede">' + CARDS.length + ' original cards. Say your answer before you flip, then mark it honestly.</p></div>' +
+      /* the one pale-blue band: what to study now */
+      '<section class="d-sky fcp-sky" aria-labelledby="fcStartH"><h2 id="fcStartH" class="d-h">Study now</h2>' +
+        '<a class="d-go fc-deck fcp-main" href="' + main[0] + '">' + esc(main[1]) + ' <span class="arrow-go" aria-hidden="true">→</span></a>' +
+        '<p class="fcp-note">' + esc(main[2]) + '</p>' +
+        '<div class="fcp-picks">' + pick('#/flashcards?mode=weak', 'Still weak', weak) +
+          (window.SRS && due ? pick('#/flashcards?mode=all', 'Every card, shuffled', CARDS.length) : (window.SRS ? pick('#/flashcards?mode=due', 'Due today', due) : '')) + '</div>' +
+      '</section>' +
+      /* levels side by side with rules between, as on Home */
+      '<section class="d-full hm-levels fcp-levels" aria-labelledby="fcLvH"><h2 id="fcLvH" class="d-h">By level</h2><ul>' +
+        LEVELS.map(L => { const list = CARDS.filter(c => c.level === L.n); return '<li><a class="fc-lv" href="#/flashcards?level=' + L.n + '"><span class="hm-lv">' + L.name + ' <span aria-hidden="true">→</span></span><span class="hm-meta">' + plural(list.length, 'card') + '</span>' + bar(list) + '</a></li>'; }).join('') +
+      '</ul></section>' +
+      /* subjects as plain rows, as on Home */
+      '<section class="d-full hm-subjects fcp-subjects" aria-labelledby="fcSubH"><h2 id="fcSubH" class="d-h">By subject</h2><ul>' +
+        subs.map(sb => { const list = CARDS.filter(c => c.subject === sb.id); return '<li><a href="#/flashcards?subject=' + sb.id + '"><span class="ic" aria-hidden="true">' + icon(sb.id) + '</span><span class="fcp-sname">' + esc(sb.name) + '<span class="hm-meta">' + plural(list.length, 'card') + ' · ' + known(list) + ' known</span></span></a></li>'; }).join('') +
+      '</ul></section>' +
+      '<p class="d-full fcp-fine">' + (seen ? '<a href="#/flashcards?mode=missed">Every card you’ve missed, with the log</a> · ' : '') + 'Topic decks are on each topic page. Keys while studying: Space flips, K knew it, M missed it.</p></div>';
   }
 
   function viewFlashcards(params) {
