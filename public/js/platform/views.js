@@ -60,20 +60,23 @@
     const O = P.overview(now), st = P.streak(now), boxes = SRS.boxes(now), mk = P.mistakes();
     const fc = SRS.forecast(7, now), maxF = Math.max(1, ...fc.map(x => x.count));
     const qAns = O.all.qAnswered + O.all.bAnswered, cards = window.CARDS.length, LT = P.lessonTotals();
-    let h = head('progress', 'Saved in this browser' + examLine(), 'Progress', null);
-    h += '<div class="pf-tiles six">' +
+    let h = head('progress', 'Saved in this browser' + examLine(), 'Progress', null).replace('<div class="wrap pf">', '<div class="wrap pf pfp">');
+    /* the overview is the one pale-blue area: six figures without boxes */
+    h += '<section class="pfp-sky" aria-label="Your progress at a glance"><div class="pf-tiles six">' +
       tile('Sections read', LT.read + '<small>/' + LT.sections.toLocaleString('en-US') + '</small>', plural(LT.finished, 'chapter') + ' finished · ' + LT.started + ' started') +
       tile('Questions', qAns, plural(O.all.answers, 'answer') + ' · ' + O.all.bAnswered + ' in the question bank') +
       tile('Accuracy', pct(O.all.acc), O.all.hits + ' right · ' + O.all.misses + ' missed') +
       tile('Cards known', O.all.cKnown + '<small>/' + cards + '</small>', (cards - boxes.unseen) + ' seen') +
       tile('Streak', plural(st.current, 'day'), 'Best ' + st.best + ' · ' + plural(st.activeDays, 'day') + ' active') +
       tile('To fix', O.all.weak, 'weak questions and cards', O.all.weak ? 'warn' : '') +
-    '</div>';
+    '</div></section>';
     h += '<p class="pf-legend"><span><i class="ok"></i>Solid</span><span><i class="mid"></i>Started</span><span><i class="bad"></i>Needs work</span><span><i class="none"></i>Not started</span></p>';
-    h += '<div class="pf-levels">' + O.levels.map(L => '<section class="pf-card pf-level"><div class="pf-card-h"><h2>Level ' + ROMAN[L.n] + '</h2><a class="pf-link" href="#/level/' + L.n + '">Topics</a></div>' +
-      statusBar(L) +
-      '<p class="pf-meta tnum">' + (L.lTotal ? L.lRead + '/' + L.lTotal.toLocaleString('en-US') + ' sections read · ' : '') + L.tried + '/' + L.topics + ' topics started · ' + L.solid + ' solid · ' + pct(L.acc) + ' right · ' + L.cKnown + '/' + L.cTotal + ' cards</p>' +
-      '<div class="pf-subs">' + L.subjects.map(S => subjRow(S, L.n)).join('') + '</div></section>').join('') + '</div>';
+    /* each level is one row with its bar and figures; its subjects fold under it (only the level being studied starts open) */
+    const studying = P.studyLevel ? P.studyLevel() : 0;
+    h += '<div class="pf-levels">' + O.levels.map(L => '<details class="pf-level-d"' + (L.n === studying ? ' open' : '') + '><summary><span class="pfp-lv">Level ' + ROMAN[L.n] + '</span>' +
+      '<span class="pfp-lvmeta tnum">' + (L.lTotal ? L.lRead + '/' + L.lTotal.toLocaleString('en-US') + ' sections read · ' : '') + L.tried + '/' + L.topics + ' topics started · ' + L.solid + ' solid · ' + pct(L.acc) + ' right · ' + L.cKnown + '/' + L.cTotal + ' cards</span>' +
+      statusBar(L) + '</summary>' +
+      '<div class="pf-subs">' + L.subjects.map(S => subjRow(S, L.n)).join('') + '</div><p class="pfp-lvlink"><a class="pf-link" href="#/level/' + L.n + '">All Level ' + ROMAN[L.n] + ' topics</a></p></details>').join('') + '</div>';
     /* weak areas + mistakes */
     const weak = P.weakAreas(now, 6);
     const mkTotal = Object.values(mk).reduce((a, b) => a + b, 0);

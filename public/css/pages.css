@@ -162,3 +162,29 @@
 @container d-page (max-width: 819px) { .fcp .fcp-levels li + li a.fc-lv { padding-left: 0; } }
 .fcp .fc-deck { height: auto; gap: 0; }
 @media (max-width: 600px) { .fcp .fcp-levels a.fc-lv { padding: 16px 0 18px; } .fcp-levels .hm-lv { font-size: 23px; } }
+
+/* ---------- Progress: the overview as six plain figures in the pale-blue band, each level one row that opens, sections without boxes ---------- */
+.pfp-sky { background: var(--d-sky); border-radius: 18px; padding: 18px clamp(16px, 3vw, 28px); margin: 8px 0 22px; }
+.pfp .pf-tiles { gap: 0; margin: 0; }
+.pfp .pf-tile { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 12px 14px 12px 0; }
+.pfp .pf-tile .k { color: var(--d-soft); }
+.pfp .pf-tile .v { color: var(--d-navy); }
+@media (max-width: 700px) {
+  .pfp .pf-tiles.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pfp .pf-tile:nth-child(n+3) { border-top: 1px solid var(--d-line); }
+}
+.pfp .pf-levels { display: block; border-top: 1px solid var(--d-sand); margin-bottom: 26px; }
+.pf-level-d { border-bottom: 1px solid var(--d-sand); }
+.pf-level-d > summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; padding: 16px 0; cursor: pointer; list-style: none; }
+.pf-level-d > summary::-webkit-details-marker { display: none; }
+.pf-level-d > summary::after { content: ''; grid-column: 3; grid-row: 1; width: 9px; height: 9px; border-right: 2px solid var(--d-navy); border-bottom: 2px solid var(--d-navy); transform: rotate(45deg); transition: transform .15s; }
+.pf-level-d[open] > summary::after { transform: rotate(225deg); }
+.pf-level-d > summary:focus-visible { outline: 2px solid var(--d-navy); outline-offset: 3px; border-radius: 8px; }
+.pfp-lv { font: 500 24px/1.2 var(--serif); color: var(--d-navy); }
+.pfp-lvmeta { grid-column: 1 / -1; font-size: 13.5px; color: var(--d-soft); }
+.pf-level-d > summary .pf-bar { grid-column: 1 / -1; }
+.pf-level-d .pf-subs { padding-bottom: 6px; }
+.pfp-lvlink { margin: 4px 0 16px; font-size: 14px; }
+.pfp .pf-grid > .pf-card, .pfp > .pf-card { background: none; border: 0; border-top: 1px solid var(--d-sand); border-radius: 0; box-shadow: none; padding: 20px 0; }
+.pfp .pf-grid { gap: 0 40px; }
+@media (prefers-reduced-motion: reduce) { .pf-level-d > summary::after { transition: none; } }

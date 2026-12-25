@@ -60,7 +60,8 @@ await go(p, '#/progress');
 check('progress counts the answer', (await p.locator('.pf-tile').nth(1).innerText()).includes('1 answer'));
 check('weakest topics lists bond duration', (await p.locator('.pf-list.num').innerText()).includes('Bond pricing'));
 check('mistake bars show', await p.locator('.pf-hbars .hb').count() === 4);
-await p.locator('.pf-level').first().locator('.pf-sub', { hasText: 'Fixed income' }).locator('summary').click();
+const lv1 = p.locator('.pf-level-d').first(); if (!(await lv1.evaluate(d => d.open))) { await lv1.locator(':scope > summary').click(); await p.waitForTimeout(300); }
+await lv1.locator('.pf-sub', { hasText: 'Fixed income' }).locator('summary').click();
 await p.waitForTimeout(400); // the motion layer animates <details> open
 check('subject opens to its topics with status', (await p.locator('.pf-sub[open] .pf-topics').innerText()).includes('Needs work'));
 const [ex] = await Promise.all([p.waitForEvent('download'), p.click('#pfExport')]);

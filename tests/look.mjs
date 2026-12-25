@@ -27,7 +27,7 @@ for (const reduced of ['no-preference', 'reduce']) {
   places.add('subject cards');
   await go('#/level/3');
   ok((await p.locator('.subj-card').allInnerTexts()).some(t => /Pathway/.test(t)), reduced + ': Level III cards mark pathways');
-  ok(await stacksOn('#/flashcards', 'flashcards') >= 1, reduced + ': flashcard deck is a stack');
+  ok(await stacksOn('#/flashcards?mode=all', 'flashcards') >= 1, reduced + ': the flashcard being studied sits on a stack (the deck picker is plain rows since AK asked for fewer boxes)');
   await go('#/qbank');
   ok(await p.locator('.qb-subj').count() === 0, reduced + ': question bank starts with no level and no subject cards');
   await go('#/qbank?level=1');
