@@ -9,7 +9,7 @@ export function loadPool() {
   const ctx = vm.createContext({ window, console, Math, JSON, Date, Number, String, Array, Object, Set, Map, isFinite, parseFloat, setTimeout });
   /* the reading pages add their own topics and questions, so load them as the site does */
   const readings = readdirSync(join(root, 'readings')).filter(f => /^l[123]-/.test(f)).sort().map(f => 'readings/' + f);
-  const files = ['data/subjects.js', 'data/topics.js', 'data/cards.js', 'data/questions.js', 'data/readings.js', 'readings/core.js'].concat(readings, ['qbank/pool.js']);
+  const files = ['data/subjects.js', 'data/topics.js', 'data/cards.js', 'data/questions.js', 'data/readings.js', 'readings/core.js'].concat(readings, ['qbank/bank-counts.js', 'qbank/pool.js']);
   const extra = readdirSync(join(root, 'qbank')).filter(f => f !== 'pool.js' && f !== 'qbank.js' && f !== 'bank-counts.js' && f.endsWith('.js')).sort().map(f => 'qbank/' + f);
   for (const f of files.concat(extra)) vm.runInContext(readFileSync(join(root, f), 'utf8'), ctx, { filename: f });
   return window;

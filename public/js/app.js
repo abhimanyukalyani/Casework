@@ -473,7 +473,7 @@
     };
     draw();
     /* the bank count needs the question bank built; do it when the browser is idle */
-    if (window.QB && !window.QB.built) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { try { window.QB.build(); window.QB.built = true; } catch (e) { /* bank not available */ } if (document.contains(box)) draw(); });
+    if (window.QB && !window.QB.built) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => window.QB.loadBank().then(() => { try { window.QB.build(); window.QB.built = true; } catch (e) { /* bank not available */ } if (document.contains(box)) draw(); }));
     const score = () => {
       $$('[data-score]', root).forEach(el => {
         const qs = $$('.q', el.parentElement), done = qs.filter(q => $('.opt[disabled]', q)), right = done.filter(q => $('.opt.right:not(.wrong)', q) && !$('.opt.wrong', q));
@@ -904,6 +904,12 @@
     keyHandler = null;
     let html, after = null, anchor = null, nav = '', desc = '';
     const [a, b, c] = parts;
+    /* the written question bank is large, so it loads the first time a page needs it */
+    if (['qbank', 'try', 'review'].includes(a) && window.QB && window.QB.loadBank && !window.QB.bankReady()) {
+      main.innerHTML = '<div class="wrap"><p class="empty-note" role="status">Loading the questions…</p></div>';
+      const at = location.hash; window.QB.loadBank().then(() => { if (location.hash === at) render(); });
+      return;
+    }
     const wireReset = () => $('#resetBtn').addEventListener('click', e => {
       const b = e.currentTarget;
       if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Tap again to clear my progress'; $('#resetMsg').textContent = 'This can’t be undone. To keep a copy, download it from Settings first.'; return; }

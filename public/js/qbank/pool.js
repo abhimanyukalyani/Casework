@@ -34,8 +34,7 @@
     s.onerror = () => { bankIn.add(l); done(); };
     document.head.appendChild(s);
   }))));
-  /* how many genuinely different questions a list holds: a template counts once, whatever numbers it is given */
-  QB.sameKey = q => q.src === 'gen' ? q.fam + '#' + (q.qi == null ? '' : q.qi) : q.id;
+  /* how many different questions a list holds: a template counts once, whatever numbers it is given */
   QB.different = list => new Set(list.map(QB.sameKey)).size;
 
   /* ---------- seeded random numbers ---------- */
@@ -224,6 +223,8 @@
     (window.QUESTIONS || []).forEach(q => { const t = T[q.topic]; if (!t) return; const sk = q.set && q.topic + '|' + q.set; add(t.level, ids.has(q.id) ? 0 : 1, sk && !pageSets.has(sk) ? 1 : 0); ids.add(q.id); if (sk) pageSets.add(sk); });
     handQs.forEach(q => add(q.level, 1, 0));
     handSets.forEach(s => add(s.level, (s.questions || []).length, 1));
+    /* the written bank is counted when it is built, so its size shows before the files load */
+    Object.entries(window.BANK_COUNTS || {}).forEach(([lv, b]) => add(+lv, b.questions, b.sets));
     famDefs.forEach(d => add(d.level, 1, 0));
     setFamDefs.forEach(d => { let o = null; for (let s = 1; !o && s < 40; s++) o = d.make(rng(d.id + '#' + s)); add(d.level, ((o && o.questions) || []).length, 1); });
     return c;
