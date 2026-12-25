@@ -15,14 +15,19 @@
   window.loadLesson = function (id) {
     if (LESSONS[id]) return Promise.resolve(LESSONS[id]);
     if (!INDEX[id]) return Promise.reject(new Error('no lesson ' + id));
-    return waiting[id] = waiting[id] || new Promise((ok, no) => {
+    return waiting[id] = waiting[id] || videos().then(() => new Promise((ok, no) => {
       const s = document.createElement('script');
       s.src = window.lessonFile(id);
       s.onload = () => LESSONS[id] ? ok(LESSONS[id]) : no(new Error('empty lesson'));
       s.onerror = () => { delete waiting[id]; s.remove(); no(new Error('could not load')); };
       document.head.appendChild(s);
-    });
+    }));
   };
+  /* one video for a section, by chapter and section id: js/data/section-videos.js, fetched once with the first chapter */
+  let vids;
+  const videos = () => vids = vids || Promise.all([window.Turn ? window.Turn.ready() : 0, window.SECTION_VIDEOS ? 0 : new Promise(ok => {
+    const s = document.createElement('script'); s.src = 'js/data/section-videos.js'; s.onload = s.onerror = () => ok(); document.head.appendChild(s);
+  })]);
 
   const KEY = 'casework-lessons-v1';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
