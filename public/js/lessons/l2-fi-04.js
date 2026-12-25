@@ -2,6 +2,8 @@
    Original teaching text written for this site. */
 LESSON('r2-fi-04', {
   minutes: 95,
+  /* one colour per idea, in symbols and drawings: 1 blue what is still owed and alive, 2 orange default and what it costs, 3 green value today */
+  ink: { 'POS': 1, 'PD': 2, 'h': 2, 'LGD': 2, 'EL': 2, 'CVA': 2, 'DF': 3, 'VND': 3 },
   why: 'A corporate bond is a promise that might be broken. This chapter turns that risk into numbers: how much is at stake, how much would be lost, how likely a default is, and therefore how much less a risky bond is worth than a safe one and what credit spread it should pay. It also covers ratings and scores, rating migration, the two families of credit models, credit curves, and why a securitized bond is analysed differently from a company’s bond.',
   before: ['r1-fi-14', 'r1-fi-16', 'r1-fi-17', 'r1-fi-11', 'r1-fi-12', 'r2-fi-02'],
   outcomes: [
@@ -14,97 +16,186 @@ LESSON('r2-fi-04', {
     'Explain the determinants, shapes and interpretation of the term structure of credit spreads, and back out the hazard rate implied by a spread',
     'Compare the credit analysis of securitized debt with that of corporate debt'
   ],
+  /* the path through the chapter: each part says why it comes where it does */
+  parts: [
+    { from: 'what-credit-models-measure', h: 'Put a price on default', why: 'Start with one bond and simple interest rates, and build the price of its default risk one piece at a time.' },
+    { from: 'scores-ratings', h: 'Ask where default risk comes from', why: 'So far the chance of default was handed to you. Now see who measures it, how it changes, and which models explain it.' },
+    { from: 'tree-no-default', h: 'Let interest rates move', why: 'The first example kept rates flat. Real rates slope and move, so the same steps now run on a tree.' },
+    { from: 'interpreting-spread-changes', h: 'Read what spreads are saying', why: 'You can turn default risk into a spread. Next, go the other way and read the risk out of the spreads you see.' },
+    { from: 'securitized-vs-corporate', h: 'Look at debt with no company behind it', why: 'Every bond so far had a business behind it. The last step asks what changes when a pool of loans pays instead.' }
+  ],
   sections: [
-    { id: 'what-credit-models-measure', h: 'What a credit model is trying to measure', los: [0], blocks: [
-      { p: 'A government bond from a strong sovereign in its own currency pays what it promises. A corporate bond promises the same kind of cash flows, but the company might not pay. **Credit risk** is the risk of losing money because a borrower fails to pay in full and on time. A credit model is simply a disciplined way of answering three questions about that risk and then putting a price on it.' },
+    { id: 'what-credit-models-measure', h: 'What a credit model is trying to measure', q: 'What has to be known before default risk can be priced?',
+      link: 'You can already price a bond that is sure to pay. A company’s bond might not pay, so this chapter works out how much less it is worth.',
+      open: { type: 'flow', title: 'From money at stake to an expected loss', quiet: true, steps: [
+        { t: 'At stake', d: 'What the borrower owes you', tone: 1, big: '1,000', after: 'lent to a friend for a year', pic: { w: 260, h: 140, draw: [
+          ['area', [[30, 40], [230, 40], [230, 96], [30, 96]], 1], ['path', [[30, 40], [230, 40], [230, 96], [30, 96], [30, 40]], 1], ['text', 130, 74, 'all of it', { size: 15, bold: true }]] } },
+        { t: 'Lost in a default', d: 'What you would not get back', tone: 2, big: '700', after: 'if about 300 comes back', pic: { w: 260, h: 140, draw: [
+          ['area', [[90, 40], [230, 40], [230, 96], [90, 96]], 2], ['path', [[90, 40], [30, 40], [30, 96], [90, 96]], 0], ['path', [[90, 40], [230, 40], [230, 96], [90, 96], [90, 40]], 2], ['text', 60, 74, 'back', { size: 15 }], ['text', 160, 74, 'lost', { size: 15, bold: true }]] } },
+        { t: 'Expected loss', d: 'The average over many such loans', tone: 2, big: '35', after: 'a 5% chance of losing 700', pic: { w: 260, h: 140, draw: [
+          ...Array.from({ length: 20 }, (_, i) => ['dot', 31 + (i % 10) * 22, 52 + Math.floor(i / 10) * 30, i === 13 ? 2 : 1, i === 13 ? 10 : 7]), ['text', 130, 122, '1 time in 20', { size: 15 }]] } }
+      ], joins: ['take off what you recover', 'multiply by the chance'] },
+      los: [0], blocks: [
+      { h3: 'Three questions about a promise' },
+      { p: 'A government bond from a strong sovereign in its own currency pays what it promises. A corporate bond promises the same kind of cash flows, but the company might not pay. **Credit risk** is the risk of losing money because a borrower fails to pay in full and on time.' },
+      { p: 'A credit model is a disciplined way of answering three questions about that risk, and then putting a price on it.' },
       { list: [
-        'If the borrower defaults at a given date, how much money is at stake? This is the **exposure**.',
-        'Of that amount, how much would we get back, and therefore how much would we lose? The part we keep is the **recovery**; the part we lose is the **loss given default**.',
+        'If the borrower defaults on a given date, how much money is at stake? This is the **exposure**.',
+        'Of that amount, how much would come back, and so how much would be lost? The part we keep is the **recovery**. The part we lose is the **loss given default**.',
         'How likely is a default at that date? This is the **probability of default**.'
       ] },
-      { p: 'Multiply the loss by its probability and you have the **expected loss** at that date. Discount every date’s expected loss back to today with risk-free discount factors and add them up, and you have the **credit valuation adjustment (CVA)**: the present value of everything the investor expects to lose to default. The value of the risky bond is then the value it would have if it could not default, minus the CVA. From that value you can work out the yield, and the yield minus the risk-free yield is the **credit spread**.' },
-      { eg: 'You lend a friend 1,000 for a year. If something goes wrong (they lose their job), you think you would get back about 300 by being patient. So 700 is at risk. You think there is a 5% chance of that happening. On average you expect to lose `5% × 700 = 35`. If you are sensible, you would ask for at least 35 more in interest than you would ask of a bank, plus something extra for the trouble of carrying the risk. A credit model does exactly this, date by date, for a bond.' },
-      { p: 'One point matters for the whole chapter. The default probabilities used to **price** bonds are not the same as the historical default rates published by rating agencies. Probabilities backed out of market prices are **risk-neutral** probabilities: they include whatever extra compensation investors demand for bearing credit risk and for holding a less liquid bond. They are usually larger than historical (actual) default frequencies. When this chapter prices bonds, the hazard rates should be read as risk-neutral.' },
-      { trap: 'Do not assume the whole credit spread is expected loss in the everyday, historical sense. Observed spreads also reward investors for uncertainty about losses and for poor liquidity. The models here fold all of that into one number, the (risk-neutral) default probability.' },
-      { key: 'Credit analysis boils down to exposure, recovery, probability of default and discounting: risky value = value with no default − present value of expected losses.' }
+      { p: 'Try them on something familiar. You lend a friend 1,000 for a year. If something goes wrong (they lose their job), you think you would get back about 300 by being patient, so 700 is at risk. You put the chance of that at 5%. On average you expect to lose `5% × 700 = 35`. If you are sensible, you ask for at least 35 more in interest than you would ask of a bank, plus something extra for the trouble of carrying the risk. A credit model does exactly this for a bond, date by date.' },
+      { h3: 'From expected losses to a price' },
+      { p: 'Multiply the loss by its probability and you have the **expected loss** at one date. Discount every date’s expected loss back to today with risk-free discount factors, add them up, and you have the **credit valuation adjustment (CVA)**: the present value of everything the investor expects to lose to default.' },
+      { p: 'The risky bond is then worth what it would be worth if it could not default, minus the CVA. From that value you can work out its yield, and the yield minus the risk-free yield is the **credit spread**.' },
+      { fig: { type: 'sketch', title: 'A risky bond is worth a safe bond less the CVA', w: 480, h: 268, note: 'The slice is drawn larger than life so you can see it.', draw: [
+        ['area', [[40, 20], [170, 20], [170, 220], [40, 220]], 3], ['path', [[40, 20], [170, 20], [170, 220], [40, 220], [40, 20]], 3],
+        ['area', [[270, 62], [400, 62], [400, 220], [270, 220]], 3], ['path', [[270, 62], [400, 62], [400, 220], [270, 220], [270, 62]], 3],
+        ['area', [[270, 20], [400, 20], [400, 60], [270, 60]], 2], ['path', [[270, 58], [270, 20], [400, 20], [400, 58]], 2], ['path', [[178, 20], [262, 20]], 0, { dash: true, width: 2 }],
+        ['text', 105, 114, 'value if it', { size: 15 }], ['text', 105, 134, 'cannot default', { size: 15 }], ['text', 335, 46, 'CVA', { bold: true, tone: 2 }], ['text', 335, 136, 'value today', { size: 15 }], ['text', 105, 248, 'Safe bond', { bold: true }], ['text', 335, 248, 'Risky bond', { bold: true }]] } },
+      { h3: 'Which probability of default?' },
+      { fig: { type: 'sketch', title: 'What a credit spread pays for', w: 520, h: 172, draw: [
+        ['area', [[8, 20], [198, 20], [198, 84], [8, 84]], 2], ['area', [[204, 20], [364, 20], [364, 84], [204, 84]], 1], ['area', [[370, 20], [512, 20], [512, 84], [370, 84]], 1],
+        ['path', [[8, 20], [198, 20], [198, 84], [8, 84], [8, 20]], 2], ['path', [[204, 20], [364, 20], [364, 84], [204, 84], [204, 20]], 1], ['path', [[370, 20], [512, 20], [512, 84], [370, 84], [370, 20]], 1],
+        ['text', 103, 48, 'expected loss at', { size: 15 }], ['text', 103, 68, 'historical rates', { size: 15 }], ['text', 284, 48, 'extra pay for', { size: 15 }], ['text', 284, 68, 'uncertainty', { size: 15 }], ['text', 441, 48, 'extra pay for', { size: 15 }], ['text', 441, 68, 'poor liquidity', { size: 15 }],
+        ['path', [[8, 96], [8, 106], [512, 106], [512, 96]], 0, { width: 2 }], ['text', 260, 134, 'A pricing model folds all three into one number:', { size: 15 }], ['text', 260, 158, 'the risk-neutral probability of default', { size: 16, bold: true }]] } },
+      { p: 'One point matters for the whole chapter. The default probabilities used to **price** bonds are not the historical default rates published by rating agencies.' },
+      { p: 'Probabilities backed out of market prices are **risk-neutral**: they include whatever extra compensation investors demand for bearing credit risk and for holding a less liquid bond. So they are usually larger than historical (actual) default frequencies. When this chapter prices bonds, read the hazard rates as risk-neutral.' },
+      { trap: 'Do not read the whole credit spread as expected loss in the everyday, historical sense. Part of it rewards investors for uncertainty about losses and for poor liquidity.' },
+      { key: 'A risky bond is worth its value with no default, minus the present value of its expected losses.' }
     ] },
 
-    { id: 'exposure-recovery-lgd', h: 'Expected exposure, recovery rate and loss given default', los: [0], blocks: [
-      { def: ['Expected exposure', 'The amount the investor would have at risk if the borrower defaulted at a particular date: for a bond, the payment due on that date plus the value, at that date, of all the payments still to come.'] },
-      { def: ['Recovery rate', 'The share of the exposure the investor expects to get back after a default, for example through a bankruptcy settlement or the sale of collateral.'] },
-      { def: ['Loss given default (LGD)', 'The amount lost if default happens: exposure minus what is recovered.'] },
-      { formula: 'LGD = Exposure × (1 − RR)', name: 'Loss given default', vars: [['RR', 'recovery rate, as a decimal'], ['1 − RR', 'the loss severity']], where: 'What you do get back is the recovery: `Exposure × RR`.' },
-      { p: 'Why is the exposure more than just the next coupon? If a company defaults, the bondholder loses not only the payment due today but the right to every later payment too. In bankruptcy the bondholder has a claim on the whole remaining debt. So the amount at stake on a date is the payment due on that date plus the value, on that date, of the rest of the bond.' },
-      { p: 'The simple framework in this chapter makes three working assumptions. First, default can happen only on payment dates. Second, the recovery rate is a fixed share of the exposure. Third, the value of the remaining payments at a future date is found by discounting them at the risk-free rate (we are asking what the claim would be worth if it were safe, because that is the claim that is being lost).' },
-      { h3: 'The running example' },
-      { p: 'Fenwick Logistics has a 5-year bond with face value 100 and an annual coupon of 4.50%, so it pays 4.50 at the end of each of years 1 to 4 and 104.50 at the end of year 5. To keep the arithmetic clear, the risk-free yield curve is **flat at 3.00%** for every maturity. The recovery rate is 40% and the annual hazard rate (explained in the next section) is 1.50%.' },
+    { id: 'exposure-recovery-lgd', h: 'Expected exposure, recovery rate and loss given default', q: 'If the borrower defaulted on a given date, how much would be at stake and how much would be lost?',
+      link: 'The first two questions are about size: how much is owed at the moment of default, and how much of it is gone. Take them on a real bond.',
+      los: [0], blocks: [
+      { h3: 'More is at stake than the next coupon' },
+      { p: 'When a company defaults, the bondholder loses the payment due today and the right to every later payment too. In bankruptcy the claim is on the whole remaining debt. So the **expected exposure** on a date is the payment due on that date, plus the value on that date of all the payments still to come.' },
+      { p: 'Our example for the next few pages is Fenwick Logistics. It has a 5-year bond with face value 100 and an annual coupon of 4.50%, so it pays 4.50 at the end of each of years 1 to 4 and 104.50 at the end of year 5. To keep the arithmetic clear, the risk-free yield curve is **flat at 3.00%** for every maturity.' },
+      { fig: { type: 'sketch', title: 'Fenwick defaults at the end of year 1: everything it still owes, valued on that day', w: 520, h: 282, draw: [
+        ['text', 58, 20, 'year 1', { soft: true, size: 15 }], ['text', 158, 20, 'year 2', { soft: true, size: 15 }], ['text', 258, 20, 'year 3', { soft: true, size: 15 }], ['text', 358, 20, 'year 4', { soft: true, size: 15 }], ['text', 458, 20, 'year 5', { soft: true, size: 15 }],
+        ['text', 58, 46, '4.50', { bold: true }], ['text', 158, 46, '4.50', { bold: true }], ['text', 258, 46, '4.50', { bold: true }], ['text', 358, 46, '4.50', { bold: true }], ['text', 458, 46, '104.50', { bold: true }],
+        ['arrow', 58, 56, 58, 118, 1], ['arrow', 158, 56, 158, 118, 1], ['arrow', 258, 56, 258, 118, 1], ['arrow', 358, 56, 358, 118, 1], ['arrow', 458, 56, 458, 118, 1],
+        ['text', 66, 90, 'due now', { size: 14, soft: true, at: 'start' }], ['text', 166, 90, '÷ 1.03', { size: 14, soft: true, at: 'start' }], ['text', 266, 90, '÷ 1.03²', { size: 14, soft: true, at: 'start' }], ['text', 366, 90, '÷ 1.03³', { size: 14, soft: true, at: 'start' }], ['text', 464, 90, '÷ 1.03⁴', { size: 14, soft: true, at: 'start' }],
+        ['text', 58, 142, '4.50'], ['text', 158, 142, '4.3689'], ['text', 258, 142, '4.2417'], ['text', 358, 142, '4.1181'], ['text', 458, 142, '92.8469'],
+        ['path', [[58, 154], [58, 168], [458, 168], [458, 154]], 0, { width: 2 }], ['arrow', 258, 168, 258, 206, 1], ['box', 128, 210, 260, 62, ['110.0756', 'at stake at the end of year 1'], 1]] } },
+      { h3: 'Part comes back, part is gone' },
+      { p: 'After a default, investors usually get something: a bankruptcy settlement, or the sale of collateral. The **recovery rate** (RR) is the share of the exposure they expect to get back. For Fenwick we use 40%.' },
+      { p: 'The rest is the **loss given default** (LGD): exposure minus what is recovered. The two parts always add back to the exposure, which is a quick way to check a table.' },
+      { fig: { type: 'sketch', title: 'The exposure of 110.0756 splits 40 to 60', quiet: true, w: 500, h: 140, draw: [
+        ['area', [[10, 40], [202, 40], [202, 100], [10, 100]], 1], ['area', [[202, 40], [490, 40], [490, 100], [202, 100]], 2], ['path', [[202, 40], [10, 40], [10, 100], [202, 100]], 1], ['path', [[202, 40], [490, 40], [490, 100], [202, 100], [202, 40]], 2],
+        ['text', 106, 76, '44.0303', { bold: true, size: 17 }], ['text', 346, 76, '66.0454', { bold: true, size: 17 }], ['text', 106, 24, 'recovered, 40%'], ['text', 346, 24, 'lost, 60%'], ['text', 250, 128, 'exposure 110.0756', { soft: true, size: 15 }]] } },
+      { formula: 'LGD = Exposure × (1 − RR)', name: 'Loss given default', say: 'The loss is the share of the exposure that does not come back.', vars: [['RR', 'recovery rate, as a decimal'], ['1 − RR', 'the loss severity']], where: 'What you do get back is the recovery: `Exposure × RR`.' },
       { worked: { title: 'Worked example: exposure, recovery and LGD at the end of year 1', setup: 'Fenwick bond, risk-free rate 3.00% flat, recovery rate 40%. At the end of year 1 the 4.50 coupon is due and four more payments remain.',
+          grid: { head: ['Payment', 'Years after the default date', 'Value at the end of year 1'], rows: [
+            ['Year 1 coupon', '0, it is due now', '4.50'],
+            ['Year 2 coupon', '1', '`4.50 ÷ 1.03 = 4.3689`'],
+            ['Year 3 coupon', '2', '`4.50 ÷ 1.03² = 4.2417`'],
+            ['Year 4 coupon', '3', '`4.50 ÷ 1.03³ = 4.1181`'],
+            ['Year 5 coupon and face value', '4', '`104.50 ÷ 1.03⁴ = 92.8469`']
+          ] },
           steps: [
-            'Coupon due at year 1: 4.50',
-            'Value at year 1 of the year 2 coupon: `4.50 ÷ 1.03 = 4.3689`',
-            'Value at year 1 of the year 3 coupon: `4.50 ÷ 1.03² = 4.2417`',
-            'Value at year 1 of the year 4 coupon: `4.50 ÷ 1.03³ = 4.1181`',
-            'Value at year 1 of the final 104.50: `104.50 ÷ 1.03⁴ = 92.8469`',
-            'Exposure = `4.50 + 4.3689 + 4.2417 + 4.1181 + 92.8469 = **110.0756**`',
+            'Exposure is the last column added up: `4.50 + 4.3689 + 4.2417 + 4.1181 + 92.8469 = **110.0756**`',
             'Recovery = `110.0756 × 0.40 = 44.0303`',
             '`LGD = 110.0756 × 0.60 = **66.0454**`'
           ],
           answer: 'If Fenwick defaulted at the end of year 1, an investor would have about 110.08 at stake and expect to lose about 66.05 of it.' } },
-      { p: 'The same logic gives the exposure at every other date. At year 4 it is `4.50 + 104.50 ÷ 1.03 = 105.9563`. At year 5 it is simply the final payment, 104.50. Exposure falls over time here because, as the bond nears maturity, fewer above-market coupons remain (the bond pays 4.50% while the risk-free rate is 3.00%, so its risk-free value is above par and drifts down to par).' },
-      { trap: 'Do not forget the payment due on the default date itself. The exposure at year 1 includes the year 1 coupon because it has not been paid: default means it is missed.' },
-      { tip: 'Recovery and loss always add back to the exposure: `44.0303 + 66.0454 = 110.0757` with rounding. A quick way to check your table.' },
-      { key: 'Exposure is the payment due plus the value of all later payments; LGD = exposure × (1 − recovery rate).' }
+      { h3: 'The same logic at every other date' },
+      { p: 'At year 4 the exposure is `4.50 + 104.50 ÷ 1.03 = 105.9563`. At year 5 it is simply the final payment, 104.50.' },
+      { p: 'It falls over time here. The bond pays 4.50% while the risk-free rate is 3.00%, so its risk-free value starts above par. As maturity nears, fewer of those above-market coupons remain, and the value drifts down to par.' },
+      { trap: 'Do not leave out the payment due on the default date itself. The exposure at year 1 includes the year 1 coupon, because default means it is missed.' },
+      { fig: { type: 'line', title: 'Fenwick’s exposure at each payment date', x: 'Year of default', y: 'Exposure, per 100 of face value', yMin: 104, series: [{ name: 'Exposure', pts: [[1, 110.0756], [2, 108.7429], [3, 107.3702], [4, 105.9563], [5, 104.5]] }] } },
+      { h3: 'Three working assumptions' },
+      { list: [
+        'Default can happen only on payment dates.',
+        'The recovery rate is a fixed share of the exposure.',
+        'The remaining payments are valued at the risk-free rate. We ask what the claim would be worth if it were safe, because that is the claim being lost.'
+      ] },
+      { key: 'Exposure is the payment due plus the value of all later payments. `LGD = Exposure × (1 − RR)`.' }
     ] },
 
-    { id: 'pd-hazard-survival', h: 'Probability of default, the hazard rate and survival', los: [0], blocks: [
-      { p: 'A bond can only default once. If it defaults in year 2, it cannot also default in year 3. So when we ask “what is the chance of default in year 3?” we must first ask “what is the chance the bond is still alive at the start of year 3?” This is why credit models use a **hazard rate**.' },
-      { def: ['Hazard rate', 'The probability that default happens during a period, given that it has not happened before the period starts. It is a conditional probability.'] },
-      { def: ['Probability of survival (POS)', 'The probability, seen from today, that no default has happened by a given date.'] },
-      { def: ['Probability of default for a year (PD)', 'The probability, seen from today, that default happens in that particular year. It is unconditional: it already allows for the chance of an earlier default.'] },
-      { eg: 'Imagine a game in which each year you roll a 100-sided die and lose if it shows 1 or 2. The chance of losing in any year you are still playing is 2%: that is the hazard rate. The chance of losing specifically in year 3 is smaller than 2%, because you must first survive years 1 and 2 (probability `98% × 98%`) and then lose in year 3.' },
-      { formula: 'POSₜ = (1 − h)ᵗ', name: 'Probability of survival', vars: [['POSₜ', 'probability of still being alive after t years'], ['h', 'constant annual hazard rate'], ['t', 'number of years']] },
-      { formula: 'PDₜ = h × POSₜ₋₁ = h × (1 − h)ᵗ⁻¹', name: 'Probability of default in year t', vars: [['PDₜ', 'probability, seen from today, of default in year t'], ['POSₜ₋₁', 'probability of surviving to the start of year t'], ['h', 'annual hazard rate']] },
-      { formula: 'PD₁ + PD₂ + ... + PD_T = 1 − POS_T', name: 'Cumulative probability of default', vars: [['POS_T', 'probability of surviving all T years'], ['PDₜ', 'probability of default in year t']] },
-      { worked: { title: 'Worked example: Fenwick’s default and survival probabilities', setup: 'Hazard rate `h = 1.50%` each year, so `1 − h = 0.985`.',
+    { id: 'pd-hazard-survival', h: 'Probability of default, the hazard rate and survival', q: 'How likely is default in one particular year, seen from today?',
+      link: 'You know the size of the loss. Now you need its chance, and there is one twist: to default in year 3, a bond must first get through years 1 and 2.',
+      los: [0], blocks: [
+      { h3: 'A bond can only default once' },
+      { p: 'If a bond defaults in year 2, it cannot also default in year 3. So before asking “what is the chance of default in year 3?” we must ask “what is the chance it is still alive when year 3 starts?”' },
+      { p: 'Imagine a game in which each year you roll a 100-sided die and lose if it shows 1 or 2. The chance of losing in any year you are still playing is 2%. The chance of losing specifically in year 3 is smaller than 2%, because you must first survive years 1 and 2 (probability `98% × 98%`) and then lose in year 3.' },
+      { p: 'Fenwick works the same way, with a 1.50% chance each year. Each year a slice of the bonds still alive drops out, and because fewer are left, the slice gets a little thinner.' },
+      { fig: { type: 'sketch', title: 'Each year, 1.50% of the bonds still alive drop out', w: 520, h: 222, draw: [
+        ['line', 98, 38, 143, 38, 1], ['arrow', 98, 38, 142, 38, 1], ['arrow', 239, 38, 283, 38, 1], ['arrow', 380, 38, 423, 38, 1],
+        ['path', [[120, 38], [120, 142]], 2, { arrow: true }], ['path', [[261, 38], [261, 142]], 2, { arrow: true }], ['path', [[402, 38], [402, 142]], 2, { arrow: true }],
+        ['box', 2, 8, 96, 60, ['100%', 'today'], 1], ['box', 143, 8, 96, 60, ['98.5000%', 'alive, year 1'], 1], ['box', 284, 8, 96, 60, ['97.0225%', 'alive, year 2'], 1], ['box', 424, 8, 94, 60, ['95.5672%', 'alive, year 3'], 1],
+        ['box', 62, 146, 116, 64, ['1.5000%', 'default, year 1'], 2], ['box', 203, 146, 116, 64, ['1.4775%', 'default, year 2'], 2], ['box', 344, 146, 116, 64, ['1.4553%', 'default, year 3'], 2]] } },
+      { h3: 'Three probabilities to keep apart' },
+      { p: 'The **hazard rate** is the probability that default happens during a period, given that it has not happened before the period starts. It is a **conditional** probability: in the die game it is the 2%.' },
+      { p: 'The **probability of survival (POS)** is the probability, seen from today, that no default has happened by a given date.' },
+      { p: 'The **probability of default (PD)** for a year is the probability, seen from today, that default happens in that particular year. It is **unconditional**: it already allows for the chance of an earlier default.' },
+      { formula: 'PDₜ = h × POSₜ₋₁ = h × (1 − h)ᵗ⁻¹', name: 'Probability of default in year t', say: 'Get through every earlier year, then default in this one.',
+        tex: '\\text{PD}_{t}\\;=\\;\\underbrace{h}_{\\text{default this year}}\\;\\times\\;\\underbrace{(1-h)^{t-1}}_{\\text{survive every year before it}}',
+        vars: [['h', 'constant annual hazard rate'], ['t', 'the year in question']],
+        forms: [['The chance of still being alive after t years: survive t times in a row.', 'POSₜ = (1 − h)ᵗ'], ['The chance of default at any time in T years: whatever is not survival.', 'PD₁ + PD₂ + ... + PD_T = 1 − POS_T']] },
+      { worked: { title: 'Worked example: default and survival probabilities for Fenwick', setup: 'Hazard rate `h = 1.50%` each year, so `1 − h = 0.985`. Each year’s PD uses the survival figure from the row above.',
+          grid: { head: ['Year', 'Alive at the start', 'PD in this year', 'POS at the end'], rows: [
+            ['1', '100.0000%', '`1.50% × 1 = 1.5000%`', '`0.985 = 98.5000%`'],
+            ['2', '98.5000%', '`1.50% × 0.985 = 1.4775%`', '`0.985² = 97.0225%`'],
+            ['3', '97.0225%', '`1.50% × 0.985² = 1.4553%`', '`0.985³ = 95.5672%`'],
+            ['4', '95.5672%', '`1.50% × 0.985³ = 1.4335%`', '`0.985⁴ = 94.1337%`'],
+            ['5', '94.1337%', '`1.50% × 0.985⁴ = 1.4120%`', '`0.985⁵ = 92.7217%`']
+          ] },
           steps: [
-            'Year 1: `PD₁ = 1.50%`; `POS₁ = 0.985 = 98.5000%`',
-            'Year 2: `PD₂ = 1.50% × 0.985 = 1.4775%`; `POS₂ = 0.985² = 97.0225%`',
-            'Year 3: `PD₃ = 1.50% × 0.985² = 1.4553%`; `POS₃ = 0.985³ = 95.5672%`',
-            'Year 4: `PD₄ = 1.50% × 0.985³ = 1.4335%`; `POS₄ = 0.985⁴ = 94.1337%`',
-            'Year 5: `PD₅ = 1.50% × 0.985⁴ = 1.4120%`; `POS₅ = 0.985⁵ = 92.7217%`',
             'Cumulative 5-year `PD = 1 − 0.927217 = **7.2783%**`',
-            'Check: `1.5000 + 1.4775 + 1.4553 + 1.4335 + 1.4120 = 7.2783%`'
+            'Check by adding the years: `1.5000 + 1.4775 + 1.4553 + 1.4335 + 1.4120 = 7.2783%`'
           ],
           answer: 'Each year’s unconditional PD shrinks a little because fewer bonds are left alive to default. Over five years there is about a 7.28% chance of default and a 92.72% chance of survival.' } },
-      { fig: { type: 'line', title: 'Fenwick: the chance of survival falls a little less each year', x: 'Years from today', y: 'Probability of survival (%)', series: [{ name: 'Survival probability', pts: [[0, 100], [1, 98.5], [2, 97.0225], [3, 95.5672], [4, 94.1337], [5, 92.7217]] }] } },
-      { trap: 'Two classic slips: using h itself as the PD for every year (that ignores the chance of an earlier default and overstates later PDs), and multiplying h by `POSₜ` instead of `POSₜ₋₁`. To default in year 3 you need to have survived to the end of year 2, so use `POS₂`.' },
-      { tip: 'Some texts write survival in continuous time as e^(−λt), where λ is the hazard intensity. The exam’s calculations use the discrete annual version above.' },
-      { key: 'The hazard rate is the conditional yearly default probability; the year-t PD is h times the chance of surviving to the start of year t.' }
+      { h3: 'What the survival curve looks like' },
+      { p: 'Survival starts at 100% and falls every year, by a little less each time. The drop between two dates is exactly the PD of the year in between.' },
+      { trap: 'Two classic slips. The first is using h itself as the PD for every year, which ignores the chance of an earlier default and overstates later PDs. The second is multiplying h by `POSₜ` instead of `POSₜ₋₁`. To default in year 3 the bond needs to have survived to the end of year 2, so use `POS₂`.' },
+      { p: 'Some texts write survival in continuous time as `e^(−λt)`, where λ is the hazard intensity. The exam’s calculations use the discrete annual version above.' },
+      { fig: { type: 'line', title: 'Fenwick’s chance of survival, year by year', x: 'Years from today', y: 'Probability of survival (%)', series: [{ name: 'Survival probability', pts: [[0, 100], [1, 98.5], [2, 97.0225], [3, 95.5672], [4, 94.1337], [5, 92.7217]] }] } },
+      { key: 'The PD for a year is the hazard rate times the chance of surviving to the start of that year.' }
     ] },
 
-    { id: 'expected-loss', h: 'Expected loss: combining loss and probability', los: [0], blocks: [
-      { def: ['Expected loss', 'The loss given default at a date multiplied by the probability of default at that date: the average loss the investor should expect from that date’s default risk.'] },
-      { formula: 'ELₜ = LGDₜ × PDₜ', name: 'Expected loss', vars: [['LGDₜ', 'loss given default at date t'], ['PDₜ', 'unconditional probability of default in year t, from the previous section']] },
-      { worked: { title: 'Worked example: Fenwick’s expected loss in years 1 and 2', setup: '`LGD₁ = 66.0454` and `PD₁ = 1.50%`. The year 2 exposure is `4.50 + 4.50 ÷ 1.03 + 4.50 ÷ 1.03² + 104.50 ÷ 1.03³ = 108.7429`.',
-          steps: [
-            'Year 1: `EL₁ = 66.0454 × 0.015 = **0.9907**`',
-            'Year 2: `LGD₂ = 108.7429 × 0.60 = 65.2458`',
-            'Year 2: `EL₂ = 65.2458 × 0.014775 = **0.9640**`'
-          ],
+    { id: 'expected-loss', h: 'Expected loss: combining loss and probability', q: 'What does default risk cost on average at each date?',
+      link: 'You have the loss if default happens, and the chance that it does. Put them together and you get the average cost of default for that date.',
+      los: [0], blocks: [
+      { h3: 'A few large losses, shared by everyone' },
+      { p: 'Picture 200 bonds exactly like Fenwick’s. With a 1.50% chance of default in year 1, about 3 of them fail. Each failure costs its holder 66.05, so together they cost 198.14. Shared across all 200 bonds, that is about 0.99 each.' },
+      { p: 'That average is the **expected loss** at a date: the loss given default multiplied by the probability of default at that date. No single investor loses 0.99. They lose nothing or they lose about 66, but 0.99 is the fair charge for the risk.' },
+      { fig: { type: 'sketch', title: '200 bonds like Fenwick’s: 3 default in year 1', w: 520, h: 214, draw: [
+        ...Array.from({ length: 200 }, (_, i) => { const bad = [47, 111, 153].includes(i); return ['dot', 22 + (i % 20) * 25, 14 + Math.floor(i / 20) * 20.5, bad ? 2 : 1, bad ? 9 : 5]; })] } },
+      { formula: 'ELₜ = LGDₜ × PDₜ', name: 'Expected loss', say: 'How much you would lose at that date, times how likely it is.', vars: [['LGDₜ', 'loss given default at date t'], ['PDₜ', 'unconditional probability of default in year t, from the previous section']] },
+      { worked: { title: 'Worked example: the expected loss on Fenwick’s bond in years 1 and 2', setup: 'The year 2 exposure is found like the year 1 exposure: `4.50 + 4.50 ÷ 1.03 + 4.50 ÷ 1.03² + 104.50 ÷ 1.03³ = 108.7429`.',
+          grid: { head: ['Year', 'LGD', 'PD', 'Expected loss'], rows: [
+            ['1', '`110.0756 × 0.60 = 66.0454`', '1.50%', '`66.0454 × 0.015 = **0.9907**`'],
+            ['2', '`108.7429 × 0.60 = 65.2458`', '1.4775%', '`65.2458 × 0.014775 = **0.9640**`']
+          ] },
           answer: 'Per 100 of face value, Fenwick’s default risk costs an expected 0.99 at year 1 and 0.96 at year 2, measured in money of those dates.' } },
-      { p: 'Expected losses at different dates are amounts at different times, so they cannot be compared or added directly in a valuation. That is the job of discounting in the next section. Adding the five undiscounted expected losses for Fenwick gives 4.6889, which overstates the value lost, because a loss in year 5 hurts less in today’s money than a loss in year 1.' },
-      { trap: 'Expected loss uses the probability of default, not the probability of survival. Survival is only a helper column to get the next year’s PD.' },
-      { key: 'Expected loss at a date = `LGD × PD` at that date; it is still a future amount until you discount it.' }
+      { h3: 'These losses fall on different dates' },
+      { fig: { type: 'timeline', title: 'Fenwick’s expected losses, in money of each date', from: 0, to: 5, unit: 'Year', flows: [[1, '−0.9907'], [2, '−0.9640'], [3, '−0.9376'], [4, '−0.9113'], [5, '−0.8853']] } },
+      { p: 'Amounts at different times cannot be compared or added directly in a valuation. Adding the five expected losses as they stand gives 4.6889. That overstates the value lost, because a loss in year 5 hurts less in today’s money than a loss in year 1. Discounting, in the next section, puts it right.' },
+      { trap: 'Expected loss uses the probability of default, not the probability of survival. Survival is only a helper column that gives you the next year’s PD.' },
+      { key: 'Expected loss at a date is `LGD × PD` at that date. It is still a future amount until you discount it.' }
     ] },
 
-    { id: 'cva-worked', h: 'Credit valuation adjustment: a complete five-year example', los: [0], blocks: [
-      { def: ['Credit valuation adjustment (CVA)', 'The sum, over all dates, of each date’s expected loss discounted to today at the risk-free rate. It is the present value of the expected credit losses and therefore the discount a risky bond trades at relative to an otherwise identical bond with no default risk.'] },
-      { formula: 'CVA = Σ_t ELₜ × DFₜ = Σ_t Exposureₜ × (1 − RR) × PDₜ × DFₜ', name: 'Credit valuation adjustment (CVA)', vars: [['ELₜ', 'expected loss at date t'], ['DFₜ', 'risk-free discount factor for date t'], ['RR', 'recovery rate'], ['PDₜ', 'probability of default in year t']], where: 'With a flat curve, `DFₜ = 1 ÷ (1 + r)^t`. With a sloping curve, use `1 ÷ (1 + S_t)^t` from the spot rates.' },
-      { formula: 'Value of risky bond = VND − CVA', name: 'Value of a risky bond', vars: [['VND', 'value assuming no default: the bond’s cash flows discounted at risk-free rates'], ['CVA', 'present value of the expected losses']] },
-      { fig: { type: 'flow', title: 'How the CVA is built, one date at a time', steps: [['Exposure', 'What you are owed at that date'], ['Loss given default', '`Exposure × (1 − RR)`'], ['Expected loss', 'Multiply by the PD for that year'], ['Present value', 'Multiply by the discount factor'], ['CVA', 'Add up all the dates']] } },
-      { h3: 'Step 1: the value assuming no default' },
-      { p: 'With a flat 3.00% curve, Fenwick’s VND is the 4.50 coupon times the 5-year annuity factor plus the discounted face value. The annuity factor is `(1 − 1.03⁻⁵) ÷ 0.03 = 4.579707`, so the coupons are worth `4.50 × 4.579707 = 20.6087` and the face value is worth `100 ÷ 1.03⁵ = 86.2609`. `VND = 20.6087 + 86.2609 = **106.8696**`.' },
-      { h3: 'Step 2: the CVA table' },
+    { id: 'cva-worked', h: 'Credit valuation adjustment: a complete five-year example', q: 'How do the expected losses turn into a price, a yield and a credit spread?',
+      link: 'Every piece is ready: exposure, loss given default, probability and expected loss. Now discount, add up, and price the bond from start to finish.',
+      open: { type: 'flow', title: 'How the CVA is built, one date at a time', quiet: true, steps: [
+        { t: 'Exposure', d: 'Owed at year 1', tone: 1, big: '110.08' },
+        { t: 'Loss given default', d: 'What would not come back', tone: 2, big: '66.05' },
+        { t: 'Expected loss', d: 'The average cost at year 1', tone: 2, big: '0.99' },
+        { t: 'Present value', d: 'The same cost, today', tone: 3, big: '0.96' },
+        { t: 'CVA', d: 'All five years together', tone: 2, big: '4.30' }
+      ], joins: ['times `1 − RR`', 'times `PD`', 'times `DF`', 'add up the years'] },
+      los: [0], blocks: [
+      { h3: 'The price of default risk' },
+      { p: 'The **credit valuation adjustment (CVA)** is the sum, over all dates, of each date’s expected loss discounted to today at the risk-free rate. It is the discount at which a risky bond trades compared with an otherwise identical bond that cannot default.' },
+      { formula: 'CVA = Σ_t ELₜ × DFₜ = Σ_t Exposureₜ × (1 − RR) × PDₜ × DFₜ', name: 'Credit valuation adjustment (CVA)', say: 'For every date: what is owed, times the share lost, times the chance, times the discount factor. Then add up the dates.',
+        tex: '\\text{CVA}\\;=\\;\\sum_{t}\\;\\underbrace{\\text{Exposure}_{t}\\times(1-\\text{RR})}_{\\text{loss given default}}\\;\\times\\;\\underbrace{\\text{PD}_{t}}_{\\text{its chance}}\\;\\times\\;\\underbrace{\\text{DF}_{t}}_{\\text{back to today}}',
+        where: '`DFₜ` is the risk-free discount factor. With a flat curve, `DFₜ = 1 ÷ (1 + r)^t`. With a sloping curve, use `1 ÷ (1 + S_t)^t` from the spot rates.',
+        forms: [['The same thing, starting from the expected losses.', 'CVA = Σ_t ELₜ × DFₜ'], ['The risky bond is then worth its value assuming no default (VND) less the CVA.', 'Value of risky bond = VND − CVA']] },
+      { h3: 'First, the value assuming no default' },
+      { p: 'The **VND** is the bond’s cash flows discounted at risk-free rates. With a flat 3.00% curve, Fenwick’s VND is the 4.50 coupon times the 5-year annuity factor, plus the discounted face value.' },
+      { p: 'The annuity factor is `(1 − 1.03⁻⁵) ÷ 0.03 = 4.579707`, so the coupons are worth `4.50 × 4.579707 = 20.6087`. The face value is worth `100 ÷ 1.03⁵ = 86.2609`. Together, `VND = 20.6087 + 86.2609 = **106.8696**`.' },
+      { h3: 'Next, the CVA table' },
       { table: { caption: 'Fenwick 4.50% 5-year bond: hazard rate 1.50%, recovery 40%, risk-free rate 3.00% flat', head: ['Year', 'Exposure', 'Recovery', 'LGD', 'PD', 'POS', 'Expected loss', 'DF', 'PV of EL'], rows: [
         ['1', '110.0756', '44.0303', '66.0454', '1.5000%', '98.5000%', '0.9907', '0.970874', '0.9618'],
         ['2', '108.7429', '43.4972', '65.2458', '1.4775%', '97.0225%', '0.9640', '0.942596', '0.9087'],
@@ -113,7 +204,8 @@ LESSON('r2-fi-04', {
         ['5', '104.5000', '41.8000', '62.7000', '1.4120%', '92.7217%', '0.8853', '0.862609', '0.7637'],
         ['Total', '', '', '', '7.2783%', '', '4.6889', '', '`CVA = 4.3019`']
       ] } },
-      { worked: { title: 'Worked example: filling in the year 3 row', setup: 'Year 3: two coupons and the final payment remain after the year 3 payment.',
+      { p: 'Read a row from left to right and it is the chart at the top of this page. Rows 1 and 2 you already know. Here is row 3 in full.' },
+      { worked: { title: 'Worked example: filling in the year 3 row', setup: 'At year 3 the coupon is due, and one more coupon and the final payment remain after it.',
           steps: [
             'Exposure = `4.50 + 4.50 ÷ 1.03 + 104.50 ÷ 1.03² = 4.50 + 4.3689 + 98.5013 = 107.3702`',
             'Recovery = `107.3702 × 0.40 = 42.9481`; `LGD = 107.3702 × 0.60 = 64.4221`',
@@ -123,8 +215,12 @@ LESSON('r2-fi-04', {
             'PV of expected loss = `0.9376 × 0.915142 = **0.8580**`'
           ],
           answer: 'Doing this for every year and adding the last column gives `CVA = 0.9618 + 0.9087 + 0.8580 + 0.8097 + 0.7637 = 4.3019`.' } },
-      { h3: 'Step 3: value, yield and credit spread' },
-      { worked: { title: 'Worked example: Fenwick’s fair value and credit spread', setup: '`VND = 106.8696`, `CVA = 4.3019`.',
+      { h3: 'Then the price, the yield and the spread' },
+      { fig: { type: 'chain', title: 'From a safe value to a credit spread', quiet: true, start: ['106.8696', 'value with no default'], hops: [
+        { by: 'subtract the CVA, 4.3019', to: ['102.5677', 'fair value of the bond'], tone: 2 },
+        { by: 'solve for its yield', to: ['3.9245%', 'yield to maturity'], tone: 3 },
+        { by: 'subtract the risk-free 3.00%', to: ['0.9245%', 'credit spread'], tone: 1 }] } },
+      { worked: { title: 'Worked example: the fair value and credit spread of Fenwick’s bond', setup: '`VND = 106.8696`, `CVA = 4.3019`.',
           steps: [
             'Fair value of the risky bond = `106.8696 − 4.3019 = **102.5677**`',
             'Yield to maturity: solve 102.5677 = `4.50 ÷ (1 + y) + 4.50 ÷ (1 + y)² + 4.50 ÷ (1 + y)³ + 4.50 ÷ (1 + y)⁴ + 104.50 ÷ (1 + y)⁵`',
@@ -133,140 +229,236 @@ LESSON('r2-fi-04', {
             'Credit spread = `3.9245% − 3.00% = **0.9245%**`, about 92 basis points'
           ],
           answer: 'Fenwick’s bond should trade at about 102.57 and yield about 92 bp over the risk-free curve.' } },
-      { p: 'Notice how close this is to a famous shortcut: credit spread ≈ hazard rate × loss severity = `1.50% × 0.60 = **0.90%**`. The intuition: each year the investor faces roughly a 1.50% chance of losing 60% of the claim, so they need roughly 0.90% a year of extra yield to break even. The exact figure differs a little because the exposure here is above par and because of compounding, but the shortcut is excellent for quick reasoning about how spreads move.' },
-      { trap: 'Discount expected losses with the risk-free discount factors, not with the bond’s own risky yield. Using the risky yield would double count the credit risk.' },
-      { trap: 'CVA is not the undiscounted total of expected losses (4.6889 here). It is the discounted total (4.3019).' },
-      { key: '`CVA` = Σ exposure × LGD share × PD × DF; risky value = VND − CVA; spread = risky YTM − risk-free YTM ≈ hazard rate × (1 − recovery).' }
+      { h3: 'A shortcut that comes very close' },
+      { p: 'Credit spread ≈ hazard rate × loss severity = `1.50% × 0.60 = **0.90%**`. Each year the investor faces roughly a 1.50% chance of losing 60% of the claim, so they need roughly 0.90% a year of extra yield to break even.' },
+      { p: 'The exact figure differs a little, because the exposure here is above par and because of compounding. For quick reasoning about how spreads move, the shortcut is excellent.' },
+      { trap: 'Discount expected losses with the risk-free discount factors, not with the bond’s own risky yield, which would count the credit risk twice. And the CVA is the discounted total (4.3019), not the undiscounted one (4.6889).' },
+      { key: 'Risky value = `VND − CVA`, and the spread is close to the hazard rate times the share lost.' }
     ] },
 
-    { id: 'scores-ratings', h: 'Credit scores and credit ratings', los: [1], blocks: [
-      { p: 'Before any model is built, the market already sorts borrowers by credit quality. Individuals and small firms get **credit scores**. Larger companies, governments and individual bond issues get **credit ratings**. Both are rankings, and that single fact explains most of their strengths and limits.' },
-      { h3: 'Credit scores' },
-      { def: ['Credit score', 'A number produced by a credit bureau or lender from a borrower’s credit history, used to rank individuals and small businesses by how likely they are to repay. Higher scores mean lower expected default risk.'] },
-      { p: 'Scores are built from the borrower’s track record: whether past bills were paid on time, how much debt they already carry relative to their limits, how long they have had credit, how often they have recently applied for new credit, and the mix of credit types. Lenders use them to approve loans, set interest rates and set credit limits. In many countries some uses are regulated: lenders may not use characteristics such as gender or religion.' },
+    { id: 'scores-ratings', h: 'Credit scores and credit ratings', q: 'Who sorts borrowers by credit quality, and how far can you trust the label?',
+      link: 'So far the chance of default was simply given. In practice someone has to judge it, and the first judgement most investors see is a score or a rating.',
+      open: { type: 'split', title: 'Who is borrowing decides which label you see', quiet: true, start: { t: 'Who owes the money?', d: 'Different borrowers, different labels' }, branches: [
+        { via: 'a person or a small firm', to: { t: 'Credit score', d: 'A number built from payment history', tone: 1 } },
+        { via: 'a company or a government', to: { t: 'Issuer rating', d: 'A letter grade for the borrower', tone: 1 } },
+        { via: 'one bond it has sold', to: { t: 'Issue rating', d: 'The letter, adjusted for the bond’s rank', tone: 3 } }] },
+      los: [1], blocks: [
+      { h3: 'Labels that put borrowers in order' },
+      { p: 'Before any model is built, the market already sorts borrowers by credit quality. Individuals and small firms get credit scores. Larger companies, governments and individual bond issues get credit ratings.' },
+      { p: 'Both are rankings, and that single fact explains most of their strengths and limits. A race result tells you who came first and second. It does not tell you by how many seconds.' },
+      { h3: 'Credit scores: a track record in one number' },
+      { p: 'A **credit score** is a number that a credit bureau or lender works out from a borrower’s credit history. It ranks people and small businesses by how likely they are to repay: the higher the score, the lower the expected default risk.' },
+      { p: 'It is built from the track record: whether past bills were paid on time, how much debt the borrower carries relative to their limits, how long they have had credit, how often they have recently applied for more, and the mix of credit types.' },
+      { p: 'Lenders use scores to approve loans, set interest rates and set credit limits. In many countries the law limits what may go in: lenders may not use characteristics such as gender or religion.' },
+      { h3: 'What a score cannot tell you' },
       { list: [
-        '**Ordinal**: a score ranks borrowers. It does not say directly that a borrower has, say, a 2% chance of default, and the gap between two scores is not a fixed difference in risk.',
-        'They are backward-looking: they reflect payment history, so a borrower whose circumstances have just changed may not show it yet.',
-        'They usually leave out things that matter, such as income or wealth, so two borrowers with the same score can differ a lot in true ability to pay.',
-        'The link between a score and actual default rates can drift over time and across economic conditions, so lenders recalibrate them.'
+        '**It is ordinal.** A score ranks borrowers. It does not say that someone has, say, a 2% chance of default, and the gap between two scores is not a fixed difference in risk.',
+        '**It looks backwards.** It reflects past payments, so a borrower whose circumstances have just changed may not show it yet.',
+        '**It leaves things out.** Income and wealth are usually missing, so two borrowers with the same score can differ a lot in true ability to pay.',
+        '**It drifts.** The link between a score and actual default rates changes over time and with the economy, so lenders recalibrate it.'
       ] },
-      { h3: 'Credit ratings' },
-      { def: ['Credit rating', 'A rating agency’s opinion, expressed as a letter grade, of the creditworthiness of an issuer (issuer rating) or of a specific debt issue (issue rating).'] },
-      { table: { caption: 'Long-term rating scales of the main agencies', head: ['Band', 'S&P and Fitch', 'Moody’s'], rows: [
-        ['Investment grade', 'AAA, AA, A, BBB (with + and −)', 'Aaa, Aa, A, Baa (with 1, 2, 3)'],
-        ['Lowest investment grade', 'BBB−', 'Baa3'],
-        ['High yield (speculative)', 'BB, B, CCC, CC, C', 'Ba, B, Caa, Ca, C'],
+      { h3: 'Credit ratings: a ladder with one line that matters' },
+      { p: 'A **credit rating** is a rating agency’s opinion, given as a letter grade, of the creditworthiness of an issuer or of one particular debt issue.' },
+      { p: 'The step between BBB− (Baa3) and BB+ (Ba1) matters a great deal. Bonds above it are **investment grade**. Bonds below it are **high yield**, also called speculative or junk.' },
+      { p: 'Many institutional investors may hold only investment grade bonds. So a downgrade across the line (the bond is then called a “fallen angel”) can trigger forced selling, and the spread can jump by more than the change in default risk alone would justify.' },
+      { fig: { type: 'sketch', title: 'The rating ladder, in S&P and Fitch letters', w: 480, h: 284, draw: [
+        ['area', [[20, 24], [92, 24], [92, 128], [20, 128]], 1], ['area', [[20, 156], [92, 156], [92, 272], [20, 272]], 2],
+        ['text', 56, 48, 'AAA', { bold: true }], ['text', 56, 72, 'AA', { bold: true }], ['text', 56, 96, 'A', { bold: true }], ['text', 56, 120, 'BBB', { bold: true }],
+        ['path', [[10, 142], [470, 142]], 2, { dash: true }],
+        ['text', 56, 178, 'BB', { bold: true }], ['text', 56, 200, 'B', { bold: true }], ['text', 56, 222, 'CCC to C', { bold: true, size: 15 }], ['text', 56, 258, 'D', { bold: true }],
+        ['text', 116, 62, 'Investment grade', { at: 'start', bold: true, tone: 1 }], ['text', 116, 86, 'lowest step is BBB−', { at: 'start', size: 15 }], ['text', 116, 188, 'High yield', { at: 'start', bold: true, tone: 2 }], ['text', 116, 212, 'highest step is BB+', { at: 'start', size: 15 }], ['text', 116, 258, 'in default', { at: 'start', size: 15 }],
+        ['path', [[318, 112], [350, 112], [350, 170], [318, 170]], 0, { arrow: true }], ['text', 362, 126, 'fallen angel:', { at: 'start', size: 15, bold: true }], ['text', 362, 164, 'forced selling', { at: 'start', size: 15 }]] } },
+      { table: { caption: 'The same ladder at the main agencies', head: ['Band', 'S&P and Fitch', 'Moody’s'], rows: [
+        ['Investment grade', 'AAA, AA, A, BBB', 'Aaa, Aa, A, Baa'],
+        ['Its lowest step', 'BBB−', 'Baa3'],
+        ['High yield', 'BB, B, CCC, CC, C', 'Ba, B, Caa, Ca, C'],
         ['In default', 'D', 'C (no separate D)']
       ] } },
-      { p: 'The line between BBB− (Baa3) and BB+ (Ba1) matters a great deal. Bonds above it are **investment grade**; bonds below it are **high yield** (also called speculative or junk). Many institutional investors may hold only investment grade bonds, so a downgrade across the line (a “fallen angel”) can trigger forced selling and a jump in the spread that is larger than the change in default risk alone would justify.' },
-      { h3: 'Issuer ratings, issue ratings and notching' },
-      { p: 'An **issuer rating** describes the company’s overall ability to pay its senior unsecured debt. An **issue rating** describes one particular bond and adjusts for where it ranks in a default. Moving an issue rating up or down from the issuer rating is called **notching**. A secured bond with strong collateral can be notched up because its recovery should be higher. A subordinated bond is notched down because it is paid only after senior creditors. Agencies typically notch more widely for high yield issuers than for investment grade issuers, because when default is a real possibility, recovery (and so seniority) matters much more to the expected loss.' },
-      { p: 'Agencies differ slightly in what a rating targets. Some ratings mainly rank the probability of default; others rank expected loss, which blends default probability with recovery. Notching is the bridge: it adds the recovery view to an issuer’s default view.' },
-      { h3: 'What ratings do well, and where they fall short' },
+      { p: 'S&P and Fitch split the steps with + and −, Moody’s with 1, 2 and 3. Agencies also differ slightly in what a rating targets. Some ratings mainly rank the probability of default. Others rank expected loss, which blends default probability with recovery.' },
+      { h3: 'Notching: one company, several ratings' },
+      { p: 'An **issuer rating** describes the company’s overall ability to pay its senior unsecured debt. An **issue rating** describes one bond and adjusts for where it ranks if there is a default. Moving the issue rating up or down from the issuer rating is called **notching**. It adds a view on recovery to a view on default.' },
+      { p: 'Take an issuer rated BB. Its bond secured on strong collateral should recover more, so it might be notched up one step to BB+. Its subordinated bond is paid only after the senior creditors, so it might be notched down two steps to B+.' },
+      { p: 'Agencies typically notch more widely for high yield issuers than for investment grade ones. When default is a real possibility, recovery, and so seniority, matters much more to the expected loss.' },
+      { fig: { type: 'sketch', title: 'Three bonds from one issuer rated BB', w: 480, h: 250, draw: [
+        ['box', 8, 92, 124, 66, ['BB', 'issuer rating']],
+        ['path', [[132, 108], [176, 108], [176, 40], [214, 40]], 1, { arrow: true }], ['arrow', 132, 125, 214, 125, 0], ['path', [[132, 142], [176, 142], [176, 210], [214, 210]], 2, { arrow: true }],
+        ['box', 218, 10, 90, 60, ['BB+', 'up one'], 1], ['box', 218, 95, 90, 60, ['BB', 'same']], ['box', 218, 180, 90, 60, ['B+', 'down two'], 2],
+        ['text', 322, 36, 'Secured bond', { at: 'start', size: 15, bold: true }], ['text', 322, 57, 'collateral to sell', { at: 'start', size: 15 }], ['text', 322, 121, 'Senior unsecured', { at: 'start', size: 15, bold: true }], ['text', 322, 142, 'the reference', { at: 'start', size: 15 }], ['text', 322, 206, 'Subordinated', { at: 'start', size: 15, bold: true }], ['text', 322, 227, 'paid last', { at: 'start', size: 15 }]] } },
+      { h3: 'Stable on purpose, and therefore late' },
+      { p: 'Agencies rate **through the cycle**. They aim at credit quality over a full business cycle and look past temporary swings, so ratings change rarely. That suits investors who do not want to trade on every wobble.' },
+      { p: 'A **point-in-time** measure, such as a default probability implied by market prices, reflects conditions today and moves quickly with the economy and the market.' },
+      { p: 'The price of stability is lag. Bond prices and credit default swap spreads usually move before a downgrade, sometimes months before. A rating change often confirms what the market has already priced.' },
+      { fig: { type: 'sketch', title: 'The market moves first, the rating follows', w: 480, h: 262, draw: [
+        ['line', 30, 226, 466, 226, 0, 2], ['text', 248, 252, 'time', { size: 15, soft: true }],
+        ['path', [[176, 34], [176, 226]], 0, { dash: true, width: 2 }], ['path', [[364, 34], [364, 226]], 0, { dash: true, width: 2 }],
+        ['path', [[30, 60], [364, 60], [364, 106], [460, 106]], 1], ['text', 42, 48, 'Rating', { at: 'start', bold: true, tone: 1 }],
+        ['path', [[30, 206], [100, 205], [176, 202], [236, 184], [290, 156], [364, 140], [460, 137]], 2, { curve: true }], ['text', 42, 190, 'Spread', { at: 'start', bold: true, tone: 2 }],
+        ['text', 176, 22, 'market reacts', { size: 15 }], ['text', 364, 22, 'downgrade', { size: 15 }], ['path', [[186, 88], [354, 88]], 0, { arrow: true, width: 2 }], ['text', 270, 112, 'the lag', { size: 15 }]] } },
+      { h3: 'What ratings do well' },
+      { p: 'They are simple, widely understood and consistent across sectors and countries. They are backed by long histories of default and of rating changes, which the next section puts to work.' },
+      { h3: 'Where else they fall short' },
       { list: [
-        '**Useful**: they are simple, widely understood, consistent across sectors and countries, and backed by long histories of default and transition data by rating.',
-        '**Ordinal, not cardinal**: AA is safer than BBB, but a rating is not a default probability. Two BBB bonds can trade at quite different spreads.',
-        '**Stable by design**: agencies rate **through the cycle**, looking past temporary swings, so ratings change rarely. That is helpful for investors who do not want to trade on every wobble, but it means ratings react slowly.',
-        '**They lag the market**: bond prices and credit default swap spreads usually move before a downgrade, sometimes months before. A rating change often confirms what the market already priced.',
-        '**Event risk is hard to rate**: a merger, a leveraged buyout, a lawsuit or a fraud can change credit quality overnight.',
-        '**Incentives**: in the usual issuer-pays model the issuer pays for its own rating, which creates a potential conflict of interest.'
+        '**Ordinal, not cardinal.** AA is safer than BBB, but a rating is not a default probability.',
+        '**Event risk is hard to rate.** A merger, a leveraged buyout, a lawsuit or a fraud can change credit quality overnight.',
+        '**Incentives.** Under the usual issuer-pays model the issuer pays for its own rating, a potential conflict of interest.'
       ] },
-      { def: ['Through-the-cycle versus point-in-time', 'A through-the-cycle measure aims at credit quality over a full business cycle and so moves slowly; a point-in-time measure (such as a market-implied default probability) reflects current conditions and moves quickly with the economy and the market.'] },
-      { trap: 'Ratings do not tell you the market price of risk. Two issuers with the same rating can have different spreads because of liquidity, sector news or because the market has already moved ahead of the agency.' },
-      { key: 'Scores rank individuals and small firms; ratings rank issuers and issues; both are ordinal, and ratings are stable through the cycle and so tend to lag market prices.' }
+      { trap: 'Ratings do not tell you the market price of risk. Two BBB bonds can trade at quite different spreads because of liquidity, sector news, or a market that has already moved ahead of the agency.' },
+      { key: 'Scores and ratings put borrowers in order. They do not measure the chance of default, and ratings tend to follow the market.' }
     ] },
 
-    { id: 'transition-expected-return', h: 'Rating transitions and the expected return on a bond', los: [2], blocks: [
-      { p: 'Even if a bond never defaults, its credit quality can drift. If it is downgraded, investors demand a wider spread and its price falls; if it is upgraded, the reverse. A **rating transition matrix** turns this into probabilities.' },
-      { def: ['Rating transition matrix', 'A table showing, for each starting rating, the probability that a bond will have each possible rating (including default) after a set period, usually one year. Each row adds up to 100%.'] },
-      { p: 'Rating transition probabilities come from long historical data on how ratings actually moved. The most likely outcome by far is no change (the large number on the diagonal), but the small chances of moving down, especially by several notches, carry a lot of weight because downgrades widen spreads sharply.' },
-      { h3: 'From spread changes to price changes' },
-      { p: 'If the spread changes and the risk-free rate does not, the bond’s yield changes by the spread change. From Level I, the percentage price change for a small yield change is approximately minus modified duration times the change in yield:' },
-      { formula: '%ΔP ≈ −ModDur × ΔSpread', name: 'Price change when the rating changes', vars: [['ModDur', 'modified duration at the end of the horizon, when the change is assumed to happen'], ['ΔSpread', 'new rating’s spread minus the current spread, as a decimal']], where: 'Add the convexity term for a better estimate: `½ × Convexity × ΔSpread²`.' },
-      { formula: 'Expected %ΔP = Σ_k p_k × %ΔP_k', name: 'Expected price change from migration', vars: [['p_k', 'probability of ending the year in rating k'], ['%ΔP_k', 'price change if the bond ends in rating k']] },
-      { h3: 'Worked example' },
-      { fig: { type: 'bars', title: 'Downgrades hurt far more than upgrades help: price change by new rating', unit: '%', dp: 2, items: [['AAA', 3.52], ['AA', 2.24], ['BBB', -3.52], ['BB', -13.76], ['B', -24.64], ['CCC/C', -54.08], ['Default', -60, 'assumed']] } },
-      { p: 'Harrow Utilities has an A-rated 8-year bond. Over the next year the bond will become a 7-year bond with a modified duration of about 6.40. Its current spread is 1.05%. The table gives the one-year transition row for an A-rated bond and the typical spread for each rating today (spreads are assumed not to change other than through rating migration).' },
-      { table: { caption: 'One-year transition probabilities for an A-rated bond, and spreads by rating', head: ['Rating after 1 year', 'Probability', 'Spread', 'Spread change', '%ΔP (−6.40 × change)', 'Probability × %ΔP'], rows: [
-        ['AAA', '0.05%', '0.50%', '−0.55%', '+3.52%', '+0.0018%'],
-        ['AA', '2.10%', '0.70%', '−0.35%', '+2.24%', '+0.0470%'],
-        ['A', '91.20%', '1.05%', '0.00%', '0.00%', '0.0000%'],
-        ['BBB', '5.60%', '1.60%', '+0.55%', '−3.52%', '−0.1971%'],
-        ['BB', '0.70%', '3.20%', '+2.15%', '−13.76%', '−0.0963%'],
-        ['B', '0.20%', '4.90%', '+3.85%', '−24.64%', '−0.0493%'],
-        ['CCC/C', '0.10%', '9.50%', '+8.45%', '−54.08%', '−0.0541%'],
-        ['Default', '0.05%', 'n/a', 'n/a', '−60.00% (assumed)', '−0.0300%'],
-        ['Total', '100.00%', '', '', '', '−0.3780%']
-      ] } },
-      { worked: { title: 'Worked example: Harrow’s expected price change and expected return', setup: 'Modified duration at year end 6.40; current spread 1.05%; the bond’s yield to maturity today is 4.60%. If it defaults we assume it falls from about par to a recovery of about 40, a loss of about 60%.',
+    { id: 'transition-expected-return', h: 'Rating transitions and the expected return on a bond', q: 'If a bond’s rating might change, what return should you really expect?',
+      link: 'A rating is not fixed. Agencies’ long records tell us how often one letter becomes another, and that is enough to work out what rating changes cost an investor.',
+      open: { type: 'flow', title: 'What one possible downgrade does to an A-rated bond', quiet: true, steps: [
+        { t: 'New rating', d: 'A becomes BBB', tone: 2, big: '5.60%', after: 'the chance in one year' },
+        { t: 'Spread change', d: 'From 1.05% to 1.60%', tone: 2, big: '+0.55%' },
+        { t: 'Price change', d: 'If it happens', tone: 2, big: '−3.52%' },
+        { t: 'Its share', d: 'Of the expected price change', tone: 1, big: '−0.1971%' }
+      ], joins: ['investors want more yield', 'times duration, 6.40', 'times its chance'] },
+      los: [2], blocks: [
+      { h3: 'Credit quality can drift' },
+      { p: 'A bond can lose value without ever defaulting. If it is downgraded, investors demand a wider spread and its price falls. If it is upgraded, the reverse happens.' },
+      { p: 'A **rating transition matrix** puts chances on this. For each starting rating it shows the probability that a bond will have each possible rating, including default, after a set period, usually one year. Each row adds up to 100%.' },
+      { p: 'The probabilities come from long historical records of how ratings actually moved. By far the most likely outcome is no change, the large number on the diagonal of the matrix. But the small chances of moving down, especially by several notches, carry a lot of weight, because downgrades widen spreads sharply.' },
+      { fig: { type: 'sketch', title: 'One row of the matrix: 1,000 A-rated bonds, one year later', w: 500, h: 210, draw: [
+        ['box', 6, 76, 110, 60, ['1,000', 'rated A'], 1],
+        ['path', [[116, 92], [160, 92], [160, 34], [206, 34]], 3, { arrow: true }], ['arrow', 116, 106, 206, 106, 0], ['path', [[116, 120], [160, 120], [160, 178], [206, 178]], 2, { arrow: true }],
+        ['text', 218, 40, '21.5', { at: 'start', bold: true, size: 18, tone: 3 }], ['text', 272, 40, 'move up to AA or AAA', { at: 'start', size: 15 }],
+        ['text', 218, 112, '912', { at: 'start', bold: true, size: 18 }], ['text', 272, 112, 'are still rated A', { at: 'start', size: 15 }],
+        ['text', 218, 184, '66.5', { at: 'start', bold: true, size: 18, tone: 2 }], ['text', 272, 184, 'move down or default', { at: 'start', size: 15 }]] } },
+      { h3: 'From a new spread to a new price' },
+      { p: 'If the spread changes and the risk-free rate does not, the bond’s yield changes by exactly the spread change. From Level I, a small change in yield moves the price by about minus modified duration times that change.' },
+      { formula: '%ΔP ≈ −ModDur × ΔSpread', name: 'Price change when the rating changes', say: 'A wider spread lowers the price, and a longer bond feels it more.', vars: [['ModDur', 'modified duration at the end of the horizon, when the change is assumed to happen'], ['ΔSpread', 'the new rating’s spread minus the current spread']],
+        forms: [['For a better estimate, above all for large moves, add convexity.', '%ΔP ≈ −ModDur × ΔSpread + ½ × Convexity × ΔSpread²'], ['Then weight each rating’s price change by its probability and add them up.', 'Expected %ΔP = Σ_k p_k × %ΔP_k']] },
+      { p: 'Harrow Utilities has an A-rated 8-year bond with a spread of 1.05%. A year from now it will be a 7-year bond with a modified duration of about 6.40. We assume the typical spread for each rating stays as it is today, so only a change of rating moves the price.' },
+      { worked: { title: 'Worked example: the expected return on Harrow’s bond', setup: 'Modified duration at year end 6.40; yield to maturity today 4.60%. If it defaults, we assume it falls from about par to a recovery of about 40, a loss of about 60%.',
+          grid: { caption: 'One-year outcomes for an A-rated bond', head: ['Rating after 1 year', 'Probability', 'Spread', 'Spread change', '%ΔP (−6.40 × change)', 'Probability × %ΔP'], rows: [
+            ['AAA', '0.05%', '0.50%', '−0.55%', '+3.52%', '+0.0018%'],
+            ['AA', '2.10%', '0.70%', '−0.35%', '+2.24%', '+0.0470%'],
+            ['A', '91.20%', '1.05%', '0.00%', '0.00%', '0.0000%'],
+            ['BBB', '5.60%', '1.60%', '+0.55%', '−3.52%', '−0.1971%'],
+            ['BB', '0.70%', '3.20%', '+2.15%', '−13.76%', '−0.0963%'],
+            ['B', '0.20%', '4.90%', '+3.85%', '−24.64%', '−0.0493%'],
+            ['CCC/C', '0.10%', '9.50%', '+8.45%', '−54.08%', '−0.0541%'],
+            ['Default', '0.05%', 'n/a', 'n/a', '−60.00% (assumed)', '−0.0300%'],
+            ['Total', '100.00%', '', '', '', '**−0.3780%**']
+          ] },
           steps: [
-            'Downgrade to BBB: spread change = `1.60% − 1.05% = 0.55%`; `%ΔP = −6.40 × 0.55% = −3.52%`; weighted: `0.0560 × (−3.52%) = −0.1971%`',
-            'Downgrade to BB: change = `3.20% − 1.05% = 2.15%`; `%ΔP = −6.40 × 2.15% = −13.76%`; weighted: `0.0070 × (−13.76%) = −0.0963%`',
-            'Upgrade to AA: change = `0.70% − 1.05% = −0.35%`; `%ΔP = +2.24%`; weighted: `0.0210 × 2.24% = +0.0470%`',
-            'Repeat for every row; default adds `0.0005 × (−60%) = −0.0300%`',
-            'Expected `%ΔP = 0.0018 + 0.0470 + 0 − 0.1971 − 0.0963 − 0.0493 − 0.0541 − 0.0300 = **−0.3780%**`',
-            'Expected one-year return ≈ yield + expected %ΔP from migration = `4.60% − 0.3780% = **4.22%**`'
+            'One row down, BB: change = `3.20% − 1.05% = 2.15%`; `%ΔP = −6.40 × 2.15% = −13.76%`; weighted: `0.0070 × (−13.76%) = −0.0963%`',
+            'One row up, AA: change = `0.70% − 1.05% = −0.35%`; `%ΔP = −6.40 × (−0.35%) = +2.24%`; weighted: `0.0210 × 2.24% = +0.0470%`',
+            'Default adds `0.0005 × (−60%) = −0.0300%`',
+            'Add the last column: expected `%ΔP = **−0.3780%**`',
+            'Expected one-year return ≈ yield + expected price change = `4.60% − 0.3780% = **4.22%**`'
           ],
-          answer: 'Although there is a 91.20% chance nothing happens, the expected return on Harrow’s bond is about 0.38% below its yield because of possible downgrades and default.' } },
-      { p: 'The asymmetry is the lesson. Upgrades are possible but bring small gains (the spread can only fall so far), while downgrades, though not very likely, bring large losses. So the yield on a corporate bond overstates what an investor should expect to earn. Expected return is lower still for longer bonds, because higher modified duration magnifies every spread change.' },
-      { tip: 'If you are also given convexity, add ½ × Convexity × (ΔSpread)² to each row’s %ΔP. It makes every price change slightly more positive and matters most for the large downgrades.' },
-      { trap: 'Use the spread change (new rating’s spread minus the current spread), not the new spread itself, and use the duration the bond will have when the migration happens (end of the year), not today’s duration if they differ.' },
-      { key: 'Expected `%ΔP` = Σ probability × (−ModDur × ΔSpread); because downgrades hurt more than upgrades help, expected return is below the bond’s yield.' }
+          answer: 'There is a 91.20% chance that nothing happens. Even so, the expected return on Harrow’s bond is about 0.38% below its yield, because of possible downgrades and default.' } },
+      { h3: 'Small gains, large losses' },
+      { p: 'The asymmetry is the lesson. Upgrades bring small gains, because the spread can only fall so far. Downgrades are not very likely, but they bring large losses. A rare fall to B or CCC hurts most if it happens, while the common slip to BBB does the most damage on average.' },
+      { p: 'So the yield on a corporate bond overstates what an investor should expect to earn. The gap is wider still for longer bonds, because a higher modified duration magnifies every spread change.' },
+      { fig: { type: 'bars', title: 'The price change if it happens', unit: '%', dp: 2, items: [['AAA', 3.52], ['AA', 2.24], ['BBB', -3.52], ['BB', -13.76], ['B', -24.64], ['CCC/C', -54.08], ['Default', -60]] } },
+      { fig: { type: 'bars', title: 'What it adds to the average, once weighted by its chance', unit: '%', dp: 4, items: [['AAA', 0.0018], ['AA', 0.0470], ['BBB', -0.1971], ['BB', -0.0963], ['B', -0.0493], ['CCC/C', -0.0541], ['Default', -0.03]] } },
+      { p: 'If a question gives you convexity, add `½ × Convexity × ΔSpread²` to each row. It makes every price change slightly more positive and matters most for the large downgrades.' },
+      { trap: 'Use the spread change, the new spread minus the current one, not the new spread itself. And use the duration the bond will have when the rating changes, at the end of the year, not today’s.' },
+      { key: 'Downgrades hurt more than upgrades help, so a corporate bond’s expected return is below its yield.' }
     ] },
 
-    { id: 'structural-models', h: 'Structural models: debt and equity as options on the firm', los: [3], blocks: [
-      { p: 'So far we simply assumed a hazard rate. Where could a default probability come from? The two families of credit models give different answers. **Structural models** say: look at the company’s balance sheet. A company defaults when the value of its assets falls below what it owes. Default is caused by something we can describe, the firm’s asset value hitting a threshold.' },
-      { h3: 'The option analogy' },
-      { p: 'Take the simplest firm: its assets are worth A, and its only debt is a zero-coupon bond with face value K due at time T. At T, the shareholders look at the assets. If `A_T` is more than K, they pay the bondholders K and keep the rest. If `A_T` is less than K, limited liability means they walk away: the bondholders take the assets and the shareholders get nothing.' },
-      { formula: 'Equity_T = max(A_T − K, 0)', name: 'Equity as a call option', vars: [['A_T', 'value of the firm’s assets at time T'], ['K', 'face value of the debt due at T']], where: 'This is exactly the payoff of a European call option on the firm’s assets with strike K.' },
-      { formula: 'Debt_T = min(A_T, K) = K − max(K − A_T, 0)', name: 'Debt as a safe bond minus a put', vars: [['A_T', 'value of the firm’s assets at time T'], ['K', 'face value of the debt due at T']], where: 'The bondholders receive K minus the payoff of a European put on the assets with strike K. They are, in effect, holding risk-free debt and have sold a put to the shareholders.' },
-      { table: { caption: 'Kestrel Foods: zero-coupon debt with face value 100, payoffs at maturity', head: ['Asset value at T', 'Equity (call)', 'Put payoff', 'Debt = 100 − put'], rows: [
+    { id: 'structural-models', h: 'Structural models: debt and equity as options on the firm', q: 'Can a company’s balance sheet tell you why and when it would default?',
+      link: 'Ratings record how often companies like this one have failed. The next question is why one particular company would fail, and structural models answer it from the balance sheet.',
+      los: [3], blocks: [
+      { h3: 'Default happens when assets fall below debt' },
+      { p: 'So far we simply assumed a hazard rate. Where could a default probability come from? The two families of credit models give different answers. **Structural models** look at the balance sheet: a company defaults when the value of its assets falls below what it owes.' },
+      { p: 'Take the simplest firm. Its assets are worth A, and its only debt is a zero-coupon bond with face value K due at time T. At T the shareholders compare the two. Our example is Kestrel Foods, which owes 100.' },
+      { fig: { type: 'split', title: 'At the due date, Kestrel’s shareholders have a choice', quiet: true, start: { t: 'The debt of 100 is due', d: 'What are the assets worth?' }, branches: [
+        { via: 'more than 100, say 140', to: { t: 'Pay the debt, keep the rest', d: 'Lenders get 100, shareholders get 40', tone: 1 } },
+        { via: 'less than 100, say 70', to: { t: 'Walk away', d: 'Lenders take the assets, 70. Shareholders get nothing.', tone: 2 } }] } },
+      { p: 'Walking away is allowed because of limited liability: shareholders can lose what they put in, but they never have to top up the company’s debts.' },
+      { h3: 'That choice is an option' },
+      { p: 'Shareholders gain everything above 100 and never lose below it. That is exactly the payoff of a European call on the firm’s assets with strike K.' },
+      { p: 'Lenders have the other side. They receive K at best, and less if the assets fall short. That is a safe bond minus the payoff of a European put with strike K. In effect they hold risk-free debt and have sold a put to the shareholders.' },
+      { fig: { type: 'line', title: 'Who gets what at maturity, for debt with a face value of 100', x: 'Value of the firm’s assets at T', y: 'Payoff', series: [{ name: 'Debt', pts: [[0, 0], [100, 100], [160, 100]] }, { name: 'Equity', pts: [[0, 0], [100, 0], [160, 60]] }], xTicks: [0, 40, 80, 100, 120, 160] } },
+      { formula: 'Equity_T = max(A_T − K, 0); Debt_T = min(A_T, K) = K − max(K − A_T, 0)', name: 'Equity is a call, risky debt is a safe bond less a put', say: 'On the due date the assets are shared out between lenders and shareholders, and nothing is left over.', vars: [['A_T', 'value of the firm’s assets at time T'], ['K', 'face value of the debt due at T'], ['r', 'risk-free rate, continuously compounded']],
+        forms: [['Before the due date the same split holds in values. Equity is the price of the call.', 'Equity = Call(A, K)'], ['Debt is the same promise if it were risk-free, less the price of the put.', 'Debt = K × e^(−rT) − Put(A, K)']] },
+      { table: { caption: 'Kestrel Foods: payoffs when debt of 100 falls due', head: ['Asset value at T', 'Equity (call)', 'Put payoff', 'Debt = 100 − put'], rows: [
         ['140', '40', '0', '100'],
         ['100', '0', '0', '100'],
         ['70', '0', '30', '70'],
         ['40', '0', '60', '40']
       ] } },
-      { fig: { type: 'line', title: 'Who gets what at maturity, for debt with a face value of 100', x: 'Value of the firm’s assets at T', y: 'Payoff', series: [{ name: 'Equity', pts: [[0, 0], [100, 0], [160, 60]] }, { name: 'Debt', pts: [[0, 0], [100, 100], [160, 100]] }], xTicks: [0, 40, 80, 100, 120, 160], note: 'Equity has the shape of a long call with strike 100. Debt rises with the assets, then stops at 100.' } },
-      { p: 'Today, before T, the same logic holds in value terms:' },
-      { formula: 'Equity today = value of a call on A with strike K', name: 'Equity value today', where: 'This is why equity holders like volatility: like any option holder, they gain from the upside and are protected on the downside.' },
-      { formula: 'Debt today = K × e^(−rT) − value of a put on A with strike K', name: 'Debt value today', vars: [['K × e^(−rT)', 'value of the same promise if it were risk-free'], ['r', 'risk-free rate, continuously compounded']], where: 'The put is the value of the default risk.' },
-      { p: 'Adding the two gives A = equity + debt, which is put-call parity in disguise. The put is the key insight: the credit risk of a bond is the value of the option the shareholders hold to hand over the assets instead of paying. Anything that makes that put more valuable (higher leverage K ÷ A, higher asset volatility, longer time to maturity in most cases) makes the debt riskier and widens its spread.' },
-      { h3: 'Turning it into a probability (illustration)' },
-      { p: 'The best-known structural model is the **Merton model**, which assumes asset value follows a lognormal process (the Black-Scholes-Merton setting). In it, the risk-neutral probability that the assets end below K is `N(−d₂)`, where `d₂ = [ln(A ÷ K) + (r − ½σ²)T] ÷ (σ√T)` and σ is the volatility of asset value. For Kestrel with `A = 150`, `K = 100`, `σ = 25%`, `r = 3%` and `T = 1`: `ln(1.5) = 0.405465`, `½σ² = 0.03125`, so `d₂ = (0.405465 + 0.03 − 0.03125) ÷ 0.25 = 1.6169` and `N(−1.6169) ≈ 5.30%`. The number `d₂` is a version of **distance to default**: how many standard deviations the assets are above the default point.' },
-      { h3: 'Assumptions' },
+      { h3: 'The put is the credit risk' },
+      { p: 'In every row, equity and debt add up to the assets. That is put-call parity in disguise. The key insight is the put: the credit risk of a bond is the value of the shareholders’ option to hand over the assets instead of paying.' },
+      { p: 'Anything that makes that put more valuable makes the debt riskier and widens its spread: higher leverage (K ÷ A), higher asset volatility and, in most cases, a longer time to maturity.' },
+      { trap: 'Lenders are short a put, not long one. Higher asset volatility raises the value of the put and of the call, so equity gains and debt loses. Shareholders and bondholders want opposite things from risk.' },
+      { h3: 'From the balance sheet to a probability' },
+      { p: 'The best-known structural model is the **Merton model**. It assumes that asset value follows a lognormal process, the setting of Black, Scholes and Merton. Then the risk-neutral probability that the assets end below K is `N(−d₂)`, where σ is the volatility of asset value.' },
+      { p: 'The number `d₂` is a version of the **distance to default**: how many standard deviations the assets are above the point where default starts. The further away the cliff, the smaller the shaded tail.' },
+      { fig: { type: 'sketch', title: 'Where Kestrel’s assets could be in one year', w: 500, h: 256, draw: [
+        ['area', [[20, 196], [30.5, 195.9], [40.9, 195.6], [51.4, 194.7], [61.8, 193], [72.3, 189.7], [82.7, 184.3], [93.2, 176.4], [103.6, 165.7], [114.1, 152.4], [124.5, 137.1], [124.5, 196]], 2],
+        ['path', [[20, 196], [40.9, 195.6], [61.8, 193], [82.7, 184.3], [103.6, 165.7], [124.5, 137.1], [145.5, 103.7], [166.4, 73.6], [187.3, 53.4], [208.2, 46], [229.1, 50.8], [250, 64.5], [270.9, 83.3], [291.8, 103.6], [312.7, 123], [333.6, 140.2], [354.5, 154.4], [375.5, 165.6], [396.4, 174.2], [417.3, 180.6], [438.2, 185.3], [459.1, 188.6], [480, 191]], 1, { curve: true }],
+        ['line', 12, 196, 488, 196, 0, 2], ['line', 124.5, 72, 124.5, 196, 2, 2], ['path', [[229.1, 56], [229.1, 196]], 0, { dash: true, width: 2 }],
+        ['text', 124.5, 218, '100', { bold: true, tone: 2 }], ['text', 124.5, 238, 'debt due', { size: 15 }], ['text', 229.1, 218, '150', { bold: true }], ['text', 229.1, 238, 'assets today', { size: 15 }],
+        ['text', 14, 126, '5.30%', { at: 'start', bold: true, tone: 2 }], ['text', 14, 146, 'default', { at: 'start', size: 15 }], ['text', 340, 90, 'the debt is paid', { at: 'start', size: 15 }]] } },
+      { worked: { title: 'Worked example: a default probability for Kestrel', setup: 'Assets `A = 150`, debt `K = 100` due in `T = 1` year, asset volatility `σ = 25%`, risk-free rate `r = 3%`.',
+          steps: [
+            'The formula: `d₂ = [ln(A ÷ K) + (r − ½σ²)T] ÷ (σ√T)`',
+            'How far assets are above debt: `ln(150 ÷ 100) = ln(1.5) = 0.405465`',
+            'The drift: `½σ² = 0.03125`, so `r − ½σ² = 0.03 − 0.03125`',
+            '`d₂ = (0.405465 + 0.03 − 0.03125) ÷ 0.25 = **1.6169**`',
+            'Default probability = `N(−1.6169) ≈ **5.30%**`'
+          ],
+          answer: 'Kestrel’s assets are about 1.6 standard deviations above the default point, which leaves roughly a 5.3% risk-neutral chance of default within the year. For the exam, make sure you can explain where this number comes from and what would raise it.' } },
+      { h3: 'What the basic model assumes' },
       { list: [
-        'The firm’s assets are traded (or at least can be valued as if traded) and their value follows a known random process with known volatility.',
-        'The capital structure is simple: in the basic model, one zero-coupon bond and equity.',
-        'Default can only happen at maturity in the basic model, and only because assets are below debt.',
+        'The firm’s assets are traded, or can be valued as if they were, and follow a known random process with known volatility.',
+        'The capital structure is simple: one zero-coupon bond and equity.',
+        'Default can happen only at maturity, and only because assets are below debt.',
         'Interest rates are constant and markets are frictionless.'
       ] },
-      { h3: 'Strengths and weaknesses' },
-      { list: [
-        '**Strength: it explains why default happens**, linking default to leverage and asset volatility. That is valuable for credit analysis and for thinking about how a change in balance sheet changes risk.',
-        '**Strength: it gives a default probability and recovery** from the balance sheet, so it can be used for a company with no traded bonds, and it shows clearly how equity and debt values are connected.',
-        '**Weakness: asset value and asset volatility are not observable.** They must be estimated, usually from equity prices and financial statements, which are themselves noisy and only updated quarterly.',
-        '**Weakness: it needs strong simplifying assumptions** about the capital structure and the asset process; real firms have many debts with different maturities and seniorities.',
-        '**Weakness: it cannot be fully calibrated to market prices** of the firm’s bonds, so its prices can disagree with the market. That limits its use for pricing and hedging.'
-      ] },
-      { trap: 'Debt holders are short a put, not long one. Higher asset volatility raises the put’s value, which raises equity value and lowers debt value: shareholders and bondholders want opposite things from risk.' },
-      { key: 'Structural models: equity = call on assets, risky debt = risk-free debt − put on assets; they explain default but rely on unobservable asset values.' }
+      { p: 'Later versions relax some of these. For example, default can come as soon as assets touch a barrier, before the debt is due. The idea stays the same.' },
+      { h3: 'Its strengths' },
+      { p: '**It explains why default happens.** Default is linked to leverage and asset volatility, so you can ask how a change in the balance sheet changes the risk, and see how equity and debt values are connected.' },
+      { p: '**It gives both a default probability and a recovery** from the balance sheet. So it can be used even for a company with no traded bonds.' },
+      { h3: 'Its weaknesses' },
+      { p: '**Asset value and asset volatility cannot be observed.** They are estimated, usually from equity prices and from financial statements that are noisy and only updated quarterly.' },
+      { p: '**The assumptions are strong.** Real firms have many debts with different maturities and seniorities.' },
+      { p: '**It cannot be fully calibrated to the market prices** of the firm’s bonds. Its prices can disagree with the market, which limits its use for pricing and hedging.' },
+      { key: 'Equity is a call on the firm’s assets. Risky debt is safe debt less a put. The put is the credit risk.' }
     ] },
 
-    { id: 'reduced-form-models', h: 'Reduced-form models, and how the two families compare', los: [3], blocks: [
-      { p: '**Reduced-form models** take a different stance: do not try to explain the mechanics of default; just model when it happens. Default is a random event that can strike at any time, like a surprise, with a probability per period given by a hazard rate. The hazard rate is allowed to depend on observable variables.' },
+    { id: 'reduced-form-models', h: 'Reduced-form models, and how the two families compare', q: 'What if you model when default happens, and leave aside why?',
+      link: 'Structural models explain default but need asset values that nobody can see. The second family gives up the explanation and gains inputs you can observe.',
+      open: { type: 'flow', title: 'How a reduced-form model is put to work', quiet: true, steps: [
+        { t: 'What you can see', d: 'Company ratios, the economy, market spreads', tone: 1 },
+        { t: 'Hazard rate', d: 'The chance of default each period', tone: 2 },
+        { t: 'Model price', d: 'Exposure, expected loss and CVA', tone: 3 }
+      ], joins: ['estimate', 'price the bond'], loop: 'Not the market price? Adjust the hazard rate and price again. This is calibration.' },
+      los: [3], blocks: [
+      { h3: 'Default as a surprise' },
+      { p: '**Reduced-form models** do not try to explain the mechanics of default. They just model when it happens. Default is a random event that can strike at any time, with a probability per period given by a hazard rate.' },
+      { p: 'Think of a car insurer. It does not predict which bolt will fail. It knows that drivers of this age in this city have so many accidents a year, and it prices on that.' },
+      { p: 'A structural model watches the asset value approach the debt, so its default can be seen coming. In a reduced-form model all is well until, one day, it is not.' },
+      { fig: { type: 'sketch', title: 'The same default, seen by the two families', w: 520, h: 262, draw: [
+        ['text', 125, 20, 'Structural', { bold: true }], ['text', 395, 20, 'Reduced-form', { bold: true }],
+        ['line', 14, 226, 246, 226, 0, 2], ['line', 284, 226, 508, 226, 0, 2],
+        ['path', [[14, 162], [246, 162]], 2, { dash: true, width: 2 }], ['text', 18, 182, 'debt', { at: 'start', size: 15, tone: 2 }],
+        ['path', [[14, 66], [36, 78], [54, 60], [76, 84], [94, 76], [116, 106], [134, 94], [156, 128], [172, 118], [204, 162]], 1], ['dot', 204, 162, 2, 8], ['text', 206, 196, 'default', { size: 15, tone: 2 }], ['text', 112, 56, 'asset value', { at: 'start', size: 15, tone: 1 }],
+        ['path', [[284, 86], [442, 86]], 1], ['path', [[442, 90], [442, 200]], 2, { dash: true, width: 2 }], ['dot', 442, 200, 2, 8], ['text', 432, 206, 'default', { at: 'end', size: 15, tone: 2 }], ['text', 284, 72, 'alive', { at: 'start', size: 15, tone: 1 }], ['text', 284, 130, 'it could strike', { at: 'start', size: 15 }], ['text', 284, 150, 'at any time', { at: 'start', size: 15 }],
+        ['text', 130, 250, 'time', { size: 15, soft: true }], ['text', 396, 250, 'time', { size: 15, soft: true }]] } },
+      { h3: 'What drives the hazard rate' },
+      { p: 'The hazard rate may depend on variables you can observe. Company variables include leverage, interest coverage, profitability, cash flow volatility, size and sector.' },
+      { p: 'Macroeconomic variables include growth, unemployment, interest rates and credit conditions. They let hazard rates rise in recessions and fall in expansions.' },
+      { h3: 'You have already used one' },
+      { p: 'Hazard and recovery rates are estimated or, more often, **calibrated**: chosen so that model prices match the market prices of the firm’s bonds or credit default swaps.' },
+      { p: 'The CVA calculations in this chapter start from a hazard rate and a recovery rate, so they are reduced-form calculations. None of them needed the firm’s assets to be traded, or a simple capital structure.' },
+      { h3: 'Strengths' },
       { list: [
-        'Company variables: leverage, interest coverage, profitability, cash flow volatility, size, sector.',
-        'Macroeconomic variables: economic growth, unemployment, interest rates, credit conditions, so that hazard rates rise in recessions and fall in expansions.'
+        '**The inputs are observable**, such as financial ratios, macro data and market spreads.',
+        '**They fit market prices**, so they can price and hedge other credit instruments consistently with today’s spreads.',
+        '**The hazard rate can move with the business cycle**, so they capture how default risk rises in downturns.'
       ] },
-      { p: 'The hazard rates and recovery rates are then estimated, or more often **calibrated** so that model prices match the market prices of the firm’s bonds or credit default swaps. The CVA calculations in this chapter, which start from a hazard rate and a recovery rate, are reduced-form calculations. Reduced-form models do not need the firm’s assets to be traded, nor a simple capital structure.' },
-      { h3: 'Strengths and weaknesses' },
+      { h3: 'Weaknesses' },
       { list: [
-        '**Strength: inputs are observable**, such as financial ratios, macro data and market spreads.',
-        '**Strength: they fit market prices**, so they can be calibrated to current spreads and used to price and hedge other credit instruments consistently.',
-        '**Strength: the hazard rate can vary with the business cycle**, so they capture the way default risk rises in downturns.',
-        '**Weakness: they do not explain why default happens**; default is a surprise event, so the model says little about which balance-sheet change made default more likely.',
-        '**Weakness: they assume the hazard process is correctly specified**. If the chosen variables or the functional form are wrong, so is everything that follows, and back-testing them is hard because defaults are rare.'
+        '**They do not explain why default happens.** Default is a surprise, so the model says little about which change in the balance sheet made it more likely.',
+        '**They rely on the right hazard process.** If the chosen variables or the shape of the relation are wrong, so is everything that follows. Back-testing is hard because defaults are rare.'
       ] },
+      { h3: 'The two families, line by line' },
       { table: { caption: 'Structural versus reduced-form credit models', head: ['Feature', 'Structural', 'Reduced-form'], rows: [
         ['What causes default', 'Asset value falls below debt (explained)', 'A random event at a hazard rate (not explained)'],
         ['Key inputs', 'Asset value, asset volatility, debt structure', 'Hazard rate and recovery, linked to company and macro data'],
@@ -274,147 +466,218 @@ LESSON('r2-fi-04', {
         ['Calibrate to bond prices?', 'Not fully', 'Yes'],
         ['Business cycle', 'Only through asset values', 'Directly, through macro variables in the hazard rate'],
         ['Main uses', 'Understanding credit risk, firms without traded debt', 'Pricing, relative value, hedging'],
-        ['Option link', 'Equity = call; debt = risk-free debt − put', 'None needed']
+        ['Option link', 'Equity is a call; debt is safe debt less a put', 'None needed']
       ] } },
-      { tip: 'Memory hook: structural explains the “why” (structure of the balance sheet); reduced-form gives the “when” and the price, reduced to a hazard rate.' },
-      { key: 'Reduced-form models treat default as a surprise with an observable-variable-driven hazard rate: easy to calibrate to prices, silent on the cause of default.' }
+      { p: 'To keep them apart, listen to the names. Structural explains the “why” from the **structure** of the balance sheet. Reduced-form gives the “when” and the price, with everything **reduced** to a hazard rate.' },
+      { key: 'Structural models explain default but use hidden inputs. Reduced-form models fit market prices but do not explain default.' }
     ] },
 
-    { id: 'tree-no-default', h: 'Valuing the bond on a binomial tree, assuming no default', los: [4], blocks: [
-      { p: 'The Fenwick example used a flat risk-free curve. Real curves slope, and rates move. The arbitrage-free binomial tree from the earlier chapter on valuation handles both. We will value a risky bond in two steps: first its value assuming no default (VND) on the tree, then the CVA.' },
-      { h3: 'Recap: an arbitrage-free tree' },
-      { p: 'An arbitrage-free tree gives one-year forward rates at each node so that the tree prices the benchmark (risk-free) par bonds exactly. Each period the rate goes up or down with probability 0.5. With a lognormal model and annual volatility σ, the rate at an upper node is the rate at the node below it times `e^(2σ)`. Here the par curve is upward-sloping and `σ = 10%`, so adjacent rates in a column differ by a factor of `e^0.2 = 1.221403`.' },
-      { table: { caption: 'Risk-free par curve, discount factors and spot rates used in this section', head: ['Maturity', 'Par rate', 'Discount factor', 'Spot rate'], rows: [
-        ['1', '2.50%', '0.975610', '2.5000%'],
-        ['2', '3.00%', '0.942458', '3.0075%'],
-        ['3', '3.40%', '0.904048', '3.4196%']
+    { id: 'tree-no-default', h: 'Valuing the bond on a binomial tree, assuming no default', q: 'What is the bond worth if it cannot default and interest rates can move?',
+      link: 'The Fenwick example kept the risk-free rate at 3.00% for ever. Real curves slope and rates move, so the same two steps now run on the arbitrage-free tree you met in the chapter on valuation.',
+      open: { type: 'flow', title: 'From a rate tree to a risky bond price', quiet: true, steps: [
+        { t: 'Rate tree', d: 'Prices government par bonds exactly', tone: 1, big: '2.50%', after: 'is the first rate' },
+        { t: 'Value with no default', d: 'This section', tone: 3, big: '102.40' },
+        { t: 'Fair value', d: 'The next section', tone: 3, big: '98.93' }
+      ], joins: ['work backwards through the bond’s cash flows', 'subtract the CVA, 3.47'] },
+      los: [4], blocks: [
+      { h3: 'A tree that agrees with today’s curve' },
+      { p: 'An arbitrage-free tree gives a one-year forward rate at each node. The rates are set so that the tree prices the benchmark (risk-free) par bonds exactly. Each period the rate goes up or down with probability 0.5.' },
+      { p: 'With a lognormal model and annual volatility σ, the rate at an upper node is the rate at the node just below it times `e^(2σ)`. Here `σ = 10%`, so neighbours in a column differ by a factor of `e^0.2 = 1.221403`.' },
+      { p: 'You can see it at date 1: `3.1681% × 1.221403 = 3.8695%`. At date 2, `3.4479% × e^0.2 = 4.2113%` and `3.4479% × e^0.4 = 5.1437%`.' },
+      { fig: { type: 'tree', title: 'The calibrated one-year rates, with volatility of 10%', times: ['Date 0', 'Date 1', 'Date 2'], levels: [['2.5000%'], ['3.1681%', '3.8695%'], ['3.4479%', '4.2113%', '5.1437%']] } },
+      { h3: 'The curve behind the tree' },
+      { p: 'The tree is built from the par curve, which slopes upward. Each discount factor comes from a par bond worth 100: take off the value of the earlier coupons and divide by the final payment.' },
+      { table: { caption: 'Risk-free curve used in this section and the next', head: ['Maturity', 'Par rate', 'Discount factor, bootstrapped', 'Spot rate'], rows: [
+        ['1', '2.50%', '`DF₁ = 1 ÷ 1.025 = 0.975610`', '2.5000%'],
+        ['2', '3.00%', '`DF₂ = (100 − 3 × 0.975610) ÷ 103 = 0.942458`', '3.0075%'],
+        ['3', '3.40%', '`DF₃ = (100 − 3.40 × (0.975610 + 0.942458)) ÷ 103.40 = 0.904048`', '3.4196%']
       ] } },
-      { p: 'The discount factors are bootstrapped from the par bonds: `DF₁ = 1 ÷ 1.025 = 0.975610`; `DF₂ = (100 − 3 × 0.975610) ÷ 103 = 0.942458`; `DF₃ = (100 − 3.40 × (0.975610 + 0.942458)) ÷ 103.40 = 0.904048`.' },
-      { fig: { type: 'tree', title: 'The calibrated one-year rates as a tree', times: ['Date 0', 'Date 1', 'Date 2'], levels: [['2.5000%'], ['3.1681%', '3.8695%'], ['3.4479%', '4.2113%', '5.1437%']] } },
-      { table: { caption: 'Calibrated one-year rates (`σ = 10%`)', head: ['Date 0', 'Date 1', 'Date 2'], rows: [
-        ['', '', '5.1437%'],
-        ['', '3.8695%', ''],
-        ['2.5000%', '', '4.2113%'],
-        ['', '3.1681%', ''],
-        ['', '', '3.4479%']
-      ] } },
-      { p: 'You can see the volatility link: `3.1681% × 1.221403 = 3.8695%`, and in the date 2 column `3.4479% × e^0.2 = 4.2113%` and `3.4479% × e^0.4 = 5.1437%`. To confirm the date 1 rates are calibrated, value the 2-year 3.00% par bond: at the date 1 nodes it is worth `103 ÷ 1.031681 = 99.8371` and `103 ÷ 1.038695 = 99.1629`. Adding the 3.00 coupon and averaging: `(102.8371 + 102.1629) ÷ 2 = 102.5000`, and `102.5000 ÷ 1.025 = 100.0000`. The tree prices the par bond at par, as it must.' },
-      { h3: 'The risky bond' },
-      { p: 'Alder Rail has a 3-year bond, annual coupon 4.25%, face value 100. Its annual hazard rate is 2.00% and the recovery rate is 40%. We start by ignoring default.' },
-      { worked: { title: 'Worked example: Alder Rail’s value assuming no default', setup: 'Work backwards from the final payment of 104.25 at date 3. At each node, value = average of the two values one step ahead (each including its coupon) ÷ (1 + that node’s rate).',
-          steps: [
-            'Date 2 nodes (value before the date 2 coupon): `104.25 ÷ 1.051437 = 99.1500`; `104.25 ÷ 1.042113 = 100.0371`; `104.25 ÷ 1.034479 = 100.7754`',
-            'Add the 4.25 coupon: 103.4000 (high-rate node), 104.2871 (middle), 105.0254 (low-rate node)',
-            'Date 1 high-rate node (3.8695%): `(104.2871 + 103.4000) ÷ 2 = 103.8436`; then `103.8436 ÷ 1.038695 = 99.9750`; plus coupon = 104.2250',
-            'Date 1 low-rate node (3.1681%): `(105.0254 + 104.2871) ÷ 2 = 104.6563`; then `104.6563 ÷ 1.031681 = 101.4425`; plus coupon = 105.6925',
-            'Date 0: `(104.2250 + 105.6925) ÷ 2 = 104.9587`; then `104.9587 ÷ 1.025 = **102.3988**`'
-          ],
+      { h3: 'Check that the tree is calibrated' },
+      { p: 'Value the 2-year 3.00% par bond on it. At the date 1 nodes it is worth `103 ÷ 1.031681 = 99.8371` and `103 ÷ 1.038695 = 99.1629`.' },
+      { p: 'Add the 3.00 coupon and average: `(102.8371 + 102.1629) ÷ 2 = 102.5000`. Discount at the first rate: `102.5000 ÷ 1.025 = 100.0000`. The tree prices the par bond at par, as it must.' },
+      { h3: 'One step backwards, again and again' },
+      { p: 'Alder Rail has a 3-year bond with an annual coupon of 4.25% and a face value of 100. Its annual hazard rate is 2.00% and the recovery rate is 40%, but for now we ignore default. This gives the value assuming no default, the **VND**.' },
+      { p: 'Start from the final payment and move back one date at a time. Every node repeats the same move: average the two values ahead, discount at the rate of this node, then add the coupon paid here. This is **backward induction**. Take the date 1 node where rates have risen.' },
+      { fig: { type: 'chain', title: 'The move at the date 1 high-rate node', start: ['103.4000 and 104.2871', 'the two values ahead'], hops: [
+        { by: 'average them', to: ['103.8436', 'expected at date 2'], tone: 1 },
+        { by: 'divide by 1.038695', to: ['99.9750', 'value at date 1'], tone: 3 },
+        { by: 'add the coupon, 4.25', to: ['104.2250', 'value with coupon'], tone: 1 }] } },
+      { worked: { title: 'Worked example: the whole tree for Alder Rail’s bond', setup: 'The final payment at date 3 is 104.25 at every node. Values are worked out before the coupon, then the 4.25 is added.',
+          grid: { head: ['Node', 'Average of the two values ahead', 'Discounted at the node’s rate', 'With coupon'], rows: [
+            ['Date 2, high rate', '104.25', '`104.25 ÷ 1.051437 = 99.1500`', '103.4000'],
+            ['Date 2, middle', '104.25', '`104.25 ÷ 1.042113 = 100.0371`', '104.2871'],
+            ['Date 2, low rate', '104.25', '`104.25 ÷ 1.034479 = 100.7754`', '105.0254'],
+            ['Date 1, high rate', '`(104.2871 + 103.4000) ÷ 2 = 103.8436`', '`103.8436 ÷ 1.038695 = 99.9750`', '104.2250'],
+            ['Date 1, low rate', '`(105.0254 + 104.2871) ÷ 2 = 104.6563`', '`104.6563 ÷ 1.031681 = 101.4425`', '105.6925'],
+            ['Date 0', '`(104.2250 + 105.6925) ÷ 2 = 104.9587`', '`104.9587 ÷ 1.025 = **102.3988**`', 'none today']
+          ] },
           answer: '`VND = 102.3988`. Check with the spot curve: `4.25 × 0.975610 + 4.25 × 0.942458 + 104.25 × 0.904048 = 102.3988`. For an option-free bond, a properly calibrated tree and the spot curve must agree.' } },
-      { tip: 'Why bother with a tree for an option-free bond if the spot curve gives the same VND? Because the tree also shows the bond’s value at every future date and rate scenario, which is exactly what we need for exposure, and because the same machinery prices bonds with call or put options, where the spot curve alone is not enough.' },
-      { key: 'On an arbitrage-free tree, VND is found by backward induction; for an option-free bond it equals the value from spot rates.' }
+      { h3: 'Why bother with a tree?' },
+      { p: 'If the spot curve gives the same value, why draw all this? Because the tree also shows what the bond is worth at every future date in every rate scenario. That is exactly what we need for exposure.' },
+      { p: 'The same machinery also prices bonds with call or put options, where the spot curve alone is not enough.' },
+      { key: 'Work back from the last payment: average, discount, add the coupon. With no options, the answer matches the spot curve.' }
     ] },
 
-    { id: 'tree-cva', h: 'Adding default to the tree: CVA, fair value and the credit spread', los: [4], blocks: [
-      { p: 'The exposure at a future date now depends on which interest rate path occurs: at date 1 the bond (with its coupon) is worth 105.6925 if rates fell and 104.2250 if they rose. The **expected exposure** at a date is the probability-weighted average of the node values at that date, each including the coupon paid there. After one period the nodes have probability 0.5 each; after two periods, the three nodes have probabilities 0.25, 0.50 and 0.25 (there are two paths to the middle node).' },
-      { worked: { title: 'Worked example: expected exposure at each date', setup: 'Node values including coupons from the previous section.',
+    { id: 'tree-cva', h: 'Adding default to the tree: CVA, fair value and the credit spread', q: 'What is at stake at a future date when nobody knows where rates will be?',
+      link: 'You have the bond’s value at every node, as if it were safe. Those node values are what a lender stands to lose, so they feed straight into a CVA.',
+      los: [4], blocks: [
+      { h3: 'Several possible exposures, one average' },
+      { p: 'The exposure at a future date now depends on the path of interest rates. At date 1 the bond, with its coupon, is worth 105.6925 if rates fell and 104.2250 if they rose.' },
+      { p: 'The **expected exposure** at a date is the average of the node values at that date, each including the coupon paid there and each weighted by its probability.' },
+      { p: 'After one period the two nodes have probability 0.5 each. After two periods there are four equally likely paths, and two of them (up then down, down then up) end in the middle. So the weights are 0.25, 0.50 and 0.25.' },
+      { fig: { type: 'tree', title: 'Alder Rail’s value with coupon, and the chance of each node', times: ['Date 0', 'Date 1', 'Date 2'], levels: [[['102.3988', 'today']], [['105.6925', 'chance 0.50'], ['104.2250', 'chance 0.50']], [['105.0254', 'chance 0.25'], ['104.2871', 'chance 0.50', 1], ['103.4000', 'chance 0.25']]], note: 'The top node of each date has the highest interest rate, and so the lowest value.' } },
+      { worked: { title: 'Worked example: expected exposure at each date', setup: 'Node values, including coupons, from the previous section.',
           steps: [
             'Date 1: `0.5 × 105.6925 + 0.5 × 104.2250 = **104.9587**`',
             'Date 2: `0.25 × 105.0254 + 0.50 × 104.2871 + 0.25 × 103.4000 = **104.2499**`',
             'Date 3: the final payment, 104.25, at every node: **104.2500**'
           ],
-          answer: 'These expected exposures replace the flat-curve exposures of the Fenwick example; everything else in the CVA table works the same way.' } },
-      { table: { caption: 'Alder Rail 4.25% 3-year bond: hazard rate 2.00%, recovery 40%, tree-based exposures and spot discount factors', head: ['Date', 'Expected exposure', 'Recovery', 'LGD', 'PD', 'POS', 'Expected loss', 'DF', 'PV of EL'], rows: [
+          answer: 'These take the place of the flat-curve exposures in the Fenwick example.' } },
+      { trap: 'Two slips cost marks here. The middle node at date 2 has probability 0.50, not one third. And each node value must include the coupon paid at that node.' },
+      { h3: 'What changes from Fenwick, and what does not' },
+      { fig: { type: 'sides', title: 'The same method on a flat curve and on a tree', quiet: true, left: ['Fenwick, flat curve', ['One exposure at each date', 'Discount factors all use 3.00%', 'Benchmark yield is 3.00%']], right: ['Alder Rail, on a tree', ['Average the node values at each date', 'Each date has its own discount factor', 'Benchmark is the 3-year par yield, 3.40%']] } },
+      { p: 'Recovery, LGD, PD, expected loss and discounting work exactly as before, with a hazard rate of 2.00% and recovery of 40%.' },
+      { table: { caption: 'Alder Rail 4.25% 3-year bond: exposures from the tree, discount factors from the spot curve', head: ['Date', 'Expected exposure', 'Recovery', 'LGD', 'PD', 'POS', 'Expected loss', 'DF', 'PV of EL'], rows: [
         ['1', '104.9587', '41.9835', '62.9752', '2.0000%', '98.0000%', '1.2595', '0.975610', '1.2288'],
         ['2', '104.2499', '41.7000', '62.5499', '1.9600%', '96.0400%', '1.2260', '0.942458', '1.1554'],
         ['3', '104.2500', '41.7000', '62.5500', '1.9208%', '94.1192%', '1.2015', '0.904048', '1.0862'],
         ['Total', '', '', '', '', '', '', '', '`CVA = 3.4704`']
       ] } },
-      { worked: { title: 'Worked example: Alder Rail’s fair value and credit spread', setup: '`VND = 102.3988`; CVA from the table.',
+      { h3: 'From the CVA to a credit spread' },
+      { fig: { type: 'chain', title: 'Alder Rail, from a safe value to a credit spread', quiet: true, start: ['102.3988', 'value with no default'], hops: [
+        { by: 'subtract the CVA, 3.4704', to: ['98.9284', 'fair value'], tone: 2 },
+        { by: 'solve for its yield', to: ['4.6409%', 'yield to maturity'], tone: 3 },
+        { by: 'subtract the 3-year par yield, 3.40%', to: ['1.2409%', 'credit spread'], tone: 1 }] } },
+      { worked: { title: 'Worked example: the fair value and spread, step by step', setup: '`VND = 102.3988`; the table gives the rest.',
           steps: [
             'Date 2 row in detail: `LGD = 104.2499 × 0.60 = 62.5499`; `PD₂ = 2.00% × 0.98 = 1.9600%`; `EL = 62.5499 × 0.0196 = 1.2260`; `PV = 1.2260 × 0.942458 = 1.1554`',
             '`CVA = 1.2288 + 1.1554 + 1.0862 = **3.4704**`',
             'Fair value = `VND − CVA = 102.3988 − 3.4704 = **98.9284**`',
             'Yield to maturity: solve 98.9284 = `4.25 ÷ (1 + y) + 4.25 ÷ (1 + y)² + 104.25 ÷ (1 + y)³`, giving `y = **4.6409%**`',
-            'The 3-year risk-free benchmark (the par bond) yields 3.40%',
-            'Credit spread = `4.6409% − 3.40% = **1.2409%**`, about 124 bp'
+            'Credit spread over the 3-year par yield = `4.6409% − 3.40% = **1.2409%**`'
           ],
           answer: 'Alder Rail’s bond is worth about 98.93 and should trade about 124 bp over the government curve. The shortcut gives `2.00% × 0.60 = 1.20%`, close again.' } },
-      { p: 'Notice what the tree added. With a sloping curve, exposures depend on future rates, and discounting uses each date’s own discount factor. With a constant hazard rate and an option-free bond, using the average exposure at each date is a sound and simple method. For a bond with an embedded call or put, the node values already reflect the option (for example, a callable bond’s value is capped at the call price at each node), so the expected exposures, and therefore the CVA, automatically reflect it too. A more detailed variant applies the default probability at every node and works backwards node by node; with a constant hazard rate and these simple assumptions it gives very similar answers.' },
-      { tip: 'The benchmark matters slightly. If instead you compare with the yield of the risk-free version of the same cash flows (price 102.3988, yield 3.3955%), the spread is `4.6409% − 3.3955% = 1.2454%`. Exam questions usually compare with the benchmark government (par) yield of the same maturity.' },
-      { trap: 'At date 2 the middle node has probability 0.50, not one third. Two of the four equally likely paths (up-down and down-up) end there.' },
-      { trap: 'The expected exposure at a node includes the coupon paid at that node, just as in the flat-curve case.' },
-      { key: 'On a tree: VND by backward induction, expected exposure = probability-weighted node values (with coupon), CVA as before, fair value = VND − CVA, spread = risky YTM − benchmark YTM.' }
+      { h3: 'Which benchmark?' },
+      { p: 'It matters slightly. Exam questions usually compare with the government par yield of the same maturity, as we did.' },
+      { p: 'You could also compare with the yield of the same cash flows without default (price 102.3988, yield 3.3955%). The spread is then `4.6409% − 3.3955% = 1.2454%`.' },
+      { h3: 'Bonds with options, and finer versions' },
+      { p: 'For a callable or putable bond the node values already reflect the option. A callable bond’s value, for example, is capped at the call price at each node. So the expected exposures, and the CVA, reflect it too.' },
+      { p: 'A more detailed variant applies the default probability at every node and works backwards. With a constant hazard rate and these simple assumptions, it gives very similar answers.' },
+      { key: 'On a tree, exposure is the probability-weighted average of the node values with coupon. The rest of the CVA is unchanged.' }
     ] },
 
-    { id: 'interpreting-spread-changes', h: 'Interpreting changes in a credit spread', los: [5], blocks: [
-      { p: 'Both worked examples confirmed the shortcut. It is the most useful single relation for reasoning about spreads:' },
-      { formula: 'Credit spread ≈ PD × LGD per year ≈ h × (1 − RR)', name: 'Credit spread shortcut', vars: [['h', 'annual hazard rate (risk-neutral)'], ['1 − RR', 'loss severity']], where: 'The spread is roughly the annual expected loss rate the investor must be paid for.' },
+    { id: 'interpreting-spread-changes', h: 'Interpreting changes in a credit spread', q: 'When a credit spread moves, what has the market changed its mind about?',
+      link: 'Twice now, hazard rate times loss severity has landed close to the exact spread. That shortcut lets you reason in the other direction: from a move in the spread to its cause, and to its cost.',
+      open: { type: 'flow', title: 'What a downgrade does to Fenwick’s bond', quiet: true, steps: [
+        { t: 'Default risk rises', d: 'Hazard rate from 1.50%', tone: 2, big: '2.50%' },
+        { t: 'The spread widens', d: 'From 0.92%', tone: 2, big: '1.54%' },
+        { t: 'The price falls', d: 'From 102.57', tone: 3, big: '99.84' }
+      ], joins: ['investors must be paid for more expected loss', 'a higher yield lowers the value'] },
+      los: [5], blocks: [
+      { h3: 'A spread is an area' },
+      { p: 'A credit spread roughly pays for one year’s expected loss. That is a chance times a size: how likely a default is, times the share lost. Draw one as the width of a rectangle and the other as its height, and the area is the spread.' },
+      { p: 'Now you can see the two ways a spread can grow. A higher hazard rate makes the rectangle wider. A lower recovery rate makes it taller.' },
+      { fig: { type: 'sketch', title: 'Hazard rate across, share lost up, spread inside', w: 520, h: 232, draw: [
+        ['area', [[42, 62], [120, 62], [120, 170], [42, 170]], 1], ['path', [[42, 62], [120, 62], [120, 170], [42, 170], [42, 62]], 1],
+        ['area', [[204, 62], [334, 62], [334, 170], [204, 170]], 2], ['path', [[204, 62], [334, 62], [334, 170], [204, 170], [204, 62]], 2], ['path', [[282, 66], [282, 168]], 1, { dash: true, width: 2 }],
+        ['area', [[426, 44], [504, 44], [504, 170], [426, 170]], 2], ['path', [[426, 44], [504, 44], [504, 170], [426, 170], [426, 44]], 2], ['path', [[428, 62], [502, 62]], 1, { dash: true, width: 2 }],
+        ['text', 81, 122, '0.90%', { bold: true }], ['text', 243, 122, '1.50%', { bold: true }], ['text', 465, 122, '1.05%', { bold: true }],
+        ['text', 34, 121, '60%', { at: 'end', size: 15 }], ['text', 196, 121, '60%', { at: 'end', size: 15 }], ['text', 418, 121, '70%', { at: 'end', size: 15 }],
+        ['text', 81, 192, '1.50%', { size: 15 }], ['text', 269, 192, '2.50%', { size: 15 }], ['text', 465, 192, '1.50%', { size: 15 }],
+        ['text', 81, 220, 'today', { size: 15, bold: true }], ['text', 269, 220, 'default likelier', { size: 15, bold: true }], ['text', 455, 220, 'recovery lower', { size: 15, bold: true }]] } },
+      { formula: 'Credit spread ≈ h × (1 − RR)', name: 'Credit spread shortcut', say: 'The spread is roughly the share of your money you expect to lose each year.',
+        tex: '\\text{Credit spread}\\;\\approx\\;\\underbrace{h}_{\\text{chance of default a year}}\\;\\times\\;\\underbrace{(1-\\text{RR})}_{\\text{share lost}}',
+        where: 'The hazard rate is the risk-neutral one. In other words, spread ≈ `PD × LGD` a year, with the LGD as a share of the exposure.' },
+      { h3: 'Reading a move' },
       { list: [
-        'Probability of default up (hazard rate up): spread widens, price falls.',
-        'Recovery rate up (loss severity down): spread narrows, price rises.',
-        'Downgrade: the market reads it as a higher default probability (and sometimes lower recovery), so the spread widens; an upgrade narrows it.',
-        'A jump across the investment grade line can widen spreads more than the change in default risk suggests, because of forced selling and reduced liquidity.',
-        'Spreads can also move with no change in default risk at all: if the market demands more compensation for risk or for illiquidity (for example in a financial crisis), all spreads widen.'
+        '**Default more likely** (a higher hazard rate): the spread widens and the price falls.',
+        '**Recovery higher** (less lost): the spread narrows and the price rises.',
+        '**A downgrade** is read as a higher default probability, and sometimes a lower recovery, so the spread widens. An upgrade narrows it.',
+        '**A fall across the investment grade line** can widen the spread by more than the change in default risk suggests, because of forced selling and poorer liquidity.',
+        '**Nothing about the company.** If the market wants more pay for risk or for illiquidity, as in a financial crisis, all spreads widen.'
       ] },
-      { table: { caption: 'Fenwick 5-year bond: how the spread responds (risk-free rate 3.00% flat)', head: ['Case', 'Hazard rate', 'Recovery', 'Shortcut `h × (1 − RR)`', 'Exact spread from CVA'], rows: [
+      { h3: 'How good is the shortcut?' },
+      { p: 'The exact figures come from redoing the full CVA table. With `h = 2.50%` the CVA rises from 4.3019 to 7.0340, the value falls to `106.8696 − 7.0340 = 99.8356` and the yield rises to 4.5375%. With recovery of 30% the CVA becomes 5.0189.' },
+      { p: 'In both cases the shortcut gets the direction and most of the size right.' },
+      { table: { caption: 'Fenwick’s 5-year bond, risk-free rate 3.00% flat', head: ['Case', 'Hazard rate', 'Recovery', 'Shortcut `h × (1 − RR)`', 'Exact spread from CVA'], rows: [
         ['Base', '1.50%', '40%', '0.90%', '0.9245%'],
         ['Downgrade: higher hazard', '2.50%', '40%', '1.50%', '1.5375%'],
         ['Lower recovery', '1.50%', '30%', '1.05%', '1.0833%']
       ] } },
-      { p: 'The exact figures come from redoing the full CVA table. With `h = 2.50%`, the CVA rises from 4.3019 to 7.0340, the value falls to `106.8696 − 7.0340 = 99.8356`, and the yield rises to 4.5375%. With recovery of 30% the CVA becomes 5.0189. In both cases the shortcut gets the direction and most of the size right.' },
+      { p: 'Which matters more? The spread is roughly proportional to both `h` and `1 − RR`, so compare the ratios. Raising the hazard rate from 1.50% to 2.50% multiplies the spread by `2.50 ÷ 1.50 = 1.67`. Cutting recovery from 40% to 30% multiplies it by only `0.70 ÷ 0.60 = 1.17`.' },
       { h3: 'From a spread change to a price change' },
-      { p: 'Suppose Fenwick is downgraded and the market’s hazard rate moves from 1.50% to 2.50%. The spread widens by about 0.60% on the shortcut, or `1.5375% − 0.9245% = 0.6130%` exactly. At its current yield of 3.9245%, Fenwick’s bond has a modified duration of 4.42 and a convexity of 24.78.' },
-      { worked: { title: 'Worked example: price effect of the downgrade', setup: 'ModDur = 4.42, Convexity = 24.78, `ΔSpread = +0.6130% = 0.006130`.',
-          steps: [
-            'Duration effect: `−4.42 × 0.006130 = −0.027095`, that is −2.7095%',
-            'Convexity effect: `½ × 24.78 × 0.006130² = +0.000466`, that is +0.0466%',
-            'Estimated `%ΔP = −2.7095% + 0.0466% = **−2.6629%**`',
-            'Exact repricing: `99.8356 ÷ 102.5677 − 1 = −2.6637%`',
-            'Quick exam route with the shortcut spread change of 0.60%: `−4.42 × 0.60% + ½ × 24.78 × 0.0060² = −2.6520% + 0.0446% = −2.6074%`'
-          ],
-          answer: 'A downgrade that raises the hazard rate by one percentage point costs Fenwick bondholders about 2.66% of the bond’s value.' } },
+      { p: 'A change in spread is a change in the bond’s yield, so duration and convexity turn it into a price move, as with rating transitions. At its yield of 3.9245%, Fenwick’s bond has a modified duration of 4.42 and a convexity of 24.78.' },
+      { formula: '%ΔP ≈ −ModDur × ΔS + ½ × Convexity × ΔS²', name: 'Price effect of a spread change', bare: true },
+      { worked: { title: 'Worked example: the price effect of the downgrade', setup: 'The hazard rate moves from 1.50% to 2.50%. The spread widens by `1.5375% − 0.9245% = 0.6130%` exactly, or by 0.60% on the shortcut.',
+          grid: { head: ['Route', 'Duration effect', 'Convexity effect', 'Price change'], rows: [
+            ['Exact spread change, 0.6130%', '`−4.42 × 0.006130 = −0.027095`, so −2.7095%', '`½ × 24.78 × 0.006130² = +0.000466`, so +0.0466%', '**−2.6629%**'],
+            ['Shortcut, 0.60%', '`−4.42 × 0.60% = −2.6520%`', '`½ × 24.78 × 0.0060² = +0.0446%`', '**−2.6074%**'],
+            ['Full repricing', 'not needed', 'not needed', '`99.8356 ÷ 102.5677 − 1 = −2.6637%`']
+          ] },
+          answer: 'A downgrade that raises the hazard rate by one percentage point costs Fenwick’s bondholders about 2.66% of the bond’s value. Duration and convexity come within a whisker of the full repricing, and the quick exam route is close too.' } },
       { trap: 'Spread up means price down. And recovery works in the opposite direction to default probability: a higher recovery rate lowers the spread.' },
-      { tip: 'If asked which matters more, notice that the spread is roughly proportional to both h and (1 − RR). Raising h by 1 percentage point from 1.50% scales the spread by `2.50 ÷ 1.50`; cutting recovery from 40% to 30% scales it by `0.70 ÷ 0.60`.' },
-      { key: 'Spread ≈ hazard rate × (1 − recovery): more default risk or less recovery widens it; turn the change into a price move with −ModDur × ΔS + ½ × Convexity × ΔS².' }
+      { key: 'The spread is about the hazard rate times the share lost. More default risk or less recovery widens it, and the price falls.' }
     ] },
 
-    { id: 'credit-term-structure', h: 'The term structure of credit spreads', los: [6], blocks: [
-      { def: ['Term structure of credit spreads (credit curve)', 'The spreads of one issuer’s bonds (or of a rating group) plotted against maturity, measured over risk-free benchmarks of matching maturity.'] },
-      { p: 'A credit curve is built from bonds of the same issuer and the same seniority, so that differences in spread reflect maturity rather than ranking. Spreads are measured against the government curve at exactly the same maturity, interpolating between benchmark bonds where needed (or using zero-coupon spreads, or credit default swap spreads, which exist at standard maturities and are often more liquid). Bonds with embedded options are best compared using option-adjusted spreads.' },
-      { h3: 'What determines the credit curve' },
-      { list: [
-        '**Credit quality**: investment grade curves are low and usually gently upward sloping; high yield curves are higher and can be flat or inverted.',
-        '**Financial conditions**: in calm, well-funded markets spreads are tight; when funding dries up, spreads widen across the board, especially for weaker credits.',
-        '**Market supply and demand, and liquidity**: heavy new issuance, thin dealer inventories or a small, rarely traded bond can widen spreads; strong demand from investors searching for yield narrows them. Liquidity can differ by maturity, which affects the shape.',
-        '**Company-specific factors**: leverage, profitability, refinancing needs (a large bond maturing soon), covenants and news can twist one issuer’s curve.',
-        '**The business cycle**: spreads tend to be narrow late in an expansion and wide in a recession. Early in a recovery, short spreads fall first, steepening curves; as a downturn approaches, short-term default worries can flatten or invert curves for weaker issuers.'
-      ] },
-      { h3: 'Typical shapes, and why' },
-      { table: { caption: 'Illustrative credit curves (spread over government curve)', head: ['Maturity', 'Strong investment grade issuer', 'Distressed high yield issuer'], rows: [
+    { id: 'credit-term-structure', h: 'The term structure of credit spreads', q: 'What does the shape of a company’s spread curve say about when trouble might come?',
+      link: 'So far one bond had one spread. A company with bonds of many maturities has a whole row of them, and their shape shows when the market expects danger.',
+      los: [6], blocks: [
+      { h3: 'One issuer, many maturities' },
+      { p: 'The **term structure of credit spreads**, or **credit curve**, plots the spreads of one issuer’s bonds, or of a whole rating group, against maturity. Each spread is measured over a risk-free benchmark of the same maturity.' },
+      { p: 'Two very different companies show the two typical shapes. The strong one pays more for longer borrowing. The distressed one pays the most for the shortest.' },
+      { fig: { type: 'line', title: 'A strong issuer’s curve rises; a distressed issuer’s is inverted', x: 'Maturity (years)', y: 'Credit spread (%)', yMin: 0, xTicks: [1, 3, 5, 10], series: [{ name: 'Strong', pts: [[1, 0.4], [3, 0.65], [5, 0.9], [10, 1.3]] }, { name: 'Distressed', pts: [[1, 9], [3, 7.5], [5, 6.6], [10, 5.8]] }] } },
+      { h3: 'Comparing like with like' },
+      { p: 'A curve is built from bonds of the same issuer and the same seniority, so that differences in spread reflect maturity and not ranking. Where no government bond has exactly the right maturity, interpolate between two that surround it.' },
+      { p: 'Zero-coupon spreads can be used too, and so can credit default swap spreads, which exist at standard maturities and are often more liquid. Bonds with embedded options are best compared on option-adjusted spreads.' },
+      { h3: 'Why strong companies’ curves slope up' },
+      { p: 'A strong company is very unlikely to default next year. Over ten years a lot can change: industries decline, management changes, leverage creeps up.' },
+      { p: 'So the hazard rate is expected to rise from a low starting point, and investors also want more pay for the greater uncertainty of distant years. Longer bonds pay wider spreads.' },
+      { table: { caption: 'Spread over the government curve (illustration)', head: ['Maturity', 'Strong, investment grade', 'Distressed, high yield'], rows: [
         ['1 year', '0.40%', '9.00%'],
         ['3 years', '0.65%', '7.50%'],
         ['5 years', '0.90%', '6.60%'],
         ['10 years', '1.30%', '5.80%']
       ] } },
-      { fig: { type: 'line', title: 'A strong issuer’s credit curve usually rises; a distressed issuer’s is inverted', x: 'Maturity (years)', y: 'Credit spread (%)', yMin: 0, series: [{ name: 'Distressed high yield', pts: [[1, 9], [3, 7.5], [5, 6.6], [10, 5.8]] }, { name: 'Strong investment grade', pts: [[1, 0.4], [3, 0.65], [5, 0.9], [10, 1.3]] }] } },
-      { p: '**Upward sloping for investment grade.** A strong company is very unlikely to default next year, but over ten years a lot can change: industries decline, management changes, leverage creeps up. So the hazard rate is expected to rise over time from a low starting point, and the investor also wants more compensation for the greater uncertainty of distant years. Longer bonds pay wider spreads.' },
-      { p: '**Flat or inverted for distressed high yield.** For a company in trouble, the danger is now: the next year or two decide whether it survives. If it gets through that period, it is likely to be in better shape, so the conditional hazard rate for later years is lower. There is also a price effect: in distress, bonds of all maturities trade at prices near the expected recovery value, because in default they all become the same claim. A short bond priced near, say, 60 but promising 100 in a year has an enormous yield; a long bond at the same price has a smaller annualised yield because the same price gap is spread over more years. Both effects push short spreads above long spreads.' },
-      { h3: 'How to read a credit curve' },
+      { h3: 'Why distressed curves are flat or inverted' },
+      { p: '**The danger is now.** The next year or two decide whether the company survives. If it gets through, it is likely to be in better shape, so the conditional hazard rate for later years is lower.' },
+      { p: '**Prices gather near the recovery value.** In a default, bonds of every maturity become the same claim, so in distress they all trade at similar prices. Suppose that price is 60, and each bond is a zero-coupon bond that promises 100.' },
+      { p: 'If the 1-year bond pays, you earn `100 ÷ 60 − 1 = 66.67%` in a year. The 10-year bond has the same gap to close, but ten years to do it, so its yield is only `(100 ÷ 60)^(1/10) − 1 = 5.24%`. Both effects push short spreads above long ones.' },
+      { fig: { type: 'bars', title: 'The same price of 60: yield if the bond pays 100', unit: '%', dp: 2, items: [['1 year', 66.67], ['3 years', 18.56], ['5 years', 10.76], ['10 years', 5.24]] } },
+      { trap: 'An inverted credit curve does not mean that long bonds are safer in absolute terms. It means the market expects the conditional hazard rate to fall if the company survives the near term.' },
+      { h3: 'What moves the curve' },
       { list: [
-        'The **level** tells you how risky the market thinks the issuer is overall.',
-        'The **slope** tells you how the market expects default risk to evolve: upward means risk is expected to build over time; inverted means near-term risk is the main worry.',
-        'A **change in slope** is information: an investment grade curve that flattens or inverts is a warning that the market sees near-term trouble.',
-        'Compare with peers and with the issuer’s rating: a curve wider than same-rated peers suggests the market is ahead of the agency.'
+        '**Credit quality.** Investment grade curves are low and usually slope gently up. High yield curves are higher and can be flat or inverted.',
+        '**Financial conditions.** Spreads are tight in calm, well-funded markets. When funding dries up they widen across the board, above all for weaker credits.',
+        '**Supply, demand and liquidity.** Heavy new issuance, thin dealer inventories or a small, rarely traded bond widen spreads. Investors searching for yield narrow them. Liquidity can differ by maturity, which bends the curve.',
+        '**The company itself.** Leverage, profitability, covenants, news, or a large bond maturing soon can twist one issuer’s curve.'
       ] },
-      { trap: 'An inverted credit curve does not mean long bonds are safer in absolute terms. It means the market expects the conditional hazard rate to fall if the company survives the near term.' },
-      { key: 'Investment grade credit curves usually slope upward (risk builds over time); distressed curves are flat or inverted (risk is front-loaded and prices converge to recovery).' }
+      { h3: 'Through the business cycle' },
+      { p: 'Spreads tend to be narrow late in an expansion and wide in a recession. Early in a recovery short spreads fall first, so curves steepen. As a downturn approaches, short-term default worries can flatten or invert the curves of weaker issuers.' },
+      { h3: 'How to read a credit curve' },
+      { fig: { type: 'split', title: 'What each feature of the curve tells you', quiet: true, start: { t: 'A credit curve', d: 'What do you notice?' }, branches: [
+        { via: 'its level', to: { t: 'How risky overall', d: 'Higher means the market sees more risk' } },
+        { via: 'it slopes up', to: { t: 'Risk builds over time', d: 'The usual shape for a strong issuer', tone: 1 } },
+        { via: 'it is inverted', to: { t: 'Near-term risk is the worry', d: 'The usual shape in distress', tone: 2 } },
+        { via: 'it has just flattened or inverted', to: { t: 'A warning', d: 'For a strong issuer, trouble may be near', tone: 2 } }] } },
+      { p: 'Compare it with peers and with the issuer’s rating as well. A curve wider than those of companies with the same rating suggests that the market is ahead of the agency.' },
+      { key: 'Strong issuers’ curves usually slope up because risk builds over time. Distressed curves are flat or inverted because the danger is now.' }
     ] },
 
-    { id: 'implied-hazard', h: 'Backing out the hazard rate the market is implying', los: [6], blocks: [
-      { p: 'The CVA framework runs in both directions. Given a hazard rate we found a spread. Given a market spread and an assumed recovery rate, we can find the hazard rate that makes the present value of expected loss equal to the gap between the risk-free value and the market price. Doing this maturity by maturity turns a credit curve into a curve of implied hazard rates.' },
-      { formula: 'CVA(h) = VND − Market price', name: 'Solving for the implied hazard rate', vars: [['CVA(h)', 'the CVA calculated with hazard rate h'], ['VND', 'value assuming no default']], where: 'Quick estimate: `h ≈ spread ÷ (1 − RR)`.' },
-      { h3: 'A one-year zero-coupon bond' },
-      { worked: { title: 'Worked example: implied hazard rate from a 1-year spread', setup: 'Corvid Chemicals has a 1-year zero-coupon bond, face value 100, trading at a yield 1.20% above the risk-free rate of 3.20% (the risk-free curve is flat at 3.20% for this section). Recovery is assumed to be 40%.',
+    { id: 'implied-hazard', h: 'Backing out the hazard rate the market is implying', q: 'If you know the spread, how much default risk is the market pricing in?',
+      link: 'The shape of a credit curve hints at when default risk is highest. Run the CVA backwards and the hint becomes a hazard rate for each year.',
+      open: { type: 'flow', title: 'The CVA, run backwards for a 1-year bond', quiet: true, steps: [
+        { t: 'Market spread', d: 'What you observe', tone: 1, big: '1.20%' },
+        { t: 'Gap in value', d: 'Safe value less market price', tone: 3, big: '1.1138' },
+        { t: 'Hazard rate', d: 'What the market must believe', tone: 2, big: '1.92%' }
+      ], joins: ['price both bonds', 'find the `h` that explains the gap'] },
+      los: [6], blocks: [
+      { h3: 'The same equation, a different unknown' },
+      { p: 'Until now we were given a hazard rate and found a spread. Now the market gives the spread. The gap between the bond’s safe value and its market price is what investors charge for default, so it must equal the CVA.' },
+      { p: 'Assume a recovery rate, and only one unknown is left: the hazard rate that makes the two sides equal. Do this maturity by maturity and a credit curve becomes a curve of implied hazard rates.' },
+      { formula: 'CVA(h) = VND − Market price', name: 'Solving for the implied hazard rate', say: 'Choose the hazard rate that makes expected losses worth exactly the discount you see.', vars: [['CVA(h)', 'the CVA calculated with hazard rate h'], ['VND', 'value assuming no default']], where: 'For a quick estimate, turn the spread shortcut round: `h ≈ Spread ÷ (1 − RR)`.' },
+      { h3: 'One year ahead' },
+      { p: 'Corvid Chemicals has zero-coupon bonds of 1 and 2 years, each with a face value of 100. The risk-free curve is flat at 3.20% in this section, and recovery is assumed to be 40%. The 1-year bond yields 4.40%, a spread of 1.20%.' },
+      { worked: { title: 'Worked example: the hazard rate behind a 1-year spread', setup: 'There is one date, so there is one possible loss: 60% of 100, discounted for one year.',
           steps: [
             'Market price = `100 ÷ 1.044 = 95.7854`',
             '`VND = 100 ÷ 1.032 = 96.8992`',
@@ -423,44 +686,67 @@ LESSON('r2-fi-04', {
             '`h = 1.1138 ÷ 58.1395 = **1.9157%**`',
             'Shortcut: `1.20% ÷ 0.60 = 2.00%`'
           ],
-          answer: 'Corvid’s 1-year spread implies roughly a 1.92% chance of default over the next year (risk-neutral).' } },
-      { h3: 'A two-year zero-coupon bond' },
-      { worked: { title: 'Worked example: implied constant hazard rate from a 2-year spread', setup: 'Corvid’s 2-year zero-coupon bond yields 4.60%, a spread of 1.40%. Recovery 40%; risk-free rate 3.20% flat.',
+          answer: 'Corvid’s 1-year spread implies about a 1.92% chance of default over the next year. It is a risk-neutral chance.' } },
+      { h3: 'Two years, one constant rate' },
+      { p: 'The 2-year bond yields 4.60%, a spread of 1.40%. It could default at date 1 or at date 2, so its CVA has two terms. The second contains `h(1 − h)`, because the bond must survive the first year to default in the second.' },
+      { worked: { title: 'Worked example: the constant hazard rate behind a 2-year spread', setup: 'Recovery 40%; risk-free rate 3.20% flat.',
           steps: [
             'Market price = `100 ÷ 1.046² = 91.3980`; `VND = 100 ÷ 1.032² = 93.8946`; so `CVA = 2.4966`',
-            'Date 1: exposure = value of the 100 due a year later = `100 ÷ 1.032 = 96.8992`; its term in the `CVA = 96.8992 × 0.60 × h ÷ 1.032 = 56.3368 × h`',
-            'Date 2: exposure 100; its term = `100 × 0.60 × h(1 − h) ÷ 1.032² = 56.3368 × h(1 − h)`',
+            'Date 1: the exposure is the 100 due a year later, worth `100 ÷ 1.032 = 96.8992`. Its term is `96.8992 × 0.60 × h ÷ 1.032 = 56.3368 × h`',
+            'Date 2: the exposure is 100. Its term is `100 × 0.60 × h(1 − h) ÷ 1.032² = 56.3368 × h(1 − h)`',
             'So `CVA = 56.3368 × [h + h(1 − h)] = 56.3368 × (2h − h²)`',
             'Set equal to 2.4966: `2h − h² = 2.4966 ÷ 56.3368 = 0.044316`',
             'Solve `h² − 2h + 0.044316 = 0`: `h = 1 − √(1 − 0.044316) = 1 − √0.955684 = 1 − 0.977591 = **2.2409%**`',
             'Shortcut: `1.40% ÷ 0.60 = 2.3333%`'
           ],
-          answer: 'A single constant hazard rate of about 2.24% a year explains the 2-year spread. (In general there is no neat formula; you solve for h by trial and error or a spreadsheet solver. This example happens to reduce to a quadratic.)' } },
-      { p: 'Now combine the two. The 1-year bond says the year 1 hazard rate is 1.9157%. If year 1 uses that, what hazard rate in year 2 makes the 2-year bond’s CVA come out right? We need `56.3368 × [h₁ + (1 − h₁) × h₂] = 2.4966`, that is `h₁ + (1 − h₁) × h₂ = 0.044316`. So `h₂ = (0.044316 − 0.019157) ÷ (1 − 0.019157) = 0.025159 ÷ 0.980843 = **2.5650%**`.' },
-      { p: 'This is the credit version of forward rates. Corvid’s upward-sloping credit curve (1.20% then 1.40%) tells us the market sees its hazard rate rising from about 1.92% in year 1 to about 2.57% in year 2. A distressed issuer’s inverted curve would produce falling implied hazard rates.' },
-      { trap: 'An implied hazard rate depends on the recovery rate you assume. A higher assumed recovery gives a higher implied hazard rate for the same spread (because each default costs less, more defaults are needed to explain the spread).' },
-      { key: 'Set `CVA(h)` equal to VND minus the market price and solve for h; h ≈ spread ÷ (1 − RR), and a rising credit curve implies rising hazard rates.' }
+          answer: 'A constant hazard rate of about 2.24% a year explains the 2-year spread. This example happens to reduce to a quadratic. In general there is no neat formula, and you solve for h by trial and error or with a spreadsheet.' } },
+      { h3: 'A hazard rate for each year' },
+      { p: 'Now combine the two. The 1-year bond says that the hazard rate in year 1 is 1.9157%. If year 1 uses that, what must year 2 be for the 2-year bond to come out right?' },
+      { p: 'We need `h₁ + (1 − h₁) × h₂ = 0.044316`. So `h₂ = (0.044316 − 0.019157) ÷ (1 − 0.019157) = 0.025159 ÷ 0.980843 = **2.5650%**`.' },
+      { p: 'This is the credit version of forward rates. Corvid’s curve rises from 1.20% to 1.40%, and it does so because the market sees the hazard rate rising from about 1.92% to about 2.57%. A distressed issuer’s inverted curve would give falling hazard rates.' },
+      { fig: { type: 'sketch', title: 'Corvid’s implied hazard rates', w: 480, h: 250, draw: [
+        ['area', [[60, 104], [190, 104], [190, 200], [60, 200]], 2], ['path', [[60, 200], [60, 104], [190, 104], [190, 200]], 2], ['area', [[190, 72], [320, 72], [320, 200], [190, 200]], 2], ['path', [[190, 104], [190, 72], [320, 72], [320, 200]], 2],
+        ['line', 40, 200, 340, 200, 0, 2], ['path', [[40, 88], [340, 88]], 1, { dash: true }],
+        ['text', 125, 156, '1.92%', { bold: true, size: 18 }], ['text', 255, 156, '2.57%', { bold: true, size: 18 }], ['text', 125, 224, 'year 1', { size: 15 }], ['text', 255, 224, 'year 2', { size: 15 }],
+        ['text', 350, 86, '2.24%', { at: 'start', bold: true, tone: 1 }], ['text', 350, 107, 'if constant', { at: 'start', size: 15 }]] } },
+      { h3: 'The answer depends on your recovery guess' },
+      { p: 'A spread fixes only the product of default risk and loss. If you assume that more comes back, each default costs less, so more defaults are needed to explain the same spread.' },
+      { p: 'Take the 1.20% spread and the shortcut. With recovery of 20% the implied hazard rate is `1.20% ÷ 0.80 = 1.50%`. With 60% it is `1.20% ÷ 0.40 = 3.00%`.' },
+      { trap: 'Always check which recovery rate a quoted hazard rate assumes. A higher assumed recovery gives a **higher** implied hazard rate for the same spread.' },
+      { fig: { type: 'bars', title: 'One spread of 1.20%, three recovery rates: implied hazard rate', unit: '%', dp: 2, items: [['Recovery 20%', 1.5], ['Recovery 40%', 2], ['Recovery 60%', 3]] } },
+      { key: 'Set the CVA equal to safe value less market price and solve for `h`. A rising credit curve implies rising hazard rates.' }
     ] },
 
-    { id: 'securitized-vs-corporate', h: 'Credit analysis of securitized debt versus corporate debt', los: [7], blocks: [
-      { p: 'A securitized bond (an asset-backed security, a mortgage-backed security or a collateralised loan obligation) is not a claim on an operating company. A sponsor sells a pool of loans or receivables to a **special purpose entity (SPE)**, which issues bonds paid from the cash flows of that pool. The credit question changes from “will this business keep earning enough?” to “will this pool of assets pay enough, given how the bonds are structured?”' },
-      { h3: 'The asset pool' },
-      { list: [
-        '**Granular versus concentrated.** A pool of 50,000 car loans is granular: no single borrower matters, so analysts use statistics (expected default and loss rates, their variability). A pool of 40 commercial property loans is concentrated: each loan matters, so analysts examine the loans one by one, like small corporate credits.',
-        '**Homogeneous versus heterogeneous.** If the loans are similar (same type, underwriting standards, region), historical data on similar pools predict performance well. If they differ widely, the analyst has to break the pool into parts or look at loans individually.',
-        '**Key collateral measures**: delinquencies, defaults, prepayment speeds, loss severities, loan-to-value ratios, borrower credit scores, and how far each is from expectations.'
-      ] },
-      { h3: 'The servicer' },
-      { p: 'The **servicer** collects payments, chases late payers, handles defaults and sells repossessed collateral. A weak servicer means more losses and lower recoveries even on good loans. Analysts look at the servicer’s experience, systems, financial strength and track record, and whether there is a backup servicer if it fails.' },
-      { h3: 'The structure: waterfall and credit enhancement' },
-      { p: 'Cash from the pool is paid out by a **waterfall**: senior tranches first, then mezzanine, then the junior or equity piece. Losses hit in reverse order. **Credit enhancement** is anything that protects a tranche from losses.' },
-      { list: [
-        '**Subordination**: junior tranches absorb losses first, protecting the senior ones.',
-        '**Overcollateralisation**: the pool’s principal exceeds the bonds issued, so some losses can be absorbed before any bond is hurt.',
-        '**Excess spread**: the interest earned on the pool exceeds the interest paid on the bonds plus fees; the surplus can cover losses or be trapped in the deal.',
-        '**Reserve accounts**: cash set aside (funded at the start or built from excess spread) to cover shortfalls.',
-        'External enhancement such as a guarantee or a letter of credit also exists, but it adds the guarantor’s credit risk.'
-      ] },
+    { id: 'securitized-vs-corporate', h: 'Credit analysis of securitized debt versus corporate debt', q: 'What do you analyse when no company stands behind the bond?',
+      link: 'Every bond so far had a business behind it that might survive or fail. Some bonds are paid by a pool of loans, and then the questions change.',
+      open: { type: 'flow', title: 'How loans become bonds', quiet: true, steps: [
+        { t: 'Sponsor', d: 'A bank or lender with loans to sell' },
+        { t: 'Special purpose entity', d: 'Owns the pool and nothing else', tone: 1, big: '500', after: 'of loans' },
+        { t: 'Investors', d: 'Hold senior, mezzanine and equity tranches', tone: 3, big: '400 + 60 + 40' }
+      ], joins: ['a true sale of the loans', 'bonds paid from the pool'] },
+      los: [7], blocks: [
+      { h3: 'A claim on a pool, not on a business' },
+      { p: 'Asset-backed securities, mortgage-backed securities and collateralised loan obligations are not claims on an operating company. A sponsor sells a pool of loans or receivables to a **special purpose entity (SPE)**, which issues bonds paid from the cash flows of that pool.' },
+      { p: 'The credit question changes from “will this business keep earning enough?” to “will this pool of assets pay enough, given how the bonds are structured?”' },
+      { h3: 'First, look at the pool' },
+      { p: 'A pool of 50,000 car loans is **granular**: no single borrower matters. A pool of 40 commercial property loans is **concentrated**: each one matters. A pool is **homogeneous** if its loans share the same type, underwriting standards and region, and **heterogeneous** if they differ widely. These two features decide how you work.' },
+      { fig: { type: 'split', title: 'The pool decides the method', quiet: true, start: { t: 'What is in the pool?', d: 'Number and likeness of the loans' }, branches: [
+        { via: 'many small, similar loans', to: { t: 'Use statistics', d: 'Expected default and loss rates, and how much they vary, from similar past pools', tone: 1 } },
+        { via: 'many loans of different kinds', to: { t: 'Split the pool', d: 'Break it into similar parts, or look at loans one by one', tone: 3 } },
+        { via: 'a few large loans', to: { t: 'Go loan by loan', d: 'Treat each as a small corporate credit', tone: 2 } }] } },
+      { p: 'Whatever the pool, the key measures are delinquencies, defaults, prepayment speeds, loss severities, loan-to-value ratios and borrower credit scores, and how far each is from what was expected.' },
+      { h3: 'Next, the servicer' },
+      { p: 'The **servicer** collects payments, chases late payers, handles defaults and sells repossessed collateral. A weak servicer means more losses and lower recoveries even on good loans.' },
+      { p: 'Analysts look at its experience, systems, financial strength and track record, and at whether a backup servicer stands ready if it fails.' },
+      { h3: 'Then, who takes the losses' },
+      { p: 'Cash from the pool is paid out by a **waterfall**: the senior tranche first, then the mezzanine, then the junior or equity piece. Losses hit in reverse order, from the bottom up.' },
+      { p: 'Think of a block of flats in a flood. The water has to fill the lower floors before it reaches the top one. Here the lower floors are 100 deep, and the flood is 70.' },
+      { fig: { type: 'sketch', title: 'A pool of 500 after losses of 70, drawn to scale', w: 510, h: 270, draw: [
+        ['area', [[180, 20], [310, 20], [310, 204], [180, 204]], 1], ['area', [[180, 217.8], [310, 217.8], [310, 250], [180, 250]], 2],
+        ['path', [[180, 20], [310, 20], [310, 250], [180, 250], [180, 20]], 1, { width: 2 }], ['line', 180, 204, 310, 204, 1, 2], ['line', 180, 231.6, 310, 231.6, 1, 2],
+        ['text', 245, 104, 'Senior', { bold: true }], ['text', 245, 126, '400', { size: 15 }],
+        ['text', 324, 110, 'no loss', { at: 'start', size: 15 }], ['text', 324, 221, 'Mezzanine 60 loses 30', { at: 'start', size: 15 }], ['text', 324, 247, 'Equity 40 loses all 40', { at: 'start', size: 15 }],
+        ['text', 86, 32, 'cash is paid', { size: 15 }], ['text', 86, 51, 'from the top', { size: 15 }], ['arrow', 86, 62, 86, 124, 1], ['arrow', 86, 216, 86, 154, 2], ['text', 86, 236, 'losses rise', { size: 15 }], ['text', 86, 255, 'from the bottom', { size: 15 }]] } },
       { worked: { title: 'Worked example: subordination at work', setup: 'A 500 pool of loans backs a senior tranche of 400, a mezzanine tranche of 60 and an equity tranche of 40. Over its life, the pool suffers losses of 70.',
           steps: [
             'Equity absorbs the first 40 of losses and is wiped out',
@@ -469,22 +755,42 @@ LESSON('r2-fi-04', {
             'Subordination protecting the senior tranche = `(40 + 60) ÷ 500 = 20%` of the pool'
           ],
           answer: 'The senior tranche loses nothing until pool losses exceed 100, which is 20% of the pool. That cushion is why a senior tranche can be rated far above the average quality of the loans.' } },
-      { h3: 'The legal side' },
-      { p: 'The sale of the assets to the SPE must be a **true sale**, and the SPE is designed to be **bankruptcy remote**: if the sponsor goes bankrupt, its creditors cannot seize the pool. This separation is what lets a securitization be rated on the quality of the assets and the structure rather than on the sponsor’s own credit. Analysts check the legal documents for this, and for triggers (for example, rules that divert cash to senior tranches if losses exceed a set level).' },
+      { h3: 'Credit enhancement: the cushions' },
+      { p: '**Credit enhancement** is anything that protects a tranche from losses. Four kinds are built into the deal itself.' },
+      { list: [
+        '**Subordination.** Junior tranches absorb losses first and protect the senior ones, as in the example.',
+        '**Overcollateralisation.** The pool’s principal exceeds the bonds issued, so some losses can be absorbed before any bond is hurt.',
+        '**Excess spread.** The pool earns more interest than the bonds and fees cost. The surplus can cover losses or be kept in the deal.',
+        '**Reserve accounts.** Cash set aside, at the start or out of excess spread, to cover shortfalls.'
+      ] },
+      { p: 'Help can also come from outside, as a guarantee or a letter of credit, but it adds the guarantor’s own credit risk.' },
+      { trap: 'A highly rated senior tranche can be backed by low-quality loans. The rating reflects the pool plus the protection. If losses turn out much larger than modelled, that cushion can disappear quickly.' },
+      { h3: 'The legal wall' },
+      { p: 'The assets must pass to the SPE in a **true sale**, and the SPE is designed to be **bankruptcy remote**: if the sponsor goes bankrupt, its creditors cannot seize the pool. This is what lets the bonds be rated on the assets and the structure, and not on the sponsor’s own credit.' },
+      { p: 'Analysts check the legal documents for this, and for triggers, such as rules that divert cash to senior tranches if losses pass a set level.' },
       { h3: 'No going concern' },
-      { p: 'A company can grow, cut costs, raise equity or launch new products to meet its debts. An SPE cannot: it has no employees, no business strategy and no ability to raise new capital. Its only resource is the fixed pool, which amortises over time. So corporate tools such as forecasting revenue or judging management strategy give way to modelling collateral performance under scenarios and stress tests.' },
+      { p: 'A company can grow, cut costs, raise equity or launch new products to meet its debts. An SPE has no employees, no strategy and no way to raise new capital. Its only resource is a fixed pool that amortises over time.' },
+      { p: 'So forecasting revenue and judging management give way to modelling how the collateral performs under scenarios and stress tests.' },
+      { h3: 'In between: covered bonds' },
+      { p: 'A **covered bond** is a bank’s own bond with a separate pool of loans, the cover pool, set aside behind it. If the bank fails, investors have a claim on the pool and, if that is not enough, on the bank as well.' },
+      { p: 'So you analyse both: the bank as a corporate credit, and the pool as a securitization. The loans stay on the bank’s balance sheet, and bad ones usually have to be replaced, which is one reason recoveries tend to be high.' },
+      { fig: { type: 'sketch', title: 'A covered bond gives its holder two claims', w: 480, h: 212, draw: [
+        ['box', 8, 74, 128, 64, ['Investor', 'holds the bond'], 1],
+        ['path', [[136, 90], [184, 90], [184, 44], [300, 44]], 1, { arrow: true }], ['path', [[136, 122], [184, 122], [184, 168], [300, 168]], 0, { arrow: true }],
+        ['text', 240, 32, 'first claim', { size: 15 }], ['text', 240, 192, 'then, if short', { size: 15 }],
+        ['box', 304, 12, 168, 64, ['Cover pool', 'loans set aside'], 1], ['box', 304, 136, 168, 64, ['The bank', 'all its other assets']]] } },
+      { h3: 'Side by side' },
       { table: { caption: 'Credit analysis: corporate debt versus securitized debt', head: ['Aspect', 'Corporate debt', 'Securitized debt'], rows: [
         ['Source of repayment', 'Cash flows of an operating business', 'Cash flows of a defined pool of assets'],
         ['Going concern', 'Yes: can adapt, grow, raise capital', 'No: fixed, amortising pool'],
         ['Main analysis', 'Business, industry, financial ratios, management', 'Collateral performance, servicer, structure, legal'],
-        ['Diversification', 'Concentrated in one business', 'Depends on pool: granular or concentrated'],
-        ['Data approach', 'Company-specific analysis', 'Statistical for granular homogeneous pools; loan by loan otherwise'],
+        ['Diversification', 'Concentrated in one business', 'Depends on the pool: granular or concentrated'],
+        ['Data approach', 'Company-specific analysis', 'Statistical for granular, homogeneous pools; loan by loan otherwise'],
         ['Protection for investors', 'Seniority, security, covenants', 'Subordination, overcollateralisation, excess spread, reserves, triggers'],
         ['Role of third parties', 'Limited', 'Servicer quality is central'],
         ['Legal structure', 'Bankruptcy of the issuer itself', 'Bankruptcy-remote SPE, true sale, isolated from the sponsor']
       ] } },
-      { trap: 'A highly rated senior tranche can be backed by low-quality loans. The rating reflects the pool plus the protection from subordination and other enhancement, so if pool losses turn out much larger than modelled, that cushion can disappear quickly.' },
-      { key: 'Securitized credit analysis focuses on the pool (granularity, homogeneity), the servicer, the structure and credit enhancement, and the bankruptcy-remote SPE, because there is no going-concern business behind the bonds.' }
+      { key: 'With no business behind the bond, analyse the pool, the servicer, the structure that shares out losses, and the legal wall around them.' }
     ] }
   ],
   recap: [
@@ -540,7 +846,8 @@ LESSON('r2-fi-04', {
     ['Term structure of credit spreads', 'An issuer’s or rating group’s spreads plotted against maturity.'],
     ['Special purpose entity', 'A legally separate, bankruptcy-remote vehicle that holds a securitized pool and issues bonds backed by it.'],
     ['Credit enhancement', 'Features that protect a tranche from losses: subordination, overcollateralisation, excess spread, reserve accounts, guarantees.'],
-    ['Granular pool', 'A pool of many small loans in which no single loan matters, analysed statistically.']
+    ['Granular pool', 'A pool of many small loans in which no single loan matters, analysed statistically.'],
+    ['Covered bond', 'A bank’s own secured bond, backed by a separate pool of loans: investors can claim on both the bank and the pool.']
   ],
   checks: [
     ['4.5/1.03', '4.3689'],
@@ -704,6 +1011,17 @@ LESSON('r2-fi-04', {
     ['(((100/1.032**2-100/1.046**2)/(60/1.032**2))-((100/1.032-100/1.044)/(60/1.032)))/(1-((100/1.032-100/1.044)/(60/1.032)))*100', '2.5650'],
     ['0.044316-0.019157', '0.025159'],
     ['1-0.019157', '0.980843'],
-    ['(40+60)/500*100', '20']
+    ['(40+60)/500*100', '20'],
+    ['3*66.0454', '198.14'],
+    ['1.2/0.8', '1.50'],
+    ['2.5/1.5', '1.67'],
+    ['0.7/0.6', '1.17'],
+    ['1.2/0.4', '3.00'],
+    ['4.6-0.3780', '4.22'],
+    ['(100/60-1)*100', '66.67'],
+    ['(Math.pow(100/60,1/3)-1)*100', '18.56'],
+    ['(Math.pow(100/60,1/5)-1)*100', '10.76'],
+    ['(Math.pow(100/60,1/10)-1)*100', '5.24'],
+    ['1.60*0.056/0.056-1.05', '0.55']
   ]
 });
