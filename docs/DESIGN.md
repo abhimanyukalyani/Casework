@@ -29,3 +29,31 @@ Body text is `--d-ink`, quiet text `--d-soft`. Both keep at least 4.5 to 1 contr
 ## Pieces for any page
 `.d-go`, `.d-pick`, `.d-top` with `.d-row` and `.d-lede`, `.d-sky`, `.d-keep`, `.d-idea`, `.d-full`, `.d-cols`, `.d-card`, `.d-table` in `.d-scroll`, `.d-more`; and from script
 `Compose.table`, `.formula`, `.worked`, `.watch`, `.more`, `Figs.html({ type: 'flow', ... })`. Wrap them in `.d-page`.
+
+## Layout
+AK, 25 December 2026: apply Apple's Human Interface Guidelines on layout to the website
+(developer.apple.com/design/human-interface-guidelines/layout). These are its rules, put for a web page. Layout only: the colours
+above stay, and Apple's own materials and its watch, TV and headset parts are left out. Where a rule meets one AK set, AK's wins
+(full laptop width; Next section at the bottom right; the contents panel on the left; text in boxes only where it helps).
+
+- **Most important first.** People read top to bottom and from the start of the line. The answer, the main action or the thing the
+  page is for sits at the top and on the left. The pale-blue area is near the top.
+- **Align, and indent only to show what belongs to what.** Shared left edges; a block is indented only when it is part of the one above
+  (a level's topics under the level, a step's working under the step). No indenting for looks.
+- **Group with space first.** Related things sit close; unrelated things get more space. A rule or a light shape groups only when
+  space alone is not enough. Never a box per item in a list.
+- **Show a little, open the rest.** Long lists, filters, extra links and detail start closed (`details` with a count in its row:
+  "Level I, 14 topics") and open in place. Everything stays one or two taps away; nothing is removed to save space.
+- **Controls look different from content.** Buttons (`.d-go`, `.d-pick`) look pressable and sit together, apart from the reading.
+  A link in running text stays a link; a row that opens a page looks like a row, with an arrow.
+- **Adapt to the space, not the device.** Layout follows the width the content has (container queries on `.d-page`, or media
+  queries on width), never a guess about phone or laptop. Check 320, 390, 768 and 1440 wide, and a phone on its side (about 844 by
+  390): wide rows split into columns, narrow ones stack; nothing scrolls sideways except a table in `.d-scroll`.
+- **Ready for bigger text.** At 200 % text (browser zoom or the phone's text size) side-by-side pieces stack, rows grow taller instead of
+  clipping, and nothing overlaps or hides. Sizes in `rem` or `em` for text; no fixed heights on anything that holds words.
+- **Same things at every size.** A smaller screen shows less at once, never less to do. The phone's bottom bar and the laptop's top
+  menu lead to the same places; anything folded away on a phone is still there.
+- **Margins, reading width and safe areas.** Keep the page's side margins (`--d-pad`); reading text stays near 70 characters a line
+  inside full-width rows (two columns or a drawing beside it, as above); use `env(safe-area-inset-*)` so the notch and the home bar
+  never cover content or controls.
+- **Test the largest and smallest first.** Look at 1440 and 320, then the sizes between, before calling a page done.
