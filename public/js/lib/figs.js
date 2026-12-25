@@ -103,8 +103,8 @@
   function flow(f) {
     const xs = f.steps.map(nd), n = xs.length;
     if (n > 5) return '<ol class="d-many' + (n % 4 === 0 ? ' four' : '') + '">' + xs.map(x => '<li class="d-node' + tone(x.tone) + '">' + inner(x) + '</li>').join('') + '</ol>' + (f.loop ? '<p class="d-back">' + T(f.loop) + '</p>' : '');
-    const J = f.joins || [], jw = J.some(Boolean) ? (n > 3 ? 96 : 128) : n > 3 ? 44 : 64;
-    return '<ol class="d-flow n' + n + '" style="--cols:' + xs.map((_, i) => (i ? jw + 'px ' : '') + 'minmax(0,1fr)').join(' ') + '">' + xs.map((x, i) => (i ? '<li class="d-join" style="--k:' + i + '"' + (J[i - 1] ? '' : ' aria-hidden="true"') + '>' + (J[i - 1] ? '<span>' + T(J[i - 1]) + '</span>' : '') + '<i></i></li>' : '') + '<li class="d-node' + tone(x.tone) + '">' + inner(x) + '</li>').join('') + '</ol>' + (f.loop ? '<p class="d-back">' + T(f.loop) + '</p>' : '');
+    const J = f.joins || [], jw = J.some(Boolean) ? (n > 3 ? 6 : 8) : n > 3 ? 2.75 : 4;
+    return '<ol class="d-flow n' + n + '" style="--cols:' + xs.map((_, i) => (i ? jw + 'rem ' : '') + 'minmax(0,1fr)').join(' ') + '">' + xs.map((x, i) => (i ? '<li class="d-join" style="--k:' + i + '"' + (J[i - 1] ? '' : ' aria-hidden="true"') + '>' + (J[i - 1] ? '<span>' + T(J[i - 1]) + '</span>' : '') + '<i></i></li>' : '') + '<li class="d-node' + tone(x.tone) + '">' + inner(x) + '</li>').join('') + '</ol>' + (f.loop ? '<p class="d-back">' + T(f.loop) + '</p>' : '');
   }
   function split(f) {
     const a = nd(f.start), e = f.end && nd(f.end);
@@ -113,7 +113,7 @@
       (e ? '<span class="d-join" aria-hidden="true"><i></i></span><div class="d-node' + tone(e.tone) + '">' + inner(e) + '</div>' : '') + '</div>';
   }
   /* numbers joined by what happens to them: start and each `to` are ['1.0609', 'end of year 2'] */
-  const chain = f => '<ol class="d-chain" style="--cols:auto' + ' minmax(74px,1fr) auto'.repeat(f.hops.length) + '"><li><b>' + T(f.start[0]) + '</b><span>' + T(f.start[1]) + '</span></li>' +
+  const chain = f => '<ol class="d-chain" style="--cols:auto' + ' minmax(4.6rem,1fr) auto'.repeat(f.hops.length) + '"><li><b>' + T(f.start[0]) + '</b><span>' + T(f.start[1]) + '</span></li>' +
     f.hops.map((h, i) => '<li class="d-hop' + tone(h.tone) + '"><span>' + T(h.by) + '</span><i></i></li><li' + (i === f.hops.length - 1 ? ' class="last"' : '') + '><b>' + T(h.to[0]) + '</b><span>' + T(h.to[1]) + '</span></li>').join('') + '</ol>';
   const sides = f => '<div class="d-two">' + [f.left, f.right].map(x => '<div><b>' + T(x[0]) + '</b><ul>' + x[1].map(l => '<li>' + T(l) + '</li>').join('') + '</ul></div>').join('') + '</div>';
 
@@ -143,8 +143,63 @@
     return '<svg viewBox="0 0 ' + f.w + ' ' + f.h + '" role="img" aria-label="' + esc(f.alt || f.title) + '">' + s + '</svg>';
   }
 
+  /* ---------- a sketch on a narrow screen: draw it closer together sideways instead of shrinking its words ----------
+     Finds the tightest width at which no label meets another label, a line, a dot or the edge more than it did in the full drawing. */
+  const wide = s => [...String(s)].reduce((n, c) => n + (/[il.,:;'’|()\s]/.test(c) ? 0.3 : /[mwMW%]/.test(c) ? 0.88 : /[A-Z]/.test(c) ? 0.67 : 0.55), 0);
+  function squeeze(f, k, x0, w) {
+    const X = x => r1((x - x0) * k), P = ps => ps.map(p => [X(p[0]), p[1]]);
+    return Object.assign({}, f, { w: r1(w * k), draw: f.draw.map(m => {
+      const c = m.slice();
+      if (m[0] === 'line' || m[0] === 'arrow') { c[1] = X(m[1]); c[3] = X(m[3]); }
+      else if (m[0] === 'path' || m[0] === 'area') c[1] = P(m[1]);
+      else { c[1] = X(m[1]); if (m[0] === 'box') c[3] = r1(m[3] * k); }
+      return c;
+    }) });
+  }
+  function clashes(f) {
+    const T = [], S = [], D = [], B = [];
+    const word = (x, y, t, px, at, own) => { const w = wide(t) * px, l = x - (at === 'start' ? 0 : at === 'end' ? w : w / 2); T.push({ l, r: l + w, t: y - px * 0.72, b: y + px * 0.1, own }); };
+    f.draw.forEach(m => {
+      if (m[0] === 'text') word(m[1], m[2], m[3], (m[4] || {}).size || 16, (m[4] || {}).at || 'middle');
+      else if (m[0] === 'line' || m[0] === 'arrow') S.push([m[1], m[2], m[3], m[4]]);
+      else if (m[0] === 'path') m[1].slice(1).forEach((p, i) => S.push([m[1][i][0], m[1][i][1], p[0], p[1]]));
+      else if (m[0] === 'dot') D.push([m[1], m[2], m[4] || 7]);
+      else if (m[0] === 'box') { const [, x, y, w, h, t] = m; B.push([x, y, w, h]); (Array.isArray(t) ? t : [t]).forEach((l, i, a) => l && word(x + w / 2, y + h / 2 + (a.length > 1 ? (i ? 17 : -4) : 6), l, i ? 14 : 16, 'middle', [x, w])); }
+    });
+    let n = 0;
+    const cut = (t, [x1, y1, x2, y2]) => { for (let i = 0; i <= 24; i++) { const x = x1 + (x2 - x1) * i / 24, y = y1 + (y2 - y1) * i / 24; if (x > t.l + 1 && x < t.r - 1 && y > t.t && y < t.b) return true; } return false; };
+    T.forEach((t, i) => {
+      if (t.l < -3) n += 3; if (t.r > f.w + 3) n += 3;
+      if (t.own && t.r - t.l > t.own[1] - 8) n += 3;
+      T.slice(i + 1).forEach(q => { if (Math.min(t.r, q.r) - Math.max(t.l, q.l) > -4 && Math.min(t.b, q.b) - Math.max(t.t, q.t) > 1) n++; });
+      S.forEach(q => { if (cut(t, q)) n++; });
+      D.forEach(d => { if (d[0] + d[2] > t.l && d[0] - d[2] < t.r && d[1] + d[2] > t.t && d[1] - d[2] < t.b) n++; });
+      if (!t.own) B.forEach(q => { const e = [[q[0], q[1], q[0], q[1] + q[3]], [q[0] + q[2], q[1], q[0] + q[2], q[1] + q[3]]]; if (e.some(v => v[0] > t.l && v[0] < t.r && Math.min(t.b, v[3]) > Math.max(t.t, v[1]))) n++; });
+    });
+    D.forEach((d, i) => D.slice(i + 1).forEach(q => { if (Math.hypot(d[0] - q[0], d[1] - q[1]) < (d[2] + q[2]) * 0.96) n++; }));
+    return n;
+  }
+  /* the part of the canvas that is used, so empty margins do not cost width */
+  function used(f) {
+    let a = f.w, b = 0; const see = (l, r) => { a = Math.min(a, l); b = Math.max(b, r); };
+    f.draw.forEach(m => {
+      if (m[0] === 'line' || m[0] === 'arrow') see(Math.min(m[1], m[3]), Math.max(m[1], m[3]));
+      else if (m[0] === 'path' || m[0] === 'area') m[1].forEach(p => see(p[0], p[0]));
+      else if (m[0] === 'dot') see(m[1] - (m[4] || 7), m[1] + (m[4] || 7));
+      else if (m[0] === 'box') see(m[1], m[1] + m[3]);
+      else { const o = m[4] || {}, w = wide(m[3]) * (o.size || 16); see(m[1] - (o.at === 'start' ? 0 : o.at === 'end' ? w : w / 2), m[1] + (o.at === 'start' ? w : o.at === 'end' ? 0 : w / 2)); }
+    });
+    a = Math.max(0, a - 6); b = Math.min(f.w, b + 6); return [a, b - a];
+  }
+  function fit(f, W) {
+    if (W >= f.w * 0.94) return f;
+    const [x0, w] = used(f), was = clashes(f);
+    for (let k = Math.max(0.5, Math.min(1, W / w)); k < 1; k += 0.03) { const g = squeeze(f, k, x0, w); if (clashes(g) <= was) return g; }
+    return squeeze(f, 1, x0, w);
+  }
+
   const KINDS = { line, bars, timeline, tree, flow, sides, split, chain, sketch };
-  function body(f, W) { return KINDS[f.type](f, W); }
+  function body(f, W) { return f.type === 'sketch' ? sketch(W ? fit(f, W) : f) : KINDS[f.type](f, W); }
   /* quiet: true leaves the title out of sight when the heading beside the drawing already says it (screen readers still get it) */
   function html(f, i) {
     return '<figure class="d-fig fg fg-is-' + f.type + (f.type === 'sketch' ? ' d-sketch' : '') + '"><figcaption' + (f.quiet ? ' class="sr"' : '') + '>' + T(f.title) + '</figcaption><div class="fg-body" data-fig="' + i + '">' + body(f, 560) + '</div>' + (f.note ? '<p class="fg-note">' + T(f.note) + '</p>' : '') + '</figure>';
@@ -152,13 +207,15 @@
   /* redraw at the real width so text keeps its size on every screen */
   function mount(rootEl, figs) {
     rootEl.querySelectorAll('[data-fig]').forEach(el => {
-      const f = figs[+el.dataset.fig]; if (!f || !['line', 'timeline', 'tree'].includes(f.type)) return;
+      const f = figs[+el.dataset.fig]; if (!f || !['line', 'timeline', 'tree', 'sketch'].includes(f.type)) return;
       let last = 0;
-      const draw = () => { const w = Math.floor(el.clientWidth); if (w > 60 && Math.abs(w - last) > 2) { last = w; el.innerHTML = body(f, w); } };
+      /* measured in the reader's own text size, so a drawing's words grow when they enlarge text */
+      const rem = root.getComputedStyle ? parseFloat(root.getComputedStyle(root.document.documentElement).fontSize) || 16 : 16;
+      const draw = () => { const w = Math.floor(el.clientWidth * 16 / rem); if (w > 60 && Math.abs(w - last) > 2) { last = w; el.innerHTML = body(f, w); } };
       draw();
       if (root.ResizeObserver) new root.ResizeObserver(draw).observe(el);
     });
   }
-  const api = { html, body, mount, KINDS: Object.keys(KINDS) };
+  const api = { html, body, mount, fit, clashes, KINDS: Object.keys(KINDS) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Figs = api;
 })(typeof window !== 'undefined' ? window : this);

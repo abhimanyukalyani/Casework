@@ -13,7 +13,9 @@ for (const f of readdirSync(DIR).filter(f => /^l\d-/.test(f))) vm.runInNewContex
   const pics = f => !f || typeof f !== 'object' ? [] : (Array.isArray(f) ? f : Object.values(f)).flatMap(pics).concat(f.draw ? [Object.assign({ type: 'sketch', title: 'picture in a flow chart' }, f)] : []);
   L.sections.forEach(s => [...s.blocks, { fig: s.open }].filter(b => b.fig).flatMap(b => pics(b.fig).map(fig => ({ fig })).concat(['line', 'timeline', 'tree'].includes(b.fig.type) ? [b] : [])).forEach(b => {
     seen++;
-    if (b.fig.type === 'sketch' && b.fig.w > 520) { bad++; console.log(id + ' ' + s.id + ': sketch wider than 520'); }
+    if (b.fig.type === 'sketch' && b.fig.w > 520) { bad++; console.log(id + ' ' + s.id + ': sketch wider than 520 (420 is better)'); }
+    /* on a 390 phone the drawing gets about 362: its words must stay readable there */
+    if (b.fig.type === 'sketch' && b.fig.w > 300) { const g = F.fit(b.fig, 362), px = Math.min(...b.fig.draw.map(m => m[0] === 'text' ? (m[4] || {}).size || 16 : m[0] === 'box' && Array.isArray(m[5]) && m[5].length > 1 ? 14 : 16)) * Math.min(1, 362 / g.w); if (px < 9.8) { bad++; console.log(id + ' ' + s.id + ' “' + b.fig.title.slice(0, 40) + '”: words only ' + px.toFixed(1) + ' px on a phone'); } }
     for (const W of b.fig.type === 'sketch' ? [b.fig.w] : [430, 330]) {
       const h = F.body(b.fig, W), H = +(h.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/) || [])[1];
       const T = [...h.matchAll(/<text class="([^"]+)"([^>]*)>([^<]*)</g)].map(m => {

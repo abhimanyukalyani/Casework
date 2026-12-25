@@ -57,3 +57,10 @@ above stay, and Apple's own materials and its watch, TV and headset parts are le
   inside full-width rows (two columns or a drawing beside it, as above); use `env(safe-area-inset-*)` so the notch and the home bar
   never cover content or controls.
 - **Test the largest and smallest first.** Look at 1440 and 320, then the sizes between, before calling a page done.
+
+### How the lessons do it
+- Text sizes, breakpoints and column widths in `css/design.css` and `css/lessons.css` are in `rem`, so enlarged text stacks the columns by itself.
+- `js/lib/figs.js` redraws every drawing for the width it gets, in the reader's text size. A sketch on a phone is drawn closer together
+  sideways instead of smaller, as far as its labels allow (`fit`). `tests/figs-check.mjs` fails a sketch whose words end under 9.8 px on a 390 phone.
+  Draw new sketches at most 420 wide with text of 15 or 16.
+- On a phone on its side, and when text is enlarged a lot, the bar with the section number scrolls away with the page.
