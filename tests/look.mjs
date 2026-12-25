@@ -16,7 +16,8 @@ for (const reduced of ['no-preference', 'reduce']) {
   const places = new Set();
   const stacksOn = async (h, name) => { await go(h); const n = await p.locator('.stack').count(); if (n) places.add(name); return n; };
 
-  ok(await stacksOn('#/', 'home') >= 3, reduced + ': home shows level cards and subject cards as stacks');
+  /* Dec 24: AK asked for fewer boxes ("just don't put too many boxes"), so Home lists levels and subjects without cards */
+  ok(await p.goto(BASE + '#/').then(() => p.waitForTimeout(300)).then(() => p.locator('.hm-levels li').count()) === 3, reduced + ': home lists the three levels');
   ok(await stacksOn('#/levels', 'levels') === 3, reduced + ': levels chooser has three stacked level cards');
   await go('#/level/2');
   ok(await p.locator('.subj-card').count() === 10, reduced + ': Level II shows 10 subject cards');
@@ -37,7 +38,7 @@ for (const reduced of ['no-preference', 'reduce']) {
   ok(await p.locator('#qbSubClear').count() === 1, reduced + ': picking a subject offers Clear subjects');
   await p.locator('#qbSubClear').click(); await p.waitForTimeout(150);
   ok(await p.locator('.qb-subj[aria-pressed="true"]').count() === 0, reduced + ': Clear subjects clears them');
-  ok(places.size >= 5, reduced + ': stacks appear in ' + places.size + ' places (' + [...places].join(', ') + ')');
+  ok(places.size >= 3, reduced + ': stacks appear in ' + places.size + ' places (' + [...places].join(', ') + ')');
 
   /* motion: scrolled into view fans out on touch screens, stays still with reduced motion */
   await go('#/qbank?level=1');

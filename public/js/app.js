@@ -101,7 +101,6 @@
   /* ---------- views ---------- */
   function viewHome() {
     document.title = SITE + ': learn the CFA® Program curriculum, then practise it';
-    const picks = ['l1-bond-duration', 'l2-rate-tree-callable', 'l3-ips'].map(topic).filter(Boolean);
     const IX = window.LESSON_INDEX || {}, chaps = n => (window.READINGS || []).filter(r => !n || r.level === n), full = n => chaps(n).filter(r => IX[r.id]).length;
     const LT = window.Progress ? window.Progress.lessonTotals() : { read: 0 }, plan = window.Progress && window.Progress.data().plan;
     const nq = window.QB && window.QB.counts ? window.QB.counts().all : QUESTIONS.length;
@@ -110,24 +109,23 @@
         '<p class="intro-eyebrow">CFA® Program · Levels I–III</p>' +
         '<h1 id="introH">Learn the CFA curriculum chapter by chapter, then practise it.</h1>' +
         '<p class="intro-sub">Full lessons with every step worked, then questions, tools and flashcards to practise. Free, no sign-up.</p>' +
-        (co ? '<div class="intro-btns"><a class="btn primary" href="' + co.href + '">' + co.btn + ' <span class="arrow-go" aria-hidden="true">→</span></a>' + (plan ? '<a class="btn" href="#/today">Today’s plan</a>' : '<a class="btn" href="#/learn">All chapters</a>') + '</div>' +
+        (co ? '<div class="intro-btns"><a class="d-go" href="' + co.href + '">' + co.btn + ' <span class="arrow-go" aria-hidden="true">→</span></a>' + (plan ? '<a class="d-pick" href="#/today">Today’s plan</a>' : '<a class="d-pick" href="#/learn">All chapters</a>') + '</div>' +
               '<p class="intro-carry">' + esc(co.text) + ' · ' + esc(co.sub) + (LT.read ? ' · ' + plural(LT.read, 'section') + ' read so far' : '') + '</p>'
-            : '<div class="intro-btns"><a class="btn primary" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="btn" href="#/practice">Practise</a></div>') +
+            : '<div class="intro-btns"><a class="d-go" href="#/learn">Start learning <span class="arrow-go" aria-hidden="true">→</span></a><a class="d-pick" href="#/practice">Practise</a></div>') +
       '</div><p class="intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Best viewed and learned on a laptop or desktop.</p><button type="button" class="intro-more" data-scroll="tryit" aria-label="See what the site does"><span>See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></section>' +
-      '<div class="wrap home">' +
-      '<section class="hero" id="tryit" tabindex="-1"><div class="hero-copy">' +
-        '<h2 class="hero-h">Move the inputs. Build the model. Make the call.</h2>' +
-        '<p class="lede">Read a chapter, then use it. The practice suits the topic, and every miss comes back until you get it right twice.</p>' +
-        '<div class="btn-row"><button class="btn primary" type="button" data-scroll="levels">Pick your level <span class="arrow-go" aria-hidden="true">→</span></button><a class="btn blue" href="#/flashcards">Practise flashcards</a></div>' +
-        '<ul class="stat-strip" aria-label="What is here">' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + full() + '">' + full() + '</b><span>of ' + chaps().length + ' chapters taught in full so far</span></li>' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + nq + '">' + nq + '</b><span>different exam-style questions</span></li>' +
-          '<li class="stat-tile"><b class="tnum" data-count="' + CARDS.length + '">' + CARDS.length + '</b><span>flashcards</span></li>' +
-          '<li class="stat-tile"><b>Free</b><span>no sign-up, nothing to install</span></li>' +
-        '</ul>' +
-      '</div>' +
-      '<div class="hero-demo" role="group" aria-labelledby="demoQ">' +
-        '<p class="eyebrow">Try it now · Level II fixed income</p>' +
+      '<div class="d-page hm">' +
+      /* how it works: one flow chart, no boxes */
+      '<section class="d-full hm-how" id="tryit" tabindex="-1" aria-labelledby="howH"><h2 id="howH" class="d-h d-c">How it works</h2>' +
+        (window.Figs ? window.Figs.html({ type: 'flow', title: 'How it works', quiet: true, steps: [
+          ['Read the chapter', 'One idea at a time in plain words, then the formal version, then an example with every step worked.'],
+          ['Practise it', 'Exam-style questions, calculators, builders and cases, chosen to suit the topic.'],
+          ['Mistakes come back', 'Every miss says what went wrong and returns until you get it right twice.']] }, 0) : '') +
+      '</section>' +
+      /* one live example: the only box on the page */
+      '<section class="d-idea hm-try" aria-labelledby="tryH"><div class="hm-try-copy"><h2 id="tryH" class="d-h">Move the inputs. Make the call.</h2>' +
+        '<p>Practice here is hands-on. Slide the rate and watch a callable bond change hands, the way a Level II item set asks you to think it through.</p>' +
+        '<p class="hm-facts">' + full() + ' of ' + chaps().length + ' chapters taught in full · ' + nq.toLocaleString('en-US') + ' different questions · ' + CARDS.length + ' flashcards · free, no sign-up</p></div>' +
+      '<div class="hero-demo d-card" role="group" aria-labelledby="demoQ">' +
         '<p class="hero-q" id="demoQ">A callable bond will pay 105 next year, and the issuer can call it today at 100. Does the issuer call?</p>' +
         '<div class="field"><label for="demoRate">Interest rate at this node <output id="demoRateO" for="demoRate">4.97%</output></label>' +
           '<input type="range" id="demoRate" min="2" max="8" step="0.01" value="4.97" aria-describedby="demoVerdict"></div>' +
@@ -137,38 +135,21 @@
         '</div>' +
         '<div class="meter" aria-hidden="true"><i id="demoBar"></i><span class="call-line"><span>call price 100</span></span></div>' +
         '<p class="verdict called" id="demoVerdict" aria-live="polite"><b>Called.</b> The bond is worth more than 100, so the issuer buys it back at 100.</p>' +
-        '<a class="btn small" href="#/topic/l2-rate-tree-callable">Build the whole tree <span class="arrow-go" aria-hidden="true">→</span></a>' +
+        '<a class="hm-more" href="#/topic/l2-rate-tree-callable">Build the whole tree <span aria-hidden="true">→</span></a>' +
       '</div></section>' +
-
-      '<section class="section how" aria-labelledby="howH"><h2 id="howH" class="sr">How it works</h2><ol class="how-steps">' +
-        '<li class="how-step"><span class="n" aria-hidden="true">1</span><div><h3>Read the chapter</h3><p>One idea at a time in plain words, then the formal version, then an example with every step worked.</p></div></li>' +
-        '<li class="how-step"><span class="n" aria-hidden="true">2</span><div><h3>Practise it</h3><p>Exam-style questions for every chapter, with calculators, builders, cases and written answers where they suit the topic.</p></div></li>' +
-        '<li class="how-step"><span class="n" aria-hidden="true">3</span><div><h3>Mistakes come back</h3><p>Every miss is tagged with what went wrong and waits on your review list until you get it right twice.</p></div></li>' +
-      '</ol></section>' +
-
-      '<section class="section" id="levels" tabindex="-1"><h2>Choose your level</h2><p class="sub">Pick yours, then a subject, and start at its first chapter.</p><div class="level-cards">' +
+      /* the three levels, side by side with rules between, no cards */
+      '<section class="d-full hm-levels" id="levels" tabindex="-1" aria-labelledby="lvH"><h2 id="lvH" class="d-h">Choose your level</h2><ul>' +
         LEVELS.map(L => {
           const n = full(L.n), rd = window.Progress ? window.Progress.lessonTotals(L.n).read : 0;
-          return '<div class="stack"><a class="level-card" href="#/learn/' + L.n + '"><span class="lv">' + L.name + ' <span class="arrow-go" aria-hidden="true">→</span></span><span>' + esc(L.blurb) + '</span>' +
-            '<span class="meta"><span>' + plural(chaps(L.n).length, 'chapter') + '</span><span>' + (n ? n + ' taught in full' : 'Full lessons coming') + '</span>' + (rd ? '<span>' + plural(rd, 'section') + ' read</span>' : '') + '</span></a></div>';
+          return '<li><a href="#/learn/' + L.n + '"><span class="hm-lv">' + L.name + ' <span aria-hidden="true">→</span></span><span class="hm-bl">' + esc(L.blurb) + '</span>' +
+            '<span class="hm-meta">' + plural(chaps(L.n).length, 'chapter') + ' · ' + (n ? n + ' taught in full' : 'full lessons coming') + (rd ? ' · ' + plural(rd, 'section') + ' read' : '') + '</span></a></li>';
         }).join('') +
-      '</div></section>' +
-
-      '<section class="section"><h2>Try some practice first</h2><p class="sub">One practice page from each level, to see how it works.</p><ul class="picks">' +
-        picks.map(t => '<li><a class="pick" href="#/topic/' + t.id + '"><span class="chips"><span class="chip blue">' + lvlName(t.level) + '</span><span class="chip">' + esc(subj(t.subject).short) + '</span></span>' +
-          '<span class="t">' + esc(t.title) + '</span><span class="d">' + esc(t.struggle) + '</span>' +
-          '<span class="fmt">' + (t.path || []).map(f => esc(fmtName(f, t.level))).join(' → ') + '</span></a></li>').join('') +
       '</ul></section>' +
-
-      '<section class="section"><h2>Browse by subject</h2><p class="sub">Levels sit inside each subject, so you can drop back a level on the same idea in one tap.</p>' +
-        subjectCards(null, s => '#/subject/' + s.id) +
-      '</section>' +
-
-      '<section class="section split">' +
-        '<div class="panel blue"><h3>Practice that suits the topic</h3><p class="small" style="margin-top:8px">A bond calculator suits duration. A step-by-step builder suits bootstrapping. Ethics needs branching choices and Level III needs written answers. Each practice page picks from these formats.</p><div class="chips">' +
-          Object.keys(FORMATS).map(k => '<span class="chip">' + esc(FORMATS[k].name) + '</span>').join('') + '</div></div>' +
-        '<div class="panel"><h3>Your progress stays with you</h3><p class="small" style="margin-top:8px">Every wrong answer is tagged with what went wrong: a wrong input, a wrong formula, a wrong sign or a misread case. It stays on your review list until you get it right twice in a row. The chapters you have read are saved in this browser too, with no sign-in.</p><div class="btn-row"><a class="btn small" href="#/review">Open your review list</a><a class="btn small" href="#/privacy">How progress is stored</a></div></div>' +
-      '</section></div>';
+      /* every subject as a plain link */
+      '<section class="d-full hm-subjects" aria-labelledby="sbH"><h2 id="sbH" class="d-h">Or start from a subject</h2><ul>' +
+        SUBJECTS.filter(x => byLS(null, x.id).length).map(x => '<li><a href="#/subject/' + x.id + '"><span class="ic" aria-hidden="true">' + icon(x.id) + '</span><span>' + esc(x.name) + '<span class="hm-meta">Level ' + [1, 2, 3].filter(l => byLS(l, x.id).length).map(l => ROMAN[l]).join(', ') + '</span></span></a></li>').join('') +
+      '</ul></section>' +
+      '</div>';
   }
   function wireHome(root) {
     const r = $('#demoRate', root); if (!r) return;
@@ -410,7 +391,7 @@
         '<label class="sr-only" for="tpNotes">My notes on ' + esc(t.title) + '</label><textarea id="tpNotes" rows="5" maxlength="4000" placeholder="Your own summary, a formula you keep forgetting, a question to ask…">' + esc(topicNote(id)) + '</textarea>' +
         '<p class="small muted" style="margin:6px 0 0">Saved in this browser as you type. Only you can see it.</p></details>' +
       (t.lab ? '<a class="lab-link" href="' + LAB + '" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span><b>Go deeper in the Duration &amp; Derivatives Lab</b><span class="small muted">Free fixed income and derivatives tools, in a new tab</span></span></a>' : '') +
-      (siblings.length ? '<div class="panel"><p class="eyebrow" style="margin:0 0 6px">' + esc(S.short) + ' at other levels</p><ul class="topic-list" style="gap:4px">' + siblings.map(x => '<li><a href="#/topic/' + x.id + '" style="font-size:14px">' + lvlName(x.level) + ': ' + esc(x.title) + '</a></li>').join('') + '</ul></div>' : '') +
+      (siblings.length ? otherLevels(S, siblings) : '') +
       '</aside>';
     return '<div class="wrap">' + crumbs([['Home', '#/'], [lvlName(t.level), '#/level/' + t.level], [S.short, '#/level/' + t.level + '/' + t.subject], [t.title]]) +
       '<header class="topic-head"><div class="chips"><a class="chip blue" href="#/level/' + t.level + '" style="text-decoration:none">' + lvlName(t.level) + '</a><a class="chip" href="#/subject/' + t.subject + '" style="text-decoration:none">' + esc(S.name) + '</a>' +
@@ -826,11 +807,34 @@
     return '<nav class="tabs page-tabs" aria-label="About this site">' + [['about', 'About'], ['disclaimer', 'Disclaimer'], ['privacy', 'Privacy']].map(p =>
       '<a href="#/' + p[0] + '" aria-current="' + (p[0] === cur) + '">' + p[1] + '</a>').join('') + '</nav>';
   }
+  /* honest state of the site, from the data: shown in the footer and on About */
+  function devState() {
+    const IX = window.LESSON_INDEX || {}, all = window.READINGS || [], full = all.filter(r => IX[r.id]);
+    const lv = n => ({ n, all: all.filter(r => r.level === n).length, full: full.filter(r => r.level === n).length });
+    return { full: full.length, all: all.length, levels: [1, 2, 3].map(lv) };
+  }
+  function devLine() {
+    const d = devState(), none = d.levels.filter(l => !l.full).map(l => 'Level ' + ROMAN[l.n]);
+    return 'Still in development: ' + d.full + ' of ' + d.all + ' chapters have full lessons so far' + (none.length ? ', with ' + none.join(' and ') + ' still to come' : '') + ', and not every lesson has been checked for accuracy yet.';
+  }
+  /* "Fixed Income at other levels": one closed row per level, its topics listed under it when opened, in curriculum order */
+  function otherLevels(S, list) {
+    const levels = [...new Set(list.map(x => x.level))].sort();
+    return '<nav class="panel ol-block" aria-label="' + esc(S.short) + ' at other levels"><p class="ol-h">' + esc(S.short) + ' at other levels</p>' +
+      levels.map(n => { const xs = list.filter(x => x.level === n);
+        return '<details class="ol-level"><summary><span class="ol-name">' + lvlName(n) + '</span><span class="ol-count">' + plural(xs.length, 'topic') + '</span></summary>' +
+          '<ul>' + xs.map(x => '<li><a href="#/topic/' + x.id + '">' + esc(x.title) + '</a></li>').join('') + '</ul></details>'; }).join('') +
+      '</nav>';
+  }
   function viewAbout() {
     document.title = 'About · ' + SITE;
+    const d = devState();
     return '<div class="wrap">' + crumbs([['Home', '#/'], ['About']]) +
       '<header class="page-head"><h1>About ' + SITE + '</h1><p class="lede">A free place to learn the CFA® Program curriculum chapter by chapter and practise it the way the exam tests, built by a candidate.</p>' + pageNav('about') + '</header>' +
       '<div class="page-body">' +
+        '<section class="about-dev" id="building"><h2 class="h3">Still being built</h2><p>' + esc(devLine().replace('Still in development: ', '').replace(/^./, c => c.toUpperCase())) + '</p>' +
+          '<ul class="about-dev-list">' + d.levels.map(l => '<li><strong>Level ' + ROMAN[l.n] + ':</strong> ' + (l.full ? l.full + ' of ' + l.all + ' chapters taught in full' : 'full lessons still to come; its ' + l.all + ' chapters have reading pages and practice') + '</li>').join('') + '</ul>' +
+          '<p class="small">Chapters without a full lesson still have a reading page, questions and tools. If a lesson and the official curriculum disagree, go by the curriculum.</p></section>' +
         '<section class="split"><div class="panel"><h2 class="h3">Who it’s for</h2><p class="small">Candidates at Levels I, II and III, whether you are starting a chapter for the first time or know the formulas and don’t yet trust them under time pressure.</p></div>' +
           '<div class="panel"><h2 class="h3">How it teaches</h2><p class="small">Each chapter has a full lesson: plain words, then the formal version, then worked examples. Its practice uses what suits it: calculators, builders, client cases, ethics scenarios or written answers. ' + (() => { const IX = window.LESSON_INDEX || {}, R = window.READINGS || []; return R.filter(r => IX[r.id]).length + ' of ' + R.length; })() + ' chapters are taught in full so far.</p></div></section>' +
         '<section class="split"><div class="panel"><h2 class="h3">How the numbers are checked</h2><p class="small">The numbers behind the calculators, worked answers and questions are checked by automated tests before they go up. If something still looks wrong, check it against your official curriculum, which is always the final word.</p></div>' +
@@ -974,6 +978,7 @@
       p.dataset.open = String(open); $('#menuBtn').setAttribute('aria-expanded', String(open));
     });
     $('#year').textContent = new Date().getFullYear();
+    { const n = $('#devNote'); if (n) n.innerHTML = esc(devLine()) + ' <a href="#/about">What’s finished</a>'; }
     render();
   });
 })();

@@ -228,22 +228,23 @@
     const C = window.QB.counts(), lvCount = l => C.level[l], setCount = l => C.setLevel[l];
     const unfinished = Object.values(m.sessions).filter(s => !s.done).sort((a, b) => b.created - a.created);
     const doneList = Object.values(m.sessions).filter(s => s.done).sort((a, b) => b.finished - a.finished).slice(0, 8);
-    return '<div class="wrap qb">' +
+    return '<div class="d-page qb qbd"><div class="d-top qb-top">' +
       '<ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Home</a></li><li><span aria-current="page">Question bank</span></li></ol>' +
       '<header class="qb-head"><h1>Question bank</h1>' +
         '<p class="qb-lede">' + plural(C.all, 'different question') + ', ' + plural(C.sets, 'case') + ' among them. The number questions come back with fresh numbers in later quizzes, never twice in one. Every miss links to the lesson and joins your review list.</p>' +
-        '<div class="qb-stats">' + [1, 2, 3].map(l => '<div><b>' + lvCount(l).toLocaleString('en-US') + '</b><span>Level ' + ROMAN[l] + (l > 1 ? ' · ' + setCount(l) + ' cases' : ' questions') + '</span></div>').join('') + '</div>' +
-      '</header>' +
-      (unfinished.length ? '<section class="qb-resume panel blue"><p class="eyebrow">Carry on' + (unfinished.length > 3 ? ' · <a href="#/qbank/history">all ' + unfinished.length + '</a>' : '') + '</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
+      '</header></div>' +
+      (unfinished.length ? '<section class="d-full qb-resume"><p class="eyebrow">Carry on' + (unfinished.length > 3 ? ' · <a href="#/qbank/history">all ' + unfinished.length + '</a>' : '') + '</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
+      /* the one pale-blue area: pick a level, then build a quiz or start a mock */
+      '<section class="d-sky qb-sky" aria-label="Start a quiz or a mock">' +
       '<p class="qb-pick" id="qbPickH">' + (F.level ? 'Level' : 'Start by choosing a level') + '</p>' +
-      '<div class="qb-levels" role="tablist" aria-labelledby="qbPickH">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '</button>').join('') + '</div>' +
+      '<div class="qb-levels" role="tablist" aria-labelledby="qbPickH">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '<small>' + lvCount(l).toLocaleString('en-US') + ' questions' + (l > 1 ? ', ' + setCount(l) + ' cases' : '') + '</small></button>').join('') + '</div>' +
       '<div class="qb-grid">' +
-        '<section class="panel qb-build" aria-labelledby="qbBuildH"><h2 id="qbBuildH">Build a quiz</h2><div id="qbBuilder"></div></section>' +
-        '<section class="panel qb-mocks" aria-labelledby="qbMockH"><h2 id="qbMockH">Mock exams</h2><div id="qbMocks"></div></section>' +
-      '</div>' +
-      '<section class="section qb-perf" aria-labelledby="qbPerfH"><h2 id="qbPerfH">How you’re doing</h2><div id="qbPerf"></div></section>' +
-      (doneList.length ? '<section class="section"><div class="qb-past-h"><h2>Past sessions</h2><a href="#/qbank/history">All ' + Object.values(m.sessions).length + ' with your score trend</a></div><ul class="qb-past">' + doneList.map(s => '<li><a href="#/qbank/results/' + s.id + '"><span>' + esc(s.title) + '</span><span class="qb-score ' + (s.score.pct >= 70 ? 'ok' : s.score.pct >= 60 ? 'mid' : 'low') + '">' + s.score.pct + '%</span></a></li>').join('') + '</ul></section>' : '') +
-      '<p class="small muted section">Questions are original and follow the 2027 curriculum outlines. Numeric questions come from templates with fresh numbers each time; every answer is checked by a second, separately written calculation. Not endorsed by CFA Institute.</p>' +
+        '<section class="qb-build" aria-labelledby="qbBuildH"><h2 id="qbBuildH">Build a quiz</h2><div id="qbBuilder"></div></section>' +
+        '<section class="qb-mocks" aria-labelledby="qbMockH"><h2 id="qbMockH">Mock exams</h2><div id="qbMocks"></div></section>' +
+      '</div></section>' +
+      '<section class="d-full qb-perf" aria-labelledby="qbPerfH"><h2 id="qbPerfH" class="d-h">How you’re doing</h2><div id="qbPerf"></div></section>' +
+      (doneList.length ? '<section class="d-full"><div class="qb-past-h"><h2 class="d-h">Past sessions</h2><a href="#/qbank/history">All ' + Object.values(m.sessions).length + ' with your score trend</a></div><ul class="qb-past">' + doneList.map(s => '<li><a href="#/qbank/results/' + s.id + '"><span>' + esc(s.title) + '</span><span class="qb-score ' + (s.score.pct >= 70 ? 'ok' : s.score.pct >= 60 ? 'mid' : 'low') + '">' + s.score.pct + '%</span></a></li>').join('') + '</ul></section>' : '') +
+      '<p class="d-full qb-fine">Questions are original and follow the 2027 curriculum outlines. Numeric questions come from templates with fresh numbers each time; every answer is checked by a second, separately written calculation. Not endorsed by CFA Institute.</p>' +
     '</div>';
   }
   function wireHome(root) {
@@ -273,7 +274,7 @@
         '<div class="qb-field"><span class="qb-lbl">Mode</span>' + seg('Mode', 'mode', [['tutor', 'Tutor: answer after each'], ['exam', 'Exam: answers at the end']]) + '</div>' +
         '<label class="qb-switch"><input type="checkbox" id="qbTimed"' + (F.timed ? ' checked' : '') + '><span>Timed at exam pace (' + (lv === 1 ? '90 seconds a question' : '3 minutes a question, 12 a case') + ')</span></label>' +
         '<div class="qb-go"><p class="qb-match" aria-live="polite"><b>' + nDiff.toLocaleString('en-US') + '</b> different ' + unitW + (nDiff === 1 ? '' : 's') + ' match' + (nDiff === 1 ? 'es' : '') + '</p>' +
-        '<button class="btn primary" id="qbStart"' + (nDiff ? '' : ' disabled') + '>Start ' + Math.min(+F.count, nDiff) + ' ' + unitW + (Math.min(+F.count, nDiff) === 1 ? '' : 's') + '</button></div>' +
+        '<button class="d-go" id="qbStart"' + (nDiff ? '' : ' disabled') + '>Start ' + Math.min(+F.count, nDiff) + ' ' + unitW + (Math.min(+F.count, nDiff) === 1 ? '' : 's') + '</button></div>' +
         (nDiff && nDiff < +F.count ? '<p class="small muted">Only ' + nDiff + ' different ' + (nDiff === 1 ? unitW + ' matches' : unitW + 's match') + ' these filters, so the quiz has ' + nDiff + ' and nothing repeats.</p>' : '') +
         (!m.list.length && F.status !== 'all' ? '<p class="small muted">Nothing matches that filter yet. Try “All, new ones first”.</p>' : '');
       const clr = $('#qbSubClear', root); if (clr) clr.addEventListener('click', () => { F.subjects = []; F.topic = ''; savePrefs(); builder(); });
