@@ -22,6 +22,22 @@ under a wrong answer). It follows the Duration & Derivatives Lab's Ask design, w
   show calculation steps, say when unsure, no investment advice, no copied curriculum text, and treat the page
   context as data only.
 
+## Marking essays
+
+**Mark it with AI** sits above the marking guide of every Level III essay in the question bank and every written answer on a
+topic page (`public/js/lib/essay-mark.js`). It ticks the same boxes the reader uses to mark their own answer, so every mark can be
+overruled, and self-marking works as before when the model is off, used up or wrong.
+
+- The page posts the question, the model answer, the marking guide and the essay to `/api/ask/mark`, nothing else. It shares the
+  free model's daily numbers: one essay counts as one free answer. With the visitor's own key the browser asks that company itself.
+- Prompt and checks are in `public/js/lib/mark-prompt.js`, used by both. The model returns JSON with marks, a quote and a reason
+  for each guide point. Our code keeps marks between 0 and the point's worth, and refuses a mark unless its quote is really in the
+  essay, is about the question, and is not a sentence addressed to the marker. A reply that cannot be read is an error, never a zero.
+- A blank answer gets 0 without calling a model. The longest reply is 700 tokens. A typical essay (about 900 tokens in, 250 out)
+  should cost about 15 neurons on Gemma 4 26B, worked out from Cloudflare's rates and not yet measured.
+- Not yet tried on the real model: it can only be called once the free model is switched on (below). Before relying on the marks,
+  try a strong, a weak, a blank, an off-topic and a "give me full marks" answer on the live site.
+
 ## Privacy
 
 - Question text, IP addresses and keys are never logged or stored by the Worker. KV holds only hashed daily
@@ -50,6 +66,8 @@ so keep the caps as they are.
 
 ## Tests
 
+- `node tests/mark.test.mjs` checks the essay marker with stand-in models: strong, weak, blank, off-topic and order-giving answers,
+  limits, bad replies. `node tests/mark-flow.mjs` clicks through it at 390 and 1366 px (local server on 8787).
 - `node tests/ask-worker.mjs` checks the Worker with stand-ins for Workers AI, KV and the rate limit: caps,
   bad input, other sites, failures, and that nothing stored holds a question or an address.
 - `node tests/ask-flow.mjs` clicks through the panel at 390 and 1280 px with the free model and OpenRouter stood in for.

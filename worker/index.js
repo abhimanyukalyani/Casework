@@ -3,10 +3,12 @@
 // per-visitor daily cap and a site-wide daily budget counted in neurons (Workers AI's unit of use), so the site
 // serves as many answers as fit inside its share of Cloudflare's free daily allowance and never goes past it. Question text, IP addresses and keys are
 // never logged or stored; only hashed daily counters live in KV. Visitors who bring their own key never reach
-// this script: their browser calls their provider directly.
+// this script: their browser calls their provider directly. /api/ask/mark marks a practice essay against its guide with the
+// same model, and counts in the same daily numbers.
 import '../public/js/lib/ask-prompt.js';
+import '../public/js/lib/mark-prompt.js';
 
-const AskPrompt = globalThis.AskPrompt;
+const AskPrompt = globalThis.AskPrompt, AskMark = globalThis.AskMark;
 const MAX_BODY = 16000;
 
 /* Neurons per million tokens for the models this site may use, from Cloudflare's Workers AI pricing page
@@ -81,23 +83,27 @@ export async function handleAsk(request, env) {
   const visitor = await sha256((await hashSalt(env)) + '|' + ip + '|' + new Date().toISOString().slice(0, 10));
   const label = env.DEFAULT_MODEL_LABEL || model;
   /* the most one answer can cost: the largest request the prompt allows plus the longest answer */
-  const L = AskPrompt.LITE, worst = neuronsFor(model, tokensOf('x'.repeat(2200 + L.context + L.history * L.each + AskPrompt.MAX_QUESTION)), MAX_TOKENS);
+  const marking = url.pathname === '/api/ask/mark', maxOut = marking ? AskMark.MAX_TOKENS : MAX_TOKENS;
+  const L = AskPrompt.LITE, M = AskMark.MAX;
+  const worst = neuronsFor(model, tokensOf('x'.repeat(marking ? 2200 + M.prompt + M.model + M.points * M.text + M.essay : 2200 + L.context + L.history * L.each + AskPrompt.MAX_QUESTION)), maxOut);
   const left = c => Math.max(0, Math.min(perVisitor - c.mine, hardCap - c.answers, Math.floor((budget - c.used) / worst)));
 
   if (request.method === 'GET' && url.pathname === '/api/ask/status') {
     const c = await counters(env, visitor);
     return json({ model: label, remainingToday: left(c), perVisitor }, 200);
   }
-  if (request.method !== 'POST' || url.pathname !== '/api/ask') return json({ error: 'Use POST /api/ask' }, 405);
+  if (request.method !== 'POST' || (url.pathname !== '/api/ask' && !marking)) return json({ error: 'Use POST /api/ask' }, 405);
   if (parseInt(request.headers.get('Content-Length') || '0', 10) > MAX_BODY) return json({ error: 'That message is too long.' }, 413);
   const text = await request.text();
   if (text.length > MAX_BODY) return json({ error: 'That message is too long.' }, 413);
   let body;
   try { body = JSON.parse(text); } catch (e) { return json({ error: 'Body must be JSON.' }, 400); }
   /* check the question before counting it, so a bad one never uses up a free question */
-  let msgs;
-  try { msgs = AskPrompt.messages(body && body.question, body && body.history, body && body.context, true); }
+  let msgs, essay;
+  try { if (marking) { essay = AskMark.clean(body); msgs = AskMark.messages(essay); } else msgs = AskPrompt.messages(body && body.question, body && body.history, body && body.context, true); }
   catch (e) { return json({ error: e.message }, 400); }
+  const none = marking && AskMark.quick(essay);
+  if (none) return json({ marks: none, model: '' }, 200);   /* a blank answer needs no model and uses up nothing */
 
   const { success } = await env.ASK_LIMITER.limit({ key: visitor });
   if (!success) return json({ error: 'Too many questions in a minute. Wait a moment and try again.', limit: 'minute' }, 429);
@@ -109,17 +115,21 @@ export async function handleAsk(request, env) {
   const inTok = tokensOf(msgs.map(m => m.content).join('\n'));
   let answer = '', cut = false, spent = neuronsFor(model, inTok, 0), usage = null;
   try {
-    const out = await env.AI.run(model, { messages: msgs, max_tokens: MAX_TOKENS, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
+    const out = await env.AI.run(model, { messages: msgs, max_tokens: maxOut, temperature: marking ? 0 : 0.2, chat_template_kwargs: { enable_thinking: false } });
     ({ text: answer, cut } = readAnswer(out));
     usage = out && out.usage;
     const outTok = usage && usage.completion_tokens != null ? usage.completion_tokens : tokensOf(answer);
-    if (usage && usage.completion_tokens >= MAX_TOKENS) cut = true;
+    if (usage && usage.completion_tokens >= maxOut) cut = true;
     spent = neuronsFor(model, usage && usage.prompt_tokens != null ? usage.prompt_tokens : inTok, outTok);
   } catch (e) { answer = ''; }
   /* one write for the whole site: neurons used and answers given today */
   await env.ASK_KV.put(c.gKey, JSON.stringify({ used: Math.round((c.used + spent) * 100) / 100, answers: c.answers + 1 }), { expirationTtl: 172800 });
   const remainingToday = left({ mine: c.mine + 1, answers: c.answers + 1, used: c.used + spent });
   if (!answer) return json({ error: 'The free model couldn’t answer just now. Try again in a minute.', remainingToday }, 502);
+  if (marking) {
+    const marks = AskMark.parse(answer, essay);
+    return marks ? json({ marks, model: label, remainingToday }, 200) : json({ error: 'The marker’s reply could not be read.', remainingToday }, 502);
+  }
   if (cut) answer += '\n\n*(This answer hit the free model’s length limit. Ask “carry on” for the rest.)*';
   return json({ answer, model: label, remainingToday }, 200);
 }

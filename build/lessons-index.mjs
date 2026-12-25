@@ -18,3 +18,6 @@ if (process.argv.includes('--check')) {
   if (now !== out) { console.log('FAIL js/lessons/index.js is out of date: run node build/lessons-index.mjs'); process.exit(1); }
   console.log('Lesson index is up to date: ' + rows.length + ' lessons.');
 } else { writeFileSync(file, out); console.log('index.js: ' + rows.length + ' lessons'); }
+// the printable formula sheets are made from the same lessons
+const { execFileSync } = await import('node:child_process');
+try { execFileSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'formulas-index.mjs'), ...process.argv.slice(2)], { stdio: 'inherit' }); } catch (e) { process.exit(1); }

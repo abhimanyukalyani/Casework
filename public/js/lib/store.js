@@ -14,7 +14,8 @@
     return mem;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* storage blocked: keep in memory */ } }
-  function record(kind, id, right, tag) {
+  /* secs: how long the question took, when it was timed (js/qbank/timing.js) */
+  function record(kind, id, right, tag, secs) {
     const db = load()[kind], now = Date.now();
     const e = db[id] || { misses: 0, hits: 0, streak: 0, first: null, last: null, lastResult: null, tags: {}, history: [] };
     if (right) { e.hits++; e.streak++; e.lastResult = 'right'; }
@@ -23,7 +24,7 @@
       if (tag) e.tags[tag] = (e.tags[tag] || 0) + 1;
     }
     e.seen = now;
-    e.history = (e.history || []).concat([{ t: now, r: right ? 'k' : 'm' }]).slice(-40);
+    e.history = (e.history || []).concat([Object.assign({ t: now, r: right ? 'k' : 'm' }, secs >= 1 ? { s: Math.round(secs) } : null)]).slice(-40);
     db[id] = e; save();
     return e;
   }
