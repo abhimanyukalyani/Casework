@@ -3,14 +3,17 @@
      bars      { unit: '%', items: [['label', value, 'note']] }            lengths compare values, from zero
      timeline  { from: 0, to: 5, unit: 'Year', flows: [[1, '+4', 'coupon'], ...] }   up arrows are money in, a leading − points down
      tree      { levels: [['3.00%'], ['3.60%', '4.86%'], ...], times: ['Today', 'Year 1', ...] }   each date listed from lowest to highest
-     flow      { steps: [['Heading', 'one line'], ...] }                    boxes joined by arrows
+     flow      { steps: [['Heading', 'one line', tone], ...], joins: ['what the arrow does', ...], loop: 'back to the start' }
+     split     { start, branches: [{ via: 'if ...', to: ['Heading', 'line'] }, ...], end }      one thing leads to several
+     chain     { start: ['1', 'today'], hops: [{ by: 'grow at 3%', to: ['1.03', 'year 1'], tone }] }   numbers joined by what happens
      sides     { left: ['Heading', [lines]], right: ['Heading', [lines]] }  two things set side by side
+     sketch    { w, h, draw: [marks] }                                      a drawing made for one idea (marks are listed above it)
    title says what the picture shows; note (optional) goes under it. Every value must also be in the text or come from it. */
 (function (root) {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const T = s => esc(s).replace(/`([^`]+)`/g, (_, m) => root.MathText ? root.MathText.html(m.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), 'inline') : m);
-  const COL = ['var(--fig-1)', 'var(--fig-2)', 'var(--fig-3)'];
+  const COL = ['var(--d-1)', 'var(--d-2)', 'var(--d-3)'];
   const r1 = v => Math.round(v * 10) / 10;
   function nice(lo, hi, n) {
     if (hi === lo) { hi += 1; lo -= 1; }
@@ -92,13 +95,59 @@
     }));
     return svg(W, Math.round(H), s, f);
   }
-  const flow = f => '<ol class="fg-flow">' + f.steps.map(x => '<li><b>' + T(x[0]) + '</b>' + (x[1] ? '<span>' + T(x[1]) + '</span>' : '') + '</li>').join('') + '</ol>';
-  const sides = f => '<div class="fg-sides">' + [f.left, f.right].map(x => '<div><b>' + T(x[0]) + '</b><ul>' + x[1].map(l => '<li>' + T(l) + '</li>').join('') + '</ul></div>').join('') + '</div>';
+  /* ---------- flow charts: HTML, so words wrap and a phone stacks them ---------- */
+  const tone = t => t ? ' t' + t : '';
+  /* a node is ['Heading', 'one line'] or { t, d, big, tone, pic } where big is a number that stands out and pic is a small sketch */
+  const nd = x => Array.isArray(x) ? { t: x[0], d: x[1], tone: x[2] } : typeof x === 'string' ? { t: x } : x;
+  const inner = x => '<b>' + T(x.t) + '</b>' + (x.d ? '<span>' + T(x.d) + '</span>' : '') + (x.pic ? '<span class="d-pic">' + sketch(Object.assign({ title: x.t }, x.pic)) + '</span>' : '') + (x.big ? '<span class="d-num">' + T(x.big) + '</span>' : '') + (x.after ? '<span>' + T(x.after) + '</span>' : '');
+  function flow(f) {
+    const xs = f.steps.map(nd), n = xs.length;
+    if (n > 5) return '<ol class="d-many' + (n % 4 === 0 ? ' four' : '') + '">' + xs.map(x => '<li class="d-node' + tone(x.tone) + '">' + inner(x) + '</li>').join('') + '</ol>' + (f.loop ? '<p class="d-back">' + T(f.loop) + '</p>' : '');
+    const J = f.joins || [], jw = J.some(Boolean) ? (n > 3 ? 96 : 128) : n > 3 ? 44 : 64;
+    return '<ol class="d-flow n' + n + '" style="--cols:' + xs.map((_, i) => (i ? jw + 'px ' : '') + 'minmax(0,1fr)').join(' ') + '">' + xs.map((x, i) => (i ? '<li class="d-join" style="--k:' + i + '"' + (J[i - 1] ? '' : ' aria-hidden="true"') + '>' + (J[i - 1] ? '<span>' + T(J[i - 1]) + '</span>' : '') + '<i></i></li>' : '') + '<li class="d-node' + tone(x.tone) + '">' + inner(x) + '</li>').join('') + '</ol>' + (f.loop ? '<p class="d-back">' + T(f.loop) + '</p>' : '');
+  }
+  function split(f) {
+    const a = nd(f.start), e = f.end && nd(f.end);
+    return '<div class="d-split' + (e ? ' has-end' : '') + '"><div class="d-node' + tone(a.tone) + '">' + inner(a) + '</div><ul class="d-branches">' +
+      f.branches.map(b => { const x = nd(b.to || b); return '<li' + (b.via ? ' class="has-via"' : '') + '>' + (b.via ? '<span class="d-via">' + T(b.via) + '</span>' : '') + '<div class="d-node' + tone(x.tone) + '">' + inner(x) + '</div></li>'; }).join('') + '</ul>' +
+      (e ? '<span class="d-join" aria-hidden="true"><i></i></span><div class="d-node' + tone(e.tone) + '">' + inner(e) + '</div>' : '') + '</div>';
+  }
+  /* numbers joined by what happens to them: start and each `to` are ['1.0609', 'end of year 2'] */
+  const chain = f => '<ol class="d-chain" style="--cols:auto' + ' minmax(74px,1fr) auto'.repeat(f.hops.length) + '"><li><b>' + T(f.start[0]) + '</b><span>' + T(f.start[1]) + '</span></li>' +
+    f.hops.map((h, i) => '<li class="d-hop' + tone(h.tone) + '"><span>' + T(h.by) + '</span><i></i></li><li' + (i === f.hops.length - 1 ? ' class="last"' : '') + '><b>' + T(h.to[0]) + '</b><span>' + T(h.to[1]) + '</span></li>').join('') + '</ol>';
+  const sides = f => '<div class="d-two">' + [f.left, f.right].map(x => '<div><b>' + T(x[0]) + '</b><ul>' + x[1].map(l => '<li>' + T(l) + '</li>').join('') + '</ul></div>').join('') + '</div>';
 
-  const KINDS = { line, bars, timeline, tree, flow, sides };
+  /* ---------- a drawing made for one idea, from simple marks on a canvas up to 520 wide ----------
+     { type: 'sketch', w: 480, h: 260, title, draw: [ ... ] } with marks
+       ['line', x1, y1, x2, y2, tone, width]   ['arrow', x1, y1, x2, y2, tone]   ['path', [[x, y], ...], tone, { arrow, dash, curve, width }]
+       ['box', x, y, w, h, ['Heading', 'line'], tone]   ['dot', x, y, tone, r]   ['area', [[x, y], ...], tone]
+       ['text', x, y, 'words', { at: 'start' | 'end', size, bold, soft, tone }]      tone is 1 blue, 2 orange, 3 green or 0 grey */
+  const INK = { 0: 'var(--d-arrow)', 1: 'var(--d-1)', 2: 'var(--d-2)', 3: 'var(--d-3)' }, DEEP = { 1: 'var(--d-1d)', 2: 'var(--d-2d)', 3: 'var(--d-3d)' };
+  const tip = (x0, y0, x, y, c) => { const a = Math.atan2(y - y0, x - x0) * 180 / Math.PI; return '<path d="M0 0L-12 -6.5L-12 6.5Z" style="fill:' + c + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + r1(a) + ')"/>'; };
+  const txt = (x, y, t, o) => '<text class="' + (o.big ? 'fg-v' : o.bold ? 'fg-l' : 'fg-t') + '" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (o.at || 'middle') + '" style="font-size:' + (o.size || 16) + 'px;fill:' + (o.tone ? DEEP[o.tone] : o.soft ? 'var(--d-soft)' : 'var(--d-navy)') + '">' + esc(t) + '</text>';
+  function sketch(f) {
+    const s = f.draw.map(m => {
+      const c = INK[(m[0] === 'text' ? 0 : m[0] === 'path' || m[0] === 'area' ? m[2] : m[0] === 'dot' ? m[3] : m[0] === 'box' ? m[6] : m[5]) || 0];
+      if (m[0] === 'line') return '<line x1="' + m[1] + '" y1="' + m[2] + '" x2="' + m[3] + '" y2="' + m[4] + '" style="stroke:' + c + ';stroke-width:' + (m[6] || 3) + ';stroke-linecap:round"/>';
+      if (m[0] === 'arrow') { const L = Math.hypot(m[3] - m[1], m[4] - m[2]) || 1, k = (L - 9) / L; return '<line x1="' + m[1] + '" y1="' + m[2] + '" x2="' + r1(m[1] + (m[3] - m[1]) * k) + '" y2="' + r1(m[2] + (m[4] - m[2]) * k) + '" style="stroke:' + c + ';stroke-width:3"/>' + tip(m[1], m[2], m[3], m[4], c); }
+      if (m[0] === 'path') { const o = m[3] || {}, p = m[1], n = p.length; let d = 'M' + p[0].join(' ');
+        if (o.curve) for (let i = 0; i < n - 1; i++) { const a = p[i - 1] || p[i], b = p[i], q = p[i + 1], z = p[i + 2] || q; d += 'C' + [b[0] + (q[0] - a[0]) / 6, b[1] + (q[1] - a[1]) / 6, q[0] - (z[0] - b[0]) / 6, q[1] - (z[1] - b[1]) / 6, q[0], q[1]].map(r1).join(' '); }
+        else d += p.slice(1).map(q => 'L' + q.join(' ')).join('');
+        return '<path d="' + d + '" style="fill:none;stroke:' + c + ';stroke-width:' + (o.width || 3) + ';stroke-linejoin:round;stroke-linecap:round' + (o.dash ? ';stroke-dasharray:5 6' : '') + '"/>' + (o.arrow ? tip(p[n - 2][0], p[n - 2][1], p[n - 1][0], p[n - 1][1], c) : ''); }
+      if (m[0] === 'area') return '<path d="M' + m[1].map(q => q.join(' ')).join('L') + 'Z" style="fill:' + c + ';opacity:.16"/>';
+      if (m[0] === 'dot') return '<circle cx="' + m[1] + '" cy="' + m[2] + '" r="' + (m[4] || 7) + '" style="fill:' + c + ';stroke:#fff;stroke-width:2"/>';
+      if (m[0] === 'box') { const [, x, y, w, h, t] = m, a = Array.isArray(t) ? t : [t]; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" style="fill:#fff;stroke:' + (m[6] ? c : 'var(--d-rule)') + ';stroke-width:2"/>' + a.map((l, i) => l ? txt(x + w / 2, y + h / 2 + (a.length > 1 ? (i ? 17 : -4) : 6), l, { bold: !i, soft: !!i, size: i ? 14 : 16 }) : '').join(''); }
+      if (m[0] === 'text') return txt(m[1], m[2], m[3], m[4] || {});
+      throw new Error('unknown mark ' + m[0]);
+    }).join('');
+    return '<svg viewBox="0 0 ' + f.w + ' ' + f.h + '" role="img" aria-label="' + esc(f.alt || f.title) + '">' + s + '</svg>';
+  }
+
+  const KINDS = { line, bars, timeline, tree, flow, sides, split, chain, sketch };
   function body(f, W) { return KINDS[f.type](f, W); }
+  /* quiet: true leaves the title out of sight when the heading beside the drawing already says it (screen readers still get it) */
   function html(f, i) {
-    return '<figure class="fg fg-is-' + f.type + '"><figcaption>' + T(f.title) + '</figcaption><div class="fg-body" data-fig="' + i + '">' + body(f, 560) + '</div>' + (f.note ? '<p class="fg-note">' + T(f.note) + '</p>' : '') + '</figure>';
+    return '<figure class="d-fig fg fg-is-' + f.type + (f.type === 'sketch' ? ' d-sketch' : '') + '"><figcaption' + (f.quiet ? ' class="sr"' : '') + '>' + T(f.title) + '</figcaption><div class="fg-body" data-fig="' + i + '">' + body(f, 560) + '</div>' + (f.note ? '<p class="fg-note">' + T(f.note) + '</p>' : '') + '</figure>';
   }
   /* redraw at the real width so text keeps its size on every screen */
   function mount(rootEl, figs) {

@@ -1,0 +1,139 @@
+/* The calmer look for the pages outside the lessons (Home, practice, question bank, flashcards, review, progress, general pages).
+   Cream is the ground. Pale blue marks the one place on a page that matters most; navy is for the one main action. Few boxes.
+   Colours come from today.css (--td-*) until the shared lesson design file settles. */
+
+/* ---------- Home ---------- */
+/* the opening is the one pale-blue area: navy for the one main action, white for the other choice */
+.intro { background: var(--d-sky); border-bottom: 0; }
+.intro-btns { align-items: center; flex-wrap: wrap; justify-content: center; }
+.intro-btns .d-pick { min-height: 56px; padding: 0 28px; font-size: 17px; }
+.intro-note, .intro-more { color: var(--d-soft); }
+
+.hm .d-flow { margin-top: 10px; }
+.hm-try-copy p { font-size: 18px; max-width: 34em; }
+.hm-try-copy .hm-facts { margin-top: 18px !important; font-size: 15px; color: var(--d-soft); }
+.hm-try .hero-demo { box-shadow: none; padding: 28px clamp(18px, 3cqi, 36px); }
+.hm-try .hero-demo::before { display: none; }
+.hm-more { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--d-1d); text-underline-offset: 4px; }
+.hm-meta { display: block; font-size: 14px; color: var(--d-soft); font-weight: 400; line-height: 1.5; }
+
+/* levels: three columns divided by rules, no cards */
+.hm-levels .d-h, .hm-subjects .d-h { margin-bottom: 22px; }
+.hm-levels ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--d-sand); }
+.hm-levels li + li { border-top: 1px solid var(--d-sand); }
+.hm-levels a { display: grid; gap: 8px; height: 100%; padding: 22px 0 24px; text-decoration: none; color: inherit; transition: background .15s; }
+.hm-levels a:hover .hm-lv { color: var(--d-1d); }
+.hm-lv { font: 500 30px/1.15 var(--serif); color: var(--d-navy); }
+.hm-bl { font-size: 17px; line-height: 1.55; }
+@container d-page (min-width: 820px) {
+  .hm-levels ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-levels li + li { border-top: 0; border-left: 1px solid var(--d-sand); }
+  .hm-levels li + li a { padding-left: 28px; } .hm-levels a { padding-right: 28px; }
+}
+
+/* subjects: plain links in columns */
+.hm-subjects { padding-bottom: 80px; }
+.hm-subjects ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 36px; }
+.hm-subjects a { display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; color: var(--d-navy); font-weight: 600; line-height: 1.35; border-bottom: 1px solid var(--d-sand); }
+.hm-subjects a:hover { color: var(--d-1d); }
+.hm-subjects .ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--d-sky-2); color: var(--d-1d); }
+.hm-subjects .ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* round 2: the arrow keeps its space; the example's words start level with the card; inside the card, figures without boxes */
+.d-go .arrow-go { margin-left: 8px; }
+.hm-try { align-items: start; }
+.hm-try-copy { padding-top: 12px; }
+.hm-try .results { gap: 0; border-top: 1px solid var(--d-line); border-bottom: 1px solid var(--d-line); margin: 18px 0 16px; }
+.hm-try .results .stat { background: none; border: 0; border-radius: 0; padding: 14px 0; text-align: center; }
+.hm-try .results .stat + .stat { border-left: 1px solid var(--d-line); }
+.hm-try .results .stat.hl .v { color: var(--d-1d); }
+.hm-try .verdict, .hm-try .verdict.called, .hm-try .verdict.kept { background: none; padding: 4px 0 0; font-size: 16px; color: var(--d-ink); }
+.hm-try .verdict b { color: var(--d-1d); } .hm-try .verdict.kept b { color: var(--d-3d); }
+/* small phones: both choices stay on one line so the opening fits above the tab bar */
+@media (max-width: 420px) {
+  .intro-btns { flex-wrap: nowrap; gap: 8px; }
+  .intro-btns .d-go, .intro-btns .d-pick { min-height: 50px; padding: 0 18px; font-size: 16px; }
+  .intro-btns .d-go .arrow-go { margin-left: 6px; }
+}
+
+/* ---------- Question bank: start page ---------- */
+.qbd .d-top { padding-top: 22px; padding-bottom: 30px; }
+.qbd .qb-head { padding: 6px 0 0; }
+.qbd .qb-lede { font-size: clamp(17px, 1.9cqi, 20px); line-height: 1.55; color: var(--d-soft); max-width: 46em; margin-top: 12px; }
+.qbd .qb-resume { padding-top: 0; padding-bottom: 28px; }
+.qbd .qb-sky { padding-top: 34px; padding-bottom: 44px; }
+.qbd .qb-pick { margin: 0 0 12px; font: 600 15px var(--sans); color: var(--d-navy); }
+.qbd .qb-levels { display: flex; flex-wrap: wrap; gap: 10px; background: none; border: 0; padding: 0; margin: 0 0 30px; }
+.qbd .qb-lv { display: inline-grid; justify-items: center; gap: 1px; min-height: 56px; padding: 8px 26px; border: 1.5px solid transparent; border-radius: 99px; background: #fff; color: var(--d-navy); font: 600 16px/1.2 var(--sans); box-shadow: none; }
+.qbd .qb-lv small { font-size: 13px; font-weight: 500; color: var(--d-soft); }
+.qbd .qb-lv:hover { border-color: var(--d-rule); }
+.qbd .qb-lv[aria-selected='true'] { background: var(--d-1d); color: #fff; } .qbd .qb-lv[aria-selected='true'] small { color: #e4f0fa; }
+.qbd .qb-grid { display: grid; gap: 40px; }
+.qbd .qb-grid h2 { font: 500 clamp(24px, 2.6cqi, 30px)/1.2 var(--serif); color: var(--d-navy); margin: 0 0 14px; }
+.qbd .empty-note { border: 0; background: none; padding: 0; color: var(--d-soft); font-size: 16px; line-height: 1.6; }
+.qbd .qb-lbl { font-size: 14px; color: var(--d-navy); }
+.qbd .qb-chip { min-height: 40px; border: 1.5px solid transparent; background: #fff; color: var(--d-navy); }
+.qbd .qb-chip:hover { border-color: var(--d-rule); }
+.qbd .qb-chip[aria-pressed='true'] { background: var(--d-1d); border-color: var(--d-1d); color: #fff; }
+.qbd .qb-seg { gap: 8px; border: 0; background: none; overflow: visible; }
+.qbd .qb-seg button { flex: 0 1 auto; min-height: 40px; padding: 0 16px; border: 1.5px solid transparent; border-radius: 99px; background: #fff; color: var(--d-navy); }
+.qbd .qb-seg button:hover { border-color: var(--d-rule); }
+.qbd .qb-seg button[aria-checked='true'] { background: var(--d-1d); color: #fff; }
+.qbd .qb-row2 select { background: #fff; border-color: transparent; border-radius: 12px; min-height: 44px; }
+.qbd .qb-go { border-top: 1px solid var(--d-rule); padding-top: 18px; margin-top: 6px; }
+.qbd .qb-go .d-go { flex: 0 1 auto; }
+.qbd .qb-mock { border: 1.5px solid transparent; border-radius: 16px; background: #fff; padding: 16px 18px; }
+.qbd .qb-mock:hover { border-color: var(--d-rule); background: #fff; }
+.qbd .qb-mocks > div > p.small { font-size: 15px; color: var(--d-soft); margin-bottom: 6px; }
+.qbd .qb-perf { padding-top: 64px; }
+.qbd .qb-perf .d-h, .qbd .qb-past-h .d-h { margin-bottom: 16px; }
+.qbd .qb-fine { padding-top: 48px; padding-bottom: 48px; font-size: 14px; color: var(--d-soft); }
+@container d-page (min-width: 900px) { .qbd .qb-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px clamp(44px, 5.5cqi, 88px); align-items: start; } }
+/* round 2: the level choice stays in place (it floated over the builder when the page scrolled), and fits one row on a phone */
+.qbd .qb-levels { position: static; }
+@container d-page (max-width: 560px) {
+  .qbd .qb-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .qbd .qb-lv { padding: 8px 6px; border-radius: 16px; font-size: 15px; } .qbd .qb-lv small { font-size: 12px; line-height: 1.25; }
+}
+
+/* ---------- Still in development: a quiet pill beside the name, a footer line and a section on About ---------- */
+.dev-pill { align-self: center; flex: none; margin-left: 10px; margin-right: auto; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--d-rule, #a9c8e2);
+  background: var(--d-sky-2, #f0f6fc); color: var(--d-navy, #17324d); font: 600 11.5px/1.3 var(--sans); letter-spacing: .01em; text-decoration: none; white-space: nowrap; }
+.dev-pill:hover { background: var(--d-sky, #e4f0fa); }
+.dev-pill:focus-visible { outline: 2px solid var(--d-navy, #17324d); outline-offset: 2px; }
+.head-row .brand + .dev-pill + .nav { margin-left: 0; }
+.brand-dev { display: none; }
+/* phones: the header has no room for the pill, so the words sit under the name where the tagline was */
+@media (max-width: 760px) {
+  .dev-pill { display: none; }
+  .brand-dev { display: block; font: 600 10.5px/1.2 var(--sans); color: var(--d-navy, #17324d); letter-spacing: .02em; margin-top: 3px; }
+}
+.foot-dev { color: var(--d-soft, #4c5b69); border-top: 1px solid var(--d-line, #d9e5ef); padding-top: 14px; margin: 0 0 6px; }
+.about-dev { background: var(--d-sky-2, #f0f6fc); border: 1px solid var(--d-line, #d9e5ef); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; }
+.about-dev h2 { margin-top: 0; }
+.about-dev-list { margin: 10px 0 10px 1.1em; padding: 0; } .about-dev-list li { margin: 4px 0; }
+/* laptops up to 1359px: five links and search fill the header, so the words sit under the name there too */
+@media (min-width: 861px) and (max-width: 1359px) {
+  .dev-pill { display: none; }
+  .brand-tag { display: none; }
+  .brand-dev { display: block; font: 600 10.5px/1.2 var(--sans); color: var(--d-navy, #17324d); letter-spacing: .02em; margin-top: 3px; }
+}
+
+/* ---------- A subject at other levels (topic pages): the level is the heading, its topics fold under it ---------- */
+.ol-block { padding: 14px 16px; }
+.ol-h { margin: 0 0 6px; font: 600 15px/1.3 var(--serif); color: var(--d-ink, #22303d); }
+.ol-level { border-top: 1px solid var(--d-line, #d9e5ef); }
+.ol-level:first-of-type { border-top: 0; }
+.ol-level > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--d-navy, #17324d); }
+.ol-level > summary::-webkit-details-marker { display: none; }
+.ol-level > summary::after { content: ''; width: 8px; height: 8px; margin-left: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.ol-level[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.ol-level > summary:focus-visible { outline: 2px solid var(--d-navy, #17324d); outline-offset: 2px; border-radius: 6px; }
+.ol-name { font: 600 15px/1.3 var(--sans); }
+.ol-count { margin-left: auto; font: 500 13px/1.3 var(--sans); color: var(--d-soft, #4c5b69); }
+.ol-level ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.ol-level li a { display: block; padding: 7px 0 7px 12px; border-left: 2px solid var(--d-line, #d9e5ef); font-size: 14.5px; line-height: 1.4; color: var(--d-ink, #22303d); text-decoration: none; }
+.ol-level li a:hover, .ol-level li a:focus-visible { border-left-color: var(--d-rule, #a9c8e2); color: var(--d-navy, #17324d); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ol-level > summary::after { transition: none; } }
+/* laptops: the side column is sticky; once a level is opened it can be taller than the screen, so let it scroll with the page */
+.topic-aside:has(.ol-level[open]) { position: static; }

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 const html = readFileSync('public/index.html', 'utf8');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-const want = s => /^js\/(data|readings|lessons)\//.test(s) || ['js/lib/learn.js', 'js/lib/mathtext.js', 'js/lib/figs.js', 'vendor/katex/katex.min.js'].includes(s);
+const want = s => /^js\/(data|readings|lessons)\//.test(s) || ['js/lib/learn.js', 'js/lib/mathtext.js', 'js/lib/figs.js', 'js/lib/compose.js', 'vendor/katex/katex.min.js'].includes(s);
 const mem = {};
 const ctx = { console, localStorage: { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = String(v); } } };
 ctx.window = ctx; ctx.window.window = ctx;
@@ -49,9 +49,13 @@ for (const id of Object.keys(LESSONS)) {
   L.sections.forEach((s, i) => {
     const h = page('lesson', ['lesson', id], { s: s.id }), where = id + ' ' + s.id;
     ok(h.includes('class="ls-next" href="#/lesson/' + id + '?s=' + (i + 1 < N ? L.sections[i + 1].id : 'recap') + '"'), where + ' has a Next section button');
-    ok((h.match(/aria-current="page"/g) || []).length === 1, where + ' is marked in the contents');
+    ok((h.match(/<li class="[^"]*here"><a [^>]*aria-current="page"/g) || []).length === 1, where + ' is marked in the contents');
+    ok((h.match(/class="d-switch"/g) || []).length === 3 && h.includes('href="#/try/' + id + '/' + s.id + '"'), where + ' leads to its questions');
     ok(!/katex-error|`|\*\*|&lt;b/.test(h), where + ' typesets every formula');
-    ok((h.match(/class="ls-formula/g) || []).length === s.blocks.filter(b => b.formula).length, where + ' puts every formula on a card');
+    ok((h.match(/class="(d-formula|d-bare)"/g) || []).length === s.blocks.filter(b => b.formula).length, where + ' shows every formula');
+    const gone = s.blocks.filter(b => b.fig || b.table).length + (s.open ? 1 : 0), drawn = (h.match(/<figure class="(d-small )?d-fig/g) || []).length + (h.match(/<table class="d-table/g) || []).length - s.blocks.filter(b => b.worked && b.worked.grid).length;
+    ok(gone === drawn, where + ' shows every drawing and table (' + drawn + ' of ' + gone + ')');
+    ok((h.match(/class="d-worked"/g) || []).length === s.blocks.filter(b => b.worked).length, where + ' shows every worked example');
     ok(!/class="(q|qopt|practice)/.test(h), where + ' has no questions on the page');
     /* the reading order on the page is the order of the text */
     const plain = h.replace(/<[^>]+>/g, ''); let at = -1;

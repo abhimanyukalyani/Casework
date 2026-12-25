@@ -10,6 +10,7 @@ const typeset = (src, where) => { try { const t = MathText.tex(src); if (/\\text
 let fails = 0;
 const ok = (c, m) => { if (!c) { console.log('FAIL ' + m); fails++; } };
 const TYPES = ['p', 'eg', 'def', 'formula', 'h3', 'list', 'table', 'worked', 'trap', 'tip', 'key', 'fig'];
+const figOk = (v, where) => { const plain = x => typeof x === 'string' ? ok(!/\*\*/.test(x), where + ' fig words are plain (no bold): ' + x.slice(0, 40)) : x && typeof x === 'object' && Object.values(x).forEach(plain); plain(v); };
 const files = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync('public/js/lessons').filter(f => /^l[123]-/.test(f)).sort().map(f => 'public/js/lessons/' + f);
 for (const f of files) {
   const store = {};
@@ -41,19 +42,21 @@ for (const f of files) {
       ok(s.id && /^[a-z0-9-]+$/.test(s.id) && !ids.has(s.id), P + 'section id ok: ' + s.id); ids.add(s.id);
       ok(s.h, P + s.id + ' has heading'); texts.push(s.h);
       (s.los || []).forEach(i => { ok(i >= 0 && i < L.outcomes.length, P + s.id + ' los index ' + i); covered.add(i); });
+      if (s.open) { figOk(s.open, P + s.id); ok(['flow', 'split', 'chain'].includes(s.open.type) && s.open.title, P + s.id + ' opens on a flow chart with a title'); try { ok(!/NaN|undefined|Infinity/.test(Figs.html(s.open, 0)), P + s.id + ' opening chart draws'); } catch (e) { ok(false, P + s.id + ' opening chart fails: ' + e.message); } texts.push(JSON.stringify(s.open)); }
       ok(Array.isArray(s.blocks) && s.blocks.length, P + s.id + ' has blocks');
       const last = s.blocks[s.blocks.length - 1];
       ok(last && last.key, P + s.id + ' ends with a key block');
       for (const b of s.blocks || []) {
-        const k = Object.keys(b).filter(x => !['where', 'name', 'vars', 'tex'].includes(x));
+        const k = Object.keys(b).filter(x => !['where', 'name', 'vars', 'tex', 'say', 'forms', 'bare'].includes(x));
         ok(k.length === 1 && TYPES.includes(k[0]), P + s.id + ' block type ' + JSON.stringify(Object.keys(b)));
         const v = b[k[0]];
         if (k[0] === 'def') { ok(Array.isArray(v) && v.length === 2, P + s.id + ' def is [term, meaning]'); texts.push(...v); }
-        else if (k[0] === 'formula') { ok(b.name, P + s.id + ' formula has a name: ' + v); v.split(/;\s+/).forEach(x => typeset(x, P + s.id)); (b.vars || []).forEach(x => { ok(x.length === 2, P + s.id + ' vars are [symbol, meaning]'); if (!/^[A-Za-zÀ-ÿ’' -]{5,}$/.test(x[0])) typeset(x[0], P + s.id + ' vars'); texts.push(x[1]); }); texts.push(v, b.name || ''); }
-        else if (k[0] === 'fig') { ok(Figs.KINDS.includes(v.type) && v.title, P + s.id + ' fig has a known type and a title'); try { const h = Figs.html(v, 0); ok(!/NaN|undefined|Infinity/.test(h), P + s.id + ' fig draws: ' + v.title); } catch (e) { ok(false, P + s.id + ' fig fails: ' + e.message); } texts.push(v.title, v.note || '', JSON.stringify(v)); }
+        else if (k[0] === 'formula') { ok(b.bare || b.name, P + s.id + ' formula has a name: ' + v); v.split(/;\s+/).forEach(x => typeset(x, P + s.id)); texts.push(b.say || ''); (b.forms || []).forEach(x => { ok(x.length === 2, P + s.id + ' forms are [words, formula]'); texts.push(...x); typeset(x[1], P + s.id + ' forms'); }); if (b.tex) try { katex.renderToString(b.tex, { throwOnError: true, strict: 'ignore' }); } catch (e) { ok(false, P + s.id + ' tex: ' + e.message); }
+          (b.vars || []).forEach(x => { ok(x.length === 2, P + s.id + ' vars are [symbol, meaning]'); if (!/^[A-Za-zÀ-ÿ’' -]{5,}$/.test(x[0])) typeset(x[0], P + s.id + ' vars'); texts.push(x[1]); }); texts.push(v, b.name || ''); }
+        else if (k[0] === 'fig') { figOk(v, P + s.id); ok(Figs.KINDS.includes(v.type) && v.title, P + s.id + ' fig has a known type and a title'); try { const h = Figs.html(v, 0); ok(!/NaN|undefined|Infinity/.test(h), P + s.id + ' fig draws: ' + v.title); } catch (e) { ok(false, P + s.id + ' fig fails: ' + e.message); } texts.push(v.title, v.note || '', JSON.stringify(v)); }
         else if (k[0] === 'list') { ok(Array.isArray(v), P + s.id + ' list is array'); texts.push(...v); }
         else if (k[0] === 'table') { ok(v.head && v.rows, P + s.id + ' table has head and rows'); texts.push(v.caption || '', ...v.head, ...v.rows.flat()); v.rows.forEach(r => ok(r.length === v.head.length, P + s.id + ' table row length')); }
-        else if (k[0] === 'worked') { ok(v.title && v.steps && v.steps.length, P + s.id + ' worked has title and steps'); texts.push(v.title, v.setup || '', ...v.steps, v.answer || ''); }
+        else if (k[0] === 'worked') { ok(v.title && ((v.steps && v.steps.length) || v.grid), P + s.id + ' worked has title and steps or a grid'); texts.push(v.title, v.setup || '', ...(v.steps || []), v.answer || ''); if (v.grid) { texts.push(...v.grid.head, ...v.grid.rows.flat()); v.grid.rows.forEach(r => ok(r.length === v.grid.head.length, P + s.id + ' worked grid row length')); } }
         else { ok(typeof v === 'string' && v.length, P + s.id + ' ' + k[0] + ' is text'); texts.push(v); }
         if (b.where) texts.push(b.where);
       }
@@ -75,8 +78,9 @@ for (const f of files) {
       ok(Math.abs(Number(got) - Number(clean)) < 1e-9, P + expr + ' gives ' + got + ', the text says ' + shown);
       ok(flat.includes(shown), P + 'the number ' + shown + ' appears in the text');
     }
+    const drawn = L.sections.filter(s => s.open || s.blocks.some(b => b.fig)).length;
     const words = all.split(/\s+/).length;
-    console.log(id + ': ' + L.sections.length + ' sections, ' + words + ' words, ' + n + ' checks, ' + L.outcomes.length + ' outcomes');
+    console.log(id + ': ' + L.sections.length + ' sections, ' + words + ' words, ' + n + ' checks, ' + L.outcomes.length + ' outcomes, ' + drawn + ' sections with a drawing');
   }
 }
 console.log(fails ? fails + ' failed' : 'All lessons pass.');

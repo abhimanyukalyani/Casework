@@ -51,7 +51,7 @@ const parts = {
       const full = W.Planner.topicWork(home, 0).left;
       LP.set(r.id, secs[0][0], true);
       const want = '#/lesson/' + r.id + '?s=' + secs[1][0];
-      await p.go('#/', 15); if (!p.$('.intro a.primary') || p.$('.intro a.primary').getAttribute('href') !== want) bad.home.push(r.id);
+      await p.go('#/', 15); if (!p.$('.intro a.d-go, .intro a.primary') || p.$('.intro a.d-go, .intro a.primary').getAttribute('href') !== want) bad.home.push(r.id);
       await p.go('#/today', 15); if (!p.$$('.td-sky a').some(a => a.getAttribute('href') === want)) bad.today.push(r.id);
       await p.go('#/learn/' + r.level, 15); if (!/1 section read/.test(p.text())) bad.learn.push(r.id);
       const s = P.topicStats(home.id); if (s.lRead !== 1 || !s.tried || s.pLast) bad.count.push(r.id);

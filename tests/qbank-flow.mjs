@@ -39,7 +39,8 @@ check('position reads Q 1 of 10', (await p.locator('#qbPos').innerText()).includ
 await p.locator('.qb-opt').first().click(); await p.waitForTimeout(200);
 const fb = await p.locator('.qb-fb').innerText();
 check('tutor feedback appears', fb.length > 20);
-check('feedback links back to the topic page', await p.locator('.qb-fb a[href^="#/topic/"]').count() === 1);
+/* since b5a54f1 a question taught in a lesson links to that section; others still link to their topic page */
+check('feedback links to the section that teaches it, or its topic page', await p.locator('.qb-fb a[href^="#/lesson/"], .qb-fb a[href^="#/topic/"]').count() >= 1);
 await p.screenshot({ path: out + '/run-tutor-390.png', fullPage: true });
 await p.click('#qbFlag');
 check('flag toggles', (await p.locator('#qbFlag').getAttribute('aria-pressed')) === 'true');

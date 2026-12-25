@@ -228,22 +228,23 @@
     const C = window.QB.counts(), lvCount = l => C.level[l], setCount = l => C.setLevel[l];
     const unfinished = Object.values(m.sessions).filter(s => !s.done).sort((a, b) => b.created - a.created);
     const doneList = Object.values(m.sessions).filter(s => s.done).sort((a, b) => b.finished - a.finished).slice(0, 8);
-    return '<div class="wrap qb">' +
+    return '<div class="d-page qb qbd"><div class="d-top qb-top">' +
       '<ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Home</a></li><li><span aria-current="page">Question bank</span></li></ol>' +
       '<header class="qb-head"><h1>Question bank</h1>' +
         '<p class="qb-lede">' + plural(C.all, 'different question') + ', ' + plural(C.sets, 'case') + ' among them. The number questions come back with fresh numbers in later quizzes, never twice in one. Every miss links to the lesson and joins your review list.</p>' +
-        '<div class="qb-stats">' + [1, 2, 3].map(l => '<div><b>' + lvCount(l).toLocaleString('en-US') + '</b><span>Level ' + ROMAN[l] + (l > 1 ? ' · ' + setCount(l) + ' cases' : ' questions') + '</span></div>').join('') + '</div>' +
-      '</header>' +
-      (unfinished.length ? '<section class="qb-resume panel blue"><p class="eyebrow">Carry on' + (unfinished.length > 3 ? ' · <a href="#/qbank/history">all ' + unfinished.length + '</a>' : '') + '</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
+      '</header></div>' +
+      (unfinished.length ? '<section class="d-full qb-resume"><p class="eyebrow">Carry on' + (unfinished.length > 3 ? ' · <a href="#/qbank/history">all ' + unfinished.length + '</a>' : '') + '</p>' + unfinished.slice(0, 3).map(s => '<a class="qb-resume-row" href="#/qbank/run/' + s.id + '"><span>' + esc(s.title) + '</span><span class="muted small">' + Object.keys(s.answers).length + ' of ' + s.items.filter(i => i.q).length + ' answered' + (s.limit ? ' · ' + mmss(s.limit - s.elapsed) + ' left' : '') + '</span></a>').join('') + '</section>' : '') +
+      /* the one pale-blue area: pick a level, then build a quiz or start a mock */
+      '<section class="d-sky qb-sky" aria-label="Start a quiz or a mock">' +
       '<p class="qb-pick" id="qbPickH">' + (F.level ? 'Level' : 'Start by choosing a level') + '</p>' +
-      '<div class="qb-levels" role="tablist" aria-labelledby="qbPickH">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '</button>').join('') + '</div>' +
+      '<div class="qb-levels" role="tablist" aria-labelledby="qbPickH">' + [1, 2, 3].map(l => '<button role="tab" class="qb-lv" data-lv="' + l + '" aria-selected="' + (F.level === l) + '">Level ' + ROMAN[l] + '<small>' + lvCount(l).toLocaleString('en-US') + ' questions' + (l > 1 ? ', ' + setCount(l) + ' cases' : '') + '</small></button>').join('') + '</div>' +
       '<div class="qb-grid">' +
-        '<section class="panel qb-build" aria-labelledby="qbBuildH"><h2 id="qbBuildH">Build a quiz</h2><div id="qbBuilder"></div></section>' +
-        '<section class="panel qb-mocks" aria-labelledby="qbMockH"><h2 id="qbMockH">Mock exams</h2><div id="qbMocks"></div></section>' +
-      '</div>' +
-      '<section class="section qb-perf" aria-labelledby="qbPerfH"><h2 id="qbPerfH">How you’re doing</h2><div id="qbPerf"></div></section>' +
-      (doneList.length ? '<section class="section"><div class="qb-past-h"><h2>Past sessions</h2><a href="#/qbank/history">All ' + Object.values(m.sessions).length + ' with your score trend</a></div><ul class="qb-past">' + doneList.map(s => '<li><a href="#/qbank/results/' + s.id + '"><span>' + esc(s.title) + '</span><span class="qb-score ' + (s.score.pct >= 70 ? 'ok' : s.score.pct >= 60 ? 'mid' : 'low') + '">' + s.score.pct + '%</span></a></li>').join('') + '</ul></section>' : '') +
-      '<p class="small muted section">Questions are original and follow the 2027 curriculum outlines. Numeric questions come from templates with fresh numbers each time; every answer is checked by a second, separately written calculation. Not endorsed by CFA Institute.</p>' +
+        '<section class="qb-build" aria-labelledby="qbBuildH"><h2 id="qbBuildH">Build a quiz</h2><div id="qbBuilder"></div></section>' +
+        '<section class="qb-mocks" aria-labelledby="qbMockH"><h2 id="qbMockH">Mock exams</h2><div id="qbMocks"></div></section>' +
+      '</div></section>' +
+      '<section class="d-full qb-perf" aria-labelledby="qbPerfH"><h2 id="qbPerfH" class="d-h">How you’re doing</h2><div id="qbPerf"></div></section>' +
+      (doneList.length ? '<section class="d-full"><div class="qb-past-h"><h2 class="d-h">Past sessions</h2><a href="#/qbank/history">All ' + Object.values(m.sessions).length + ' with your score trend</a></div><ul class="qb-past">' + doneList.map(s => '<li><a href="#/qbank/results/' + s.id + '"><span>' + esc(s.title) + '</span><span class="qb-score ' + (s.score.pct >= 70 ? 'ok' : s.score.pct >= 60 ? 'mid' : 'low') + '">' + s.score.pct + '%</span></a></li>').join('') + '</ul></section>' : '') +
+      '<p class="d-full qb-fine">Questions are original and follow the 2027 curriculum outlines. Numeric questions come from templates with fresh numbers each time; every answer is checked by a second, separately written calculation. Not endorsed by CFA Institute.</p>' +
     '</div>';
   }
   function wireHome(root) {
@@ -273,7 +274,7 @@
         '<div class="qb-field"><span class="qb-lbl">Mode</span>' + seg('Mode', 'mode', [['tutor', 'Tutor: answer after each'], ['exam', 'Exam: answers at the end']]) + '</div>' +
         '<label class="qb-switch"><input type="checkbox" id="qbTimed"' + (F.timed ? ' checked' : '') + '><span>Timed at exam pace (' + (lv === 1 ? '90 seconds a question' : '3 minutes a question, 12 a case') + ')</span></label>' +
         '<div class="qb-go"><p class="qb-match" aria-live="polite"><b>' + nDiff.toLocaleString('en-US') + '</b> different ' + unitW + (nDiff === 1 ? '' : 's') + ' match' + (nDiff === 1 ? 'es' : '') + '</p>' +
-        '<button class="btn primary" id="qbStart"' + (nDiff ? '' : ' disabled') + '>Start ' + Math.min(+F.count, nDiff) + ' ' + unitW + (Math.min(+F.count, nDiff) === 1 ? '' : 's') + '</button></div>' +
+        '<button class="d-go" id="qbStart"' + (nDiff ? '' : ' disabled') + '>Start ' + Math.min(+F.count, nDiff) + ' ' + unitW + (Math.min(+F.count, nDiff) === 1 ? '' : 's') + '</button></div>' +
         (nDiff && nDiff < +F.count ? '<p class="small muted">Only ' + nDiff + ' different ' + (nDiff === 1 ? unitW + ' matches' : unitW + 's match') + ' these filters, so the quiz has ' + nDiff + ' and nothing repeats.</p>' : '') +
         (!m.list.length && F.status !== 'all' ? '<p class="small muted">Nothing matches that filter yet. Try “All, new ones first”.</p>' : '');
       const clr = $('#qbSubClear', root); if (clr) clr.addEventListener('click', () => { F.subjects = []; F.topic = ''; savePrefs(); builder(); });
@@ -336,7 +337,7 @@
     document.title = s.title + ' · Casework';
     return '<div class="qb-run" data-sid="' + s.id + '">' +
       '<div class="qb-bar-top"><div class="wrap qb-bar-in">' +
-        '<a class="qb-x" href="#/qbank" aria-label="Pause and leave">✕</a>' +
+        (window.Turn && window.Turn.bar(s) || '<a class="qb-x" href="#/qbank" aria-label="Pause and leave">✕</a>') +
         '<div class="qb-where"><span id="qbPos"></span><span class="qb-prog"><i id="qbProg"></i></span></div>' +
         '<span class="qb-clock" id="qbClock" aria-live="off"></span>' +
         '<button class="qb-navbtn" id="qbNavBtn" aria-expanded="false" aria-controls="qbNav">All</button>' +
@@ -465,7 +466,7 @@
     const o = q.options[k];
     return (o.correct ? '<div class="callout ok"><span class="tag">Right</span><br>' + esc(q.explain) + '</div>'
       : '<div class="callout bad"><span class="tag">' + esc(MISTAKES()[o.tag] || 'Not quite') + '</span><br>' + esc(o.why || '') + '<br><br>' + esc(q.explain) + '</div>') +
-      (q.topic ? '<p class="small" style="margin-top:8px">' + (o.correct ? topicLink(q.topic) : topicLink(q.topic, 'Practise it on its page', q)) + '</p>' : '') +
+      (window.Turn && window.Turn.taughtLink(q) ? '<p style="margin-top:14px">' + window.Turn.taughtLink(q, !o.correct) + '</p>' : q.topic ? '<p class="small" style="margin-top:8px">' + (o.correct ? topicLink(q.topic) : topicLink(q.topic, 'Practise it on its page', q)) + '</p>' : '') +
       (o.correct ? '' : '<button type="button" class="btn small ask-why" data-ask-why="bank" data-qid="' + esc(q.id) + '" data-pick="' + k + '">Ask AI to explain my mistake</button>');
   }
   function essayMarking(s, key, c) {
@@ -507,7 +508,7 @@
       '<header class="qb-res-head"><p class="eyebrow">' + esc(s.title) + '</p>' +
         '<div class="qb-res-score ' + band + '"><b>' + s.score.pct + '%</b><span>' + s.score.right + ' of ' + s.score.total + ' right' + (crPts ? ' · essays ' + crGot + ' of ' + crPts + ' points, self-marked' : '') + '</span></div>' +
         '<p class="small muted">' + (s.timeUp ? 'Time ran out. ' : '') + 'Time used ' + mmss(s.elapsed) + (s.limit ? ' of ' + mmss(s.limit) : '') + '. ' + (s.kind === 'mock' ? 'There is no published pass mark; many candidates aim for 70% or more on mocks.' : '') + '</p>' +
-        '<div class="btn-row">' + (missed.length ? '<button class="btn primary" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
+        '<div class="btn-row">' + (window.Turn ? window.Turn.finish(s) : '') + (missed.length ? '<button class="btn' + (s.from ? '' : ' primary') + '" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
       '</header>' +
       (s.short ? '<p class="callout info small">The pool ran short in one subject, so ' + s.short + ' of this mock’s places were filled from the session’s other subjects.</p>' : '') +
       '<div class="qb-grid section">' +
@@ -531,7 +532,7 @@
     const wrongWhy = a != null && !ok ? '<div class="callout bad small"><span class="tag">' + esc(MISTAKES()[q.options[a].tag] || 'Not quite') + '</span><br>' + esc(q.options[a].why || '') + '</div>' : a == null ? '<div class="callout bad small">Not answered.</div>' : '';
     return '<li class="qb-ri" data-miss="' + (ok ? 0 : 1) + '"><details><summary><span class="n">' + (k + 1) + '</span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span class="tx">' + esc(q.stem) + '</span></summary>' +
       '<div class="qb-ri-body">' + (set ? '<details class="qb-case"><summary>Case · ' + esc(set.title || '') + '</summary><div class="qb-case-body">' + vignetteHtml(set) + '</div></details>' : '') +
-      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
+      '<ul class="qb-ri-opts">' + opts + '</ul>' + wrongWhy + '<div class="callout info small">' + esc(q.explain) + '</div>' + (window.Turn && window.Turn.taughtLink(q) ? '<p>' + window.Turn.taughtLink(q, !ok) + '</p>' : q.topic ? '<p class="small">' + topicLink(q.topic, null, q) + '</p>' : '') + '</div></details></li>';
   }
   function wireResults(root) {
     const id = location.hash.split('/')[3], s = load().sessions[id]; if (!s) return;
@@ -608,7 +609,7 @@
   /* ---------- routes ---------- */
   window.Routes = window.Routes || {};
   window.Routes.qbank = (parts, params) => {
-    stopTick();
+    stopTick(); if (window.Turn) window.Turn.ready();
     if (parts[1] === 'run') return { html: viewRun(parts[2]), nav: 'qbank', after: root => wireRun(root) };
     document.body.classList.remove('qb-focus');
     if (parts[1] === 'results') return { html: viewResults(parts[2]), nav: 'qbank', after: root => wireResults(root) };
@@ -616,5 +617,5 @@
     return { html: viewHome(params), nav: 'qbank', after: root => wireHome(root) };
   };
   window.addEventListener('hashchange', () => { if (!/^#\/qbank\/run\//.test(location.hash)) { document.body.classList.remove('qb-focus'); stopTick(); } });
-  window.QBank = { weakCount: weakCountFast, reviewHtml, startQuiz, startMock, match, perf, allocate, _load: load };
+  window.QBank = { weakCount: weakCountFast, reviewHtml, startQuiz, startMock, match, perf, allocate, newSession, save, _load: load };
 })();

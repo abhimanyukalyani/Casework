@@ -32,7 +32,7 @@ const probe = async (p, where, w) => {
   if (r.figs) problems.push(tag + ': ' + r.figs + ' diagram(s) did not draw');
   return r;
 };
-const ids = await (async () => { const p = await b.newPage(); await p.goto(BASE + '#/', { waitUntil: 'networkidle' }); const x = await p.evaluate(l => (window.READINGS || []).filter(r => r.level === l).map(r => ({ id: r.id, area: r.area })), level); await p.close(); return x; })();
+const ids = await (async () => { const p = await b.newPage(); await p.goto(BASE + '#/', { waitUntil: 'networkidle' }); const x = await p.evaluate(l => (window.READINGS || []).filter(r => r.level === l && (window.LESSON_INDEX || {})[r.id]).map(r => ({ id: r.id, area: r.area })), level); await p.close(); return x; })();
 const firstOf = {}; ids.forEach(r => { if (!firstOf[r.area]) firstOf[r.area] = r.id; });
 for (const w of [1366, 390]) {
   const p = await b.newPage({ viewport: { width: w, height: w > 700 ? 820 : 844 } });
@@ -41,10 +41,10 @@ for (const w of [1366, 390]) {
     await p.goto(BASE + '#/lesson/' + id, { waitUntil: 'networkidle' }); await p.waitForTimeout(250);
     const o = await probe(p, id + ' opening', w);
     if (o.missing) continue;
-    const vj = await p.locator('.vid-jump').count(), vids = await p.locator('.rd-vids:not(.rd-arts) li').count(), arts = await p.locator('.rd-arts li').count();
-    const vjText = vj ? (await p.locator('.vid-jump').first().innerText()).replace(/[^\w ]/g, '').trim() : '';
-    if (!vj || vids < 3 || arts < 2) problems.push(w + 'px ' + id + ' opening: video button ' + vj + ', videos ' + vids + ', articles ' + arts);
-    if (vj && !/^\d+ videos? and \d+ articles?$/.test(vjText)) problems.push(w + 'px ' + id + ' opening: button reads "' + vjText + '"');
+    /* since the shared design (109b38f): a Watch button by the heading where a video fits, and the rest in one quiet "More to watch and read" list */
+    const links = await p.$$eval('main details.d-more a', as => as.map(a => a.href));
+    const vids = links.filter(h => /youtube\.com|youtu\.be/.test(h)).length + await p.locator('main .d-watch').count(), arts = links.filter(h => !/youtube\.com|youtu\.be/.test(h)).length;
+    if (vids < 3 || arts < 2) problems.push(w + 'px ' + id + ' opening: videos ' + vids + ', articles ' + arts);
     if (/(^|[^a-z])book chapter|wiley/i.test(await p.locator('main').innerText())) problems.push(w + 'px ' + id + ' opening: book text left');
     /* every contents link opens a page with that section's heading */
     if (w > 700) {
@@ -53,7 +53,7 @@ for (const w of [1366, 390]) {
     }
     await p.goto(BASE + '#/lesson/' + id + '?s=recap', { waitUntil: 'networkidle' }); await p.waitForTimeout(250);
     await probe(p, id + ' recap', w);
-    if (!(await p.locator('.rd-vids:not(.rd-arts) li').count()) || !(await p.locator('.rd-arts li').count())) problems.push(w + 'px ' + id + ' recap: videos or articles missing');
+    if (!(await p.locator('main details.d-more a').count())) problems.push(w + 'px ' + id + ' recap: videos or articles missing');
     if (!(await p.locator('.ls-practise a').count())) problems.push(w + 'px ' + id + ' recap: no link to practice');
   }
   /* one whole chapter per subject, by Next section */

@@ -30,7 +30,7 @@ under a wrong answer). It follows the Duration & Derivatives Lab's Ask design, w
 
 ## Turning the free model on (waits for the owner)
 
-Nothing here is deployed, and the free model is off until these steps are done. Until then the panel tells
+The site is deployed from `main` by Cloudflare Workers Builds (Worker `casework`), and the free model is off until these steps are done. Until then the panel tells
 visitors the free model isn't switched on and offers their own key.
 
 1. `npx wrangler kv namespace create ASK_KV`
