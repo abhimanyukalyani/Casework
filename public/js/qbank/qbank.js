@@ -301,7 +301,7 @@
           mockBtn(2, 's1', 'One session', '11 item sets · 44 questions · 2 h 12 min') +
           mockBtn(2, 'full', 'Full mock', '22 item sets · 88 questions · 4 h 24 min');
       } else {
-        h = '<p class="small muted">Like the exam: each 2 h 12 min session mixes item sets with essay (constructed-response) sets. You mark the essays yourself against a model answer and marking guide.</p>' +
+        h = '<p class="small muted">Like the exam: each 2 h 12 min session mixes item sets with essay (constructed-response) sets. You mark the essays against a model answer and marking guide, yourself or with an AI estimate.</p>' +
           mockBtn(3, 's1', 'Session 1', '6 item sets + 5 essay sets · 2 h 12 min') +
           mockBtn(3, 's2', 'Session 2', '5 item sets + 6 essay sets · 2 h 12 min') +
           mockBtn(3, 'full', 'Full mock', '22 sets · 4 h 24 min');
@@ -410,7 +410,11 @@
       /* remember only what the reader chose (a click fires before the panel changes state) */
       const det = $('.qb-case'); if (det) $('summary', det).addEventListener('click', () => { s.caseOpen = !det.open; save(); });
       $$('.qb-opt').forEach(b => b.addEventListener('click', () => pick(q, +b.dataset.k)));
-      const ta = $('#qbCr'); if (ta) ta.addEventListener('input', () => { s.cr[flagId] = ta.value; save(); });
+      const ta = $('#qbCr'); if (ta) ta.addEventListener('input', () => {
+        s.cr[flagId] = ta.value;
+        if (s.crAI && s.crAI[flagId]) { delete s.crAI[flagId]; const box = $('#qbStage .qb-model'); if (box) { box.outerHTML = essayMarking(s, flagId, set.cr[it.i]); wireMarks(s, $('#qbStage .qb-model')); } }   /* that estimate was of the earlier words */
+        save();
+      });
       const rv = $('#qbReveal'); if (rv) rv.addEventListener('click', () => { s.revealed[flagId] = true; save(); show(); });
       wireMarks(s, $('#qbStage'));
       dots();
@@ -475,19 +479,30 @@
       (o.correct ? '' : '<button type="button" class="btn small ask-why" data-ask-why="bank" data-qid="' + esc(q.id) + '" data-pick="' + k + '">Ask AI to explain my mistake</button>');
   }
   function essayMarking(s, key, c) {
-    const marks = s.crMarks[key] || [];
+    const marks = s.crMarks[key] || [], ai = (s.crAI || {})[key];
     return '<div class="qb-model"><p class="eyebrow">Model answer</p><div class="qb-model-txt">' + esc(c.model).replace(/\n/g, '<br>') + '</div>' +
-      '<p class="eyebrow" style="margin-top:12px">Mark your answer</p><ul class="qb-guide">' + c.guide.map((g, k) => '<li><label><input type="checkbox" data-mark="' + esc(key) + '" data-k="' + k + '"' + (marks[k] ? ' checked' : '') + '><span><b>' + g.pts + ' pt' + (g.pts === 1 ? '' : 's') + '</b> ' + esc(g.text) + '</span></label></li>').join('') + '</ul>' +
-      '<p class="small muted" data-markout="' + esc(key) + '">' + markSum(c, marks) + '</p></div>';
+      '<p class="eyebrow" style="margin-top:12px">Mark your answer</p><div data-em="' + esc(key) + '">' + (window.EssayMark ? window.EssayMark.bar(ai) : '') + '</div><ul class="qb-guide">' + c.guide.map((g, k) => '<li><label><input type="checkbox" data-mark="' + esc(key) + '" data-k="' + k + '"' + (ptsOf(g, marks[k]) === g.pts ? ' checked' : '') + '><span><b>' + g.pts + ' pt' + (g.pts === 1 ? '' : 's') + '</b> ' + esc(g.text) + (window.EssayMark ? window.EssayMark.note(ai, k) : '') + '</span></label></li>').join('') + '</ul>' +
+      '<p class="small muted" data-markout="' + esc(key) + '">' + markSum(c, marks, ai) + '</p></div>';
   }
-  const markSum = (c, marks) => 'You gave yourself ' + c.guide.reduce((a, g, k) => a + (marks[k] ? g.pts : 0), 0) + ' of ' + c.points + ' points.';
+  /* a mark is true for all of a point, or a number when the AI marker gave part of it */
+  const ptsOf = (g, m) => m === true ? g.pts : +m || 0;
+  const crSum = (c, marks) => c.guide.reduce((a, g, k) => a + ptsOf(g, marks[k]), 0);
+  const markSum = (c, marks, ai) => ai && c.guide.every((g, k) => ptsOf(g, marks[k]) === ai.points[k].got) ? '' : 'You gave yourself ' + crSum(c, marks) + ' of ' + c.points + ' points.';
   function wireMarks(s, root) {
     $$('[data-mark]', root).forEach(cb => cb.addEventListener('change', () => {
       const key = cb.dataset.mark, k = +cb.dataset.k, arr = s.crMarks[key] = s.crMarks[key] || [];
       arr[k] = cb.checked; save();
       const [, sid, i] = key.split(':'), c = QB().sIndex.get(sid).cr[+i];
-      const out = root.querySelector('[data-markout="' + key + '"]'); if (out) out.textContent = markSum(c, arr);
+      const out = root.querySelector('[data-markout="' + key + '"]'); if (out) out.textContent = markSum(c, arr, (s.crAI || {})[key]);
     }));
+    $$('[data-em]', root).forEach(el => {
+      const key = el.dataset.em, [, sid, i] = key.split(':'), c = QB().sIndex.get(sid).cr[+i];
+      if (window.EssayMark) window.EssayMark.wire(el, { input: () => ({ prompt: c.prompt, model: c.model, guide: c.guide, essay: s.cr[key] || '' }), done: ai => {
+        s.crAI = s.crAI || {}; s.crAI[key] = ai; s.crMarks[key] = ai.points.map(p => p.got === p.of ? true : p.got); save();
+        const box = el.closest('.qb-model'); if (!box) return;
+        box.outerHTML = essayMarking(s, key, c); wireMarks(s, root.querySelector('[data-em="' + key + '"]').parentNode);
+      } });
+    });
   }
 
   /* ---------- results ---------- */
@@ -504,14 +519,14 @@
     });
     const essays = s.items.filter(i => i.cr), TR = window.Timing.session(s, P);
     const crPts = essays.reduce((a, i) => a + P.sIndex.get(i.cr).cr[i.i].points, 0);
-    const crGot = essays.reduce((a, i) => { const c = P.sIndex.get(i.cr).cr[i.i], mk = s.crMarks['cr:' + i.cr + ':' + i.i] || []; return a + c.guide.reduce((x, g, k) => x + (mk[k] ? g.pts : 0), 0); }, 0);
+    const crGot = essays.reduce((a, i) => { const c = P.sIndex.get(i.cr).cr[i.i], mk = s.crMarks['cr:' + i.cr + ':' + i.i] || []; return a + crSum(c, mk); }, 0), crAI = essays.filter(i => (s.crAI || {})['cr:' + i.cr + ':' + i.i]).length;
     const missed = mc.filter(({ q }) => { const a = s.answers[q.id]; return a == null || !q.options[a].correct; });
     const band = s.score.pct >= 70 ? 'ok' : s.score.pct >= 60 ? 'mid' : 'low';
     const weakT = Object.keys(byT).filter(t => byT[t].r < byT[t].n).sort((a, b) => byT[a].r / byT[a].n - byT[b].r / byT[b].n).slice(0, 6);
     return '<div class="wrap qb qb-results">' +
       '<ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Home</a></li><li><a href="#/qbank">Question bank</a></li><li><span aria-current="page">Results</span></li></ol>' +
       '<header class="qb-res-head"><p class="eyebrow">' + esc(s.title) + '</p>' +
-        '<div class="qb-res-score ' + band + '"><b>' + s.score.pct + '%</b><span>' + s.score.right + ' of ' + s.score.total + ' right' + (crPts ? ' · essays ' + crGot + ' of ' + crPts + ' points, self-marked' : '') + '</span></div>' +
+        '<div class="qb-res-score ' + (s.score.total ? band : 'mid') + '">' + (s.score.total ? '<b>' + s.score.pct + '%</b>' : '') + '<span>' + (s.score.total ? s.score.right + ' of ' + s.score.total + ' right' : '') + (crPts ? (s.score.total ? ' · essays ' : 'Essays ') + crGot + ' of ' + crPts + ' points, ' + (crAI ? 'AI estimate' + (crAI < essays.length ? ' for ' + crAI + ' of ' + essays.length : '') : 'self-marked') : '') + '</span></div>' +
         '<p class="small muted">' + (s.timeUp ? 'Time ran out. ' : '') + 'Time used ' + mmss(s.elapsed) + (s.limit ? ' of ' + mmss(s.limit) : '') + '. ' + (s.kind === 'mock' ? 'There is no published pass mark; many candidates aim for 70% or more on mocks.' : '') + '</p>' +
         '<div class="btn-row">' + (window.Turn ? window.Turn.finish(s) : '') + (missed.length ? '<button class="btn' + (s.from ? '' : ' primary') + '" id="qbRetry">Retry the ' + plural(missed.length, 'miss', 'misses') + '</button>' : '') + '<a class="btn" href="#/qbank">Back to the question bank</a><a class="btn" href="#/review">Your review list</a></div>' +
       '</header>' +

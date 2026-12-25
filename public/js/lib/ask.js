@@ -279,6 +279,28 @@
     if (S.open) { draw(); const log = $('.ask-log', panel); if (log) log.scrollTop = log.scrollHeight; focusInput(); }
   }
 
+  /* ---------- marking an essay (js/lib/essay-mark.js) ---------- */
+  /* x is AskMark.clean()'s result. The free model marks on the server; with your own key, the browser asks that company itself. */
+  async function mark(x) {
+    const AM = window.AskMark, own = S.provider !== 'free' && store.get(KEY(S.provider));
+    if (own) {
+      const r = await callOwn(S.provider, AM.messages(x)), marks = AM.parse(r.answer, x);
+      if (!marks) throw new Error('The model’s marks could not be read.');
+      return { marks, model: r.model };
+    }
+    const bad = (msg, o) => { throw Object.assign(new Error(msg), o); };
+    let r, d = {};
+    try { r = await fetch('/api/ask/mark', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(x) }); } catch (e) { bad('The marker could not be reached. Check your connection.'); }
+    try { d = await r.json(); } catch (e) { /* not JSON */ }
+    if (d.remainingToday != null) S.remaining = d.remainingToday;
+    if ([404, 405, 501, 503].includes(r.status)) { S.free = false; bad('Free AI marking is not switched on yet.', { own: true, stop: true }); }
+    if (d.limit === 'site' || d.limit === 'visitor') bad('Today’s free AI answers are used up. They come back at midnight UTC.', { own: true, stop: true });
+    if (!r.ok || !Array.isArray(d.marks)) bad(d.error || 'The marker did not answer just now.');
+    return { marks: d.marks, model: d.model };
+  }
+  /* opens the panel on "Your own key" */
+  function ownKey() { S.provider = S.own; store.set(PROV, S.provider, true); open(); }
+
   /* ---------- explain a wrong answer ---------- */
   function findQ(src, id) {
     if (src === 'bank') return window.QB && window.QB.q ? window.QB.q(id) : null;
@@ -295,6 +317,6 @@
     if (usable) send(ask); else { const t = $('#askQ', panel); if (t) t.value = ask; }
   }
 
-  window.Ask = { open, close, explainWrong, _state: S, _md: md };
+  window.Ask = { open, close, explainWrong, mark, ownKey, _state: S, _md: md };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

@@ -2,7 +2,8 @@
    CaseFile(el, { intro, docs: [{ title, html }], questions: [{ ask, options: [{ t, ok, why }] }] })
      Notes and documents first, then one choice at a time with feedback.
    Written(el, { prompt, limit, model, points: [string] })
-     Write an answer, then compare it with a model answer and tick the marking points it earns. */
+     Write an answer, then compare it with a model answer and tick the marking points it earns, or have the AI marker
+     (js/lib/essay-mark.js) suggest the ticks. */
 (function () {
   'use strict';
   window.CaseFile = function (el, cfg) {
@@ -28,10 +29,19 @@
     el.querySelector('#' + id + 'B').addEventListener('click', () => {
       const out = el.querySelector('#' + id + 'O');
       out.innerHTML = '<div class="panel blue" style="padding:12px 14px"><p style="margin:0 0 6px;font-weight:600">Model answer</p><p class="small" style="margin:0">' + cfg.model + '</p></div>' +
-        '<p style="margin:12px 0 6px;font-weight:600">Marking guide: tick each point your answer makes</p>' +
-        cfg.points.map((p, k) => '<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px"><input type="checkbox" data-pt="' + k + '" style="margin-top:3px"> <span>' + p + '</span></label>').join('') +
+        '<p style="margin:12px 0 6px;font-weight:600">Marking guide: tick each point your answer makes</p><div data-em></div>' +
+        cfg.points.map((p, k) => '<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px"><input type="checkbox" data-pt="' + k + '" style="margin-top:2px;flex:none;width:18px;height:18px"> <span>' + p + '<span data-emn="' + k + '"></span></span></label>').join('') +
         '<p class="small" id="' + id + 'S" style="margin:8px 0 0;font-weight:600">0 of ' + cfg.points.length + ' points</p>';
       out.querySelectorAll('[data-pt]').forEach(c => c.addEventListener('change', () => { const n = out.querySelectorAll('[data-pt]:checked').length; out.querySelector('#' + id + 'S').textContent = n + ' of ' + cfg.points.length + ' points' + (n === cfg.points.length ? ': full marks.' : ''); }));
+      const E = window.EssayMark, em = out.querySelector('[data-em]'), plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+      if (E) {
+        em.innerHTML = E.bar();
+        E.wire(em, { input: () => ({ prompt: plain(cfg.prompt), model: plain(cfg.model), guide: cfg.points.map(p => ({ pts: 1, text: plain(p) })), essay: ta.value }), done: ai => {
+          em.innerHTML = E.bar(ai);
+          ai.points.forEach((p, k) => { out.querySelector('[data-pt="' + k + '"]').checked = p.got === p.of; out.querySelector('[data-emn="' + k + '"]').innerHTML = E.note(ai, k); });
+          out.querySelector('[data-pt]').dispatchEvent(new Event('change'));
+        } });
+      }
     });
   };
 })();

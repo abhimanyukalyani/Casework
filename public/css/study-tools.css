@@ -53,3 +53,8 @@
   .fs-eq { font-size: 9pt; line-height: 1.9; padding: .6mm 0; gap: 2mm; color: #000; overflow: visible; } .d-page .fs-v { font-size: 7.3pt; line-height: 1.35; gap: 0 3mm; margin: 0; color: #222; } .fs-v b { color: #000; margin-right: 1mm; }
   .fs .fs-next { padding-top: 6mm; break-inside: avoid; } .fs-next h2.d-h { font-size: 11pt !important; margin: 0 0 1mm; color: #000; } .fs-next p, .d-page .fs-legal { font-size: 7.5pt; line-height: 1.4; color: #333; } .d-page .fs-legal { margin-top: 4mm; }
 }
+
+/* ---------- the AI marker for written answers ---------- */
+.em { margin: 4px 0 14px; } .em .d-pick { min-height: 44px; } .em .d-pick[disabled] { color: var(--d-soft); cursor: default; }
+.em-say, .em-sum { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--d-soft); } .em-sum { margin: 0; font-size: 15px; } .em-sum b { color: var(--d-navy); font-weight: 600; }
+.em-note { display: block; margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--d-soft); overflow-wrap: anywhere; } .em-note.yes { color: var(--d-3d); } .em-note.no, .em-note.part { color: var(--d-2d); }
