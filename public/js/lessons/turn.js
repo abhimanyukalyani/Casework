@@ -18,9 +18,12 @@
 
   /* ---------- the map, fetched once when a page needs it ---------- */
   let wait;
-  const ready = () => wait = wait || (window.TAUGHT_IN ? Promise.resolve() : new Promise(ok => {
-    const s = document.createElement('script'); s.src = 'js/data/taught-in.js'; s.onload = s.onerror = () => ok(); document.head.appendChild(s);
-  }));
+  /* two maps: taught-in.js for the topic pages' questions, taught-in-bank.js for the written bank (built from bank/) */
+  const fetchMap = f => new Promise(ok => {
+    const s = document.createElement('script'); s.src = 'js/data/' + f; s.onload = s.onerror = () => ok(); document.head.appendChild(s);
+  });
+  const ready = () => wait = wait || Promise.all([window.TAUGHT_IN ? 0 : fetchMap('taught-in.js'), window.TAUGHT_IN_BANK ? 0 : fetchMap('taught-in-bank.js')])
+    .then(() => { window.TAUGHT_IN = Object.assign(window.TAUGHT_IN || {}, window.TAUGHT_IN_BANK); byChapter = null; });
   /* where a question is taught: { id, s } or null, and only if that section really exists */
   function taught(q) {
     const at = q && window.TAUGHT_IN && window.TAUGHT_IN[window.QB.sameKey(q)]; if (!at) return null;

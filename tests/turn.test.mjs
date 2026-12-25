@@ -5,8 +5,9 @@ const html = readFileSync(join(pub, 'index.html'), 'utf8'), files = [...html.mat
 const box = () => { const m = {}; return { getItem: k => k in m ? m[k] : null, setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } }; };
 const on = {}, ctx = { console, localStorage: box(), sessionStorage: box(), document: { title: '', body: { classList: { add() {}, remove() {}, toggle() {} } }, head: { appendChild: s => s.onload && s.onload() }, createElement: () => ({}), addEventListener: (n, f) => { on[n] = f; }, querySelector: () => null, querySelectorAll: () => [] }, location: { hash: '#/' }, setTimeout, FORMATS: {}, HashChangeEvent: class {}, addEventListener: (n, f) => { (on['w' + n] = on['w' + n] || []).push(f); }, dispatchEvent() {} };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of files.filter(f => /data\/|lib\/store|qbank\/|readings\/|lessons\/(core|index|turn)/.test(f)).concat('js/data/taught-in.js')) vm.runInContext(readFileSync(join(pub, f), 'utf8'), ctx, { filename: f });
+for (const f of files.filter(f => /data\/|lib\/store|qbank\/|readings\/|lessons\/(core|index|turn)/.test(f)).concat('js/qbank/bank-l1.js', 'js/qbank/bank-l2.js', 'js/qbank/bank-l3.js', 'js/data/taught-in.js', 'js/data/taught-in-bank.js')) vm.runInContext(readFileSync(join(pub, f), 'utf8'), ctx, { filename: f });
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; if (bad < 15) console.log('FAIL ' + m); } };
+Object.assign(ctx.TAUGHT_IN, ctx.TAUGHT_IN_BANK);
 const T = ctx.Turn, IX = ctx.LESSON_INDEX, P = ctx.QB.build();
 /* the map: every key is a real question, every place a real section, and every question of a written chapter has a place */
 const keys = new Set(P.questions.map(q => ctx.QB.sameKey(q)));
