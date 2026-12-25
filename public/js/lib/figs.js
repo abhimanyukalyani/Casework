@@ -54,7 +54,7 @@
     return key(f.series, direct) + '<p class="fg-y">' + esc(f.y) + '</p>' + svg(W, H, s, f);
   }
   const key = (series, direct) => series.length < 2 ? '' : '<p class="fg-key' + (direct ? ' sr' : '') + '">' + series.map((q, i) => '<span><i style="' + (q.dash ? 'border-top:3px dashed ' + COL[i % 3] : 'background:' + COL[i % 3]) + '"></i>' + esc(q.name) + '</span>').join('') + '</p>';
-  const svg = (W, H, s, f) => '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(f.alt || f.title) + '">' + s + '</svg>';
+  const svg = (W, H, s, f) => '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(f.alt || f.title).replace(/`|\*\*/g, '') + '">' + s + '</svg>';
 
   function bars(f) {
     const vals = f.items.map(i => i[1]), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals), span = hi - lo || 1, u = f.unit || '';
@@ -140,7 +140,7 @@
       if (m[0] === 'text') return txt(m[1], m[2], m[3], m[4] || {});
       throw new Error('unknown mark ' + m[0]);
     }).join('');
-    return '<svg viewBox="0 0 ' + f.w + ' ' + f.h + '" role="img" aria-label="' + esc(f.alt || f.title) + '">' + s + '</svg>';
+    return '<svg viewBox="0 0 ' + f.w + ' ' + f.h + '" role="img" aria-label="' + esc(f.alt || f.title).replace(/`|\*\*/g, '') + '">' + s + '</svg>';
   }
 
   /* ---------- a sketch on a narrow screen: draw it closer together sideways instead of shrinking its words ----------
