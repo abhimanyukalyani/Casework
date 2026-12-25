@@ -37,7 +37,7 @@
 .fs-eq { display: grid; gap: 12px; padding: 10px 0 6px; font-size: 18px; line-height: 2.2; color: var(--d-navy); overflow-x: auto; overflow-y: hidden; } .fs-eq .katex { white-space: normal; }
 .d-page .fs-v { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--d-soft); } .fs-v b { font-weight: 500; color: var(--d-navy); margin-right: 5px; }
 .fs-next p { font-size: 16px; color: var(--d-soft); } .d-page .fs-legal { margin-top: 56px; font-size: 14px; line-height: 1.55; color: var(--d-soft); }
-@container d-page (min-width: 900px) { .fs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fs-f.wide { grid-column: 1 / -1; } .fs-f { border-top: 1px solid var(--d-line); margin-top: -1px; } }
+@container d-page (min-width: 900px) { .fs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fs-f.wide, .fs-f:only-child { grid-column: 1 / -1; } .fs-f { border-top: 1px solid var(--d-line); margin-top: -1px; } }
 .fs-link { margin: 30px 0 0; font-weight: 600; }
 /* on paper: black on white, two columns, nothing but the formulas, and the notice at the foot of every page */
 @media print {
@@ -48,7 +48,7 @@
   .fs .d-top { padding: 0 0 2mm; } .fs h1 { font-size: 20pt; color: #000; } .d-page .d-lede { font-size: 9pt; margin-top: 1mm !important; color: #333; }
   .fs .fs-s { padding-top: 5mm; } .fs .fs-s h2.d-h { font-size: 14pt !important; margin: 0; color: #000; border-bottom: 1.5pt solid #000; padding-bottom: 1mm; break-after: avoid; }
   .fs-c { padding-top: 3mm; } .fs-c h3 { font-size: 10.5pt; color: #000; border: 0; padding: 0; break-after: avoid; }
-  .fs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 7mm; } .fs-f.wide { grid-column: 1 / -1; }
+  .fs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 7mm; } .fs-f.wide, .fs-f:only-child { grid-column: 1 / -1; }
   .fs-f { padding: 1.6mm 0; margin: 0; border-top: .4pt solid #bbb !important; break-inside: avoid; } .fs-f h4 { font-size: 8pt; color: #000; }
   .fs-eq { font-size: 9pt; line-height: 1.9; padding: .6mm 0; gap: 2mm; color: #000; overflow: visible; } .d-page .fs-v { font-size: 7.3pt; line-height: 1.35; gap: 0 3mm; margin: 0; color: #222; } .fs-v b { color: #000; margin-right: 1mm; }
   .fs .fs-next { padding-top: 6mm; break-inside: avoid; } .fs-next h2.d-h { font-size: 11pt !important; margin: 0 0 1mm; color: #000; } .fs-next p, .d-page .fs-legal { font-size: 7.5pt; line-height: 1.4; color: #333; } .d-page .fs-legal { margin-top: 4mm; }

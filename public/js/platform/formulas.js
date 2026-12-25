@@ -36,7 +36,7 @@
     return '<div class="fs-f"><h4>' + text(f[0]) + '</h4><div class="fs-eq" role="math" tabindex="0" aria-label="' + esc(f[1]) + '">' + (f[3] && window.MathText ? '<div>' + window.MathText.render(f[3], 'display') + '</div>' : f[1].split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('')) + '</div>' +
       (notes && f[2] ? '<p class="fs-v">' + f[2].map(([k, m]) => '<span><b>' + sym(k) + '</b> ' + text(m) + '</span>').join('') + '</p>' : '') + '</div>';
   }
-  const chapterHead = c => '<h3><a href="' + chLink(c) + '">' + esc(c.title) + '</a>' + (c.full ? '' : '<small>main formulas only</small>') + '</h3>';
+  const chapterHead = (c, some) => '<h3><a href="' + chLink(c) + '">' + esc(c.title) + '</a>' + (c.full || !some ? '' : '<small>main formulas only</small>') + '</h3>';
   function toCome(list) {
     const short = list.filter(c => !c.full && c.f.length), none = list.filter(c => !c.full && !c.f.length && c.area !== 'ethics');
     if (!short.length && !none.length) return '';
@@ -47,14 +47,14 @@
   }
   function sheet(l, params) {
     const subs = subjects(l), notes = params.n !== '0', pick = subs.find(s => s.id === params.s && s.chapters.some(c => c.f.length));
-    const shown = pick ? [pick] : subs, chapters = shown.flatMap(s => s.chapters), total = chapters.reduce((n, c) => n + c.f.length, 0);
+    const shown = pick ? [pick] : subs, chapters = shown.flatMap(s => s.chapters), total = chapters.reduce((n, c) => n + c.f.length, 0), some = chapters.some(c => c.full);
     const chip = (href, name, on) => '<a class="d-pick on-cream" href="' + href + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(name) + '</a>';
     return '<div class="d-page fs" data-level="' + l + '"><header class="d-top"><div class="d-row"><h1>Level ' + ROMAN[l] + ' formulas</h1><button type="button" class="d-go fs-print">Print</button></div>' +
-      '<p class="d-lede">' + (pick ? esc(pick.name) + ': ' : '') + plural(total, 'formula') + (notes ? ', with every symbol explained the first time a chapter uses it.' : '.') + '</p>' +
+      '<p class="d-lede">' + (pick ? esc(pick.name) + ': ' : '') + (some ? plural(total, 'formula') : 'the main ' + plural(total, 'formula') + ' until the full lessons are written').replace(/^the/, pick ? 'the' : 'The') + (notes ? ', with every symbol explained the first time a chapter uses it.' : '.') + '</p>' +
       '<nav class="fs-pick" aria-label="Subject">' + chip(link(l, '', !notes), 'All', !pick) + subs.filter(s => s.chapters.some(c => c.f.length)).map(s => chip(link(l, s.id, !notes), s.name, pick === s)).join('') + '</nav>' +
       '<p class="fs-opt"><a href="' + link(l, pick && pick.id, notes) + '">' + (notes ? 'Hide' : 'Show') + ' what the symbols mean</a>' + [1, 2, 3].filter(n => n !== +l).map(n => '<a href="#/formulas/' + n + '">Level ' + ROMAN[n] + '</a>').join('') + '</p></header>' +
       shown.map(s => { const cs = s.chapters.filter(c => c.f.length); return cs.length ? '<section class="d-full fs-s" aria-labelledby="fs-' + s.id + '"><h2 class="d-h" id="fs-' + s.id + '">' + esc(s.name) + '</h2>' +
-        cs.map(c => '<section class="fs-c" data-ch="' + c.id + '">' + chapterHead(c) + '<div class="fs-g" aria-busy="true"></div></section>').join('') + '</section>' : ''; }).join('') +
+        cs.map(c => '<section class="fs-c" data-ch="' + c.id + '">' + chapterHead(c, some) + '<div class="fs-g" aria-busy="true"></div></section>').join('') + '</section>' : ''; }).join('') +
       toCome(chapters) + '<p class="fs-legal">' + LEGAL + ' Lessons are still being checked for accuracy.</p></div>';
   }
   function wire(main, l, params) {
