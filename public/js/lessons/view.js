@@ -72,7 +72,7 @@
         return '<div class="stack"><a class="subj-card" href="#/learn/' + l + '/' + aid + '">' + icon(list[0].subject) + '<span class="nm">' + esc(name) + '</span>' +
           '<span class="meta"><span>' + plural(list.length, 'chapter') + '</span><span>' + (ready.length ? ready.length + ' taught in full' : 'Lessons coming') + '</span>' + (secs ? '<span>' + plural(secs, 'section') + ' read</span>' : '') + '</span>' +
           bar(read, list.length, Math.round(read) + ' of ' + list.length + ' chapters read') + '</a></div>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div><p class="fs-link"><a href="#/formulas/' + l + '">Level ' + ROMAN[l] + ' formula sheet</a></p></div>';
   }
   function learnArea(l, aid) {
     const name = areaName(l, aid); if (!name) return null;
@@ -160,7 +160,7 @@
       const sib = siblings(r);
       page = '<header class="d-top"><h1>What to take away</h1><p class="d-lede">' + r.n + '. ' + esc(r.title) + '</p></header>' +
         '<section class="d-full ls-takeaways"><ul>' + L.recap.map(x => '<li>' + md(x) + '</li>').join('') + '</ul></section>' +
-        (L.formulas && L.formulas.length ? '<section class="d-full"><div class="d-card"><h2 class="d-h">Formula sheet</h2><dl class="ls-fsheet">' + L.formulas.map(([k, f]) => '<div class="' + (f.length > 58 ? 'wide' : '') + '"><dt>' + md(k) + '</dt><dd class="d-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('') + '</dd></div>').join('') + '</dl></div></section>' : '') +
+        (L.formulas && L.formulas.length ? '<section class="d-full"><div class="d-card"><h2 class="d-h">Formula sheet</h2><dl class="ls-fsheet">' + L.formulas.map(([k, f]) => '<div class="' + (f.length > 58 ? 'wide' : '') + '"><dt>' + md(k) + '</dt><dd class="d-eq" role="math" tabindex="0" aria-label="' + esc(f) + '">' + f.split(/;\s+/).map(x => '<div>' + math(x, 'display') + '</div>').join('') + '</dd></div>').join('') + '</dl><p class="d-where"><a href="#/formulas/' + r.level + '?s=' + r.area + '">All formulas for this subject, ready to print</a></p></div></section>' : '') +
         (L.glossary && L.glossary.length ? '<section class="d-full"><h2 class="d-h">Key terms</h2><dl class="ls-gloss">' + L.glossary.map(([k, d]) => '<div><dt>' + md(k) + '</dt><dd>' + md(d) + '</dd></div>').join('') + '</dl></section>' : '') +
         '<section class="d-keep ls-practise" aria-labelledby="h-prac"><h2 class="d-h" id="h-prac">Finished the chapter?</h2><p class="ls-pp">When you feel ready, test yourself on it.</p>' +
         '<p class="ls-go"><a class="d-go" href="' + (window.Turn && window.Turn.count(id) ? '#/try/' + id : pracLink(r)) + '">Practise chapter ' + r.n + '</a><a href="' + pracLink(r) + '">Cases, tools and flashcards</a></p></section>' +

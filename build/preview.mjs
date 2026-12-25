@@ -12,7 +12,7 @@ let html = readFileSync(join(pub, 'index.html'), 'utf8');
 const inlineFonts = css => css.replace(/url\(\.\.\/fonts\/([^)]+)\)/g, (_, f) => 'url(data:font/woff2;base64,' + readFileSync(join(pub, 'fonts', f)).toString('base64') + ')');
 html = html.replace(/<link rel="(preload|manifest|apple-touch-icon)"[^>]*>\n?/g, '').replace(/<meta property="og:image[^>]*>\n?/g, '');
 html = html.replace('<link rel="stylesheet" href="vendor/katex/katex.min.css">', '<style>\n' + readFileSync(join(pub, 'vendor/katex/katex.min.css'), 'utf8').replace(/url\(fonts\/([^)]+)\)/g, (_, f) => 'url(data:font/woff2;base64,' + readFileSync(join(pub, 'vendor/katex/fonts', f)).toString('base64') + ')') + '\n</style>');
-if (process.argv.includes('--all')) html = html.replace('<script src="js/lessons/view.js"></script>', m => readdirSync(join(pub, 'js/lessons')).filter(f => /^l[123]-/.test(f)).map(f => '<script src="js/lessons/' + f + '"></script>').join('\n') + '\n' + m);
+if (process.argv.includes('--all')) html = html.replace('<script src="js/lessons/view.js"></script>', m => readdirSync(join(pub, 'js/lessons')).filter(f => /^(l[123]-|formulas-)/.test(f)).map(f => '<script src="js/lessons/' + f + '"></script>').join('\n') + '\n' + m);
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) => '<style>\n' + inlineFonts(readFileSync(join(pub, href), 'utf8')) + '\n</style>');
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => '<script>\n' + readFileSync(join(pub, src), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
 html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent(readFileSync(join(pub, 'favicon.svg'), 'utf8').trim()) + '">');
