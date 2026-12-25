@@ -40,7 +40,7 @@ export default { sets: [
       'Achterberg next fitted an AR(2) model over the same period:',
       'x(t) = 0.30 + 0.45 x(t−1) + 0.25 x(t−2)',
       'The change was +1.8 this month and −0.6 last month. Over a four-month period kept out of the estimation, the AR(2) model’s errors were 0.9, −1.2, 0.4 and −1.5. The root mean squared error (RMSE) of the AR(1) model in the same four months was 1.46.',
-      'All of these estimates pool eight years of data. Thirty months ago shipping lines dropped fixed yearly contracts and began repricing every week. Estimated separately, the first-lag slope is 0.62 before the change and 0.18 after it, and both estimates are precise. Weekly repricing is expected to stay.'
+      'All of these estimates pool about eight and a half years of data. Thirty months ago shipping lines dropped fixed yearly contracts and began repricing every week. Estimated separately, the first-lag slope is 0.62 before the change and 0.18 after it, and both estimates are precise. Weekly repricing is expected to stay.'
     ],
     q: [
       { d: 2, at: 'residual-autocorrelations', s: 'Oduya’s note is best described as:',
@@ -62,9 +62,9 @@ export default { sets: [
         c: () => ols(0.9, 1.2, 0.4, 1.5), cw: [() => (0.9 + 1.2 + 0.4 + 1.5) / 4, () => ols(0.9, 1.2, 0.4, 1.5) ** 2] },
       { d: 3, at: 'comparing-forecasts', s: 'To forecast the coming year, Achterberg should estimate the model on:',
         a: 'the last thirty months, because the older data come from a different process',
-        w: [['all eight years, because more observations make the coefficients more reliable', 'formula', 'More data help only if they come from the same process. Pooling here gives a slope that describes neither regime.'],
+        w: [['the whole sample, because more observations make the coefficients more reliable', 'formula', 'More data help only if they come from the same process. Pooling here gives a slope that describes neither regime.'],
             ['the months before the change, because that period gave the higher slope', 'misread', 'A higher slope isn’t a better one. That period reflects fixed yearly contracts, which no longer exist.']],
-        e: 'The slope moved from 0.62 to 0.18 when pricing changed, so the series isn’t stationary over the whole eight years. Coefficients should come from a period in which the process was stable and like the one being forecast. The shorter sample costs some precision, but it describes the right process.' }
+        e: 'The slope moved from 0.62 to 0.18 when pricing changed, so the series isn’t stationary over the whole sample. Coefficients should come from a period in which the process was stable and like the one being forecast. The shorter sample costs some precision, but it describes the right process.' }
     ] },
   { t: 'Benhaddou looks for a unit root', d: 3,
     v: [
@@ -104,7 +104,7 @@ export default { sets: [
     v: [
       'Grimstad analyses a listed ski resort. Quarterly revenue has a unit root, so the model uses y, the quarterly change in the natural logarithm of revenue. For y the hypothesis of a unit root is rejected. Revenue in the latest quarter, Q4 of year 6, was 250 million kroner. The fitted model is:',
       'y(t) = 0.006 − 0.12 y(t−1) + 0.72 y(t−4)',
-      { table: { head: ['Quarter', 'y'], rows: [['Q4, year 5', '0.055'], ['Q1, year 6', '−0.180'], ['Q2, year 6', '0.060'], ['Q3, year 6', '0.150'], ['Q4, year 6', '0.040']] } },
+      { table: { head: ['Quarter', 'y'], rows: [['Q4, year 5', '0.128'], ['Q1, year 6', '−0.180'], ['Q2, year 6', '0.060'], ['Q3, year 6', '0.150'], ['Q4, year 6', '0.040']] } },
       'None of the residual autocorrelations is significant. The model’s residual for the latest quarter was −0.04. Regressing the squared residuals, e², on their own first lag gives the following, where the slope has a t-statistic of 3.4:',
       'e²(t) = 0.0004 + 0.35 e²(t−1)',
       'Grimstad also wants to explain the resort’s revenue with an ordinary linear regression on one outside series. Unit root tests at the 5% level show:',
