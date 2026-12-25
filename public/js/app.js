@@ -391,7 +391,7 @@
         '<label class="sr-only" for="tpNotes">My notes on ' + esc(t.title) + '</label><textarea id="tpNotes" rows="5" maxlength="4000" placeholder="Your own summary, a formula you keep forgetting, a question to ask…">' + esc(topicNote(id)) + '</textarea>' +
         '<p class="small muted" style="margin:6px 0 0">Saved in this browser as you type. Only you can see it.</p></details>' +
       (t.lab ? '<a class="lab-link" href="' + LAB + '" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span><b>Go deeper in the Duration &amp; Derivatives Lab</b><span class="small muted">Free fixed income and derivatives tools, in a new tab</span></span></a>' : '') +
-      (siblings.length ? '<div class="panel"><p class="eyebrow" style="margin:0 0 6px">' + esc(S.short) + ' at other levels</p><ul class="topic-list" style="gap:4px">' + siblings.map(x => '<li><a href="#/topic/' + x.id + '" style="font-size:14px">' + lvlName(x.level) + ': ' + esc(x.title) + '</a></li>').join('') + '</ul></div>' : '') +
+      (siblings.length ? otherLevels(S, siblings) : '') +
       '</aside>';
     return '<div class="wrap">' + crumbs([['Home', '#/'], [lvlName(t.level), '#/level/' + t.level], [S.short, '#/level/' + t.level + '/' + t.subject], [t.title]]) +
       '<header class="topic-head"><div class="chips"><a class="chip blue" href="#/level/' + t.level + '" style="text-decoration:none">' + lvlName(t.level) + '</a><a class="chip" href="#/subject/' + t.subject + '" style="text-decoration:none">' + esc(S.name) + '</a>' +
@@ -813,6 +813,15 @@
   function devLine() {
     const d = devState(), none = d.levels.filter(l => !l.full).map(l => 'Level ' + ROMAN[l.n]);
     return 'Still in development: ' + d.full + ' of ' + d.all + ' chapters have full lessons so far' + (none.length ? ', with ' + none.join(' and ') + ' still to come' : '') + ', and not every lesson has been checked for accuracy yet.';
+  }
+  /* "Fixed Income at other levels": one closed row per level, its topics listed under it when opened, in curriculum order */
+  function otherLevels(S, list) {
+    const levels = [...new Set(list.map(x => x.level))].sort();
+    return '<nav class="panel ol-block" aria-label="' + esc(S.short) + ' at other levels"><p class="ol-h">' + esc(S.short) + ' at other levels</p>' +
+      levels.map(n => { const xs = list.filter(x => x.level === n);
+        return '<details class="ol-level"><summary><span class="ol-name">' + lvlName(n) + '</span><span class="ol-count">' + plural(xs.length, 'topic') + '</span></summary>' +
+          '<ul>' + xs.map(x => '<li><a href="#/topic/' + x.id + '">' + esc(x.title) + '</a></li>').join('') + '</ul></details>'; }).join('') +
+      '</nav>';
   }
   function viewAbout() {
     document.title = 'About · ' + SITE;
